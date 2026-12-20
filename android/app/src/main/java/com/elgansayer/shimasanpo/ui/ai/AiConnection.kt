@@ -1,16 +1,21 @@
 package com.elgansayer.shimasanpo.ui.ai
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -29,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -40,11 +47,15 @@ import com.elgansayer.shimasanpo.core.ai.AiTerms
 import com.elgansayer.shimasanpo.core.ai.ConsentRecord
 import com.elgansayer.shimasanpo.core.ai.ConsentTerms
 import com.elgansayer.shimasanpo.ui.AppModel
+import com.elgansayer.shimasanpo.ui.ConfirmDialog
+import com.elgansayer.shimasanpo.ui.DangerButton
 import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.Tag
+import com.elgansayer.shimasanpo.ui.TonalButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -69,36 +80,77 @@ internal fun rememberAiConnection(model: AppModel): AiConnectionState {
 }
 
 /**
- * The optional Gemini helper: what is sent, where, cost and privacy, the consent switch and the
- * learner's own key. Collapsed to one line once it is ready.
+ * The optional Gemini helper. Until the learner opens it, it is one short card: its state and one
+ * action. Opening it shows the full terms (what is sent, where, cost and privacy) above the consent
+ * switch and the learner's own key, so every word of the terms is in view before they can agree.
  */
 @Composable
 internal fun GeminiConnection(model: AppModel, c: AiConnectionState) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    AiPanel {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            Heading(AiTerms.gemini.title)
-            Tag(if (c.ready) "On · your key" else "Off", accent = c.ready)
-        }
-        if (c.ready && !open) {
-            Muted("Uses Google's Gemini with your own key. Only the text you send with a button leaves this phone.")
-            QuietButton("Manage the AI helper", { open = true })
-        } else {
-            if (!c.ready) Muted("Optional. It stays off until you agree below and add your own Gemini key; until then nothing is sent.")
-            ConsentBlock(c.prefs, AiTerms.gemini, c.state.record(AiTerms.gemini))
-            KeyEditor(model, c.keySaved, c.refreshKey)
-            if (c.ready) QuietButton("Hide details", { open = false })
-        }
+    SetupCard(
+        title = AiTerms.gemini.title, on = c.ready, onTag = "On · your key",
+        summary = "Optional. Nothing is sent until you agree and add your own key.",
+        setUp = "Set up the AI helper", manage = "Manage the AI helper",
+    ) {
+        Muted(
+            if (c.ready) "Uses Google's Gemini with your own key. Only the text you send with a button leaves this phone."
+            else "Optional. It stays off until you agree below and add your own Gemini key; until then nothing is sent.",
+        )
+        ConsentBlock(c.prefs, AiTerms.gemini, c.state.record(AiTerms.gemini))
+        KeyEditor(model, c.keySaved, c.refreshKey)
     }
 }
 
 /** Consent for the phone's online speech recogniser, shown only when no on-device recogniser can be used. */
 @Composable
 internal fun OnlineSpeechConsent(c: AiConnectionState) {
+    val terms = AiTerms.onlineSpeech
+    val why = "This phone has no on-device Japanese speech recognition, so the microphone would use an online service. It stays off until you agree."
+    SetupCard(
+        title = terms.title, on = c.state.accepts(terms), onTag = "On",
+        summary = why, setUp = "Review and turn on", manage = "Manage online speech recognition",
+    ) {
+        Muted(why)
+        ConsentBlock(c.prefs, terms, c.state.record(terms))
+    }
+}
+
+/**
+ * A consent card that stays short until the learner opens it: the title and an On/Off tag, then
+ * either one line and the action that opens it (off) or a Manage action (on). [details] hold the
+ * full terms and controls, and close again with Hide details.
+ */
+@Composable
+private fun SetupCard(
+    title: String,
+    on: Boolean,
+    onTag: String,
+    summary: String,
+    setUp: String,
+    manage: String,
+    details: @Composable ColumnScope.() -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
     AiPanel {
-        Heading(AiTerms.onlineSpeech.title)
-        Muted("This phone has no on-device Japanese speech recognition, so the microphone would use an online service. It stays off until you agree.")
-        ConsentBlock(c.prefs, AiTerms.onlineSpeech, c.state.record(AiTerms.onlineSpeech))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(
+                Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Space.sm),
+                verticalArrangement = Arrangement.spacedBy(Space.xs), itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Heading(title)
+                Tag(if (on) onTag else "Off", accent = on)
+            }
+            if (on && !open) QuietButton("Manage", { open = true }, Modifier.semantics { contentDescription = manage })
+        }
+        when {
+            open -> {
+                details()
+                QuietButton("Hide details", { open = false })
+            }
+            !on -> {
+                Muted(summary)
+                TonalButton(setUp, { open = true })
+            }
+        }
     }
 }
 
@@ -114,11 +166,11 @@ private fun ConsentBlock(prefs: AiPrefs, terms: ConsentTerms, record: ConsentRec
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp)
             .toggleable(value = consented, role = Role.Switch) { on -> scope.launch { prefs.setConsent(terms, on) } }
-            .padding(vertical = 8.dp),
+            .padding(vertical = Space.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(terms.agreement, Modifier.weight(1f), color = t.textPrimary, style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Space.md))
         Switch(checked = consented, onCheckedChange = null)
     }
     record?.let { r ->
@@ -132,14 +184,26 @@ private fun KeyEditor(model: AppModel, saved: Boolean, onChanged: () -> Unit) {
     val t = Ri.c
     val scope = rememberCoroutineScope()
     if (saved) {
-        Text("Gemini key saved. The Gemini voice in Voice providers uses the same key.", color = t.primary, style = MaterialTheme.typography.titleSmall)
-        QuietButton("Delete key", {
-            scope.launch {
-                withContext(Dispatchers.IO) { model.graph.secrets.put(AiPrefs.GEMINI_KEY, null) }
-                onChanged()
-                model.toast("Gemini key deleted.")
-            }
-        }, color = t.danger)
+        var confirming by rememberSaveable { mutableStateOf(false) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.CheckCircle, null, Modifier.size(24.dp), tint = t.primary)
+            Spacer(Modifier.width(Space.sm))
+            Text("Gemini key saved. The Gemini voice in Voice providers uses the same key.", color = t.textPrimary, style = MaterialTheme.typography.titleSmall)
+        }
+        DangerButton("Delete key", { confirming = true })
+        if (confirming) ConfirmDialog(
+            title = "Delete your Gemini key?",
+            body = "Your key is removed from this phone. The AI helper and the Gemini voice can't be used until you add a key again.",
+            confirm = "Delete key",
+            onConfirm = {
+                scope.launch {
+                    withContext(Dispatchers.IO) { model.graph.secrets.put(AiPrefs.GEMINI_KEY, null) }
+                    onChanged()
+                    model.toast("Gemini key deleted.")
+                }
+            },
+            onDismiss = { confirming = false },
+        )
     } else {
         // Plain remember (not rememberSaveable): a typed key never goes into saved instance state.
         var entry by remember { mutableStateOf("") }

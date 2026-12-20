@@ -18,13 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.core.ai.RecognizerChoice
 import com.elgansayer.shimasanpo.core.ai.SpeechRules
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.SecondaryButton
-import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.theme.JA
+import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /**
  * Mic check for one line (app.js 539 `mic-check`, 641 `micCheck`): listens once in Japanese and
@@ -43,8 +43,8 @@ fun SpeakingCheck(model: AppModel, expectedJapanese: String, modifier: Modifier 
     }
     val conn = rememberAiConnection(model)
 
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm), itemVerticalAlignment = Alignment.CenterVertically) {
             SecondaryButton(
                 if (capture.busy) "Stop listening" else "Mic check", { heard = null; capture.toggle() },
                 icon = if (capture.busy) Icons.Filled.Stop else Icons.Filled.Mic, selected = capture.busy,
