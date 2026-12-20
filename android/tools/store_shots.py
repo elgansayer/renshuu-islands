@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Take the Google Play phone screenshots from an installed build, over adb.
+
+The phone is switched to the theme, a 1080 x 2160 screen and a clean demo status bar for the
+shots, and put back exactly as it was afterwards, even when a step fails. The old screenshots
+are replaced only once every new one was taken.
+
+Usage: store_shots.py --out DIR [--serial SERIAL] [--adb PATH] [--theme dark|light]
+"""
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import xml.etree.ElementTree as ET
+
+PKG = "com.elgansayer.shimasanpo"
+SIZE = (1080, 2160)  # Play rejects screenshots longer than twice their width.
+TABS = ("Islands", "Study", "Review", "Progress", "Settings")
+MINI_PLAYER_LINE = re.compile(r"^Line \d+ of \d+$")
+
+
+class Phone:
+    def __init__(self, adb, serial):
+        self.base = [adb] + (["-s", serial] if serial else [])
+
+    def run(self, *args):
+        return subprocess.run(self.base + list(args), capture_output=True, text=True, errors="replace",
+                              stdin=subprocess.DEVNULL).stdout
+
+    def shell(self, *args):
+        return self.run("shell", *args).strip()
+
+    def nodes(self):
+        self.shell("uiautomator", "dump", "/sdcard/store-shots.xml")
+        raw = self.run("exec-out", "cat", "/sdcard/store-shots.xml")
+        try:
+            return list(ET.fromstring(raw[raw.index("<?xml"):]).iter("node"))
+        except (ValueError, ET.ParseError):
+            return []
+
+    def find(self, match, bottom=False):
+        """Centre of the first node whose text or description matches; the bottom-most one for tabs."""
+        hits = []
+        for n in self.nodes():
+            labels = (n.get("text") or "", n.get("content-desc") or "")
+            if any(match(label) for label in labels):
+                x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds", "")))
+                hits.append(((x1 + x2) // 2, (y1 + y2) // 2))
+        if not hits:
+            return None
+        return max(hits, key=lambda p: p[1]) if bottom else hits[0]
+
+    def has(self, label):
+        return self.find(lambda t: t == label) is not None
+
+    def tap(self, label, bottom=False, wait=2.0):
+        p = self.find(label if callable(label) else (lambda t: t == label), bottom)
+        if p:
+            self.shell("input", "tap", str(p[0]), str(p[1]))
+            time.sleep(wait)
+        return p is not None
+
+    def back(self):
+        self.shell("input", "keyevent", "KEYCODE_BACK")
+        time.sleep(1.5)
+
+    def screenshot(self, path):
+        with open(path, "wb") as f:
+            subprocess.run(self.base + ["exec-out", "screencap", "-p"], stdout=f, stdin=subprocess.DEVNULL, check=True)
+        with open(path, "rb") as f:
+            head = f.read(24)
+        size = (int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big"))
+        if head[:8] != b"\x89PNG\r\n\x1a\n" or size != SIZE:
+            raise RuntimeError(f"{os.path.basename(path)} is {size}, expected {SIZE}")
+
+
+def demo(phone, *args):
+    phone.shell("am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", *args)
+
+
+def prepare(phone, theme):
+    """Switch the phone to screenshot settings and return a function that undoes it."""
+    night = phone.shell("cmd", "uimode", "night").split(":")[-1].strip() or "no"
+    size_override = re.search(r"Override size: (\d+x\d+)", phone.shell("wm", "size"))
+    demo_allowed = phone.shell("settings", "get", "global", "sysui_demo_allowed")
+
+    def restore():
+        demo(phone, "exit")
+        phone.shell("settings", "put", "global", "sysui_demo_allowed", demo_allowed if demo_allowed in ("0", "1") else "0")
+        phone.shell("wm", "size", size_override.group(1) if size_override else "reset")
+        phone.shell("cmd", "uimode", "night", night)
+
+    phone.shell("cmd", "uimode", "night", "yes" if theme == "dark" else "no")
+    phone.shell("wm", "size", f"{SIZE[0]}x{SIZE[1]}")
+    phone.shell("settings", "put", "global", "sysui_demo_allowed", "1")
+    demo(phone, "enter")
+    demo(phone, "clock", "-e", "hhmm", "0930")
+    demo(phone, "battery", "-e", "level", "100", "-e", "plugged", "false")
+    demo(phone, "network", "-e", "wifi", "show", "-e", "level", "4")
+    demo(phone, "network", "-e", "mobile", "hide")
+    demo(phone, "notifications", "-e", "visible", "false")
+    return restore
+
+
+def open_tab(phone, tab, mark):
+    """Show a bottom tab at its top level, identified by a label only that level shows."""
+    for _ in range(4):
+        phone.tap(tab, bottom=True)
+        if phone.has(mark):
+            return
+        phone.back()
+    raise RuntimeError(f"could not open the {tab} tab")
+
+
+def open_study(phone, link, mark):
+    open_tab(phone, "Study", "Units, quizzes, retell and checkpoints")
+    if not phone.tap(link, wait=3):
+        raise RuntimeError(f"no '{link}' on the Study tab")
+    for _ in range(2):  # a screen can reopen deeper where it was left; step back to its start
+        if phone.has(mark):
+            return
+        phone.back()
+    if not phone.has(mark):
+        raise RuntimeError(f"'{link}' did not show '{mark}'")
+
+
+def ensure_mini_player(phone):
+    """The Player opens from the mini player, which appears once something has played."""
+    if phone.find(MINI_PLAYER_LINE.match, bottom=True):
+        return
+    for start in ("Resume audio", "Play"):
+        if phone.tap(start, wait=4):
+            phone.tap("Pause", bottom=True)
+            break
+    open_tab(phone, "Islands", "Your islands")
+    if not phone.find(MINI_PLAYER_LINE.match, bottom=True):
+        raise RuntimeError("no mini player: play any island once, then run this again")
+
+
+def take(phone, workdir):
+    phone.shell("am", "force-stop", PKG)
+    phone.shell("am", "start", "-W", "-n", f"{PKG}/.MainActivity")
+    time.sleep(5)
+    if phone.has("Start learning"):
+        phone.tap("Start learning", wait=3)
+    open_tab(phone, "Islands", "Your islands")
+    ensure_mini_player(phone)
+    shots = []
+
+    def shot(name):
+        time.sleep(1.5)
+        path = os.path.join(workdir, name + ".png")
+        phone.screenshot(path)
+        shots.append(path)
+        print("took", name)
+
+    shot("1_islands")
+    phone.tap(MINI_PLAYER_LINE.match, bottom=True, wait=3)
+    if not phone.has("Sleep timer"):
+        raise RuntimeError("the mini player did not open the Player")
+    shot("2_player")
+    phone.back()
+    open_study(phone, "Course journey", "Island map · N5 to N2")
+    shot("3_course-journey")
+    open_study(phone, "Vocabulary", "Find a word")
+    shot("4_vocabulary")
+    open_study(phone, "Kanji journey", "Find a character")
+    shot("5_kanji-journey")
+    open_tab(phone, "Islands", "Your islands")
+    return shots
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out", required=True, help="phoneScreenshots directory to replace")
+    ap.add_argument("--serial", default=os.environ.get("ANDROID_SERIAL") or None)
+    ap.add_argument("--adb", default=os.environ.get("ADB", "adb"))
+    ap.add_argument("--theme", choices=("dark", "light"), default="dark")
+    args = ap.parse_args()
+
+    phone = Phone(args.adb, args.serial)
+    if not phone.shell("pm", "path", PKG):
+        sys.exit(f"{PKG} is not installed on the phone; run 'make install' first.")
+    restore = prepare(phone, args.theme)
+    with tempfile.TemporaryDirectory() as workdir:
+        try:
+            shots = take(phone, workdir)
+        except (RuntimeError, subprocess.CalledProcessError) as e:
+            print(f"Screenshots failed, the old ones are kept: {e}", file=sys.stderr)
+            return 1
+        finally:
+            restore()
+        os.makedirs(args.out, exist_ok=True)
+        for old in os.listdir(args.out):
+            if old.endswith(".png"):
+                os.remove(os.path.join(args.out, old))
+        for path in shots:
+            shutil.copy(path, args.out)
+    print(f"{len(shots)} screenshots in {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

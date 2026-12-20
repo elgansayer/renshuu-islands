@@ -41,6 +41,8 @@ make logs                       # follow the app's log on the phone
 make bundle VERSION=1.0.0       # signed Play bundle in dist/
 make publish VERSION=1.0.1      # build and upload to the Play internal track (TRACK=alpha|beta|production)
 make listing IMAGES=1           # upload the store listing text, icon, feature graphic and screenshots
+make prepare                    # next version: tests, new screenshots, draft release notes, signed bundle
+make release TRACK=internal     # upload bundle, notes, listing and screenshots, then tag the version
 ```
 
 They need JDK 21 and the Android SDK: set `ANDROID_HOME`, or put

@@ -117,7 +117,25 @@ copying and for `make listing`.
 
 ## 7. Publishing from this computer
 
-The root `Makefile` drives releases; `make help` lists every target.
+The root `Makefile` drives releases; `make help` lists every target. `VERSION` defaults to the
+patch after the last `vX.Y.Z` tag (1.0.0 before the first tag).
+
+A release is two commands:
+
+1. `make prepare` runs the unit tests and lint, installs the current code on the phone and
+   retakes the store screenshots there (`make screenshots`; `SCREENSHOTS=0` skips it), drafts
+   the release notes (`make changelog`) and builds the signed bundle. The screenshots come from
+   `android/tools/store_shots.py`: it switches the phone to dark mode, a 1080 × 2160 screen and
+   a clean status bar, captures Islands, Player, Course journey, Vocabulary and Kanji journey,
+   and restores the phone afterwards. The notes come from `android/tools/changelog.py`: the
+   titles of pull requests merged since the last tag that changed app or course code, within
+   Play's 500 characters. An existing notes file is kept (`FORCE=1` redrafts). Rewrite the
+   draft for learners, then commit the store files through a pull request.
+2. `make release TRACK=internal` (add `STATUS=draft` while the app has never been published)
+   refuses to run with uncommitted store files, then uploads the bundle with its notes,
+   uploads the listing and screenshots, and tags `vVERSION`.
+
+The single steps:
 
 - `make bundle VERSION=x.y.z` builds the signed bundle into `dist/` and prints its signing
   certificate.
