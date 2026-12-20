@@ -103,6 +103,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import com.elgansayer.shimasanpo.ui.ScreenHeader
+import com.elgansayer.shimasanpo.ui.OverflowMenu
+import com.elgansayer.shimasanpo.ui.MenuItem
+import com.elgansayer.shimasanpo.ui.ConfirmDialog
 
 fun UserState.kanaOnly(): Boolean = (course["kanji"] as? JsonPrimitive)?.booleanOrNull != true
 
@@ -142,7 +146,7 @@ fun IslandScreen(
     val runner = rememberLessonRunner(model)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var menu by remember { mutableStateOf(false) }
+    var deleting by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
     // Island pack and Anki exports (spec/island-pack), the same files the website writes. Course lines need the
     // full catalogue for their word breakdown; "My collection" only has the light one.
@@ -209,37 +213,29 @@ fun IslandScreen(
                 SecondaryButton("Exit focus", { focus = false }, icon = Icons.Filled.CenterFocusStrong)
             }
         } else {
-            Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
-                Text(island.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            val skipped = island.id in s.retired
+            ScreenHeader(island.name, onBack = onBack, context = "${island.level} · ${lines.size} ${if (lines.size == 1) "line" else "lines"}") {
                 // app.js:604 `focus`: hide the page chrome and keep the practice.
-                IconButton({ focus = true }, Modifier.semantics { contentDescription = "Enter focus mode" }) { Icon(Icons.Filled.CenterFocusStrong, null) }
-                Column {
-                    QuietButton("More", { menu = true })
-                    DropdownMenu(menu, { menu = false }) {
-                        DropdownMenuItem({ Text("Export for Anki") }, {
-                            menu = false
+                IconButton({ focus = true }) { Icon(Icons.Filled.CenterFocusStrong, contentDescription = "Enter focus mode") }
+                OverflowMenu(
+                    listOfNotNull(
+                        MenuItem("Export for Anki") {
                             if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else ankiLauncher.launch("Shima-Sanpo-${island.id}.anki.txt")
-                        })
-                        DropdownMenuItem({ Text("Export island pack") }, {
-                            menu = false
+                        },
+                        MenuItem("Export island pack") {
                             if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else packLauncher.launch("Shima-Sanpo-${island.id}.island-pack.json")
-                        })
-                        DropdownMenuItem({ Text("Export island audio (WAV)") }, { menu = false; wavLauncher.launch("Shima-Sanpo-${island.id}.wav") })
-                        DropdownMenuItem({ Text("Pre-render audio for offline") }, { menu = false; scope.launch { prerender(model, island, lines) } })
-                        val skipped = island.id in s.retired
-                        DropdownMenuItem({ Text(if (skipped) "Bring back this island" else "I know this island · skip it") }, {
-                            menu = false; model.update { it.retire(island.id, !skipped) }; deckGen++
+                        },
+                        MenuItem("Export island audio (WAV)") { wavLauncher.launch("Shima-Sanpo-${island.id}.wav") },
+                        MenuItem("Pre-render audio for offline") { scope.launch { prerender(model, island, lines) } },
+                        MenuItem(if (skipped) "Bring back this island" else "I know this island · skip it") {
+                            model.update { it.retire(island.id, !skipped) }; deckGen++
                             model.toast(if (skipped) "Island brought back." else "Island skipped. You can bring it back from Islands.")
-                        })
-                        if (island.custom) DropdownMenuItem({ Text("Report AI content") }, { menu = false; reporting = true })
-                        if (island.custom) DropdownMenuItem({ Text("Delete this personal island") }, {
-                            menu = false
-                            model.update { st -> AiIslands.removeIsland(st, island.id) }
-                            onBack()
-                        })
-                    }
-                }
+                        },
+                        if (island.custom) MenuItem("Report AI content") { reporting = true } else null,
+                        if (island.custom) MenuItem("Delete this personal island", destructive = true) { deleting = true } else null,
+                    ),
+                    label = "Island options",
+                )
             }
             PrimaryScrollableTabRow(selectedTabIndex = tab, containerColor = t.bg, edgePadding = 12.dp) {
                 TABS.forEachIndexed { i, label -> Tab(tab == i, { selectTab(i) }, text = { Text(label) }) }
@@ -260,6 +256,15 @@ fun IslandScreen(
             }
             else -> PatternsTab(model, s, patterns, runner, focus)
         }
+    }
+    if (deleting) {
+        ConfirmDialog(
+            "Delete ${island.name}?", "Its sentences and their progress are removed from this phone. Export an island pack first to keep a copy.",
+            "Delete island", onConfirm = {
+                model.update { st -> AiIslands.removeIsland(st, island.id) }
+                onBack()
+            }, onDismiss = { deleting = false },
+        )
     }
     if (reporting) {
         ReportAiDialog(

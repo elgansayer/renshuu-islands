@@ -51,6 +51,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.random.Random
+import com.elgansayer.shimasanpo.ui.ScreenHeader
 
 /**
  * Exam centre (web exam.js): level choice, practice, timed mocks with wall-clock section deadlines,
@@ -139,12 +140,7 @@ fun ExamsScreen(
 }
 
 @Composable
-private fun TopBar(onBack: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
-        Text("Exam centre", Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = Ri.c.textPrimary)
-    }
-}
+private fun TopBar(onBack: () -> Unit) = ScreenHeader("Exam centre", onBack = onBack, context = "JLPT practice, N5 to N2")
 
 internal sealed interface ExamView {
     data object Home : ExamView

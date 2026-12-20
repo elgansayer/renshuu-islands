@@ -43,6 +43,7 @@ import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.serialization.json.JsonPrimitive
 import com.elgansayer.shimasanpo.ui.theme.Space
+import com.elgansayer.shimasanpo.ui.Page
 
 @Composable
 fun BuilderScreen(model: AppModel, onBack: () -> Unit, openIsland: (String) -> Unit) {
@@ -53,40 +54,35 @@ fun BuilderScreen(model: AppModel, onBack: () -> Unit, openIsland: (String) -> U
     var source by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconButton(onBack, Modifier.semantics { contentDescription = "Close island builder" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
-            Kicker("Personal island")
-            Heading("Create a personal island", style = MaterialTheme.typography.headlineMedium)
-            Text("Write the phrases you wish you’d had in a conversation. You can practise them straight away, with no API key.", color = t.textSecondary)
-            OutlinedTextField(name, { name = it.take(120) }, Modifier.fillMaxWidth(), label = { Text("Island name") }, placeholder = { Text("My morning train") }, singleLine = true)
-            Text("Level", color = t.textPrimary)
-            Choices(IslandBuilder.LEVELS.map { it to it }, level, { level = it })
-            Text("Sentences", color = t.textPrimary)
-            Text("Use one line per sentence. Separate English, kana and an optional note with a vertical bar | or a tab.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
-            RiCard(padding = 14.dp) {
-                Text("Example", color = t.primary, style = MaterialTheme.typography.labelMedium)
-                Text(IslandBuilder.EXAMPLE, color = t.textSecondary)
-            }
-            OutlinedTextField(
-                source, { source = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp),
-                label = { Text("English | kana | note") }, placeholder = { Text("I walk. | あるきます。") },
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
-            )
-            Text("Add spaces between Japanese words to make them separate tiles for sentence practice.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
-            error?.let { Text(it, color = t.danger, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive }) }
-            PrimaryButton("Create island", {
-                try {
-                    val r = IslandBuilder.create(name, level, source, s.customIslands, s.customSentences, java.lang.Long.toString(System.currentTimeMillis(), 36) + "-" + (Math.random() * 1e8).toLong().toString(36))
-                    val id = (r.island["id"] as JsonPrimitive).content
-                    model.update { st -> st.copy(customIslands = st.customIslands + r.island, customSentences = st.customSentences + r.sentences, activeIslandId = id) }
-                    error = null
-                    model.toast("Island created.")
-                    openIsland(id)
-                } catch (e: BackupException) {
-                    error = e.message
-                }
-            }, icon = Icons.Filled.Add)
+    Page("New personal island", onBack, backLabel = "Close island builder") {
+        Text("Write the phrases you wish you’d had in a conversation. You can practise them straight away, with no API key.", color = t.textSecondary)
+        OutlinedTextField(name, { name = it.take(120) }, Modifier.fillMaxWidth(), label = { Text("Island name") }, placeholder = { Text("My morning train") }, singleLine = true)
+        Text("Level", color = t.textPrimary)
+        Choices(IslandBuilder.LEVELS.map { it to it }, level, { level = it })
+        Text("Sentences", color = t.textPrimary)
+        Text("Use one line per sentence. Separate English, kana and an optional note with a vertical bar | or a tab.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+        RiCard(padding = 14.dp) {
+            Text("Example", color = t.primary, style = MaterialTheme.typography.labelMedium)
+            Text(IslandBuilder.EXAMPLE, color = t.textSecondary)
         }
+        OutlinedTextField(
+            source, { source = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp),
+            label = { Text("English | kana | note") }, placeholder = { Text("I walk. | あるきます。") },
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
+        )
+        Text("Add spaces between Japanese words to make them separate tiles for sentence practice.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+        error?.let { Text(it, color = t.danger, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive }) }
+        PrimaryButton("Create island", {
+            try {
+                val r = IslandBuilder.create(name, level, source, s.customIslands, s.customSentences, java.lang.Long.toString(System.currentTimeMillis(), 36) + "-" + (Math.random() * 1e8).toLong().toString(36))
+                val id = (r.island["id"] as JsonPrimitive).content
+                model.update { st -> st.copy(customIslands = st.customIslands + r.island, customSentences = st.customSentences + r.sentences, activeIslandId = id) }
+                error = null
+                model.toast("Island created.")
+                openIsland(id)
+            } catch (e: BackupException) {
+                error = e.message
+            }
+        }, icon = Icons.Filled.Add)
     }
 }

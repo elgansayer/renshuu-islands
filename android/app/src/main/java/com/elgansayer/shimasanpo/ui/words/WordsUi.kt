@@ -73,6 +73,7 @@ import java.text.NumberFormat
 import java.util.Locale
 import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.JA
+import com.elgansayer.shimasanpo.ui.ScreenHeader
 
 /** Word and character rules built from the bundled content (once per content database). */
 internal class WordsData(val content: ContentStore) {
@@ -130,12 +131,7 @@ internal fun AppModel.sayLine(id: String, lang: Lang) {
 internal fun shownKana(line: LineRef, spacing: Boolean) = if (spacing) line.kana else line.kana.filterNot(JapaneseText::isSpace)
 
 @Composable
-internal fun WordsTopBar(title: String, backLabel: String, onBack: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backLabel) }
-        Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = Ri.c.textPrimary)
-    }
-}
+internal fun WordsTopBar(title: String, backLabel: String, onBack: () -> Unit) = ScreenHeader(title, onBack = onBack, backLabel = backLabel)
 
 @Composable
 internal fun Loading() {

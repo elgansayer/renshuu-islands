@@ -38,17 +38,6 @@ internal fun JaText(text: String, modifier: Modifier = Modifier, style: TextStyl
     Text(text, modifier, style = style.copy(localeList = JA), color = color)
 }
 
-/** Scrolling page, at most 720 dp wide, with a back button. Works in landscape and at 200% font. */
-@Composable
-internal fun AiPage(onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
-            content()
-        }
-    }
-}
-
 /** A non-clickable card, so headings and controls inside keep their own accessibility nodes. */
 @Composable
 internal fun AiPanel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {

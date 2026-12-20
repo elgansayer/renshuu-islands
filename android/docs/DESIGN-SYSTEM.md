@@ -57,9 +57,17 @@ bars. A shape nested in another uses the outer radius minus the inset.
 ## Components
 
 - One filled (`PrimaryButton`) action per area. Beyond three actions, move the rest into a menu.
-- Segmented controls (`Choices`) hold at most three short options at equal width. With more
-  options, or when the font scale is above 1.3, use a scrolling chip row or a dropdown. (`Choices`
-  still wraps today; the shared-components step makes it switch automatically.)
+- `Choices` shows two or three short options (12 characters or fewer) as equal-width segments. More
+  options, longer labels or a font scale above 1.3 switch it to a sideways-scrolling `ChipRow`; the
+  selected chip carries a tick and starts in view.
+- Every screen has one `ScreenHeader`. Screens opened from another use `Page(title, onBack)` (or put
+  `ScreenHeader(onBack = …)` above their own list) so the header stays put; a tab's first screen shows
+  a large title that scrolls. The header title is the only title: no overline repeating it, no
+  second headline. `context` is a short line of facts under the title.
+- Secondary screen actions go in `OverflowMenu`; destructive ones are marked and confirmed with
+  `ConfirmDialog`. Buttons: `PrimaryButton` (one per area), `TonalButton`, `SecondaryButton`,
+  `QuietButton`, `DangerButton`.
+- Empty lists use `EmptyState` (icon, title, one line, next step). Counts use `StatGrid`.
 - Disabled controls drop their fill and strong edge so they never look available.
 - Theme: System (default), Light or Dark, stored as the native `themeMode` preference. The system
   bar icons follow the app's theme.
