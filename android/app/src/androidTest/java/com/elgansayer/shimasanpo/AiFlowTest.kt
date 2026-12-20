@@ -73,7 +73,7 @@ class AiFlowTest {
     fun labTopicBecomesASavedIsland() {
         server.reply = island()
         finishOnboarding()
-        openFromMore("Lab (optional AI)")
+        rule.openFromStudy("Lab (optional AI)")
         rule.waitUntil(15_000) { has("Generate my island") }
         rule.onNodeWithText("What would you like to talk about?").performScrollTo().performTextInput("A day trip to Kamakura")
         rule.onNodeWithText("Generate my island").performScrollTo().performClick()
@@ -107,7 +107,7 @@ class AiFlowTest {
             }
         }.toString())
         finishOnboarding()
-        openFromMore("Coach (optional AI)")
+        rule.openFromStudy("Coach (optional AI)")
         rule.waitUntil(15_000) { has("Get kana feedback") }
         rule.onNodeWithText("Your Japanese in kana").performScrollTo().performTextInput("きょう がっこう いきました")
         rule.onNodeWithText("Get kana feedback").performScrollTo().performClick()
@@ -121,11 +121,6 @@ class AiFlowTest {
 
     private fun has(text: String) = rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
 
-    private fun openFromMore(link: String) {
-        rule.onNodeWithText("More").performClick()
-        rule.waitUntil(15_000) { has("Tools and settings") }
-        rule.onNodeWithText(link).performScrollTo().performClick()
-    }
 
     private fun finishOnboarding() {
         rule.waitUntil(30_000) { has("Start learning") || has("Continue without both voices") }

@@ -43,47 +43,49 @@ class AppUiTest {
         rule.waitUntil(30_000) { rule.onAllNodesWithText("Your islands").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("N4").performClick()
         rule.onNodeWithText("N5").performClick()
-        rule.onNodeWithText("More").performClick()
-        rule.waitUntil(10_000) { rule.onAllNodesWithText("Tools and settings").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText("Backup & restore").performScrollTo().performClick()
-        rule.waitUntil(10_000) { rule.onAllNodes(hasText("Keep your progress safe")).fetchSemanticsNodes().isNotEmpty() }
+        rule.openFromSettings("Backup & restore")
+        rule.waitUntil(10_000) { rule.onAllNodes(hasText("Import a backup")).fetchSemanticsNodes().isNotEmpty() }
     }
 
-    /** Every More destination opens without crashing and returns to More with Back. */
+    /** Every Study and Settings destination opens without crashing and returns to its tab with Back. */
     @Test
-    fun everyMoreDestinationOpensAndReturns() {
+    fun everyStudyAndSettingsDestinationOpensAndReturns() {
         finishOnboarding()
-        rule.onNodeWithText("More").performClick()
-        val destinations = listOf(
-            "Course journey" to null,
-            "Vocabulary" to "Word list, search and drills",
+        // Each destination and the title its header shows.
+        val study = listOf(
+            "Course journey" to "Course journey",
+            "Vocabulary" to "Vocabulary",
             "Kanji journey" to "Learn kanji",
-            "Exam centre" to "Quick diagnostic",
-            "Native listening" to "Real Japanese, a few minutes at a time.",
-            "New personal island" to null,
-            "Coach (optional AI)" to "A minute in your own words.",
-            "Lab (optional AI)" to "Make your next listen feel familiar.",
-            "Voices" to "Japanese (ja-JP)",
-            "Online voices (optional)" to null,
-            "Settings" to null,
-            "Backup & restore" to "Keep your progress safe",
+            "Exam centre" to "Exam centre",
+            "Native listening" to "Native listening",
+            "New personal island" to "New personal island",
+            "Coach (optional AI)" to "Kana coach",
+            "Lab (optional AI)" to "Lab",
         )
-        for ((link, expect) in destinations) {
-            rule.waitUntil(15_000) { rule.onAllNodesWithText("Tools and settings").fetchSemanticsNodes().isNotEmpty() }
+        val settings = listOf(
+            "Offline voices" to "Offline voices",
+            "Online voices (optional)" to "Online voices",
+            "Backup & restore" to "Backup & restore",
+        )
+        visitAll("Study", STUDY_HUB, study)
+        visitAll("Settings", SETTINGS_ROOT, settings)
+        rule.openTab("Progress")
+        rule.waitUntil(30_000) { rule.onAllNodesWithText("Exam history").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun visitAll(tab: String, marker: String, destinations: List<Pair<String, String>>) {
+        rule.openTab(tab)
+        for ((link, title) in destinations) {
+            rule.waitUntil(15_000) { rule.shows(marker) }
             rule.onNodeWithText(link).performScrollTo().performClick()
-            rule.waitUntil(15_000) { rule.onAllNodesWithText("Tools and settings").fetchSemanticsNodes().isEmpty() }
-            if (expect != null && expect != "Word list, search and drills") {
-                try {
-                    rule.waitUntil(30_000) { rule.onAllNodesWithText(expect, substring = true).fetchSemanticsNodes().isNotEmpty() }
-                } catch (e: Throwable) {
-                    throw AssertionError("\"$link\" did not show \"$expect\"", e)
-                }
+            try {
+                rule.waitUntil(30_000) { !rule.shows(marker) && rule.shows(title) }
+            } catch (e: Throwable) {
+                throw AssertionError("\"$link\" did not open \"$title\"", e)
             }
             rule.waitForIdle()
-            backToMore()
+            backTo(marker)
         }
-        rule.onNodeWithText("Progress").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodesWithText("Exam history").fetchSemanticsNodes().isNotEmpty() }
     }
 
     /** Tapping Islands while an island page is open returns to the map, not to the same island. */
@@ -92,20 +94,20 @@ class AppUiTest {
         finishOnboarding()
         rule.onAllNodesWithText("Island 1")[0].performClick()
         rule.waitUntil(15_000) { rule.onAllNodesWithContentDescription("Enter focus mode").fetchSemanticsNodes().isNotEmpty() }
-        rule.onAllNodesWithText("Islands").onLast().performClick()
+        rule.openTab("Islands")
         rule.waitUntil(15_000) { rule.onAllNodesWithText("Your islands").fetchSemanticsNodes().isNotEmpty() }
         rule.waitUntil(5_000) { rule.onAllNodesWithContentDescription("Enter focus mode").fetchSemanticsNodes().isEmpty() }
     }
 
     /** Screens with inner levels (course map, kanji list) take Back one level at a time. */
-    private fun backToMore() {
+    private fun backTo(marker: String) {
         repeat(4) {
-            if (rule.onAllNodesWithText("Tools and settings").fetchSemanticsNodes().isNotEmpty()) return
+            if (rule.shows(marker)) return
             rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
             rule.waitForIdle()
-            runCatching { rule.waitUntil(5_000) { rule.onAllNodesWithText("Tools and settings").fetchSemanticsNodes().isNotEmpty() } }
+            runCatching { rule.waitUntil(5_000) { rule.shows(marker) } }
         }
-        rule.waitUntil(5_000) { rule.onAllNodesWithText("Tools and settings").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(5_000) { rule.shows(marker) }
     }
 
     private fun finishOnboarding() {
