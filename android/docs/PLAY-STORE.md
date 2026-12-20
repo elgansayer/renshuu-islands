@@ -129,16 +129,35 @@ The root `Makefile` drives releases; `make help` lists every target.
 - `make listing IMAGES=1` uploads the listing text, icon, feature graphic and screenshots.
 - `make install-release VERSION=x.y.z` installs the shrunk release build on a phone, to check
   R8 did not strip anything.
+- `make install-bundle VERSION=x.y.z` builds the bundle and installs it with
+  [bundletool](https://github.com/google/bundletool), split for the connected phone the way
+  Play delivers it. bundletool is expected at `~/.local/opt/bundletool/bundletool.jar`
+  (or pass `BUNDLETOOL_JAR=path`); it signs the split APKs with the upload key from
+  `~/.gradle/gradle.properties`.
 - `make tag VERSION=x.y.z` tags the release, and GitHub Actions builds the bundle as well.
 
 One-time setup (**you**):
 
 - [ ] Upload the first bundle by hand (Play Console > Testing > Internal testing > Create new
   release, with `dist/shima-sanpo-1.0.0.aab`). Google does not let the API create the app.
-- [ ] Play Console > Setup > API access: link or create a Google Cloud project, create a service
-  account, and grant it **Release to testing tracks** (and **Release to production** when
-  ready) for Shima Sanpo. Download its JSON key to
-  `~/.config/shima-sanpo/play-service-account.json` (or pass `PLAY_KEY=path`), with `chmod 600`.
+- [x] Service account: Google Cloud project `shima-sanpo-play` with the Google Play Android
+  Developer API on, and service account
+  `play-publisher@shima-sanpo-play.iam.gserviceaccount.com`. Its JSON key is at
+  `~/.config/shima-sanpo/play-service-account.json` (`chmod 600`; pass `PLAY_KEY=path` to use
+  another). Made with:
+
+  ```sh
+  gcloud projects create shima-sanpo-play
+  gcloud services enable androidpublisher.googleapis.com --project shima-sanpo-play
+  gcloud iam service-accounts create play-publisher --project shima-sanpo-play
+  gcloud iam service-accounts keys create ~/.config/shima-sanpo/play-service-account.json \
+    --iam-account play-publisher@shima-sanpo-play.iam.gserviceaccount.com
+  ```
+
+- [ ] Play Console > Users and permissions > Invite new users: add the service account email,
+  and under App permissions give it Shima Sanpo with the release-to-testing-tracks,
+  manage-testing-tracks and edit-store-listing permissions; add release-to-production when
+  ready. The console's exact wording changes now and then. No Cloud project linking is needed.
 - [ ] While the app has never been published, Play only accepts draft releases through the API:
   use `STATUS=draft` and roll the draft out in the console.
 
