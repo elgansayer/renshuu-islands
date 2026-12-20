@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -53,7 +52,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /** Level colours used by the island artwork and level tiles. */
 fun levelColor(level: String): String = when (level) { "N5" -> "#adc788"; "N4" -> "#7fbdb6"; "N3" -> "#a0b5df"; "N2" -> "#d9ac72"; else -> "#a5cda0" }
@@ -100,12 +101,12 @@ fun IslandArtwork(color: String, level: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun Kicker(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), modifier, style = MaterialTheme.typography.labelSmall, color = Ri.c.accent)
+    Text(text.uppercase(), modifier, style = MaterialTheme.typography.labelSmall, color = Ri.c.primary)
 }
 
 @Composable
 fun Heading(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.titleLarge) {
-    Text(text, modifier.semantics { heading() }, style = style, color = Ri.c.text)
+    Text(text, modifier.semantics { heading() }, style = style, color = Ri.c.textPrimary)
 }
 
 @Composable
@@ -113,21 +114,21 @@ fun Tag(text: String, accent: Boolean = false) {
     val t = Ri.c
     Box(
         Modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(if (accent) t.accentSoft else t.panelSoft)
-            .then(if (accent) Modifier else Modifier.border(1.dp, t.border, RoundedCornerShape(6.dp)))
-            .padding(horizontal = 9.dp, vertical = 3.dp),
+            .clip(Radius.sm)
+            .background(if (accent) t.primaryContainer else t.surface2)
+            .then(if (accent) Modifier else Modifier.border(1.dp, t.borderSubtle, Radius.sm))
+            .padding(horizontal = Space.sm, vertical = Space.xs),
     ) {
-        Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = if (accent) t.accent else t.muted)
+        Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = if (accent) t.onPrimaryContainer else t.textSecondary)
     }
 }
 
 @Composable
-fun RiCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, highlighted: Boolean = false, padding: Dp = 20.dp, content: @Composable ColumnScope.() -> Unit) {
+fun RiCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, highlighted: Boolean = false, padding: Dp = Space.card, content: @Composable ColumnScope.() -> Unit) {
     val t = Ri.c
-    val shape = MaterialTheme.shapes.large
-    val color = if (highlighted) t.panelSoft else t.panel
-    val border = BorderStroke(1.dp, if (highlighted) t.accent else t.border)
+    val shape = Radius.lg
+    val color = if (highlighted) t.surface2 else t.surface1
+    val border = BorderStroke(1.dp, if (highlighted) t.primary else t.borderSubtle)
     // A card without an action must not be a (disabled) clickable: TalkBack would merge its
     // headings and text into one disabled node.
     if (onClick != null) Surface(onClick, modifier.fillMaxWidth(), shape = shape, color = color, border = border) {
@@ -138,41 +139,48 @@ fun RiCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, highlig
 }
 
 @Composable
-fun Meter(fraction: Float, modifier: Modifier = Modifier, color: Color = Ri.c.accent, label: String? = null) {
+fun Meter(fraction: Float, modifier: Modifier = Modifier, color: Color = Ri.c.primary, label: String? = null) {
     val t = Ri.c
     Box(
-        modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(8.dp)).background(t.border)
+        modifier.fillMaxWidth().height(Space.sm).clip(CircleShape).background(t.borderSubtle)
             .semantics { if (label != null) contentDescription = label },
     ) {
-        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(6.dp).clip(RoundedCornerShape(8.dp)).background(color))
+        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(Space.sm).clip(CircleShape).background(color))
     }
 }
 
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
-    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(10.dp)) {
-        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
+    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md) {
+        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(Space.sm)) }
         Text(text, style = MaterialTheme.typography.labelLarge)
     }
 }
 
+/** An outlined action. Disabled, it drops its fill and strong edge so it never looks available. */
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true, selected: Boolean = false) {
     val t = Ri.c
+    val edge = when { selected -> t.primary; enabled -> t.borderStrong; else -> t.borderSubtle }
     OutlinedButton(
-        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, if (selected) t.accent else t.border),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = if (selected) t.accentSoft else t.panelSoft, contentColor = if (selected) t.accent else t.text),
+        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md,
+        border = BorderStroke(1.dp, edge),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = if (selected) t.primaryContainer else t.surface2,
+            contentColor = if (selected) t.onPrimaryContainer else t.textPrimary,
+            disabledContainerColor = Color.Transparent,
+            disabledContentColor = t.textSecondary.copy(alpha = 0.6f),
+        ),
     ) {
-        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
+        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(Space.sm)) }
         Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 
 @Composable
-fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, color: Color = Ri.c.accent) {
-    TextButton(onClick, modifier.heightIn(min = 48.dp), colors = ButtonDefaults.textButtonColors(contentColor = color)) {
-        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)) }
+fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, color: Color = Ri.c.primary) {
+    TextButton(onClick, modifier.heightIn(min = 48.dp), shape = Radius.md, colors = ButtonDefaults.textButtonColors(contentColor = color)) {
+        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(Space.sm)) }
         Text(text, style = MaterialTheme.typography.labelLarge)
     }
 }
@@ -182,22 +190,22 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 fun <T> Choices(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
     val t = Ri.c
     androidx.compose.foundation.layout.FlowRow(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(t.panelDeep).padding(5.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier.fillMaxWidth().clip(Radius.md).background(t.surface3).padding(Space.xs),
+        horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalArrangement = Arrangement.spacedBy(Space.xs),
     ) {
         for ((value, label) in options) {
             val on = value == selected
             Box(
                 Modifier
                     .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (on) t.panelSoft else Color.Transparent)
-                    .then(if (on) Modifier.border(1.dp, t.accent, RoundedCornerShape(10.dp)) else Modifier)
+                    .clip(Radius.sm)
+                    .background(if (on) t.primaryContainer else Color.Transparent)
+                    .then(if (on) Modifier.border(1.dp, t.primary, Radius.sm) else Modifier)
                     .androidSelectable(on) { onSelect(value) }
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                    .padding(horizontal = Space.md, vertical = Space.sm),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) t.accent else t.muted, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium)
+                Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) t.onPrimaryContainer else t.textSecondary, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium)
             }
         }
     }
@@ -216,22 +224,22 @@ fun RowScope.Grow() = Spacer(Modifier.weight(1f))
 
 @Composable
 fun EmptyNote(text: String) {
-    Text(text, Modifier.fillMaxWidth().padding(24.dp), style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted, textAlign = TextAlign.Center)
+    Text(text, Modifier.fillMaxWidth().padding(Space.xl), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary, textAlign = TextAlign.Center)
 }
 
 @Composable
 fun LinkRow(title: String, subtitle: String?, icon: ImageVector, onClick: () -> Unit) {
     val t = Ri.c
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(role = Role.Button, onClick = onClick).padding(horizontal = Space.gutter, vertical = Space.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = t.accent, modifier = Modifier.size(24.dp))
-        Spacer(Modifier.width(16.dp))
+        Icon(icon, null, tint = t.primary, modifier = Modifier.size(24.dp))
+        Spacer(Modifier.width(Space.lg))
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = t.text)
-            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = t.muted)
+            Text(title, style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
         }
-        Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = t.faint)
+        Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = t.textSecondary)
     }
 }

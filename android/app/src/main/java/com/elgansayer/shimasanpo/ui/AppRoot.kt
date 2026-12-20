@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -80,6 +81,13 @@ import com.elgansayer.shimasanpo.ui.screens.VoicesScreen
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.theme.ShimaSanpoTheme
 import kotlinx.serialization.json.booleanOrNull
+import android.graphics.Color as AndroidColor
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.LocalActivity
+import androidx.activity.enableEdgeToEdge
+import com.elgansayer.shimasanpo.ui.theme.ThemeMode
+import com.elgansayer.shimasanpo.ui.theme.isDark
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
 
@@ -98,22 +106,39 @@ fun AppRoot(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>? = nu
     val nativeReady by model.graph.nativeReady.collectAsStateWithLifecycle()
     val ready by model.ready.collectAsStateWithLifecycle()
     val loadError by model.loadError.collectAsStateWithLifecycle()
-    val dark = learner.setting("dark")?.booleanOrNull ?: true
-    ShimaSanpoTheme(dark) {
+    val dark = ThemeMode.of(native.themeMode, learner.setting("dark")?.booleanOrNull).isDark()
+    SystemBarIcons(dark)
+    ShimaSanpoTheme(dark, learner.settingNumber("fontSize")) {
         Surface(Modifier.fillMaxSize(), color = Ri.c.bg) {
             when {
-                loadError != null -> EmptyNote("The course could not be opened: $loadError. Reinstall the app if this continues; your saved progress is kept.")
-                ready == null || !nativeReady -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                // Outside the shell's Scaffold, these screens keep clear of the system bars themselves.
+                loadError != null -> Box(Modifier.safeDrawingPadding()) {
+                    EmptyNote("The course could not be opened: $loadError. Reinstall the app if this continues; your saved progress is kept.")
+                }
+                ready == null || !nativeReady -> Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        CircularProgressIndicator(color = Ri.c.accent)
+                        CircularProgressIndicator(color = Ri.c.primary)
                         Spacer(Modifier.heightIn(min = 16.dp))
-                        Text("Opening your islands…", color = Ri.c.muted)
+                        Text("Opening your islands…", color = Ri.c.textSecondary)
                     }
                 }
-                !native.onboardingDone -> VoicesScreen(model, onboarding = true, onBack = {})
+                !native.onboardingDone -> Box(Modifier.safeDrawingPadding()) { VoicesScreen(model, onboarding = true, onBack = {}) }
                 else -> Shell(model, openPlayer, openRoute)
             }
         }
+    }
+}
+
+/** Status and navigation bar icons follow the app's theme, not the system's. */
+@Composable
+private fun SystemBarIcons(dark: Boolean) {
+    val activity = LocalActivity.current as? ComponentActivity ?: return
+    LaunchedEffect(activity, dark) {
+        activity.enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
+            // The scrims of enableEdgeToEdge's defaults, shown behind three-button navigation.
+            navigationBarStyle = SystemBarStyle.auto(AndroidColor.argb(0xe6, 0xFF, 0xFF, 0xFF), AndroidColor.argb(0x80, 0x1b, 0x1b, 0x1b)) { dark },
+        )
     }
 }
 
@@ -147,7 +172,7 @@ private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>
 
     Row(Modifier.fillMaxSize()) {
         if (wide && !focus) {
-            NavigationRail(containerColor = Ri.c.panelDeep) {
+            NavigationRail(containerColor = Ri.c.surface1) {
                 // Scrolls so every tab stays reachable in landscape at large font sizes.
                 Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.heightIn(min = 12.dp))
@@ -165,12 +190,15 @@ private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>
                 Column {
                     if (route != "player" && !focus) MiniPlayer(model) { go("player") }
                     if (!wide && !focus) {
-                        NavigationBar(containerColor = Ri.c.panelDeep) {
+                        NavigationBar(containerColor = Ri.c.surface1) {
                             TABS.forEach { t ->
                                 NavigationBarItem(
                                     selected = route == t.route, onClick = { go(t.route) },
                                     icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) },
-                                    colors = NavigationBarItemDefaults.colors(selectedIconColor = Ri.c.accent, selectedTextColor = Ri.c.accent, indicatorColor = Ri.c.accentSoft),
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = Ri.c.onPrimaryContainer, selectedTextColor = Ri.c.textPrimary, indicatorColor = Ri.c.primaryContainer,
+                                        unselectedIconColor = Ri.c.textSecondary, unselectedTextColor = Ri.c.textSecondary,
+                                    ),
                                 )
                             }
                         }
@@ -268,16 +296,16 @@ fun MiniPlayer(model: AppModel, open: () -> Unit) {
     val v by model.player.view.collectAsStateWithLifecycle()
     if (!v.ready || v.lineId == null || (v.status == "IDLE" && !v.playWhenReady)) return
     val t = Ri.c
-    HorizontalDivider(color = t.border)
+    HorizontalDivider(color = t.borderSubtle)
     Row(
-        Modifier.fillMaxWidth().background(t.panel).clickable(role = Role.Button, onClickLabel = "Open the player", onClick = open)
+        Modifier.fillMaxWidth().background(t.surface1).clickable(role = Role.Button, onClickLabel = "Open the player", onClick = open)
             .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IslandArtwork(islandColor(null, v.level), v.level, Modifier.size(44.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(v.islandName.ifEmpty { "Island player" }, style = MaterialTheme.typography.titleSmall, color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(v.islandName.ifEmpty { "Island player" }, style = MaterialTheme.typography.titleSmall, color = t.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 when {
                     v.done -> "End of playlist"
@@ -285,14 +313,14 @@ fun MiniPlayer(model: AppModel, open: () -> Unit) {
                     v.inGap -> v.clipLabel ?: "Pause"
                     else -> "Line ${v.lineInIsland} of ${v.islandLineCount}"
                 },
-                style = MaterialTheme.typography.bodySmall, color = t.muted, maxLines = 1,
+                style = MaterialTheme.typography.bodySmall, color = t.textSecondary, maxLines = 1,
             )
         }
         IconButton(onClick = { model.player.playPause() }, Modifier.size(48.dp).semantics { contentDescription = if (v.playWhenReady) "Pause" else "Play" }) {
-            Icon(if (v.playWhenReady) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = t.accent)
+            Icon(if (v.playWhenReady) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = t.primary)
         }
         IconButton(onClick = { model.player.nextLine() }, Modifier.size(48.dp).semantics { contentDescription = "Next line" }, enabled = !v.done) {
-            Icon(Icons.Filled.SkipNext, null, tint = t.text)
+            Icon(Icons.Filled.SkipNext, null, tint = t.textPrimary)
         }
     }
 }

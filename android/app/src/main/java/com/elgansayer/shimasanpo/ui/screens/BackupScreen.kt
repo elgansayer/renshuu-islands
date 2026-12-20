@@ -60,6 +60,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 @Composable
 fun BackupScreen(model: AppModel, onBack: () -> Unit) {
@@ -125,7 +126,7 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
         if (uri != null) run { manager.exportRecovery(uri); model.toast("Saved data exported.") }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
             Kicker("Backup & restore")
@@ -133,32 +134,32 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
 
             if (r.repo.recoveryRaw != null) {
                 RiCard(highlighted = true) {
-                    Text("Your saved data needs attention", style = MaterialTheme.typography.titleSmall, color = t.red)
-                    Text("Stored progress did not pass validation, so the app opened safely without changing it. Export it to keep a copy, then import a backup or reset.", color = t.muted)
+                    Text("Your saved data needs attention", style = MaterialTheme.typography.titleSmall, color = t.danger)
+                    Text("Stored progress did not pass validation, so the app opened safely without changing it. Export it to keep a copy, then import a backup or reset.", color = t.textSecondary)
                     SecondaryButton("Export the saved data", { saveRecovery.launch("Shima-Sanpo-recovery.json") })
                 }
             }
 
-            error?.let { Text(it, color = t.red, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            error?.let { Text(it, color = t.danger, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
 
             val st = staged
             if (st != null) {
                 RiCard(highlighted = true) {
-                    Text("Check before importing", style = MaterialTheme.typography.titleMedium, color = t.text)
-                    Text(st.label + if (st.isNative) " · Android backup" else " · website backup", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                    Text("Check before importing", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
+                    Text(st.label + if (st.isNative) " · Android backup" else " · website backup", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(8.dp))
                     val p = st.preview
                     listOf(
                         "Personal islands" to p.customIslands, "Personal sentences" to p.customSentences, "Progress records" to p.records,
                         "Known lines" to p.knownLines, "Favourites" to p.favorites, "Days of activity" to p.activityDays,
                         "Finished mock exams" to p.examsFinished, "Kanji records" to p.kanjiRecords, "Vocabulary entries" to p.dictionaryWords,
-                    ).forEach { (k, v) -> Row { Text(k, Modifier.weight(1f), color = t.muted); Text("$v", color = t.text) } }
-                    Text("Bookmark: " + (p.bookmarkLineId?.let { id -> r.content.builtinSentence(id)?.english ?: id } ?: "none") + if (p.bookmarkDone) " (end of playlist)" else "", color = t.muted)
-                    p.savedAt?.let { Text("Saved $it", color = t.faint, style = MaterialTheme.typography.bodySmall) }
-                    (p.warnings + p.unsupported).forEach { Text("• $it", color = t.gold, style = MaterialTheme.typography.bodySmall) }
-                    p.webVoiceToMap?.let { Text("• The website used the voice \"$it\". Choose offline voices on this phone in Voices.", color = t.gold, style = MaterialTheme.typography.bodySmall) }
+                    ).forEach { (k, v) -> Row { Text(k, Modifier.weight(1f), color = t.textSecondary); Text("$v", color = t.textPrimary) } }
+                    Text("Bookmark: " + (p.bookmarkLineId?.let { id -> r.content.builtinSentence(id)?.english ?: id } ?: "none") + if (p.bookmarkDone) " (end of playlist)" else "", color = t.textSecondary)
+                    p.savedAt?.let { Text("Saved $it", color = t.textSecondary, style = MaterialTheme.typography.bodySmall) }
+                    (p.warnings + p.unsupported).forEach { Text("• $it", color = t.warning, style = MaterialTheme.typography.bodySmall) }
+                    p.webVoiceToMap?.let { Text("• The website used the voice \"$it\". Choose offline voices on this phone in Voices.", color = t.warning, style = MaterialTheme.typography.bodySmall) }
                     Spacer(Modifier.height(8.dp))
-                    Text("Importing replaces the progress on this phone. A safety backup of your current progress is saved first.", color = t.text, style = MaterialTheme.typography.bodySmall)
+                    Text("Importing replaces the progress on this phone. A safety backup of your current progress is saved first.", color = t.textPrimary, style = MaterialTheme.typography.bodySmall)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         PrimaryButton("Import", {
                             run {
@@ -174,14 +175,14 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
             }
 
             RiCard {
-                Text("Import a backup", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("Choose Renshuu-Islands-backup.json from the website, or an Android backup. The file is only read.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                Text("Import a backup", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("Choose Renshuu-Islands-backup.json from the website, or an Android backup. The file is only read.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
                 PrimaryButton("Choose a file", { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")) }, icon = Icons.Filled.Upload, enabled = !busy)
             }
             RiCard {
-                Text("Export", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("The website backup opens in the Shima Sanpo website. The Android backup also keeps this app's preferences. API keys are never included.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                Text("Export", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("The website backup opens in the Shima Sanpo website. The Android backup also keeps this app's preferences. API keys are never included.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SecondaryButton("Website backup", { saveWeb.launch(BackupFile.WEB_FILE_NAME) }, icon = Icons.Filled.Download)
@@ -189,19 +190,19 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
                 }
             }
             RiCard {
-                Text("Safety backups on this phone", style = MaterialTheme.typography.titleSmall, color = t.text)
-                if (locals.isEmpty()) Text("None yet. One is made before every import or reset.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                Text("Safety backups on this phone", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                if (locals.isEmpty()) Text("None yet. One is made before every import or reset.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 locals.forEach { f ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(f.name.removeSuffix(".json"), Modifier.weight(1f), color = t.muted, style = MaterialTheme.typography.bodySmall)
+                        Text(f.name.removeSuffix(".json"), Modifier.weight(1f), color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                         QuietButton("Restore", { run { staged = manager.stageFile(f) } })
                     }
                 }
                 if (locals.isNotEmpty()) SecondaryButton("Delete safety backups", { confirmDeleteLocals = true })
             }
             RiCard {
-                Text("Island packs", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("Move personal islands between this app, the Renshuu Islands website, KanaPanel and other apps that read island packs, or send them to Anki. Importing adds or updates islands and never removes any.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                Text("Island packs", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("Move personal islands between this app, the Renshuu Islands website, KanaPanel and other apps that read island packs, or send them to Anki. Importing adds or updates islands and never removes any.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SecondaryButton("Import an island pack", { openPack.launch(arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")) }, icon = Icons.Filled.Upload, enabled = !busy)
@@ -214,13 +215,13 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
                     }, icon = Icons.Filled.Download)
                 }
                 packReport.forEachIndexed { i, line ->
-                    Text(if (i == 0) line else "• $line", color = if (i == 0) t.text else t.gold, style = MaterialTheme.typography.bodySmall,
+                    Text(if (i == 0) line else "• $line", color = if (i == 0) t.textPrimary else t.warning, style = MaterialTheme.typography.bodySmall,
                         modifier = if (i == 0) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
                 }
             }
             RiCard {
-                Text("Start again", style = MaterialTheme.typography.titleSmall, color = t.red)
-                Text("Clears progress, personal islands and settings on this phone. Voices stay installed. A safety backup is saved first.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                Text("Start again", style = MaterialTheme.typography.titleSmall, color = t.danger)
+                Text("Clears progress, personal islands and settings on this phone. Voices stay installed. A safety backup is saved first.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 SecondaryButton("Reset this app…", { confirmReset = true })
             }
         }

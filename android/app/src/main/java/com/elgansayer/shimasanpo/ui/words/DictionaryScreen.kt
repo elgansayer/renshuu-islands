@@ -180,7 +180,7 @@ private fun DictionaryContent(model: AppModel, data: WordsData, onBack: () -> Un
                         Picker("Show", WordFilter.entries.map { it to it.label }, ui.filter, { ui = ui.copy(filter = it, page = 0) }, Modifier.weight(1f))
                     }
                 }
-                Text("${count(matches.size)} entries", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+                Text("${count(matches.size)} entries", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                 if (skills.isNotEmpty()) Actions {
                     for (s in skills) {
                         val start: () -> Unit = {
@@ -221,7 +221,7 @@ private fun WordRow(
             Small(w.level + if (evidence.isNotEmpty()) " · $evidence" else "")
             Row(verticalAlignment = Alignment.Bottom) {
                 Jp(w.jp, style = MaterialTheme.typography.titleLarge, weight = FontWeight.Bold)
-                if (w.jp != w.k) Jp("　" + w.k, style = MaterialTheme.typography.titleMedium, color = Ri.c.muted)
+                if (w.jp != w.k) Jp("　" + w.k, style = MaterialTheme.typography.titleMedium, color = Ri.c.textSecondary)
             }
             Body(w.meaning)
             Spacer(Modifier.height(10.dp))
@@ -242,17 +242,17 @@ private fun WordRow(
 private fun Examples(model: AppModel, data: WordsData, w: VocabWord, spacing: Boolean, onOpenIsland: (String) -> Unit) {
     val ex = remember(w.id) { data.vocab.examples(w) }
     Spacer(Modifier.height(12.dp))
-    HorizontalDivider(color = Ri.c.border)
+    HorizontalDivider(color = Ri.c.borderSubtle)
     Spacer(Modifier.height(12.dp))
     if (ex.lines.isEmpty()) {
         Body("This spelling has no example in the current course. Try the Words & kanji search for related forms.", muted = true)
         return
     }
-    Text(if (ex.exact) "Matching lines" else "Related spellings", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+    Text(if (ex.exact) "Matching lines" else "Related spellings", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
     for (s in ex.lines) {
         Spacer(Modifier.height(10.dp))
         Jp(s.ttsText, style = MaterialTheme.typography.titleMedium)
-        Jp(shownKana(s, spacing), style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted)
+        Jp(shownKana(s, spacing), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
         Body(s.english)
         Spacer(Modifier.height(6.dp))
         Actions {
@@ -360,12 +360,12 @@ private fun Question(
         }
         if (d.answered) {
             Spacer(Modifier.height(16.dp))
-            HorizontalDivider(color = Ri.c.border)
+            HorizontalDivider(color = Ri.c.borderSubtle)
             Spacer(Modifier.height(12.dp))
             Text(
                 if (d.correct) "Correct" else "Review this word",
                 Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite },
-                style = MaterialTheme.typography.titleLarge, color = if (d.correct) Ri.c.accent else Ri.c.red,
+                style = MaterialTheme.typography.titleLarge, color = if (d.correct) Ri.c.primary else Ri.c.danger,
             )
             Jp(w.jp + "　" + w.k, style = MaterialTheme.typography.titleMedium)
             Body(w.meaning + (d.review?.let { " · Next review ${it.due}" } ?: ""))
@@ -389,9 +389,9 @@ private fun Question(
 private fun StickyWord(model: AppModel, w: VocabWord, misses: Int) {
     val session: com.elgansayer.shimasanpo.ui.ai.AiSession = androidx.lifecycle.viewmodel.compose.viewModel()
     Spacer(Modifier.height(16.dp))
-    HorizontalDivider(color = Ri.c.border)
+    HorizontalDivider(color = Ri.c.borderSubtle)
     Spacer(Modifier.height(12.dp))
-    Text("This word keeps slipping", style = MaterialTheme.typography.titleMedium, color = Ri.c.text)
+    Text("This word keeps slipping", style = MaterialTheme.typography.titleMedium, color = Ri.c.textPrimary)
     Body("Missed $misses times. Picture something vivid that sounds like ${w.k} and links it to \"${w.meaning}\".", muted = true)
     Spacer(Modifier.height(8.dp))
     com.elgansayer.shimasanpo.ui.ai.MemoryHookEditor(model, session, w.k, w.meaning)

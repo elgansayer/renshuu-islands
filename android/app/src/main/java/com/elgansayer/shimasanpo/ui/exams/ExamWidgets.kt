@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -33,14 +32,15 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.theme.JA
 
 /** Japanese text tagged ja-JP so fonts pick Japanese glyph forms and TalkBack reads it in Japanese. */
-internal fun ja(text: String): AnnotatedString = buildAnnotatedString { withStyle(SpanStyle(localeList = LocaleList("ja-JP"))) { append(text) } }
+internal fun ja(text: String): AnnotatedString = buildAnnotatedString { withStyle(SpanStyle(localeList = JA)) { append(text) } }
 
 /** The web `.exam-jp` text: original script, larger than body text. */
 @Composable
@@ -48,13 +48,13 @@ internal fun ExamJp(text: String, modifier: Modifier = Modifier, bold: Boolean =
     Text(
         ja(text), modifier.fillMaxWidth(),
         style = TextStyle(fontSize = 20.sp, lineHeight = 31.sp, fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal),
-        color = Ri.c.text,
+        color = Ri.c.textPrimary,
     )
 }
 
 @Composable
 internal fun Body(text: String, modifier: Modifier = Modifier, muted: Boolean = false) {
-    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = if (muted) Ri.c.muted else Ri.c.text)
+    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = if (muted) Ri.c.textSecondary else Ri.c.textPrimary)
 }
 
 /** Buttons that wrap onto new lines instead of overflowing at large font sizes. */
@@ -68,7 +68,7 @@ internal fun Actions(content: @Composable () -> Unit) {
 internal fun Fold(title: String, modifier: Modifier = Modifier, id: String = title, content: @Composable ColumnScope.() -> Unit) {
     var open by rememberSaveable(id) { mutableStateOf(false) }
     val t = Ri.c
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).border(1.dp, t.border, RoundedCornerShape(14.dp))) {
+    Column(modifier.fillMaxWidth().clip(Radius.md).border(1.dp, t.borderSubtle, Radius.md)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .clickable(role = Role.Button, onClickLabel = if (open) "Collapse" else "Expand") { open = !open }
@@ -76,8 +76,8 @@ internal fun Fold(title: String, modifier: Modifier = Modifier, id: String = tit
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = t.text)
-            Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = t.muted)
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+            Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = t.textSecondary)
         }
         if (open) Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
     }

@@ -83,9 +83,9 @@ fun RecordPanel(model: AppModel, line: Sentence) {
     DisposableEffect(line.id) { onDispose { stopAll(); file.delete() } }
 
     RiCard {
-        Text("Record yourself", style = MaterialTheme.typography.titleSmall, color = t.text)
-        Text("Say the line, then compare it with the model. Recordings stay on this phone.", style = MaterialTheme.typography.bodySmall, color = t.muted)
-        if (denied) Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", color = t.red, style = MaterialTheme.typography.bodySmall)
+        Text("Record yourself", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+        Text("Say the line, then compare it with the model. Recordings stay on this phone.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+        if (denied) Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", color = t.danger, style = MaterialTheme.typography.bodySmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (recorder == null) {
                 SecondaryButton("Record", {

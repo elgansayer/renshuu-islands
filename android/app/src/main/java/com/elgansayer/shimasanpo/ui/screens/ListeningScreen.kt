@@ -51,6 +51,7 @@ import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.words.plural
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /**
  * Native: timed listening to real Japanese made for native speakers, in another app, then a
@@ -93,7 +94,7 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
             Kicker("Native listening")
@@ -102,7 +103,7 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
                 "Choose a video or podcast made for native speakers on a topic you enjoy, not a learner dialogue. " +
                     "Set the timer, listen in your video or podcast app, and catch as much as you can. Twice a day works well. " +
                     "At first you may only catch single words. That is normal; note how much you understood and watch it grow.",
-                color = t.muted,
+                color = t.textSecondary,
             )
             SecondaryButton("Prepare first: a primer from the transcript (Lab)", openLab)
 
@@ -110,8 +111,8 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
                 val r = rating
                 when {
                     r != null -> {
-                        Text("How much did you understand?", style = MaterialTheme.typography.titleMedium, color = t.text)
-                        Text("$r ${plural(r, "minute", "minutes")}", color = t.muted)
+                        Text("How much did you understand?", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
+                        Text("$r ${plural(r, "minute", "minutes")}", color = t.textSecondary)
                         Choices(ListeningLog.LEVELS.indices.map { it to ListeningLog.LEVELS[it] }, understood ?: -1, { understood = it })
                         OutlinedTextField(
                             note, { note = it.take(ListeningLog.NOTE_MAX) }, Modifier.fillMaxWidth(),
@@ -130,13 +131,13 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
                     }
                     running -> {
                         val left = ((endsAt - now) / 1000).coerceAtLeast(0)
-                        Text("Listening", style = MaterialTheme.typography.titleMedium, color = t.text)
+                        Text("Listening", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
                         Text(
                             "%d:%02d left".format(left / 60, left % 60),
                             Modifier.clearAndSetSemantics { contentDescription = "${(left + 59) / 60} minutes left" },
-                            style = MaterialTheme.typography.displaySmall, color = t.accent,
+                            style = MaterialTheme.typography.displaySmall, color = t.primary,
                         )
-                        Text("You can switch to your video or podcast app. The notification shows the time left; its alert can come a few minutes late.", color = t.muted)
+                        Text("You can switch to your video or podcast app. The notification shows the time left; its alert can come a few minutes late.", color = t.textSecondary)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             PrimaryButton("Stop and rate", {
                                 val spent = (native.listeningMinutes * 60_000L - (endsAt - now)).coerceAtLeast(60_000L)
@@ -147,7 +148,7 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
                         }
                     }
                     else -> {
-                        Text("Timer", style = MaterialTheme.typography.titleMedium, color = t.text)
+                        Text("Timer", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
                         Choices(ListeningLog.MINUTE_CHOICES.map { it to "$it min" }, minutes, { minutes = it })
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             PrimaryButton("Start", {
@@ -164,19 +165,19 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
             if (s.listening.isNotEmpty()) {
                 val trend = remember(s.listening, model.today()) { ListeningLog.trend(s.listening, model.today()) }
                 Heading("Your listening")
-                Text("This week: ${trend.sessionsThisWeek} ${plural(trend.sessionsThisWeek, "session", "sessions")}, ${trend.minutesThisWeek} ${plural(trend.minutesThisWeek, "minute", "minutes")}.", color = t.text)
+                Text("This week: ${trend.sessionsThisWeek} ${plural(trend.sessionsThisWeek, "session", "sessions")}, ${trend.minutesThisWeek} ${plural(trend.minutesThisWeek, "minute", "minutes")}.", color = t.textPrimary)
                 trend.recent?.let { recent ->
                     Text(
                         (minOf(ListeningLog.WINDOW, s.listening.size).let { n -> if (n == 1) "Last session" else "Last $n sessions" }) + ": ${ListeningLog.label(recent).lowercase()}" +
                             (trend.earlier?.let { "; the ${ListeningLog.WINDOW} before: ${ListeningLog.label(it).lowercase()}" } ?: "") + ".",
-                        color = t.muted,
+                        color = t.textSecondary,
                     )
                 }
-                Text("These are your own ratings, not a test score.", style = MaterialTheme.typography.bodySmall, color = t.faint)
+                Text("These are your own ratings, not a test score.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
                 s.listening.takeLast(10).reversed().forEach { e ->
                     Column(Modifier.semantics(mergeDescendants = true) { }) {
-                        Text("${e.day} · ${e.minutes} min · ${ListeningLog.LEVELS[e.understood]}", color = t.text)
-                        if (e.note.isNotEmpty()) Text(e.note, color = t.muted, style = MaterialTheme.typography.bodySmall)
+                        Text("${e.day} · ${e.minutes} min · ${ListeningLog.LEVELS[e.understood]}", color = t.textPrimary)
+                        if (e.note.isNotEmpty()) Text(e.note, color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.elgansayer.shimasanpo.core.backup.UserState
 import com.elgansayer.shimasanpo.core.content.Sentence
 import com.elgansayer.shimasanpo.core.lesson.LessonRules
@@ -41,7 +40,6 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.screens.Toggle
-import com.elgansayer.shimasanpo.ui.screens.jaSize
 import com.elgansayer.shimasanpo.ui.screens.kanaOnly
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.coroutines.delay
@@ -107,13 +105,13 @@ private fun RecallCards(
         val again = RecallRounds.nextRound(results)
         if (untilClean && again.isNotEmpty()) {
             Heading("Round $round done. ${again.size} to go again.")
-            Text("$e easy · $h hard · $m missed. A card is clean when you rate it Easy without a hint.", color = t.muted)
+            Text("$e easy · $h hard · $m missed. A card is clean when you rate it Easy without a hint.", color = t.textSecondary)
             PrimaryButton("Start round ${round + 1}", { restart(again, round + 1) })
         } else {
             Heading(if (untilClean) "Every card came out cleanly." else "You showed up. That counts.")
             Text(
                 "$e easy · $h hard · $m missed" + if (untilClean && round > 1) " · $round rounds" else "",
-                color = t.muted,
+                color = t.textSecondary,
             )
             PrimaryButton("Practise again", { restart(freshQueue(model.learner.value), 1) })
         }
@@ -144,23 +142,23 @@ private fun RecallCards(
     Kicker((if (untilClean) "Round $round · " else "") + "Card ${at + 1} of ${queue.size}")
     RiCard {
         if (pair != null) {
-            Text("Answer the question", style = MaterialTheme.typography.labelLarge, color = t.muted)
-            Text(shown(pair.question, s), fontSize = jaSize(s.settingNumber("fontSize")).sp, lineHeight = (jaSize(s.settingNumber("fontSize")) * 1.5f).sp, color = t.text)
-            Text(pair.question.english, color = t.muted)
+            Text("Answer the question", style = MaterialTheme.typography.labelLarge, color = t.textSecondary)
+            Text(shown(pair.question, s), style = Ri.jp.hero, color = t.textPrimary)
+            Text(pair.question.english, color = t.textSecondary)
         } else {
-            Text(target.english, style = MaterialTheme.typography.titleLarge, color = t.text)
+            Text(target.english, style = MaterialTheme.typography.titleLarge, color = t.textPrimary)
         }
         Spacer(Modifier.height(8.dp))
         if (reveal) {
-            Text(shown(target, s), fontSize = jaSize(s.settingNumber("fontSize")).sp, lineHeight = (jaSize(s.settingNumber("fontSize")) * 1.5f).sp, color = t.text)
-            if (!s.kanaOnly()) Text(LessonRules.kana(target, LessonRules.spacing(s)), color = t.accent)
-            if (s.settingBool("romaji")) Text(target.romaji, color = t.muted)
-            if (pair != null) Text(target.english, color = t.muted)
-        } else if (hint) Text((target.tokens.firstOrNull()?.kana ?: "") + "…", color = t.accent)
-        else Text(if (pair != null) "Answer aloud in Japanese, then reveal a model answer." else "Say it in Japanese, then reveal the answer.", color = t.faint)
+            Text(shown(target, s), style = Ri.jp.hero, color = t.textPrimary)
+            if (!s.kanaOnly()) Text(LessonRules.kana(target, LessonRules.spacing(s)), color = t.primary)
+            if (s.settingBool("romaji")) Text(target.romaji, color = t.textSecondary)
+            if (pair != null) Text(target.english, color = t.textSecondary)
+        } else if (hint) Text((target.tokens.firstOrNull()?.kana ?: "") + "…", color = t.primary)
+        else Text(if (pair != null) "Answer aloud in Japanese, then reveal a model answer." else "Say it in Japanese, then reveal the answer.", color = t.textSecondary)
         // The ticking clock is hidden from TalkBack so it is not read every 100 ms.
         if (!reveal && startedAt > 0) {
-            Text(RecallRounds.seconds((now - startedAt).coerceAtLeast(0)), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.accent)
+            Text(RecallRounds.seconds((now - startedAt).coerceAtLeast(0)), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.primary)
         }
     }
     if (!reveal) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -179,10 +177,10 @@ private fun RecallCards(
         elapsed?.let { ms ->
             Text(
                 "Answered in ${RecallRounds.seconds(ms)}" + (last?.let { " · last time ${RecallRounds.seconds(it)}" } ?: "") + ". " + RecallRounds.timeNote(ms),
-                color = t.muted, style = MaterialTheme.typography.bodySmall,
+                color = t.textSecondary, style = MaterialTheme.typography.bodySmall,
             )
         }
-        Text("How did that feel?", color = t.text)
+        Text("How did that feel?", color = t.textPrimary)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (g in Study.Grade.entries) {
                 SecondaryButton(when (g) { Study.Grade.MISSED -> "Missed"; Study.Grade.HARD -> "Hard"; Study.Grade.EASY -> "Easy" }, {

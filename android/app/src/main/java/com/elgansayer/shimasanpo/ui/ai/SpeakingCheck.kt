@@ -24,6 +24,7 @@ import com.elgansayer.shimasanpo.core.ai.SpeechRules
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.JA
 
 /**
  * Mic check for one line (app.js 539 `mic-check`, 641 `micCheck`): listens once in Japanese and
@@ -55,9 +56,9 @@ fun SpeakingCheck(model: AppModel, expectedJapanese: String, modifier: Modifier 
             Text(
                 buildAnnotatedString {
                     append("Heard: ")
-                    withStyle(SpanStyle(localeList = JA_LOCALE, color = t.text)) { append(kana) }
+                    withStyle(SpanStyle(localeList = JA, color = t.textPrimary)) { append(kana) }
                 },
-                style = MaterialTheme.typography.bodyMedium, color = t.muted,
+                style = MaterialTheme.typography.bodyMedium, color = t.textSecondary,
             )
         }
         if (capture.probed && capture.choice == RecognizerChoice.NEEDS_CONSENT) OnlineSpeechConsent(conn)

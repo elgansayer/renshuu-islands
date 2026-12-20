@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -56,6 +55,7 @@ import com.elgansayer.shimasanpo.ui.islandOf
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.elgansayer.shimasanpo.ui.theme.Radius
 
 /**
  * The Lab (app.js 602 `labView`, 634 topic form, 601 sound hooks): build a kana-only listening
@@ -72,9 +72,9 @@ fun LabScreen(model: AppModel, onBack: () -> Unit) {
     AiPage(onBack) {
         Kicker("Lab")
         Heading("Make your next listen feel familiar.", style = MaterialTheme.typography.headlineMedium)
-        Text("Bring a Japanese podcast or video transcript, or a topic. Get a kana-only island of useful sentences and vocabulary before you listen.", color = t.muted)
+        Text("Bring a Japanese podcast or video transcript, or a topic. Get a kana-only island of useful sentences and vocabulary before you listen.", color = t.textSecondary)
         GeminiConnection(model, conn)
-        StatusLine(session.error, color = t.gold)
+        StatusLine(session.error, color = t.warning)
         TranscriptPanel(model, session)
         HowTo()
         TopicPanel(model, session, s)
@@ -93,7 +93,7 @@ private fun TranscriptPanel(model: AppModel, session: AiSession) {
         Heading("A listening island from a transcript")
         Text(
             if (session.transcript.isEmpty()) "Paste a Japanese transcript" else "Transcript ready · ${session.transcript.length} characters",
-            style = MaterialTheme.typography.titleSmall, color = t.text,
+            style = MaterialTheme.typography.titleSmall, color = t.textPrimary,
         )
         Muted("The original text stays hidden; only kana is shown in your island.")
         // Hidden like a password, as on the web: the transcript's kanji is never shown.
@@ -126,7 +126,7 @@ private fun HowTo() {
             "Listen for familiar shapes." to "Return to the original audio with more to recognise.",
         ).forEachIndexed { i, (title, body) ->
             Column(Modifier.semantics(mergeDescendants = true) { }) {
-                Text("${i + 1}. $title", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+                Text("${i + 1}. $title", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                 Muted(body)
             }
         }
@@ -173,7 +173,7 @@ private fun NewIsland(model: AppModel, session: AiSession, s: UserState) {
 
 @Composable
 private fun LevelChoice(session: AiSession, s: UserState) {
-    Text("Challenge level", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+    Text("Challenge level", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
     val level = session.topicLevel ?: s.courseLevel.takeIf { it in AiPrompts.LEVELS } ?: "N4"
     Choices(AiPrompts.LEVEL_CHOICES, level, { session.topicLevel = it })
 }
@@ -223,7 +223,7 @@ private fun QuestionsPanel(model: AppModel, session: AiSession, s: UserState) {
         session.questions.forEachIndexed { i, q ->
             Column(Modifier.semantics(mergeDescendants = true) { }) {
                 JaText(q.kana, style = MaterialTheme.typography.bodyLarge)
-                Text(q.english, color = t.muted)
+                Text(q.english, color = t.textSecondary)
             }
             val key = "question/$i"
             QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, q.ttsText) },
@@ -263,7 +263,7 @@ private fun StickyWords(model: AppModel, session: AiSession, s: UserState) {
         }
         Column(Modifier.semantics(mergeDescendants = true) { }) {
             JaText(word.k, style = MaterialTheme.typography.headlineSmall)
-            Text(word.meaning + " · missed ${bank.misses(word.id)} times", color = Ri.c.text)
+            Text(word.meaning + " · missed ${bank.misses(word.id)} times", color = Ri.c.textPrimary)
         }
         MemoryHookEditor(model, session, word.k, word.meaning)
     }
@@ -300,20 +300,20 @@ private fun SoundHooks(model: AppModel, session: AiSession, s: UserState) {
                 val on = w.kana == word.kana
                 val missed = s.vocabMissed[w.kana] != null
                 Box(
-                    Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
-                        .background(if (on) t.accentSoft else t.panelSoft)
-                        .border(1.dp, if (on) t.accent else t.border, RoundedCornerShape(10.dp))
+                    Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(Radius.md)
+                        .background(if (on) t.primaryContainer else t.surface2)
+                        .border(1.dp, if (on) t.primary else t.borderStrong, Radius.md)
                         .androidSelectable(on) { session.wordKana = w.kana }
                         .semantics { if (missed) contentDescription = "${w.kana}, to review" }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     contentAlignment = Alignment.Center,
-                ) { JaText(w.kana + if (missed) " ·" else "", style = MaterialTheme.typography.bodyLarge, color = if (on) t.accent else t.text) }
+                ) { JaText(w.kana + if (missed) " ·" else "", style = MaterialTheme.typography.bodyLarge, color = if (on) t.primary else t.textPrimary) }
             }
         }
         Column(Modifier.semantics(mergeDescendants = true) { }) {
             JaText(word.kana, style = MaterialTheme.typography.headlineSmall)
-            Text(listOf(word.romaji, word.pos).filter { it.isNotEmpty() }.joinToString(" · "), color = t.muted)
-            Text(word.meaning, color = t.text)
+            Text(listOf(word.romaji, word.pos).filter { it.isNotEmpty() }.joinToString(" · "), color = t.textSecondary)
+            Text(word.meaning, color = t.textPrimary)
         }
         val key = "hook/${word.kana}"
         QuietButton(if (playing == key) "Playing…" else "Listen", {

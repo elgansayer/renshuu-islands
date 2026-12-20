@@ -52,10 +52,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.core.walk.ListenOrder
 import com.elgansayer.shimasanpo.core.walk.WalkMode
@@ -79,6 +77,7 @@ import com.elgansayer.shimasanpo.ui.withSetting
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.booleanOrNull
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /** Guided routines as one choice; the web `walk` fields they map to. */
 enum class Routine(val label: String) {
@@ -128,14 +127,14 @@ fun PlayerScreen(model: AppModel, openIsland: (String) -> Unit, openVoices: () -
     var showRoutine by rememberSaveable { mutableStateOf(false) }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Space.gutter, vertical = Space.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Kicker("Island player")
             if (!v.ready || line == null) {
                 Heading("Your listening route", style = MaterialTheme.typography.headlineMedium)
-                Text("Pick an island and tap Play from here, or continue from your bookmark.", color = t.muted)
+                Text("Pick an island and tap Play from here, or continue from your bookmark.", color = t.textSecondary)
                 PrimaryButton("Continue from my bookmark", { model.playFrom(s.walk.id ?: return@PrimaryButton) }, enabled = s.walk.id != null, icon = Icons.Filled.PlayArrow)
                 return@Column
             }
@@ -145,16 +144,16 @@ fun PlayerScreen(model: AppModel, openIsland: (String) -> Unit, openVoices: () -
                     Heading(v.islandName, style = MaterialTheme.typography.headlineSmall)
                     Text(
                         listOfNotNull(v.level.takeIf { it.isNotEmpty() }, v.islandNumber.takeIf { it > 0 }?.let { "Island $it" }, "Line ${v.lineInIsland} of ${v.islandLineCount}").joinToString(" · "),
-                        style = MaterialTheme.typography.bodySmall, color = t.muted,
+                        style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
                     )
-                    if (v.islandCount > 1) Text("Island ${v.islandIndex + 1} of ${v.islandCount} on this route", style = MaterialTheme.typography.bodySmall, color = t.faint)
+                    if (v.islandCount > 1) Text("Island ${v.islandIndex + 1} of ${v.islandCount} on this route", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
                 }
             }
 
             if (v.error != null) {
                 RiCard(highlighted = true) {
-                    Text("Audio stopped", style = MaterialTheme.typography.titleMedium, color = t.red)
-                    Text(v.error ?: "", color = t.text, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    Text("Audio stopped", style = MaterialTheme.typography.titleMedium, color = t.danger)
+                    Text(v.error ?: "", color = t.textPrimary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     Text("Your place is saved.", style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -166,8 +165,8 @@ fun PlayerScreen(model: AppModel, openIsland: (String) -> Unit, openVoices: () -
 
             if (v.done) {
                 RiCard(highlighted = true) {
-                    Text("End of playlist", style = MaterialTheme.typography.titleMedium, color = t.accent)
-                    Text("You reached the end of this route. Nothing was marked as known just for listening.", color = t.muted)
+                    Text("End of playlist", style = MaterialTheme.typography.titleMedium, color = t.primary)
+                    Text("You reached the end of this route. Nothing was marked as known just for listening.", color = t.textSecondary)
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         PrimaryButton("Play again from the start", { model.player.send(Cmd.RESTART_ROUTE) })
@@ -184,20 +183,16 @@ fun PlayerScreen(model: AppModel, openIsland: (String) -> Unit, openVoices: () -
                 Box(Modifier.fillMaxWidth().heightIn(min = 96.dp), contentAlignment = Alignment.Center) {
                     if (reveal && !(v.englishOnly && v.mode == "listen")) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                line.display(kanaOnly), textAlign = TextAlign.Center, color = t.text,
-                                fontSize = jaSize(s.settingNumber("fontSize")).sp, lineHeight = (jaSize(s.settingNumber("fontSize")) * 1.5f).sp,
-                                fontWeight = FontWeight.Medium,
-                            )
-                            if (!kanaOnly) Text(line.kana, color = t.accent, textAlign = TextAlign.Center)
-                            if (romaji) Text(line.romaji, color = t.muted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                            Text(line.display(kanaOnly), textAlign = TextAlign.Center, color = t.textPrimary, style = Ri.jp.hero)
+                            if (!kanaOnly) Text(line.kana, color = t.primary, textAlign = TextAlign.Center, style = Ri.jp.inline)
+                            if (romaji) Text(line.romaji, color = t.textSecondary, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                         }
                     } else {
-                        Text("Say it in Japanese…", color = t.faint, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { contentDescription = "Japanese hidden until the answer" })
+                        Text("Say it in Japanese…", color = t.textSecondary, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { contentDescription = "Japanese hidden until the answer" })
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Text(line.english, color = t.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
+                Text(line.english, color = t.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
             }
 
             Transport(model, v)
@@ -214,8 +209,8 @@ fun PlayerScreen(model: AppModel, openIsland: (String) -> Unit, openVoices: () -
             RiCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Routine", style = MaterialTheme.typography.titleMedium, color = t.text)
-                        Text(Routine.of(s.walk).label + " · " + scopeLabel(s.walk.scope), color = t.muted, style = MaterialTheme.typography.bodySmall)
+                        Text("Routine", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
+                        Text(Routine.of(s.walk).label + " · " + scopeLabel(s.walk.scope), color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                     }
                     SecondaryButton(if (showRoutine) "Done" else "Change", { showRoutine = !showRoutine })
                 }
@@ -228,8 +223,6 @@ fun PlayerScreen(model: AppModel, openIsland: (String) -> Unit, openVoices: () -
     }
 }
 
-/** Web `fontSize` (30-68 px, default 44) scaled for a phone screen. */
-fun jaSize(webPx: Double): Float = (webPx.toFloat() * 0.62f).coerceIn(20f, 44f)
 
 private fun scopeLabel(s: WalkScope) = when (s) { WalkScope.ALL -> "All islands"; WalkScope.LEVEL -> "This level"; WalkScope.ISLAND -> "This island" }
 
@@ -252,7 +245,7 @@ private fun PhaseLine(v: PlayerView, announce: Boolean) {
         else -> "Ready"
     }
     Text(
-        label, color = t.accent, style = MaterialTheme.typography.labelLarge,
+        label, color = t.primary, style = MaterialTheme.typography.labelLarge,
         modifier = Modifier.semantics { if (announce) liveRegion = LiveRegionMode.Polite },
     )
     if (v.inGap && v.gapMs > 0) {
@@ -260,8 +253,8 @@ private fun PhaseLine(v: PlayerView, announce: Boolean) {
         Spacer(Modifier.height(6.dp))
         // Visual countdown only: TalkBack hears the label once, not every tick.
         Row(Modifier.clearAndSetSemantics { stateDescription = "${secs(v.gapMs.toInt())} pause" }, verticalAlignment = Alignment.CenterVertically) {
-            LinearProgressIndicator(progress = { 1f - remaining.toFloat() / v.gapMs }, modifier = Modifier.weight(1f), color = t.accent, trackColor = t.border)
-            Text("  %.1f s".format(remaining / 1000.0), color = t.muted, style = MaterialTheme.typography.bodySmall)
+            LinearProgressIndicator(progress = { 1f - remaining.toFloat() / v.gapMs }, modifier = Modifier.weight(1f), color = t.primary, trackColor = t.borderSubtle)
+            Text("  %.1f s".format(remaining / 1000.0), color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -270,15 +263,15 @@ private fun PhaseLine(v: PlayerView, announce: Boolean) {
 private fun Transport(model: AppModel, v: PlayerView) {
     val t = Ri.c
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-        IconButton({ model.player.send(Cmd.PREVIOUS_ISLAND) }, Modifier.size(56.dp).semantics { contentDescription = "Previous island" }) { Icon(Icons.Filled.FastRewind, null, tint = t.text) }
-        IconButton({ model.player.previousLine() }, Modifier.size(56.dp).semantics { contentDescription = "Previous line" }) { Icon(Icons.Filled.SkipPrevious, null, tint = t.text) }
+        IconButton({ model.player.send(Cmd.PREVIOUS_ISLAND) }, Modifier.size(56.dp).semantics { contentDescription = "Previous island" }) { Icon(Icons.Filled.FastRewind, null, tint = t.textPrimary) }
+        IconButton({ model.player.previousLine() }, Modifier.size(56.dp).semantics { contentDescription = "Previous line" }) { Icon(Icons.Filled.SkipPrevious, null, tint = t.textPrimary) }
         FilledIconButton(
             { model.player.playPause() },
             Modifier.size(76.dp).semantics { contentDescription = if (v.playWhenReady) "Pause" else if (v.done) "Play again from the start" else "Play" },
-            shape = CircleShape, colors = IconButtonDefaults.filledIconButtonColors(containerColor = t.accent, contentColor = t.accentInk),
+            shape = CircleShape, colors = IconButtonDefaults.filledIconButtonColors(containerColor = t.primary, contentColor = t.onPrimary),
         ) { Icon(if (v.playWhenReady) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, Modifier.size(40.dp)) }
-        IconButton({ model.player.nextLine() }, Modifier.size(56.dp).semantics { contentDescription = "Next line" }, enabled = !v.done) { Icon(Icons.Filled.SkipNext, null, tint = t.text) }
-        IconButton({ model.player.send(Cmd.NEXT_ISLAND) }, Modifier.size(56.dp).semantics { contentDescription = "Next island" }) { Icon(Icons.Filled.FastForward, null, tint = t.text) }
+        IconButton({ model.player.nextLine() }, Modifier.size(56.dp).semantics { contentDescription = "Next line" }, enabled = !v.done) { Icon(Icons.Filled.SkipNext, null, tint = t.textPrimary) }
+        IconButton({ model.player.send(Cmd.NEXT_ISLAND) }, Modifier.size(56.dp).semantics { contentDescription = "Next island" }) { Icon(Icons.Filled.FastForward, null, tint = t.textPrimary) }
     }
 }
 
@@ -292,14 +285,14 @@ private fun SleepTimer(model: AppModel, v: PlayerView) {
         else -> 0
     }
     RiCard {
-        Text("Sleep timer", style = MaterialTheme.typography.titleMedium, color = t.text)
+        Text("Sleep timer", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
         Text(
             when {
                 v.sleepEndOfIsland -> "Stops at the end of this island."
                 v.sleepDeadlineMs > 0 -> "Stops after the line playing at " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(v.sleepDeadlineMs)) + "."
                 else -> "Off. Playback continues across islands until you stop it."
             },
-            style = MaterialTheme.typography.bodySmall, color = t.muted,
+            style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
         )
         Spacer(Modifier.height(8.dp))
         Choices(
@@ -320,9 +313,9 @@ fun RoutineEditor(model: AppModel) {
     val t = Ri.c
     fun walk(f: (WalkSettings) -> WalkSettings) = model.update { it.copy(walk = f(it.walk)) }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("How each line plays", style = MaterialTheme.typography.titleSmall, color = t.text)
+        Text("How each line plays", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
         Choices(Routine.entries.map { it to it.label }, routine, { r -> walk { r.apply(it) } })
-        Text(routineHelp(routine), style = MaterialTheme.typography.bodySmall, color = t.muted)
+        Text(routineHelp(routine), style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
 
         when (routine) {
             Routine.GUIDED -> {
@@ -374,7 +367,7 @@ fun RoutineEditor(model: AppModel) {
         }
         Text(
             "A pause to talk about what you just heard, in Japanese, using the sentences you know. Say it as if you were leaving a voice message.",
-            style = MaterialTheme.typography.bodySmall, color = t.muted,
+            style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
         )
         Toggle("More speaking time for long sentences", native.longSentenceTime) { on -> scope.launch { model.graph.prefs.update { it.copy(longSentenceTime = on) } } }
         Label("Speaking speed")
@@ -394,7 +387,7 @@ private fun routineHelp(r: Routine) = when (r) {
 }
 
 @Composable
-private fun Label(text: String) = Text(text, style = MaterialTheme.typography.labelLarge, color = Ri.c.text)
+private fun Label(text: String) = Text(text, style = MaterialTheme.typography.labelLarge, color = Ri.c.textPrimary)
 
 @Composable
 fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
@@ -403,7 +396,7 @@ fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
             .toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, Modifier.weight(1f), color = Ri.c.text)
+        Text(label, Modifier.weight(1f), color = Ri.c.textPrimary)
         Switch(checked = checked, onCheckedChange = null)
     }
 }

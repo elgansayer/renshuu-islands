@@ -56,7 +56,7 @@ internal fun ExamResults(ctl: ExamController, e: ExamsState, index: Int) {
                 val s = c.score(r, k)
                 if (s.n > 0) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth()) {
-                        Text(k, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = t.text)
+                        Text(k, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                         Body("${s.yes} / ${s.n}")
                     }
                     Meter((s.ratio ?: 0.0).toFloat(), label = "$k: ${s.yes} of ${s.n} correct")
@@ -97,8 +97,8 @@ internal fun ExamResults(ctl: ExamController, e: ExamsState, index: Int) {
                 if (ctl.audio == "replay-$i") "Playing…" else if (q.listening) "Listen again" else "Read aloud",
                 { ctl.speak("replay-$i", listOf(q.script to Lang.JA)) }, icon = Icons.AutoMirrored.Filled.VolumeUp,
             )
-            if (a > 0) Text(ja("Your answer · ${q.options[a]}"), style = MaterialTheme.typography.bodyLarge, color = t.text)
-            Text(ja("Answer · ${q.options[0]}"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = t.accent)
+            if (a > 0) Text(ja("Your answer · ${q.options[a]}"), style = MaterialTheme.typography.bodyLarge, color = t.textPrimary)
+            Text(ja("Answer · ${q.options[0]}"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = t.primary)
             Body(q.why)
             if (e.active?.timed != true) SecondaryButton(
                 if (ctl.audio == "explain-$i") "Playing…" else "Hear explanation",

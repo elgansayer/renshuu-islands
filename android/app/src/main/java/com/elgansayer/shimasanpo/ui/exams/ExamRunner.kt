@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Flag
@@ -43,6 +42,7 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Radius
 
 /** The break between timed sections: the next clock starts only when the learner is ready. */
 @Composable
@@ -88,7 +88,7 @@ internal fun ExamRunner(ctl: ExamController, r: ExamRun, now: () -> Long) {
         Spacer(Modifier.weight(1f))
         if (timed) ExamClock { c.remainingSeconds(r, now()) }
     }
-    Text("${r.level} · $title · ${i + 1 - first} / ${range.size}", style = MaterialTheme.typography.titleSmall, color = t.text)
+    Text("${r.level} · $title · ${i + 1 - first} / ${range.size}", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
     Meter(answeredInSection.toFloat() / range.size, label = "$answeredInSection of ${range.size} answered in this section")
 
     RiCard {
@@ -137,12 +137,12 @@ internal fun ExamRunner(ctl: ExamController, r: ExamRun, now: () -> Long) {
             }
 
             if (!timed && a >= 0) Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(t.panelSoft).padding(14.dp)
+                Modifier.fillMaxWidth().clip(Radius.md).background(t.surface2).padding(14.dp)
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (a == 0) Heading("Correct", style = MaterialTheme.typography.titleMedium)
-                else Text(ja("Answer · ${q.options[0]}"), style = MaterialTheme.typography.titleMedium, color = t.text)
+                else Text(ja("Answer · ${q.options[0]}"), style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
                 Body(q.why)
                 SecondaryButton(if (ctl.audio == "explain") "Playing…" else "Hear explanation", { ctl.speak("explain", ExamCentre.explanation(q)) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
             }
@@ -192,28 +192,28 @@ private enum class OptionMark { None, Selected, Correct, Wrong }
 @Composable
 private fun OptionButton(number: Int, text: String, selected: Boolean, mark: OptionMark, enabled: Boolean, onClick: () -> Unit) {
     val t = Ri.c
-    val border = when (mark) { OptionMark.Correct -> t.accent; OptionMark.Wrong -> t.red; OptionMark.Selected -> t.accent; OptionMark.None -> t.border }
+    val border = when (mark) { OptionMark.Correct -> t.primary; OptionMark.Wrong -> t.danger; OptionMark.Selected -> t.primary; OptionMark.None -> t.borderStrong }
     val state = when (mark) { OptionMark.Correct -> "Correct answer"; OptionMark.Wrong -> "Your answer, incorrect"; else -> null }
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (mark == OptionMark.None) t.panelSoft else t.accentSoft)
-            .border(if (mark == OptionMark.None) 1.dp else 2.dp, border, RoundedCornerShape(12.dp))
+            .clip(Radius.md)
+            .background(if (mark == OptionMark.None) t.surface2 else t.primaryContainer)
+            .border(if (mark == OptionMark.None) 1.dp else 2.dp, border, Radius.md)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
             .semantics(mergeDescendants = true) { if (state != null) stateDescription = state }
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("$number", Modifier.semantics { contentDescription = "Option $number" }, style = MaterialTheme.typography.titleMedium, color = t.muted)
+        Text("$number", Modifier.semantics { contentDescription = "Option $number" }, style = MaterialTheme.typography.titleMedium, color = t.textSecondary)
         Spacer(Modifier.width(14.dp))
         Text(
             ja(text), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
-            color = if (enabled || mark != OptionMark.None) t.text else t.muted,
+            color = if (enabled || mark != OptionMark.None) t.textPrimary else t.textSecondary,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
         )
         when (mark) {
-            OptionMark.Correct -> Text("✓", Modifier.clearAndSetSemantics { }, color = t.accent, style = MaterialTheme.typography.titleMedium)
-            OptionMark.Wrong -> Text("✗", Modifier.clearAndSetSemantics { }, color = t.red, style = MaterialTheme.typography.titleMedium)
+            OptionMark.Correct -> Text("✓", Modifier.clearAndSetSemantics { }, color = t.primary, style = MaterialTheme.typography.titleMedium)
+            OptionMark.Wrong -> Text("✗", Modifier.clearAndSetSemantics { }, color = t.danger, style = MaterialTheme.typography.titleMedium)
             else -> {}
         }
     }
@@ -235,6 +235,6 @@ private fun ExamClock(remaining: () -> Long) {
     Text(
         "${seconds / 60}:${"%02d".format(seconds % 60)}",
         Modifier.clearAndSetSemantics { contentDescription = spoken },
-        style = MaterialTheme.typography.titleLarge, color = if (seconds < 60) Ri.c.red else Ri.c.accent,
+        style = MaterialTheme.typography.titleLarge, color = if (seconds < 60) Ri.c.danger else Ri.c.primary,
     )
 }

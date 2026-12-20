@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +36,7 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Radius
 
 /** exam.js `home()`. */
 @Composable
@@ -60,15 +60,15 @@ internal fun ExamHome(ctl: ExamController, e: ExamsState) {
             val on = k == l
             Column(
                 Modifier.weight(1f).widthIn(min = 150.dp).heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(if (on) t.panelSoft else t.panel)
-                    .border(1.dp, if (on) t.accent else t.border, RoundedCornerShape(14.dp))
+                    .clip(Radius.md)
+                    .background(if (on) t.surface2 else t.surface1)
+                    .border(1.dp, if (on) t.primary else t.borderStrong, Radius.md)
                     .selectable(on, role = Role.RadioButton) { ctl.act { c.setLevel(it, k) } }
                     .padding(14.dp),
             ) {
-                Text(k, style = MaterialTheme.typography.titleMedium, color = if (on) t.accent else t.text)
-                Text("${ExamCentre.times(k).sum()} min", style = MaterialTheme.typography.bodySmall, color = t.muted)
-                Text(ExamCentre.SUBTITLES[i], style = MaterialTheme.typography.bodyMedium, color = t.text)
+                Text(k, style = MaterialTheme.typography.titleMedium, color = if (on) t.primary else t.textPrimary)
+                Text("${ExamCentre.times(k).sum()} min", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+                Text(ExamCentre.SUBTITLES[i], style = MaterialTheme.typography.bodyMedium, color = t.textPrimary)
             }
         }
     }
@@ -143,7 +143,7 @@ internal fun ExamHome(ctl: ExamController, e: ExamsState) {
 internal fun HistoryRows(ctl: ExamController, e: ExamsState) {
     e.history.forEachIndexed { i, h ->
         Column(Modifier.fillMaxWidth()) {
-            Text(ExamCentre.label(h), style = MaterialTheme.typography.titleSmall, color = Ri.c.text, fontWeight = FontWeight.SemiBold)
+            Text(ExamCentre.label(h), style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary, fontWeight = FontWeight.SemiBold)
             Body("${h.date} · ${ctl.centre.score(h).yes} / ${h.ids.size} correct", muted = true)
             QuietButton("View results", { ctl.showResult(i) })
         }
@@ -175,6 +175,6 @@ internal fun Warning(text: String) {
     Text(
         text,
         Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.bodyMedium, color = Ri.c.red,
+        style = MaterialTheme.typography.bodyMedium, color = Ri.c.danger,
     )
 }

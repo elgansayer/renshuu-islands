@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -52,7 +51,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.core.backup.UserState
 import com.elgansayer.shimasanpo.core.content.parseArray
@@ -75,12 +73,14 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.screens.Toggle
-import com.elgansayer.shimasanpo.ui.screens.jaSize
 import com.elgansayer.shimasanpo.ui.screens.kanaOnly
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import androidx.compose.ui.text.font.FontWeight
 import com.elgansayer.shimasanpo.ui.words.Jp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.elgansayer.shimasanpo.ui.theme.Radius
+import androidx.compose.foundation.shape.CircleShape
 
 /** Session state of the Patterns tab (the web's `ui.pattern`, `verb`, `mask`, `unmasked`, `step`, `monologue`, `storySpan`, `storyEnglish`). */
 @Stable
@@ -162,15 +162,15 @@ fun PatternsTab(model: AppModel, s: UserState, ui: PatternsUi, runner: LessonRun
             if (!focus) {
                 Kicker("Connected Japanese at your pace")
                 Heading("From a sentence to a story.")
-                Text("Follow the meaning, add a little more, and speak when you want to.", color = t.muted)
+                Text("Follow the meaning, add a little more, and speak when you want to.", color = t.textSecondary)
             }
             Choices(PatternMode.entries.map { it to it.label }, ui.mode, { m ->
                 runner.stop(); ui.mode = m; ui.unmasked = emptySet()
             }, Modifier.semantics { selectableGroup() })
             RiCard {
                 val (title, sub) = Patterns.title(ui.mode)
-                Text(title, style = MaterialTheme.typography.titleMedium, color = t.text, modifier = Modifier.semantics { heading() })
-                Text(sub, style = MaterialTheme.typography.bodySmall, color = t.muted)
+                Text(title, style = MaterialTheme.typography.titleMedium, color = t.textPrimary, modifier = Modifier.semantics { heading() })
+                Text(sub, style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
                 Spacer(Modifier.height(8.dp))
                 if (ui.mode != PatternMode.MONOLOGUES) Toggle("Recall mask · hide the kana", ui.mask) { on -> ui.mask = on; ui.unmasked = emptySet() }
                 PrimaryButton(
@@ -201,9 +201,9 @@ fun PatternsTab(model: AppModel, s: UserState, ui: PatternsUi, runner: LessonRun
                         if (playing && runner.status.isNotEmpty()) runner.status
                         else if (ui.mode == PatternMode.MONOLOGUES) "Enjoy the message. English support is there if you need it."
                         else "Listen to the full set, then try it from memory when you feel ready.",
-                        Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = t.faint,
+                        Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
                     )
-                    Text("${s.settingNumber("speed")}× speed", style = MaterialTheme.typography.bodySmall, color = t.muted)
+                    Text("${s.settingNumber("speed")}× speed", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
                 }
                 Meter(if (playing) runner.fraction else 0f, Modifier.padding(top = 6.dp))
             }
@@ -237,16 +237,16 @@ private fun VerbPicker(b: PatternBook, ui: PatternsUi, runner: LessonRunner) {
             val on = ui.verb == i
             Column(
                 Modifier.heightIn(min = 56.dp).widthIn(min = 72.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(if (on) t.accentSoft else t.panelDeep)
-                    .border(1.dp, if (on) t.accent else t.border, RoundedCornerShape(9.dp))
+                    .clip(Radius.sm)
+                    .background(if (on) t.primaryContainer else t.surface3)
+                    .border(1.dp, if (on) t.primary else t.borderStrong, Radius.sm)
                     .selectable(on, role = Role.RadioButton) { runner.stop(); ui.verb = i; ui.unmasked = emptySet() }
                     .semantics { contentDescription = "${v.kana}, ${v.english}" }
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Jp(v.kana, color = if (on) t.accent else t.text, style = MaterialTheme.typography.titleSmall)
-                Text(v.english, style = MaterialTheme.typography.labelSmall, color = if (on) t.accent else t.muted)
+                Jp(v.kana, color = if (on) t.primary else t.textPrimary, style = MaterialTheme.typography.titleSmall)
+                Text(v.english, style = MaterialTheme.typography.labelSmall, color = if (on) t.primary else t.textSecondary)
             }
         }
     }
@@ -257,13 +257,13 @@ private fun StepNumber(i: Int, active: Boolean, onClick: () -> Unit) {
     val t = Ri.c
     Text(
         "${i + 1}",
-        Modifier.padding(top = 12.dp).size(48.dp).clip(RoundedCornerShape(24.dp))
-            .background(if (active) t.accent else t.panelDeep)
-            .border(1.dp, if (active) t.accent else t.border, RoundedCornerShape(24.dp))
+        Modifier.padding(top = 12.dp).size(48.dp).clip(CircleShape)
+            .background(if (active) t.primary else t.surface3)
+            .border(1.dp, if (active) t.primary else t.borderStrong, CircleShape)
             .selectable(active, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = "Step ${i + 1}" }
             .padding(top = 13.dp),
-        color = if (active) t.accentInk else t.muted, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge,
+        color = if (active) t.onPrimary else t.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge,
     )
 }
 
@@ -279,21 +279,20 @@ private fun PatternCard(model: AppModel, s: UserState, f: PatternLine, i: Int, u
     val playingHere = runner.kind == "pattern" && runner.current == i
     RiCard(padding = 14.dp, highlighted = playingHere || active) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(Patterns.cardLabel(f, i).uppercase(), style = MaterialTheme.typography.labelMedium, color = t.accent, modifier = Modifier.weight(1f))
+            Text(Patterns.cardLabel(f, i).uppercase(), style = MaterialTheme.typography.labelMedium, color = t.primary, modifier = Modifier.weight(1f))
             // app.js:766 `pattern-audio`: one Japanese play, no listening credit.
             IconButton({ model.single(runner, "pattern-audio-$i", f.ttsText, Lang.JA) }, Modifier.semantics { contentDescription = Patterns.audioLabel(f, i) }) {
-                Icon(Icons.AutoMirrored.Filled.VolumeUp, null, tint = t.accent)
+                Icon(Icons.AutoMirrored.Filled.VolumeUp, null, tint = t.primary)
             }
         }
         if (hidden) SecondaryButton("Tap to reveal kana", { ui.unmasked = ui.unmasked + i }, Modifier.fillMaxWidth(), icon = Icons.Filled.Visibility)
         else {
-            val px = jaSize(s.settingNumber("fontSize")) * 0.8f
-            Jp(patternText(f, s), style = MaterialTheme.typography.titleLarge.copy(fontSize = px.sp, lineHeight = (px * 1.6f).sp))
-            if (!s.kanaOnly()) Jp(LessonRules.kanaText(f.kana, LessonRules.spacing(s)), color = t.accent, style = MaterialTheme.typography.bodySmall)
+            Jp(patternText(f, s), style = Ri.jp.body.copy(fontWeight = FontWeight.SemiBold))
+            if (!s.kanaOnly()) Jp(LessonRules.kanaText(f.kana, LessonRules.spacing(s)), color = t.primary, style = Ri.jp.inline)
         }
-        Text(f.english, style = MaterialTheme.typography.bodyMedium, color = t.muted)
-        QuietButton("English", { model.single(runner, "pattern-en-$i", f.english, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.muted)
-        f.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = t.faint) }
+        Text(f.english, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+        QuietButton("English", { model.single(runner, "pattern-en-$i", f.english, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.textSecondary)
+        f.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = t.textSecondary) }
     }
 }
 
@@ -307,8 +306,8 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
         Choices(b.stories.mapIndexed { i, m -> i to m.title }, ui.monologue, { i ->
             runner.stop(); ui.monologue = i; ui.unmasked = emptySet()
         }, Modifier.semantics { selectableGroup() })
-        Text("${story.description} Start with enough context to follow the message; add more when it feels comfortable.", color = t.muted)
-        Text("Connected speech length", style = MaterialTheme.typography.labelLarge, color = t.muted)
+        Text("${story.description} Start with enough context to follow the message; add more when it feels comfortable.", color = t.textSecondary)
+        Text("Connected speech length", style = MaterialTheme.typography.labelLarge, color = t.textSecondary)
         FlowRow(Modifier.semantics { selectableGroup() }, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((v, label) in Patterns.SPANS) {
                 val on = ui.span == v
@@ -319,13 +318,12 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            val px = jaSize(s.settingNumber("fontSize")) * 0.8f
             lines.forEachIndexed { i, l ->
                 val now = runner.kind == "pattern" && runner.current == i
                 Jp(
                     patternText(l, s),
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(if (now) t.accentSoft else Color.Transparent).padding(6.dp),
-                    style = MaterialTheme.typography.titleLarge.copy(fontSize = px.sp, lineHeight = (px * 1.6f).sp),
+                    Modifier.fillMaxWidth().clip(Radius.sm).background(if (now) t.primaryContainer else Color.Transparent).padding(6.dp),
+                    style = Ri.jp.body.copy(fontWeight = FontWeight.SemiBold),
                 )
             }
         }
@@ -337,9 +335,9 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
         if (ui.english) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             lines.forEachIndexed { i, l ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(l.english, Modifier.weight(1f), color = t.text)
+                    Text(l.english, Modifier.weight(1f), color = t.textPrimary)
                     // app.js:738 `pattern-english`.
-                    QuietButton("English", { model.single(runner, "story-en-$i", l.english, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.muted)
+                    QuietButton("English", { model.single(runner, "story-en-$i", l.english, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.textSecondary)
                 }
             }
         }
@@ -352,7 +350,7 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
             Text(
                 (if (lines.size in saved.steps) "You marked this step as understood. Revisit it whenever you want."
                 else "A personal check-in. It does not award a tested known label.") + " Speaking is optional.",
-                style = MaterialTheme.typography.bodySmall, color = t.muted, modifier = Modifier.padding(top = 6.dp),
+                style = MaterialTheme.typography.bodySmall, color = t.textSecondary, modifier = Modifier.padding(top = 6.dp),
             )
         }
     }
