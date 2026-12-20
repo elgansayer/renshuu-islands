@@ -97,7 +97,9 @@ bars. A shape nested in another uses the outer radius minus the inset.
 - Secondary screen actions go in `OverflowMenu`; destructive ones are marked and confirmed with
   `ConfirmDialog`. Buttons: `PrimaryButton` (one per area), `TonalButton`, `SecondaryButton`,
   `QuietButton`, `DangerButton`.
-- Empty lists use `EmptyState` (icon, title, one line, next step). Counts use `StatGrid`.
+- Empty lists use `EmptyState` (icon, title, one line, next step). Counts use `StatGrid`, whose tiles
+  take the green, blue, violet and amber fills in turn so neighbouring counts are easy to tell apart
+  (there the colour separates tiles; it does not stand for a level).
 - Disabled controls drop their fill and strong edge so they never look available.
 - Theme: System (default), Light or Dark, stored as the native `themeMode` preference. The system
   bar icons follow the app's theme.

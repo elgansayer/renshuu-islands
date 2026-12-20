@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.elgansayer.shimasanpo.ui.theme.Accent
 import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.theme.Space
@@ -136,24 +137,34 @@ fun EmptyState(icon: ImageVector, title: String, modifier: Modifier = Modifier, 
 
 /** A number and what it counts. TalkBack reads the two together. */
 @Composable
-fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
+fun StatTile(value: String, label: String, modifier: Modifier = Modifier, colors: Accent? = null) {
     val t = Ri.c
-    Surface(modifier.semantics(mergeDescendants = true) {}, shape = Radius.lg, color = t.surface1, border = BorderStroke(1.dp, t.borderSubtle)) {
+    Surface(
+        modifier.semantics(mergeDescendants = true) {}, shape = Radius.lg, color = colors?.container ?: t.surface1,
+        border = BorderStroke(1.dp, t.borderSubtle),
+    ) {
         Column(Modifier.fillMaxWidth().padding(Space.card)) {
-            Text(value, style = MaterialTheme.typography.headlineMedium, color = t.textPrimary)
-            Text(label, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+            Text(value, style = MaterialTheme.typography.headlineMedium, color = colors?.fg ?: t.textPrimary)
+            Text(label, style = MaterialTheme.typography.bodyMedium, color = if (colors != null) t.textPrimary else t.textSecondary)
         }
     }
 }
 
-/** Stat tiles two to a row, or one to a row at a large font scale. Pairs are value to label. */
+/**
+ * Stat tiles two to a row, or one to a row at a large font scale. Pairs are value to label. Tiles take
+ * the accents in turn, so neighbouring counts are told apart by colour as well as position.
+ */
 @Composable
 fun StatGrid(stats: List<Pair<String, String>>, modifier: Modifier = Modifier) {
+    val t = Ri.c
+    val accents = listOf(t.green, t.blue, t.violet, t.amber)
     val perRow = if (Ri.fontScale > 1.5f) 1 else 2
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.md)) {
-        for (row in stats.chunked(perRow)) {
+        for ((r, row) in stats.chunked(perRow).withIndex()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.md)) {
-                for ((value, label) in row) StatTile(value, label, Modifier.weight(1f))
+                for ((i, stat) in row.withIndex()) {
+                    StatTile(stat.first, stat.second, Modifier.weight(1f), accents[(r * perRow + i) % accents.size])
+                }
                 repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
