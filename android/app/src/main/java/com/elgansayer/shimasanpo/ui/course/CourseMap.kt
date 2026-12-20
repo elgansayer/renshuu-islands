@@ -43,7 +43,7 @@ internal fun count(n: Int): String = UK.format(n)
 
 /** app.js:167 `walkLaunch(sid, caption)`: start the island player at a line. */
 @Composable
-internal fun WalkButton(ctl: CourseController, lineId: String?, caption: String, primary: Boolean = false, modifier: Modifier = Modifier) {
+internal fun WalkButton(ctl: CourseController, lineId: String?, caption: String, modifier: Modifier = Modifier, primary: Boolean = false) {
     lineId ?: return
     val line = ctl.book.sentence(lineId)
     val u = ctl.book.unit(line?.islandId)
@@ -53,7 +53,7 @@ internal fun WalkButton(ctl: CourseController, lineId: String?, caption: String,
 
 /** journey.js:117 `skipButton(u)`. */
 @Composable
-internal fun SkipButton(ctl: CourseController, c: Course, id: String, name: String, compact: Boolean = false, modifier: Modifier = Modifier) {
+internal fun SkipButton(ctl: CourseController, c: Course, id: String, name: String, modifier: Modifier = Modifier, compact: Boolean = false) {
     val (act, label) = ctl.journey.skipAct(c, id, name, compact)
     ActButton(act, ctl, description = label, modifier = modifier)
 }

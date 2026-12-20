@@ -176,7 +176,7 @@ internal fun Spelling(ctl: CourseController, c: Course, modifier: Modifier = Mod
 
 /** English for a line (`listen-english`): no listening credit. */
 @Composable
-internal fun EnglishButton(ctl: CourseController, s: Sentence, label: String = "English", modifier: Modifier = Modifier) {
+internal fun EnglishButton(ctl: CourseController, s: Sentence, modifier: Modifier = Modifier, label: String = "English") {
     SecondaryButton(label, { ctl.listen("en:${s.id}", listOf(Say(s.english, Lang.EN))) }, modifier, icon = Icons.AutoMirrored.Filled.VolumeUp)
 }
 
@@ -195,7 +195,7 @@ internal fun LazyListScope.wordsView(ctl: CourseController, s: UserState, c: Cou
         Picker("Level", listOf("all" to "All levels") + ctl.book.levels.map { it to it }, level, { ui.lexLevel = it; ui.lexPage = 0 }, Modifier.fillMaxWidth())
         Buttons { Spelling(ctl, c) }
         Text("${count(pool.size)} lines · ${ctl.atlas.kanjiCount(pool)} different kanji in context", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
-        if (set.isEmpty()) EmptyState(Icons.Filled.SearchOff, "No matching lines", "Try part of a word or a different level.")
+        if (set.isEmpty()) EmptyState(Icons.Filled.SearchOff, "No matching lines", body = "Try part of a word or a different level.")
     }
     for (line in set) item("line-${line.id}") {
         Card {

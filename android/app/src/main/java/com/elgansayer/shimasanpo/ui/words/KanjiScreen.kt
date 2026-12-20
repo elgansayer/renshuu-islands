@@ -89,7 +89,7 @@ fun KanjiScreen(
 ) {
     val data = rememberWordsData(model)
     if (data == null) {
-        Column(Modifier.fillMaxSize()) { WordsTopBar("Learn kanji", "Back", onBack); Loading() }
+        Column(Modifier.fillMaxSize()) { WordsTopBar("Kanji journey", "Back", onBack); Loading() }
         return
     }
     val entry = when {
@@ -189,10 +189,10 @@ internal fun KanjiJourneyView(
             back = "Kanji list"
             context = data.kanji.info(current)?.let { "${it.level} · ${bank.status(current, today)}" }
         }
-        complete != null -> { title = "Learn kanji"; back = "Kanji list"; context = null }
+        complete != null -> { title = "Kanji journey"; back = "Kanji list"; context = null }
         else -> {
             val summary = bank.summary(today)
-            title = if (page.focus) page.title.ifEmpty { page.source.label } else "Learn kanji"
+            title = if (page.focus) page.title.ifEmpty { page.source.label } else "Kanji journey"
             back = backLabel
             context = "${summary.unlocked} unlocked · ${summary.due} due"
         }

@@ -135,7 +135,7 @@ fun PlayerScreen(model: AppModel, onBack: () -> Unit, openIsland: (String) -> Un
         if (!playing) {
             EmptyState(
                 Icons.Filled.Headphones, "Nothing is playing",
-                if (s.walk.id != null) "Continue from your bookmark, or open an island and press Play." else "Open an island and press Play to start a listening route.",
+                body = if (s.walk.id != null) "Continue from your bookmark, or open an island and press Play." else "Open an island and press Play to start a listening route.",
                 action = if (s.walk.id != null) "Continue from my bookmark" else null,
                 onAction = { s.walk.id?.let(model::playFrom) },
             )

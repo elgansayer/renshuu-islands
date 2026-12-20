@@ -55,7 +55,7 @@ class AppUiTest {
         val study = listOf(
             "Course journey" to "Course journey",
             "Vocabulary" to "Vocabulary",
-            "Kanji journey" to "Learn kanji",
+            "Kanji journey" to "Kanji journey",
             "Exam centre" to "Exam centre",
             "Native listening" to "Native listening",
             "New personal island" to "New personal island",

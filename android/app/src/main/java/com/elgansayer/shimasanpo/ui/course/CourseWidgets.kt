@@ -101,8 +101,8 @@ internal fun JpLine(writer: Writer, written: String, reading: String, style: Tex
 /** journey.js:94 `action(label, name, id)`: a primary or secondary course button. */
 @Composable
 internal fun ActButton(
-    act: Act, ctl: CourseController, enabled: Boolean = true, selected: Boolean = false,
-    icon: ImageVector? = null, description: String? = null, label: String = act.label, modifier: Modifier = Modifier,
+    act: Act, ctl: CourseController, modifier: Modifier = Modifier, enabled: Boolean = true, selected: Boolean = false,
+    icon: ImageVector? = null, description: String? = null, label: String = act.label,
 ) {
     val m = if (description != null) modifier.semantics { contentDescription = description } else modifier
     if (act.primary) PrimaryButton(label, { ctl.act(act.name, act.id) }, m, icon = icon, enabled = enabled)

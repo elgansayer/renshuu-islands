@@ -219,7 +219,7 @@ private fun DictionaryContent(model: AppModel, data: WordsData, onBack: () -> Un
                 )
             }
             if (matches.isEmpty()) item {
-                EmptyState(Icons.Filled.Search, "No matching words", "Try a different level or filter.", Narrow.padding(horizontal = Space.gutter))
+                EmptyState(Icons.Filled.Search, "No matching words", Narrow.padding(horizontal = Space.gutter), body = "Try a different level or filter.")
             }
             item {
                 Column(Narrow.padding(horizontal = Space.gutter)) {

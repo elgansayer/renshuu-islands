@@ -108,7 +108,7 @@ fun Page(
 
 /** Shown where a list or screen has nothing yet: what is missing and, when there is one, the next step. */
 @Composable
-fun EmptyState(icon: ImageVector, title: String, body: String? = null, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
+fun EmptyState(icon: ImageVector, title: String, modifier: Modifier = Modifier, body: String? = null, action: String? = null, onAction: () -> Unit = {}) {
     val t = Ri.c
     Column(
         modifier.fillMaxWidth().padding(vertical = Space.xl, horizontal = Space.lg),
