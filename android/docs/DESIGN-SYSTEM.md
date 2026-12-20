@@ -83,6 +83,9 @@ bars. A shape nested in another uses the outer radius minus the inset.
 - `Choices` shows two or three short options (12 characters or fewer) as equal-width segments. More
   options, longer labels or a font scale above 1.3 switch it to a `ChipRow` that wraps onto more
   lines, so no option is hidden off screen; the selected chip carries a tick.
+- Drop-down pickers that share a row go in `PickerRow`: each gets at least 150dp (more where a value
+  is long) scaled with the text size, so they sit side by side when they fit and stack otherwise. A
+  value never breaks inside a word.
 - Every screen has one `ScreenHeader`. Screens opened from another use `Page(title, onBack)` (or put
   `ScreenHeader(onBack = …)` above their own list) so the header stays put; a tab's first screen shows
   a large title that scrolls. A pushed header is one line (56dp): its title shrinks a step and then

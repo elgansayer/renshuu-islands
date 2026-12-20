@@ -189,9 +189,9 @@ private fun DictionaryContent(model: AppModel, data: WordsData, onBack: () -> Un
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         )
                         Spacer(Modifier.height(Space.md))
-                        Row(horizontalArrangement = Arrangement.spacedBy(Space.md)) {
-                            Picker("Level", levels, level, { ui = ui.copy(level = it, page = 0) }, Modifier.weight(1f))
-                            Picker("Show", WordFilter.entries.map { it to it.label }, ui.filter, { ui = ui.copy(filter = it, page = 0) }, Modifier.weight(1f))
+                        PickerRow { each ->
+                            Picker("Level", levels, level, { ui = ui.copy(level = it, page = 0) }, each)
+                            Picker("Show", WordFilter.entries.map { it to it.label }, ui.filter, { ui = ui.copy(filter = it, page = 0) }, each)
                         }
                     }
                     Column(Modifier.padding(top = Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {

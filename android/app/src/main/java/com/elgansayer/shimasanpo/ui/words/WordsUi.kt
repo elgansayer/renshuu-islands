@@ -56,6 +56,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.words.JapaneseText
@@ -230,6 +231,18 @@ internal fun <T> Picker(label: String, options: List<Pair<T, String>>, selected:
                 )
             }
         }
+    }
+}
+
+/**
+ * Pickers sharing rows equally, each at least [minWidth] wide, scaled with the text size: side by side
+ * when they fit, stacked on a narrow screen or with large text, so a value never breaks inside a word.
+ */
+@Composable
+internal fun PickerRow(modifier: Modifier = Modifier, minWidth: Dp = 150.dp, content: @Composable (Modifier) -> Unit) {
+    val each = minWidth * Ri.fontScale
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.md), verticalArrangement = Arrangement.spacedBy(Space.md)) {
+        content(Modifier.weight(1f).widthIn(min = each))
     }
 }
 
