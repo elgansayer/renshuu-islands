@@ -43,7 +43,7 @@ stored encrypted on the device and sent only to their own provider.
 
 - Data is encrypted in transit: yes. Cloud endpoints must be HTTPS; cleartext is allowed only to
   the phone's own loopback address for local voice servers.
-- Users can request deletion: yes. More > Backup & restore > Reset this app, then Delete safety
+- Users can request deletion: yes. Settings > Backup & restore > Reset this app, then Delete safety
   backups; or uninstall.
 - Independent security review: no.
 

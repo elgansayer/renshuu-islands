@@ -79,7 +79,7 @@ Items marked **you** need the account owner.
 - [x] **Foreground service declaration.** Description drafted in `PLAY-CONSOLE-ANSWERS.md`.
   **You:** upload the demo video unlisted to YouTube and paste its link.
 - [x] **Privacy policy** at <https://elgansayer.github.io/shima-sanpo/privacy/> (GitHub Pages
-  from `docs/`), linked from More > Privacy policy in the app.
+  from `docs/`), linked from Settings > Privacy policy in the app.
 - [x] **Data safety form.** Answers drafted from an audit of every network call, permission and
   SDK. Deletion is complete in the app: Reset, then the new **Delete safety backups** button.
 - [x] **Content rating** and **target audience** (13 and over) answers drafted.
