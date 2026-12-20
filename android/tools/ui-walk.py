@@ -12,7 +12,7 @@ import time
 import xml.etree.ElementTree as ET
 
 ADB = os.environ.get("ADB", "adb")
-PKG = "com.elgansayer.renshuuislands"
+PKG = "com.elgansayer.shimasanpo"
 serial = sys.argv[1]
 shots = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 

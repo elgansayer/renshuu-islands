@@ -1,0 +1,258 @@
+package com.elgansayer.shimasanpo.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Insights
+import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.elgansayer.shimasanpo.ui.screens.BackupScreen
+import com.elgansayer.shimasanpo.ui.screens.BuilderScreen
+import com.elgansayer.shimasanpo.ui.screens.IslandScreen
+import com.elgansayer.shimasanpo.ui.screens.IslandsScreen
+import com.elgansayer.shimasanpo.ui.screens.MoreScreen
+import com.elgansayer.shimasanpo.ui.screens.PlayerScreen
+import com.elgansayer.shimasanpo.ui.screens.ProgressScreen
+import com.elgansayer.shimasanpo.ui.screens.ReviewScreen
+import com.elgansayer.shimasanpo.ui.screens.SettingsScreen
+import com.elgansayer.shimasanpo.ui.screens.VoicesScreen
+import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.ShimaSanpoTheme
+import kotlinx.serialization.json.booleanOrNull
+
+private data class Tab(val route: String, val label: String, val icon: ImageVector)
+
+private val TABS = listOf(
+    Tab("islands", "Islands", Icons.Filled.Map),
+    Tab("player", "Player", Icons.Filled.Headphones),
+    Tab("review", "Review", Icons.AutoMirrored.Filled.MenuBook),
+    Tab("progress", "Progress", Icons.Filled.Insights),
+    Tab("more", "More", Icons.Filled.MoreHoriz),
+)
+
+@Composable
+fun AppRoot(model: AppModel, openPlayer: Int) {
+    val learner by model.learner.collectAsStateWithLifecycle()
+    val native by model.native.collectAsStateWithLifecycle()
+    val nativeReady by model.graph.nativeReady.collectAsStateWithLifecycle()
+    val ready by model.ready.collectAsStateWithLifecycle()
+    val loadError by model.loadError.collectAsStateWithLifecycle()
+    val dark = learner.setting("dark")?.booleanOrNull ?: true
+    ShimaSanpoTheme(dark) {
+        Surface(Modifier.fillMaxSize(), color = Ri.c.bg) {
+            when {
+                loadError != null -> EmptyNote("The course could not be opened: $loadError. Reinstall the app if this continues; your saved progress is kept.")
+                ready == null || !nativeReady -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        CircularProgressIndicator(color = Ri.c.accent)
+                        Spacer(Modifier.heightIn(min = 16.dp))
+                        Text("Opening your islands…", color = Ri.c.muted)
+                    }
+                }
+                !native.onboardingDone -> VoicesScreen(model, onboarding = true, onBack = {})
+                else -> Shell(model, openPlayer)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Shell(model: AppModel, openPlayer: Int) {
+    val nav = rememberNavController()
+    val snack = remember { SnackbarHostState() }
+    LaunchedEffect(Unit) { model.messages.collect { snack.showSnackbar(it) } }
+    LaunchedEffect(openPlayer) { if (openPlayer > 0) nav.navigate("player") { launchSingleTop = true } }
+    val entry by nav.currentBackStackEntryAsState()
+    val route = entry?.destination?.route ?: "islands"
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    // Island focus mode (app.js:604) hides the app's own navigation while the island is open.
+    var focus by remember { mutableStateOf(false) }
+    LaunchedEffect(route) { if (!route.startsWith("island/")) focus = false }
+    // Side rail only on windows that are both wide and tall (tablets, unfolded phones). A phone in
+    // landscape keeps the bottom bar, so all five tabs stay visible even at the largest font size.
+    val window = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+    val wide = with(density) { window.width.toDp() >= 600.dp && window.height.toDp() >= 480.dp }
+    // Switching tabs restores the other tab's saved screens. Tapping the tab that is already open
+    // (for example Islands while an island page is showing) returns to that tab's first screen.
+    val go: (String) -> Unit = { r ->
+        // Islands is always at the bottom of the stack and switching tabs pops back to it, so at
+        // most one other tab is in the stack: the open tab is the last one found.
+        val openTab = TABS.map { it.route }.lastOrNull { t -> runCatching { nav.getBackStackEntry(t) }.isSuccess }
+        if (openTab != r || !nav.popBackStack(r, inclusive = false)) {
+            nav.navigate(r) { popUpTo("islands") { saveState = true }; launchSingleTop = true; restoreState = true }
+        }
+    }
+
+    Row(Modifier.fillMaxSize()) {
+        if (wide && !focus) {
+            NavigationRail(containerColor = Ri.c.panelDeep) {
+                // Scrolls so every tab stays reachable in landscape at large font sizes.
+                Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Spacer(Modifier.heightIn(min = 12.dp))
+                    TABS.forEach { t ->
+                        NavigationRailItem(selected = route == t.route, onClick = { go(t.route) }, icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) })
+                    }
+                }
+            }
+        }
+        Scaffold(
+            modifier = Modifier.weight(1f),
+            containerColor = Ri.c.bg,
+            snackbarHost = { SnackbarHost(snack) },
+            bottomBar = {
+                Column {
+                    if (route != "player" && !focus) MiniPlayer(model) { go("player") }
+                    if (!wide && !focus) {
+                        NavigationBar(containerColor = Ri.c.panelDeep) {
+                            TABS.forEach { t ->
+                                NavigationBarItem(
+                                    selected = route == t.route, onClick = { go(t.route) },
+                                    icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) },
+                                    colors = NavigationBarItemDefaults.colors(selectedIconColor = Ri.c.accent, selectedTextColor = Ri.c.accent, indicatorColor = Ri.c.accentSoft),
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+        ) { pad ->
+            Box(Modifier.padding(pad)) { Routes(model, nav) { focus = it } }
+        }
+    }
+}
+
+@Composable
+private fun Routes(model: AppModel, nav: NavHostController, onFocusChange: (Boolean) -> Unit) {
+    val back: () -> Unit = { nav.popBackStack() }
+    NavHost(nav, startDestination = "islands") {
+        composable("islands") {
+            IslandsScreen(model, openIsland = { id ->
+                // journey.js `choose-island`: picking an island from the hub resets its stage and sentence set.
+                model.ready.value?.content?.let { c -> model.update { st -> com.elgansayer.shimasanpo.core.lesson.LessonRules.chooseIsland(st, id, c.linesOf(st, id)) } }
+                nav.navigate("island/$id")
+            }, openPlayer = { nav.navigate("player") { launchSingleTop = true } }, openBuilder = { nav.navigate("builder") })
+        }
+        composable(
+            "island/{id}?entry={entry}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType }, navArgument("entry") { type = NavType.StringType; defaultValue = "" }),
+        ) { e ->
+            IslandScreen(
+                model, e.arguments?.getString("id") ?: "", onBack = back,
+                openPlayer = { nav.navigate("player") { launchSingleTop = true } }, openVoices = { nav.navigate("voices") },
+                entry = e.arguments?.getString("entry")?.takeIf { it.isNotEmpty() }, onFocusChange = onFocusChange,
+            )
+        }
+        composable("player") {
+            PlayerScreen(model, openIsland = { nav.navigate("island/$it") }, openVoices = { nav.navigate("voices") })
+        }
+        composable("review") { ReviewScreen(model, openIsland = { nav.navigate("island/$it") }) }
+        composable("progress") { ProgressScreen(model, onOpen = { r -> nav.navigate(r) }) }
+        composable("more") { MoreScreen(model, open = { nav.navigate(it) }) }
+        composable("settings") { SettingsScreen(model, onBack = back, open = { nav.navigate(it) }) }
+        composable("voices") { VoicesScreen(model, onboarding = false, onBack = back) }
+        composable("backup") { BackupScreen(model, onBack = back) }
+        composable("builder") { BuilderScreen(model, onBack = back, openIsland = { id -> nav.popBackStack(); nav.navigate("island/$id") }) }
+        extraRoutes(model, nav)
+    }
+}
+
+@Composable
+fun MiniPlayer(model: AppModel, open: () -> Unit) {
+    val v by model.player.view.collectAsStateWithLifecycle()
+    if (!v.ready || v.lineId == null || (v.status == "IDLE" && !v.playWhenReady)) return
+    val t = Ri.c
+    HorizontalDivider(color = t.border)
+    Row(
+        Modifier.fillMaxWidth().background(t.panel).clickable(role = Role.Button, onClickLabel = "Open the player", onClick = open)
+            .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IslandArtwork(islandColor(null, v.level), v.level, Modifier.size(44.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(v.islandName.ifEmpty { "Island player" }, style = MaterialTheme.typography.titleSmall, color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                when {
+                    v.done -> "End of playlist"
+                    v.error != null -> "Audio stopped"
+                    v.inGap -> v.clipLabel ?: "Pause"
+                    else -> "Line ${v.lineInIsland} of ${v.islandLineCount}"
+                },
+                style = MaterialTheme.typography.bodySmall, color = t.muted, maxLines = 1,
+            )
+        }
+        IconButton(onClick = { model.player.playPause() }, Modifier.size(48.dp).semantics { contentDescription = if (v.playWhenReady) "Pause" else "Play" }) {
+            Icon(if (v.playWhenReady) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = t.accent)
+        }
+        IconButton(onClick = { model.player.nextLine() }, Modifier.size(48.dp).semantics { contentDescription = "Next line" }, enabled = !v.done) {
+            Icon(Icons.Filled.SkipNext, null, tint = t.text)
+        }
+    }
+}
+
+/**
+ * A navigation label on one line. With very large font settings the text shrinks to fit rather
+ * than breaking a word across lines; TalkBack still reads the full label.
+ */
+@Composable
+private fun NavLabel(text: String) {
+    Text(
+        text, maxLines = 1, softWrap = false,
+        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+    )
+}

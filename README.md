@@ -1,6 +1,7 @@
-# Renshuu Islands
+# Shima Sanpo
 
-Japanese and English listening practice. You hear a Japanese sentence, then its English
+Japanese and English listening practice, formerly called Renshuu Islands. Shima Sanpo (島散歩)
+means "island walk". You hear a Japanese sentence, then its English
 meaning, then you get a gap to answer before the Japanese plays again. It keeps playing with the
 screen off.
 
@@ -49,6 +50,7 @@ Run from `android/`:
 ```
 
 Setup, SDK packages and release signing are in [`android/docs/BUILD.md`](android/docs/BUILD.md).
+The Google Play release plan is in [`android/docs/PLAY-STORE.md`](android/docs/PLAY-STORE.md).
 Importing a website backup is in [`android/docs/IMPORT.md`](android/docs/IMPORT.md).
 Feature parity with the website is tracked in [`android/PARITY.md`](android/PARITY.md), test
 results in [`android/docs/TEST-RESULTS.md`](android/docs/TEST-RESULTS.md) and what is still

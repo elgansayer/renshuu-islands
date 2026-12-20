@@ -32,7 +32,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = "com.elgansayer.renshuuislands"
+PKG = "com.elgansayer.shimasanpo"
 serial, backup, out = sys.argv[1], sys.argv[2], sys.argv[3]
 ADB = [os.environ.get("ADB", "adb"), "-s", serial]
 os.makedirs(out, exist_ok=True)
@@ -210,7 +210,7 @@ check(all(n in mine for n in custom_names), f"My islands lists {custom_names}")
 # 3b. The personal island's Anki CSV, saved through the system dialog, must match the website's.
 if data.get("customIslands"):
     cid = data["customIslands"][0]["id"]
-    csv_name = f"Renshuu-Islands-{cid}.csv"
+    csv_name = f"Shima-Sanpo-{cid}.csv"
     sh("shell", "rm", "-f", "/sdcard/Download/" + csv_name)  # this script's own output from an earlier run
     tap(custom_names[0])
     tap("More", top=True)
