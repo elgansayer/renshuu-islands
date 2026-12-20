@@ -17,6 +17,8 @@ data class ProviderInfo(
     val consentText: String,
     val consentVersion: String,
     val keyLabel: String?,
+    /** Where the learner creates a key, opened from the key field. */
+    val keyUrl: String? = null,
 )
 
 object ProviderCatalog {
@@ -35,6 +37,7 @@ object ProviderCatalog {
             "Google handles the text under its Gemini API terms. On unpaid tiers Google may use it to improve its services. $KEY_NOTE",
             "I agree that Renshuu Islands may send the text of lines I play to Google's Gemini API using my own key, and that Google may charge my account.",
             "gemini-$VERSION", "Gemini API key",
+            keyUrl = "https://aistudio.google.com/apikey",
         ),
         ProviderInfo(
             ProviderId.OPENAI, "OpenAI",
@@ -44,6 +47,7 @@ object ProviderCatalog {
             "OpenAI handles the text under its API terms. This is an AI-generated voice. $KEY_NOTE",
             "I agree that Renshuu Islands may send the text of lines I play to OpenAI using my own key, and that OpenAI may charge my account.",
             "openai-$VERSION", "OpenAI API key",
+            keyUrl = "https://platform.openai.com/api-keys",
         ),
         ProviderInfo(
             ProviderId.AZURE, "Azure Speech",
@@ -53,6 +57,7 @@ object ProviderCatalog {
             "Microsoft handles the text under the terms of your Azure subscription. $KEY_NOTE",
             "I agree that Renshuu Islands may send the text of lines I play to Microsoft Azure Speech using my own key, and that Microsoft may charge my subscription.",
             "azure-$VERSION", "Azure Speech key",
+            keyUrl = "https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices",
         ),
         ProviderInfo(
             ProviderId.ELEVEN, "ElevenLabs",
@@ -62,6 +67,7 @@ object ProviderCatalog {
             "ElevenLabs handles the text under its terms. $KEY_NOTE",
             "I agree that Renshuu Islands may send the text of lines I play to ElevenLabs using my own key, and that ElevenLabs may use my plan's credits.",
             "eleven-$VERSION", "ElevenLabs API key",
+            keyUrl = "https://elevenlabs.io/app/settings/api-keys",
         ),
         ProviderInfo(
             ProviderId.VOICEVOX, "VOICEVOX",
