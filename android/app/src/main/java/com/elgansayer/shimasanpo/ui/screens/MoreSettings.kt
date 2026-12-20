@@ -61,6 +61,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonPrimitive
+import com.elgansayer.shimasanpo.ui.theme.Space
+import com.elgansayer.shimasanpo.ui.theme.ThemeMode
+import kotlinx.serialization.json.booleanOrNull
 
 @Composable
 fun MoreScreen(model: AppModel, open: (String) -> Unit) {
@@ -68,7 +71,7 @@ fun MoreScreen(model: AppModel, open: (String) -> Unit) {
     val context = LocalContext.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth()) {
-            Column(Modifier.padding(20.dp)) {
+            Column(Modifier.padding(Space.gutter)) {
                 Kicker("More")
                 Heading("Tools and settings", style = MaterialTheme.typography.headlineMedium)
             }
@@ -80,7 +83,7 @@ fun MoreScreen(model: AppModel, open: (String) -> Unit) {
             LinkRow("New personal island", "Turn your own phrases into an island", Icons.Filled.AddCircleOutline) { open("builder") }
             LinkRow("Coach (optional AI)", "Conversation practice with your own key", Icons.Filled.Forum) { open("coach") }
             LinkRow("Lab (optional AI)", "Islands from transcripts or topics, sound hooks", Icons.Filled.Science) { open("lab") }
-            HorizontalDivider(color = t.border)
+            HorizontalDivider(color = t.borderSubtle)
             LinkRow("Voices", "Offline Japanese and English voices", Icons.Filled.RecordVoiceOver) { open("voices") }
             LinkRow("Online voices (optional)", "Only with your consent and your own key", Icons.Filled.Cloud) { open("providers") }
             LinkRow("Settings", "Display, audio, lock screen and storage", Icons.Filled.Settings) { open("settings") }
@@ -88,12 +91,12 @@ fun MoreScreen(model: AppModel, open: (String) -> Unit) {
             LinkRow("Privacy policy", "What stays on this phone and what is sent", Icons.Filled.PrivacyTip) {
                 if (!WebPages.open(context, WebPages.PRIVACY)) model.toast("No browser was found. The privacy policy is at ${WebPages.PRIVACY}")
             }
-            HorizontalDivider(color = t.border)
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("About", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("Shima Sanpo ${BuildConfig.VERSION_NAME}. Course levels N5 to N2 are practice bands for this course, not official JLPT results. Not affiliated with the Japan Foundation or JEES, which run the JLPT.", color = t.muted, style = MaterialTheme.typography.bodySmall)
-                Text("Works offline. No account, no tracking, no adverts. Online voices are off unless you turn them on.", color = t.muted, style = MaterialTheme.typography.bodySmall)
-                Text("Course content from the Renshuu Islands website (${BuildConfig.REFERENCE_COMMIT.take(10)}).", color = t.faint, style = MaterialTheme.typography.bodySmall)
+            HorizontalDivider(color = t.borderSubtle)
+            Column(Modifier.padding(Space.gutter), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("About", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("Shima Sanpo ${BuildConfig.VERSION_NAME}. Course levels N5 to N2 are practice bands for this course, not official JLPT results. Not affiliated with the Japan Foundation or JEES, which run the JLPT.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+                Text("Works offline. No account, no tracking, no adverts. Online voices are off unless you turn them on.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+                Text("Course content from the Renshuu Islands website (${BuildConfig.REFERENCE_COMMIT.take(10)}).", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
             }
             Spacer(Modifier.height(24.dp))
         }
@@ -117,7 +120,7 @@ private fun ReminderCard(model: AppModel) {
         if (!granted) model.toast("Notifications are off for Shima Sanpo, so the reminder cannot show. You can allow them in Android settings.")
     }
     RiCard {
-        Text("Daily reminder", style = MaterialTheme.typography.titleSmall, color = t.text)
+        Text("Daily reminder", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
         Toggle("Remind me to practise", native.reminderOn) { on ->
             if (on && android.os.Build.VERSION.SDK_INT >= 33 && !com.elgansayer.shimasanpo.notify.Reminders.canNotify(context)) {
                 permission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
@@ -130,7 +133,7 @@ private fun ReminderCard(model: AppModel) {
                 native.reminderMinute, { m -> change { it.copy(reminderMinute = m) } },
             )
         }
-        Text("One notification a day at the time you choose. A fixed time, such as before bed, makes the habit easier. It may arrive a few minutes late.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+        Text("One notification a day at the time you choose. A fixed time, such as before bed, makes the habit easier. It may arrive a few minutes late.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
     }
 }
 
@@ -144,47 +147,53 @@ fun SettingsScreen(model: AppModel, onBack: () -> Unit, open: (String) -> Unit) 
     LaunchedEffect(Unit) { cacheBytes = withContext(Dispatchers.IO) { model.graph.cache.sizeBytes() } }
     val kanji = (s.course["kanji"] as? JsonPrimitive)?.content == "true"
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
             Kicker("Settings")
             Heading("Settings", style = MaterialTheme.typography.headlineMedium)
 
             RiCard {
-                Text("Display", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Toggle("Dark theme", s.settingBool("dark")) { on -> model.update { it.withSetting("dark", on) } }
+                Text("Display", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("Appearance", color = t.textPrimary)
+                val mode = ThemeMode.of(native.themeMode, s.setting("dark")?.booleanOrNull)
+                Choices(ThemeMode.entries.map { it to it.label }, mode, { m ->
+                    scope.launch { model.graph.prefs.update { it.copy(themeMode = m.key) } }
+                    // The web app has only light and dark; keep its setting in step for backups.
+                    if (m != ThemeMode.SYSTEM) model.update { it.withSetting("dark", m == ThemeMode.DARK) }
+                })
                 Toggle("Show kanji (with kana above)", kanji) { on -> model.update { it.withCourse("kanji", JsonPrimitive(on)) } }
                 Toggle("Show romaji", s.settingBool("romaji")) { on -> model.update { it.withSetting("romaji", on) } }
-                Text("Japanese text size", color = t.text)
+                Text("Japanese text size", color = t.textPrimary)
                 Choices(listOf(30 to "Small", 44 to "Medium", 56 to "Large", 68 to "Largest"), listOf(30, 44, 56, 68).minBy { kotlin.math.abs(it - s.settingNumber("fontSize")) }, { v -> model.update { it.withSetting("fontSize", v) } })
-                Text("Android's own font size and display size settings also apply.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+                Text("Android's own font size and display size settings also apply.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
             }
             ReminderCard(model)
             RiCard {
-                Text("Practice", style = MaterialTheme.typography.titleSmall, color = t.text)
+                Text("Practice", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                 Toggle("Play the Japanese after answering", s.settingBool("autoAudio")) { on -> model.update { it.withSetting("autoAudio", on) } }
                 Toggle("Listen only (no repeating aloud)", s.settingBool("inputOnly")) { on -> model.update { it.withSetting("inputOnly", on) } }
-                Text("Questions per practice round", color = t.text)
+                Text("Questions per practice round", color = t.textPrimary)
                 Choices(listOf("2" to "2", "5" to "5", "10" to "10", "continuous" to "Continuous"), s.settingString("practiceRound").ifEmpty { "2" }, { v -> model.update { it.withSetting("practiceRound", v) } })
             }
             com.elgansayer.shimasanpo.ui.lesson.LessonSettingsSection(model)
             RiCard {
-                Text("Audio", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("Speaking speed", color = t.text)
+                Text("Audio", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("Speaking speed", color = t.textPrimary)
                 Choices(listOf(0.7, 0.8, 0.9, 1.0, 1.1).map { it to "${(it * 100).toInt()}%" }, Math.round(s.settingNumber("speed") * 10) / 10.0, { v -> model.update { it.withSetting("speed", v) } })
-                Text("Lock screen and notification", color = t.text)
+                Text("Lock screen and notification", color = t.textPrimary)
                 Choices(listOf("full" to "Show sentences", "private" to "Island and line only"), native.lockScreenText, { v -> scope.launch { model.graph.prefs.update { it.copy(lockScreenText = v) } } })
                 Toggle("Announce each phase to TalkBack", native.announcePhases) { on -> scope.launch { model.graph.prefs.update { it.copy(announcePhases = on) } } }
-                Text("Playback continues with the screen off. The app never keeps the screen awake.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+                Text("Playback continues with the screen off. The app never keeps the screen awake.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
                 SecondaryButton("Voices", { open("voices") })
             }
             RiCard {
-                Text("Storage", style = MaterialTheme.typography.titleSmall, color = t.text)
+                Text("Storage", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                 Text(
                     "Spoken audio is cached so lines replay instantly: " + (if (cacheBytes < 0) "…" else "%.1f MB".format(cacheBytes / 1_048_576.0)) + " used.",
-                    color = t.muted, style = MaterialTheme.typography.bodySmall,
+                    color = t.textSecondary, style = MaterialTheme.typography.bodySmall,
                 )
-                Text("Cache limit", color = t.text)
+                Text("Cache limit", color = t.textPrimary)
                 Choices(listOf(100 to "100 MB", 300 to "300 MB", 1000 to "1 GB"), native.cacheCapMb, { v -> scope.launch { model.graph.prefs.update { it.copy(cacheCapMb = v) }; withContext(Dispatchers.IO) { model.graph.cache.trim() } } })
                 SecondaryButton("Clear audio cache", {
                     scope.launch {

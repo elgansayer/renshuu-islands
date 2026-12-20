@@ -142,7 +142,7 @@ fun CourseScreen(
 private fun TopBar(backLabel: String, caption: String?, onBack: () -> Unit, onStop: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backLabel) }
-        Text(caption ?: "Course", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Ri.c.muted, maxLines = 2)
+        Text(caption ?: "Course", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Ri.c.textSecondary, maxLines = 2)
         if (onStop != null) QuietButton("Stop audio", onStop, icon = Icons.Filled.Stop)
     }
 }

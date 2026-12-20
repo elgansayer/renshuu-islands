@@ -39,6 +39,7 @@ import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.JA
 
 /**
  * The kana coach (app.js 603 `coachView`): a one-minute monologue reviewed by the AI, or a relaxed
@@ -65,7 +66,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
         Text(
             if (chatMode) "Speak a turn, or type in kana. The coach replies after you finish, so you can take your time."
             else "Talk about your day, your plans, or something you enjoyed. Speak or type, then ask for a few useful corrections.",
-            color = t.muted,
+            color = t.textSecondary,
         )
 
         GeminiConnection(model, conn)
@@ -80,11 +81,11 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
                 label = { Text("Your Japanese in kana") },
                 placeholder = { Text("Type in kana, or use the microphone to capture your words…") },
                 minLines = 3,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(localeList = JA_LOCALE),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(localeList = JA),
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 // The ticking timer is hidden from TalkBack so it is not read every second.
-                if (capture.listening) Text(SpeechRules.timer(capture.seconds), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.accent)
+                if (capture.listening) Text(SpeechRules.timer(capture.seconds), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.primary)
                 SecondaryButton(
                     if (capture.busy) "Finish speaking" else "Record & transcribe", { capture.toggle() },
                     icon = if (capture.busy) Icons.Filled.Stop else Icons.Filled.Mic, selected = capture.busy,
@@ -105,7 +106,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
                 )
                 if (chatMode && session.chat.isNotEmpty()) SecondaryButton("Finish & review", { session.endChat(model) }, enabled = !session.busy && !capture.busy)
             }
-            StatusLine(session.error, color = t.gold)
+            StatusLine(session.error, color = t.warning)
             Muted(
                 (if (chatMode) "AI replies use Gemini. " else "Feedback uses Gemini. ") +
                     "Microphone access is requested when you record. " + recogniserNote(capture),
@@ -191,7 +192,7 @@ private fun ChatLog(model: AppModel, session: AiSession, playing: String?) {
             val coach = m.role == "assistant"
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }) {
-                    Text(if (coach) "Kana coach" else "You", style = MaterialTheme.typography.labelLarge, color = if (coach) t.accent else t.muted)
+                    Text(if (coach) "Kana coach" else "You", style = MaterialTheme.typography.labelLarge, color = if (coach) t.primary else t.textSecondary)
                     if (m.hidden) Muted("Reply hidden after your report.")
                     else {
                         JaText(m.kana.ifEmpty { SpeechRules.SPOKEN_TURN }, style = MaterialTheme.typography.bodyLarge)
@@ -224,18 +225,18 @@ private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
         if (session.coachResults.isEmpty()) {
             Muted("Your coach will suggest useful, natural sentences here. Keep any you want to practise again.")
             Column(Modifier.semantics(mergeDescendants = true) { }) {
-                Text("Something to talk about", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("What does a good weekend look like for you?", color = t.muted)
+                Text("Something to talk about", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("What does a good weekend look like for you?", color = t.textSecondary)
             }
         } else {
             if (session.coachResults.size > 1) {
                 SecondaryButton("Add all ${session.coachResults.size} to a new island", { session.addAllCorrections(model) }, icon = Icons.Filled.Add)
             }
             session.coachResults.forEachIndexed { i, r ->
-            if (i > 0) HorizontalDivider(color = t.border)
+            if (i > 0) HorizontalDivider(color = t.borderSubtle)
             Column(Modifier.semantics(mergeDescendants = true) { }) {
                 JaText(r.kana)
-                Text(r.english, color = t.text, style = MaterialTheme.typography.bodyMedium)
+                Text(r.english, color = t.textPrimary, style = MaterialTheme.typography.bodyMedium)
                 if (r.note.isNotEmpty()) Muted(r.note)
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,6 +48,7 @@ import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.words.RubyText
 import com.elgansayer.shimasanpo.ui.words.WordsData
 import com.elgansayer.shimasanpo.ui.words.rememberWordsData
+import com.elgansayer.shimasanpo.ui.theme.Radius
 
 /** Readable measure on tablets and in landscape; full width on phones. */
 internal val Wide = Modifier.widthIn(max = 760.dp).fillMaxWidth()
@@ -106,12 +106,12 @@ internal fun Buttons(modifier: Modifier = Modifier, content: @Composable () -> U
 @Composable
 internal fun Para(text: String, modifier: Modifier = Modifier, muted: Boolean = false) {
     if (text.isEmpty()) return
-    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = if (muted) Ri.c.muted else Ri.c.text)
+    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = if (muted) Ri.c.textSecondary else Ri.c.textPrimary)
 }
 
 @Composable
 internal fun Small(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = Ri.c.muted)
+    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = Ri.c.textSecondary)
 }
 
 /** A content card on the readable measure. */
@@ -149,17 +149,17 @@ internal fun LevelsBar(ctl: CourseController, c: Course) {
             val n = list.count { ctl.journey.covered(c, it) }
             Column(
                 Modifier.weight(1f).widthIn(min = 140.dp).heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(if (on) t.panelSoft else t.panel)
-                    .border(1.dp, if (on) t.accent else t.border, RoundedCornerShape(14.dp))
+                    .clip(Radius.md)
+                    .background(if (on) t.surface2 else t.surface1)
+                    .border(1.dp, if (on) t.primary else t.borderStrong, Radius.md)
                     .selectable(on, role = Role.RadioButton) { ctl.act("level", l) }
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(l, style = MaterialTheme.typography.titleMedium, color = if (on) t.accent else t.text)
-                Text(CourseBook.STAGES.getOrElse(i) { "" }, style = MaterialTheme.typography.bodySmall, color = t.text)
+                Text(l, style = MaterialTheme.typography.titleMedium, color = if (on) t.primary else t.textPrimary)
+                Text(CourseBook.STAGES.getOrElse(i) { "" }, style = MaterialTheme.typography.bodySmall, color = t.textPrimary)
                 Meter(if (list.isEmpty()) 0f else n.toFloat() / list.size)
-                Text("$n / ${list.size}", style = MaterialTheme.typography.labelMedium, color = t.muted)
+                Text("$n / ${list.size}", style = MaterialTheme.typography.labelMedium, color = t.textSecondary)
             }
         }
     }

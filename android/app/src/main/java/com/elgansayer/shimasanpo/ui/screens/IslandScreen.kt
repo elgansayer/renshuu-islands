@@ -54,7 +54,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.core.ai.AiIslands
 import com.elgansayer.shimasanpo.core.ai.AiReport
@@ -206,7 +205,7 @@ fun IslandScreen(
     Column {
         if (focus) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(TABS[tab], Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.labelLarge, color = t.muted)
+                Text(TABS[tab], Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.labelLarge, color = t.textSecondary)
                 SecondaryButton("Exit focus", { focus = false }, icon = Icons.Filled.CenterFocusStrong)
             }
         } else {
@@ -303,33 +302,33 @@ private fun LinesTab(
                     Column(Modifier.weight(1f).padding(start = 12.dp)) {
                         Tag(if (island.custom) "Personal island" else island.level)
                         Heading(island.name)
-                        Text(island.kana, color = t.accent)
+                        Text(island.kana, color = t.primary)
                     }
                 }
-                if (island.description.isNotBlank()) Text(island.description, color = t.muted)
-                island.grammar?.takeIf { it.isNotBlank() }?.let { Text("Grammar · $it", color = t.blue, style = MaterialTheme.typography.bodySmall) }
+                if (island.description.isNotBlank()) Text(island.description, color = t.textSecondary)
+                island.grammar?.takeIf { it.isNotBlank() }?.let { Text("Grammar · $it", color = t.info, style = MaterialTheme.typography.bodySmall) }
                 val first = lines.firstOrNull { !s.isParked(it.id) }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PrimaryButton("Play from line 1", { first?.let { model.playFrom(it.id); openPlayer() } }, icon = Icons.Filled.Headphones, enabled = first != null)
                     SecondaryButton("Play this island only", { first?.let { model.playFrom(it.id, com.elgansayer.shimasanpo.core.walk.WalkScope.ISLAND); openPlayer() } }, enabled = first != null)
                 }
-                if (first == null) Text("These lines are set aside. Bring one back to listen.", color = t.muted)
+                if (first == null) Text("These lines are set aside. Bring one back to listen.", color = t.textSecondary)
             }
         }
         itemsIndexed(lines, key = { _, l -> l.id }) { i, l ->
             val parked = s.isParked(l.id)
             RiCard(Modifier.widthIn(max = 860.dp), padding = 16.dp, highlighted = s.walk.id == l.id) {
                 Row(verticalAlignment = Alignment.Top) {
-                    Text("${i + 1}", color = t.faint, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(end = 10.dp, top = 4.dp))
+                    Text("${i + 1}", color = t.textSecondary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(end = 10.dp, top = 4.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(if (kanaOnly) LessonRules.kana(l, LessonRules.spacing(s)) else l.ttsText, fontSize = jaSize(s.settingNumber("fontSize")).times(0.75f).sp, fontWeight = FontWeight.Medium, color = if (parked) t.faint else t.text)
-                        if (!kanaOnly) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.accent, style = MaterialTheme.typography.bodySmall)
-                        if (s.settingBool("romaji")) Text(l.romaji, color = t.muted, style = MaterialTheme.typography.bodySmall)
-                        Text(l.english, color = t.muted)
-                        l.patternNote?.takeIf { it.isNotBlank() }?.let { Text(it, color = t.faint, style = MaterialTheme.typography.bodySmall) }
+                        Text(if (kanaOnly) LessonRules.kana(l, LessonRules.spacing(s)) else l.ttsText, style = Ri.jp.body, fontWeight = FontWeight.Medium, color = if (parked) t.textSecondary else t.textPrimary)
+                        if (!kanaOnly) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.primary, style = Ri.jp.inline)
+                        if (s.settingBool("romaji")) Text(l.romaji, color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+                        Text(l.english, color = t.textSecondary)
+                        l.patternNote?.takeIf { it.isNotBlank() }?.let { Text(it, color = t.textSecondary, style = MaterialTheme.typography.bodySmall) }
                     }
                     IconButton({ model.update { it.toggleFavourite(l.id) } }, Modifier.semantics { contentDescription = if (s.isFavourite(l.id)) "Remove from favourites" else "Add to favourites" }) {
-                        Icon(if (s.isFavourite(l.id)) Icons.Filled.Star else Icons.Filled.StarBorder, null, tint = t.gold)
+                        Icon(if (s.isFavourite(l.id)) Icons.Filled.Star else Icons.Filled.StarBorder, null, tint = t.warning)
                     }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -340,7 +339,7 @@ private fun LinesTab(
                             if (done) model.update { LessonRules.heardCourse(it, l.id, model.today()) }
                         }
                     }, icon = Icons.AutoMirrored.Filled.VolumeUp)
-                    QuietButton("English", { model.preview.line(l, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.muted)
+                    QuietButton("English", { model.preview.line(l, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.textSecondary)
                     QuietButton("Play from here", { model.playFrom(l.id); openPlayer() }, icon = Icons.Filled.PlayArrow)
                     // app.js:726 `jump`: open this line in the Study tab.
                     QuietButton("Study", { onStudy(l.id) }, icon = Icons.Filled.School)
@@ -352,7 +351,7 @@ private fun LinesTab(
                         }
                         // journey.js:533 `park` restarts the Study, Recall and Practice positions.
                         onParkChange()
-                    }, color = t.muted)
+                    }, color = t.textSecondary)
                 }
             }
         }
@@ -384,7 +383,7 @@ fun PracticePanel(
         if (at >= round.size) {
             val pct = if (round.isEmpty()) 0 else Math.round(correct * 100.0 / round.size).toInt()
             Heading("$pct%")
-            Text("$correct of ${round.size} correct · ${missed.distinct().size} sentences to revisit", color = t.muted)
+            Text("$correct of ${round.size} correct · ${missed.distinct().size} sentences to revisit", color = t.textSecondary)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PrimaryButton("Start another round", { round = open.shuffled().take(roundSize(s)); at = 0; correct = 0; missed = emptyList() })
                 if (missed.isNotEmpty()) SecondaryButton("Review missed", { round = open.filter { it.id in missed }; at = 0; correct = 0; missed = emptyList() })
@@ -398,22 +397,22 @@ fun PracticePanel(
         RiCard {
             when (mode) {
                 com.elgansayer.shimasanpo.core.session.Study.Mode.BLANK -> {
-                    Text("Choose the missing piece.", color = t.muted)
+                    Text("Choose the missing piece.", color = t.textSecondary)
                     // app.js:554: words joined with the learner's spacing, then 。
-                    Text(l.tokens.mapIndexed { i, tk -> if (i == l.blankIndex) "•••" else tk.kana }.joinToString(if (LessonRules.spacing(s)) " " else "") + "。", fontSize = 22.sp, color = t.text)
-                    Text(l.english, color = t.muted)
+                    Text(l.tokens.mapIndexed { i, tk -> if (i == l.blankIndex) "•••" else tk.kana }.joinToString(if (LessonRules.spacing(s)) " " else "") + "。", style = Ri.jp.body, color = t.textPrimary)
+                    Text(l.english, color = t.textSecondary)
                 }
                 com.elgansayer.shimasanpo.core.session.Study.Mode.BUILDER -> {
-                    Text("Rebuild the study sentence.", color = t.muted)
-                    Text(l.english, color = t.text)
-                    Text(placed.joinToString(if (LessonRules.spacing(s)) " " else "") { l.tokens[it].kana }.ifEmpty { "…" }, fontSize = 22.sp, color = t.accent)
+                    Text("Rebuild the study sentence.", color = t.textSecondary)
+                    Text(l.english, color = t.textPrimary)
+                    Text(placed.joinToString(if (LessonRules.spacing(s)) " " else "") { l.tokens[it].kana }.ifEmpty { "…" }, style = Ri.jp.body, color = t.primary)
                 }
                 com.elgansayer.shimasanpo.core.session.Study.Mode.MEANING -> {
-                    Text(shown(l, s), fontSize = 22.sp, color = t.text)
+                    Text(shown(l, s), style = Ri.jp.body, color = t.textPrimary)
                     QuietButton("Listen", { model.preview.line(l, Lang.JA) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
                 }
                 com.elgansayer.shimasanpo.core.session.Study.Mode.LISTENING -> {
-                    Text("Listen, then choose the meaning.", color = t.muted)
+                    Text("Listen, then choose the meaning.", color = t.textSecondary)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PrimaryButton("Play", {
                             // app.js practice listening: heard (and credited) only once the play completes.
@@ -421,7 +420,7 @@ fun PracticePanel(
                         }, icon = Icons.AutoMirrored.Filled.VolumeUp)
                         SecondaryButton("Reveal kana hint", { hinted = true }, enabled = !hinted)
                     }
-                    if (hinted) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.accent)
+                    if (hinted) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.primary)
                 }
             }
         }
@@ -460,10 +459,10 @@ fun PracticePanel(
         }
         if (answered) {
             val ok = chosen == q.correct
-            Text(if (ok) "That’s it. Nicely connected." else "Keep this one. It will get easier.", color = if (ok) t.accent else t.red, style = MaterialTheme.typography.titleSmall)
-            Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.text)
-            l.patternNote?.let { Text(it, color = t.muted, style = MaterialTheme.typography.bodySmall) }
-            Text(l.english, color = t.muted)
+            Text(if (ok) "That’s it. Nicely connected." else "Keep this one. It will get easier.", color = if (ok) t.primary else t.danger, style = MaterialTheme.typography.titleSmall)
+            Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.textPrimary)
+            l.patternNote?.let { Text(it, color = t.textSecondary, style = MaterialTheme.typography.bodySmall) }
+            Text(l.english, color = t.textSecondary)
             PrimaryButton("Next", { at++ })
         }
     }

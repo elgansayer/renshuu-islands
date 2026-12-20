@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -70,6 +69,8 @@ import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlin.random.Random
+import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.theme.JA
 
 /** The kanji journey (kanji.js): character list, study, reading and spelling checks, and sets. */
 @Composable
@@ -204,7 +205,7 @@ internal fun KanjiJourneyView(
 
 @Composable
 private fun Preferences(bank: KanjiBank, onMode: (String) -> Unit, onRuby: () -> Unit) {
-    Text("Japanese writing in study", style = MaterialTheme.typography.labelMedium, color = Ri.c.muted)
+    Text("Japanese writing in study", style = MaterialTheme.typography.labelMedium, color = Ri.c.textSecondary)
     Spacer(Modifier.height(6.dp))
     Choices(listOf(KanjiBank.KANA to "Kana only", KanjiBank.LEARNED to "Learned kanji", KanjiBank.ALL to "All kanji"), bank.mode, onMode)
     Spacer(Modifier.height(6.dp))
@@ -297,7 +298,7 @@ private fun LazyListScope.hub(
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${count(n)} characters · ${pool.count(bank::known)} unlocked", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+                    Text("${count(n)} characters · ${pool.count(bank::known)} unlocked", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                     if (n > 0) PrimaryButton("Study up to 5", { act { journey.batch(page, bank, model.today(), exams) } })
                 }
                 Spacer(Modifier.height(12.dp))
@@ -333,14 +334,14 @@ private fun Grid(keys: List<String>, tile: @Composable (String) -> Unit) {
 @Composable
 private fun Tile(k: String, cue: String, meta: String, onClick: () -> Unit) {
     Surface(
-        onClick = onClick, shape = RoundedCornerShape(12.dp), color = Ri.c.panelSoft, border = BorderStroke(1.dp, Ri.c.border),
+        onClick = onClick, shape = Radius.md, color = Ri.c.surface2, border = BorderStroke(1.dp, Ri.c.borderStrong),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { role = Role.Button },
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Jp(k, style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.width(10.dp))
             Column {
-                Text(cue, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+                Text(cue, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                 Small(meta)
             }
         }
@@ -393,7 +394,7 @@ private fun LazyListScope.study(
                 Row(verticalAlignment = Alignment.Bottom) {
                     Jp(w.jp, style = MaterialTheme.typography.titleLarge, weight = FontWeight.Bold)
                     Spacer(Modifier.width(8.dp))
-                    Jp(w.k, style = MaterialTheme.typography.titleMedium, color = Ri.c.muted)
+                    Jp(w.k, style = MaterialTheme.typography.titleMedium, color = Ri.c.textSecondary)
                 }
                 Body(w.meaning)
                 Spacer(Modifier.height(8.dp))
@@ -435,12 +436,12 @@ private fun LazyListScope.study(
                 words.drop(wp * KanjiJourney.WORDS_PER_PAGE).take(KanjiJourney.WORDS_PER_PAGE).forEachIndexed { j, x ->
                     val n = wp * KanjiJourney.WORDS_PER_PAGE + j
                     Spacer(Modifier.height(10.dp))
-                    HorizontalDivider(color = Ri.c.border)
+                    HorizontalDivider(color = Ri.c.borderSubtle)
                     Spacer(Modifier.height(10.dp))
                     Row(verticalAlignment = Alignment.Bottom) {
                         Jp(x.jp, style = MaterialTheme.typography.titleMedium, weight = FontWeight.Bold)
                         Spacer(Modifier.width(8.dp))
-                        Jp(x.k, style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted)
+                        Jp(x.k, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
                     }
                     Body(x.meaning)
                     Spacer(Modifier.height(6.dp))
@@ -465,7 +466,7 @@ private fun LazyListScope.study(
                 for (s in lines.drop(lp * KanjiJourney.LINES_PER_PAGE).take(KanjiJourney.LINES_PER_PAGE)) {
                     val u = data.content.island(s.islandId)
                     Spacer(Modifier.height(10.dp))
-                    HorizontalDivider(color = Ri.c.border)
+                    HorizontalDivider(color = Ri.c.borderSubtle)
                     Spacer(Modifier.height(10.dp))
                     Kicker("${u?.level ?: s.level} · ${u?.name ?: s.islandId} · Line ${s.id.substringAfterLast('-')}")
                     Text(
@@ -473,12 +474,12 @@ private fun LazyListScope.study(
                             val parts = s.ttsText.split(k)
                             parts.forEachIndexed { i, t ->
                                 append(t)
-                                if (i < parts.size - 1) withStyle(SpanStyle(color = Ri.c.accent, background = Ri.c.accentSoft, fontWeight = FontWeight.Bold)) { append(k) }
+                                if (i < parts.size - 1) withStyle(SpanStyle(color = Ri.c.primary, background = Ri.c.primaryContainer, fontWeight = FontWeight.Bold)) { append(k) }
                             }
                         },
-                        style = MaterialTheme.typography.titleMedium.copy(localeList = JA), color = Ri.c.text,
+                        style = MaterialTheme.typography.titleMedium.copy(localeList = JA), color = Ri.c.textPrimary,
                     )
-                    Jp(shownKana(s, spacing), style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted)
+                    Jp(shownKana(s, spacing), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
                     Body(s.english)
                     Spacer(Modifier.height(6.dp))
                     Actions {
@@ -535,7 +536,7 @@ private fun Quiz(
         }
         if (q.answered) {
             Spacer(Modifier.height(16.dp))
-            HorizontalDivider(color = Ri.c.border)
+            HorizontalDivider(color = Ri.c.borderSubtle)
             Spacer(Modifier.height(12.dp))
             Text(
                 when {
@@ -545,7 +546,7 @@ private fun Quiz(
                     else -> "Character unlocked"
                 },
                 Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite },
-                style = MaterialTheme.typography.titleLarge, color = if (yes) Ri.c.accent else Ri.c.red,
+                style = MaterialTheme.typography.titleLarge, color = if (yes) Ri.c.primary else Ri.c.danger,
             )
             if (!(yes && read)) {
                 Spacer(Modifier.height(6.dp))

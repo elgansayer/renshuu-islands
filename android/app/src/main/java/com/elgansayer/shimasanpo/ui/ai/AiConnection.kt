@@ -117,13 +117,13 @@ private fun ConsentBlock(prefs: AiPrefs, terms: ConsentTerms, record: ConsentRec
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(terms.agreement, Modifier.weight(1f), color = t.text, style = MaterialTheme.typography.bodyMedium)
+        Text(terms.agreement, Modifier.weight(1f), color = t.textPrimary, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.width(12.dp))
         Switch(checked = consented, onCheckedChange = null)
     }
     record?.let { r ->
         val date = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(r.atMs))
-        terms.status(r, date)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = if (r.granted && !consented) t.gold else t.muted) }
+        terms.status(r, date)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = if (r.granted && !consented) t.warning else t.textSecondary) }
     }
 }
 
@@ -132,14 +132,14 @@ private fun KeyEditor(model: AppModel, saved: Boolean, onChanged: () -> Unit) {
     val t = Ri.c
     val scope = rememberCoroutineScope()
     if (saved) {
-        Text("Gemini key saved. The Gemini voice in Voice providers uses the same key.", color = t.accent, style = MaterialTheme.typography.titleSmall)
+        Text("Gemini key saved. The Gemini voice in Voice providers uses the same key.", color = t.primary, style = MaterialTheme.typography.titleSmall)
         QuietButton("Delete key", {
             scope.launch {
                 withContext(Dispatchers.IO) { model.graph.secrets.put(AiPrefs.GEMINI_KEY, null) }
                 onChanged()
                 model.toast("Gemini key deleted.")
             }
-        }, color = t.red)
+        }, color = t.danger)
     } else {
         // Plain remember (not rememberSaveable): a typed key never goes into saved instance state.
         var entry by remember { mutableStateOf("") }

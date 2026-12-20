@@ -56,6 +56,7 @@ import com.elgansayer.shimasanpo.ui.linesOf
 import com.elgansayer.shimasanpo.ui.retire
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.withSetting
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 private val STAGES = mapOf("N5" to "First conversations", "N4" to "Everyday plans", "N3" to "Connected stories", "N2" to "Opinions & inference")
 
@@ -98,7 +99,7 @@ fun IslandsScreen(model: AppModel, openIsland: (String) -> Unit, openPlayer: () 
 
     LazyColumn(
         Modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = Space.gutter, vertical = Space.lg),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -112,7 +113,7 @@ fun IslandsScreen(model: AppModel, openIsland: (String) -> Unit, openPlayer: () 
                     tab,
                     { v -> tab = v; if (v != "mine") model.update { it.withSetting("levelFilter", v) } },
                 )
-                if (tab != "mine") Text(STAGES[tab] ?: "", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                if (tab != "mine") Text(STAGES[tab] ?: "", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth(),
                     label = { Text("Find an island or a sentence") }, singleLine = true,
@@ -122,11 +123,11 @@ fun IslandsScreen(model: AppModel, openIsland: (String) -> Unit, openPlayer: () 
             }
         }
         if (lineHits.isNotEmpty()) {
-            item { Text("Sentences", Modifier.widthIn(max = 860.dp).fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = t.text) }
+            item { Text("Sentences", Modifier.widthIn(max = 860.dp).fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = t.textPrimary) }
             items(lineHits.take(12), key = { "line-" + it.id }) { l ->
                 RiCard(Modifier.widthIn(max = 860.dp), onClick = { openIsland(l.islandId) }, padding = 14.dp) {
-                    Text(l.kana, color = t.text)
-                    Text(l.english, color = t.muted, style = MaterialTheme.typography.bodySmall)
+                    Text(l.kana, color = t.textPrimary)
+                    Text(l.english, color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -139,13 +140,13 @@ fun IslandsScreen(model: AppModel, openIsland: (String) -> Unit, openPlayer: () 
         if (skipped.isNotEmpty()) {
             item {
                 Row(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Skipped islands · ${skipped.size}", Modifier.weight(1f), color = t.muted)
+                    Text("Skipped islands · ${skipped.size}", Modifier.weight(1f), color = t.textSecondary)
                     QuietButton(if (showSkipped) "Hide" else "Show", { showSkipped = !showSkipped })
                 }
             }
             if (showSkipped) items(skipped, key = { "skip-" + it.id }) { island ->
                 Row(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(island.name, Modifier.weight(1f), color = t.muted)
+                    Text(island.name, Modifier.weight(1f), color = t.textSecondary)
                     QuietButton("Bring back", { model.update { it.retire(island.id, false) } })
                 }
             }
@@ -161,8 +162,8 @@ private fun ContinueCard(model: AppModel, content: ContentStore, s: UserState, o
     val island = bookmark?.let { content.island(it.islandId) ?: s.islands.firstOrNull { i -> i.id == it.islandId } }
     RiCard(highlighted = bookmark != null) {
         if (bookmark == null || island == null) {
-            Text("Start listening", style = MaterialTheme.typography.titleMedium, color = t.text)
-            Text("Guided bilingual practice plays each line in Japanese, gives you the meaning, waits for your answer, then plays the Japanese again.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+            Text("Start listening", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
+            Text("Guided bilingual practice plays each line in Japanese, gives you the meaning, waits for your answer, then plays the Japanese again.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(8.dp))
             val first = content.courseIslands.firstOrNull { it.level == s.courseLevel } ?: content.courseIslands.first()
             PrimaryButton("Start ${first.level} · ${first.name}", { model.playFrom(content.builtinLines(first.id).first().id); openPlayer() }, icon = Icons.Filled.PlayArrow)
@@ -171,10 +172,10 @@ private fun ContinueCard(model: AppModel, content: ContentStore, s: UserState, o
                 IslandArtwork(islandColor(island.color, island.level), island.level, Modifier.size(72.dp))
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(if (s.walk.done) "End of playlist" else "Continue where you stopped", style = MaterialTheme.typography.labelMedium, color = t.accent)
-                    Text(island.name, style = MaterialTheme.typography.titleMedium, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(if (s.walk.done) "End of playlist" else "Continue where you stopped", style = MaterialTheme.typography.labelMedium, color = t.primary)
+                    Text(island.name, style = MaterialTheme.typography.titleMedium, color = t.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val n = content.linesOf(s, island.id).indexOfFirst { it.id == bookmark.id } + 1
-                    Text("${island.level} · Line $n · ${bookmark.english}", style = MaterialTheme.typography.bodySmall, color = t.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text("${island.level} · Line $n · ${bookmark.english}", style = MaterialTheme.typography.bodySmall, color = t.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
             Spacer(Modifier.height(10.dp))
@@ -201,11 +202,11 @@ fun IslandRow(content: ContentStore, s: UserState, island: Island, modifier: Mod
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Tag(if (island.custom) "${island.level} · your island" else island.level, accent = current)
-                    island.number?.takeIf { it > 0 }?.let { Text("Island $it", style = MaterialTheme.typography.bodySmall, color = t.faint) }
+                    island.number?.takeIf { it > 0 }?.let { Text("Island $it", style = MaterialTheme.typography.bodySmall, color = t.textSecondary) }
                 }
-                Text(island.name, style = MaterialTheme.typography.titleSmall, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(island.kana, style = MaterialTheme.typography.bodySmall, color = t.accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${st.heard} / ${st.total} heard · ${st.known} known", style = MaterialTheme.typography.bodySmall, color = t.faint)
+                Text(island.name, style = MaterialTheme.typography.titleSmall, color = t.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(island.kana, style = MaterialTheme.typography.bodySmall, color = t.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("${st.heard} / ${st.total} heard · ${st.known} known", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
                 Spacer(Modifier.height(4.dp))
                 Meter(if (st.total == 0) 0f else st.heard.toFloat() / st.total, label = "${st.heard} of ${st.total} lines heard")
             }

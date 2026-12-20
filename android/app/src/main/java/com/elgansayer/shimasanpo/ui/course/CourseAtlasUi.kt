@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
@@ -39,6 +38,7 @@ import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.words.Expandable
 import com.elgansayer.shimasanpo.ui.words.Pager
 import com.elgansayer.shimasanpo.ui.words.Picker
+import com.elgansayer.shimasanpo.ui.theme.Radius
 
 private const val PAGE = 10
 
@@ -64,7 +64,7 @@ internal fun LazyListScope.atlasList(ctl: CourseController, s: UserState, c: Cou
             listOf("active" to "In rotation", "all" to "Everything", "due" to "Due for review", "grammar" to "Grammar set aside") + CourseAtlas.TAGS.map { it to it },
             f.status, { ui.filter = f.copy(status = it, page = 0); ui.selected = emptySet() }, Modifier.fillMaxWidth(),
         )
-        Text("${count(items.size)} " + if (grammar) "grammar focuses" else "islands", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+        Text("${count(items.size)} " + if (grammar) "grammar focuses" else "islands", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
         Buttons {
             if (ui.bulk) {
                 SecondaryButton("Select page", { ui.selected = ui.selected + visible.map { it.id } })
@@ -99,21 +99,21 @@ private fun AtlasRow(ctl: CourseController, s: UserState, c: Course, u: CourseUn
     val due = j.reviewDue(c, u, ctl.model.today())
     Column(Wide, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val open = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-        val shape = RoundedCornerShape(14.dp)
-        val fill = if (current || picked) t.panelSoft else t.panel
-        val edge = BorderStroke(1.dp, if (current || picked) t.accent else t.border)
+        val shape = Radius.md
+        val fill = if (current || picked) t.surface2 else t.surface1
+        val edge = BorderStroke(1.dp, if (current || picked) t.primary else t.borderStrong)
         val body: @Composable () -> Unit = {
             Row(Modifier.padding(14.dp), verticalAlignment = Alignment.Top) {
                 when {
                     ui.bulk -> Checkbox(picked, onCheckedChange = null)
-                    c.passed[u.id] != null -> Icon(Icons.Filled.Check, null, tint = t.accent)
-                    else -> Text("${u.number}", style = MaterialTheme.typography.titleMedium, color = t.faint)
+                    c.passed[u.id] != null -> Icon(Icons.Filled.Check, null, tint = t.primary)
+                    else -> Text("${u.number}", style = MaterialTheme.typography.titleMedium, color = t.textSecondary)
                 }
                 Column(Modifier.padding(start = 12.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Small("${u.level} · ${u.topic} · ${j.evidence(s, c, u)}" + if (due) " · Review due" else "")
-                    Text(u.name, style = MaterialTheme.typography.titleSmall, color = t.text)
+                    Text(u.name, style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                     if (grammar) {
-                        Text(focus, style = MaterialTheme.typography.titleMedium, color = t.accent)
+                        Text(focus, style = MaterialTheme.typography.titleMedium, color = t.primary)
                         Para(writer.plain(u.focusExplain))
                     } else Para(writer.plain(u.description))
                     Small(
@@ -187,7 +187,7 @@ internal fun LazyListScope.wordsView(ctl: CourseController, s: UserState, c: Cou
         OutlinedTextField(ui.lexQuery, { ui.lexQuery = it.take(160); ui.lexPage = 0 }, Modifier.fillMaxWidth(), label = { Text("Search") }, placeholder = { Text("Search all levels") }, singleLine = true)
         Picker("Level", listOf("all" to "All levels") + ctl.book.levels.map { it to it }, level, { ui.lexLevel = it; ui.lexPage = 0 }, Modifier.fillMaxWidth())
         Buttons { Spelling(ctl, c) }
-        Text("${count(pool.size)} lines · ${ctl.atlas.kanjiCount(pool)} different kanji in context", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+        Text("${count(pool.size)} lines · ${ctl.atlas.kanjiCount(pool)} different kanji in context", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
         if (set.isEmpty()) Para("No matching lines. Try part of a word or a different level.")
     }
     for (line in set) item("line-${line.id}") {

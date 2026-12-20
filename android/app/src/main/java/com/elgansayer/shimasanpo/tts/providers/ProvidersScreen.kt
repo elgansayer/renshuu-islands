@@ -85,6 +85,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import java.text.DateFormat
 import java.util.Date
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 private const val SAMPLE_JA = "こんにちは。きょうも いっしょに れんしゅう しましょう。"
 private const val SAMPLE_EN = "Hello. Let's practise together today."
@@ -117,7 +118,7 @@ fun ProvidersScreen(model: AppModel, onBack: () -> Unit) {
     }
     val t = Ri.c
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
             Kicker("Voice providers")
@@ -126,7 +127,7 @@ fun ProvidersScreen(model: AppModel, onBack: () -> Unit) {
                 "Lessons use the voice on this phone unless you choose another. Choose a voice below and its setup opens: " +
                     "agree to its terms, add your key if it needs one, and it is used from then on. It receives only the text of the lines you play. " +
                     "Your voice choice is saved with your progress; keys and agreements stay on this phone.",
-                color = t.muted,
+                color = t.textSecondary,
             )
             val s = state ?: return@Column
             val selected = ProviderId.fromWeb(learner.settingString("provider"))
@@ -200,7 +201,7 @@ private fun LessonVoicePanel(
         if (pending != null && pending != selected) {
             Text(
                 "Finish setting up ${pending.label} below. Lessons keep using ${selected?.label ?: "the device voice"} until it is ready.",
-                color = t.gold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
         if (selected != null) {
@@ -209,10 +210,10 @@ private fun LessonVoicePanel(
                 selected.needsKey && selected !in savedKeys -> "${selected.label} has no key, so its lines will stop with an error. Add a key below or choose the device voice."
                 else -> null
             }
-            warning?.let { Text(it, color = t.gold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            warning?.let { Text(it, color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
             Text(
                 "If ${selected.label} cannot speak a line, playback stops and says why. It never switches to another service on its own.",
-                style = MaterialTheme.typography.bodySmall, color = t.muted,
+                style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
             )
         }
     }
@@ -252,7 +253,7 @@ private fun ProviderPanel(
                 .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(info.consentText, Modifier.weight(1f), color = t.text, style = MaterialTheme.typography.bodyMedium)
+            Text(info.consentText, Modifier.weight(1f), color = t.textPrimary, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.width(12.dp))
             Switch(checked = consented, onCheckedChange = null)
         }
@@ -263,7 +264,7 @@ private fun ProviderPanel(
                 c.granted -> "You agreed on $date."
                 else -> "You withdrew your agreement on $date."
             }
-            Text(line, style = MaterialTheme.typography.bodySmall, color = if (c.granted && !consented) t.gold else t.muted)
+            Text(line, style = MaterialTheme.typography.bodySmall, color = if (c.granted && !consented) t.warning else t.textSecondary)
         }
 
         if (p.needsKey) KeyEditor(model, info, keySaved, scope, onKeysChanged)
@@ -310,14 +311,14 @@ private fun KeyEditor(model: AppModel, info: ProviderInfo, saved: Boolean, scope
     val name = info.id.keyName ?: return
     if (saved) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            Text("Key saved", color = t.accent, style = MaterialTheme.typography.titleSmall)
+            Text("Key saved", color = t.primary, style = MaterialTheme.typography.titleSmall)
             QuietButton("Delete key", {
                 scope.launch {
                     withContext(Dispatchers.IO) { model.graph.secrets.put(name, null) }
                     onChanged()
                     model.toast("${info.title} key deleted.")
                 }
-            }, color = t.red)
+            }, color = t.danger)
         }
     } else {
         // Plain remember (not rememberSaveable): a typed key never goes into saved instance state.
@@ -389,8 +390,8 @@ private fun LocalServerFields(model: AppModel, p: ProviderId, consented: Boolean
             }
         }
     }, enabled = consented && !loading)
-    if (!consented) Text("Agree above before the app contacts the server.", style = MaterialTheme.typography.bodySmall, color = t.muted)
-    message?.let { Text(it, color = t.gold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+    if (!consented) Text("Agree above before the app contacts the server.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+    message?.let { Text(it, color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     if (speakers.isNotEmpty()) {
         // Speaker names can contain kanji, so they are listed by number and ID, as on the web.
         VoiceChoice("Speaker", speakers.mapIndexed { i, s -> s.id to "Speaker ${i + 1} · ID ${s.id}" }, learner.settingString(speakerKey)) {
@@ -410,7 +411,7 @@ private fun TestRow(model: AppModel, info: ProviderInfo, selected: ProviderId?, 
         TestButton(model, "providers/${p.web}/ja", "Test Japanese voice", SAMPLE_JA, Lang.JA, ready && isSelected, playing)
         if (p.speaksEnglish) TestButton(model, "providers/${p.web}/en", "Test English voice", SAMPLE_EN, Lang.EN, ready && isSelected, playing)
     }
-    if (ready && !isSelected) Text("Choose “Use for lessons” to test this voice.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+    if (ready && !isSelected) Text("Choose “Use for lessons” to test this voice.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
 }
 
 @Composable
@@ -428,7 +429,7 @@ private fun TestButton(model: AppModel, key: String, label: String, text: String
 private fun <T> VoiceChoice(label: String, options: List<Pair<T, String>>, current: T, onSelect: (T) -> Unit) {
     // Keep a custom value from a backup visible even if it is not one of the suggestions.
     val all = if (options.any { it.first == current } || current == "") options else options + (current to current.toString())
-    Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+    Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
     Choices(all, current, onSelect)
 }
 
@@ -467,8 +468,8 @@ private fun VoiceOption(title: String, note: String, selected: Boolean, enabled:
         RadioButton(selected = selected, onClick = null, enabled = enabled)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = if (enabled) t.text else t.faint)
-            Text(note, style = MaterialTheme.typography.bodySmall, color = t.muted)
+            Text(title, style = MaterialTheme.typography.titleSmall, color = if (enabled) t.textPrimary else t.textSecondary)
+            Text(note, style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
         }
     }
 }
@@ -476,8 +477,8 @@ private fun VoiceOption(title: String, note: String, selected: Boolean, enabled:
 @Composable
 private fun Note(label: String, body: String) {
     Column {
-        Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted)
+        Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
     }
 }
 
@@ -485,8 +486,8 @@ private fun Note(label: String, body: String) {
 @Composable
 private fun Panel(content: @Composable ColumnScope.() -> Unit) {
     val t = Ri.c
-    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = t.panel, border = BorderStroke(1.dp, t.border)) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = t.surface1, border = BorderStroke(1.dp, t.borderSubtle)) {
+        Column(Modifier.padding(Space.card), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
 }
 

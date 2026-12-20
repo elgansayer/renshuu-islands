@@ -26,22 +26,22 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
+import com.elgansayer.shimasanpo.ui.theme.JA
 
 /** Japanese text is tagged ja-JP so TalkBack reads it with a Japanese voice. */
-internal val JA_LOCALE = LocaleList("ja-JP")
 
 @Composable
-internal fun JaText(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.titleMedium, color: Color = Ri.c.text) {
-    Text(text, modifier, style = style.copy(localeList = JA_LOCALE), color = color)
+internal fun JaText(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.titleMedium, color: Color = Ri.c.textPrimary) {
+    Text(text, modifier, style = style.copy(localeList = JA), color = color)
 }
 
 /** Scrolling page, at most 720 dp wide, with a back button. Works in landscape and at 200% font. */
 @Composable
 internal fun AiPage(onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
             content()
@@ -53,22 +53,22 @@ internal fun AiPage(onBack: () -> Unit, content: @Composable ColumnScope.() -> U
 @Composable
 internal fun AiPanel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val t = Ri.c
-    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = t.panel, border = BorderStroke(1.dp, t.border)) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = t.surface1, border = BorderStroke(1.dp, t.borderSubtle)) {
+        Column(Modifier.padding(Space.card), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
 }
 
 @Composable
 internal fun AiNote(label: String, body: String) {
     Column {
-        Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted)
+        Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
     }
 }
 
 @Composable
 internal fun Muted(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = Ri.c.muted)
+    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = Ri.c.textSecondary)
 }
 
 /**
@@ -76,7 +76,7 @@ internal fun Muted(text: String, modifier: Modifier = Modifier) {
  * TalkBack does not repeat itself.
  */
 @Composable
-internal fun StatusLine(text: String?, modifier: Modifier = Modifier, color: Color = Ri.c.muted) {
+internal fun StatusLine(text: String?, modifier: Modifier = Modifier, color: Color = Ri.c.textSecondary) {
     Text(
         text.orEmpty(),
         modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },

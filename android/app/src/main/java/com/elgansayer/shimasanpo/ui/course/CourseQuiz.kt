@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +36,7 @@ import com.elgansayer.shimasanpo.ui.words.Expandable
 import com.elgansayer.shimasanpo.ui.words.Mark
 import com.elgansayer.shimasanpo.ui.words.OptionButton
 import com.elgansayer.shimasanpo.ui.words.Picker
+import com.elgansayer.shimasanpo.ui.theme.Radius
 
 /** journey.js:281 `challenge()`: one question at a time, then the result. */
 internal fun LazyListScope.quizView(ctl: CourseController, s: UserState, c: Course, writer: Writer) {
@@ -145,13 +145,13 @@ internal fun LazyListScope.kanaView(ctl: CourseController, c: Course) {
             row.pairs.forEachIndexed { k, p ->
                 Surface(
                     onClick = { ctl.act("audio", "kana$k") }, modifier = Modifier.widthIn(min = 140.dp).heightIn(min = 48.dp).weight(1f),
-                    shape = RoundedCornerShape(14.dp), color = Ri.c.panel, border = BorderStroke(1.dp, Ri.c.border),
+                    shape = Radius.md, color = Ri.c.surface1, border = BorderStroke(1.dp, Ri.c.borderStrong),
                 ) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("${p.hiragana}　${p.katakana}", style = MaterialTheme.typography.headlineSmall, color = Ri.c.text)
-                        if (!hide) Text(p.romaji, style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted)
-                        Text("Hear · ${p.word}", style = MaterialTheme.typography.titleSmall, color = Ri.c.accent)
-                        Text(p.meaning, style = MaterialTheme.typography.bodySmall, color = Ri.c.muted)
+                        Text("${p.hiragana}　${p.katakana}", style = MaterialTheme.typography.headlineSmall, color = Ri.c.textPrimary)
+                        if (!hide) Text(p.romaji, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
+                        Text("Hear · ${p.word}", style = MaterialTheme.typography.titleSmall, color = Ri.c.primary)
+                        Text(p.meaning, style = MaterialTheme.typography.bodySmall, color = Ri.c.textSecondary)
                     }
                 }
             }

@@ -167,8 +167,8 @@ private fun LineCard(ctl: CourseController, s: UserState, c: Course, writer: Wri
                     if (JapaneseText.hasHan(line.ttsText)) Buttons { SecondaryButton("Kanji in this line", { ctl.act("kanji-open") }) }
                     line.patternNote?.takeIf { it.isNotEmpty() }?.let { Para(writer.plain(it), muted = true) }
                     for (t in line.tokens) Row {
-                        Text(t.kana, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = Ri.c.accent)
-                        Text(t.meaning, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.text)
+                        Text(t.kana, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = Ri.c.primary)
+                        Text(t.meaning, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textPrimary)
                     }
                 }
             }

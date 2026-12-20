@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -54,7 +53,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.words.JapaneseText
@@ -73,6 +71,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import java.util.Locale
+import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.theme.JA
 
 /** Word and character rules built from the bundled content (once per content database). */
 internal class WordsData(val content: ContentStore) {
@@ -112,7 +112,6 @@ internal fun rememberWordsData(model: AppModel): WordsData? {
     return data
 }
 
-internal val JA = LocaleList("ja-JP")
 private val UK = NumberFormat.getIntegerInstance(Locale.UK)
 internal fun count(n: Int): String = UK.format(n)
 internal fun plural(n: Int, one: String, many: String) = if (n == 1) one else many
@@ -134,7 +133,7 @@ internal fun shownKana(line: LineRef, spacing: Boolean) = if (spacing) line.kana
 internal fun WordsTopBar(title: String, backLabel: String, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backLabel) }
-        Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = Ri.c.text)
+        Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = Ri.c.textPrimary)
     }
 }
 
@@ -156,18 +155,18 @@ internal fun ScrollTopOn(list: androidx.compose.foundation.lazy.LazyListState, k
 internal val Narrow = Modifier.widthIn(max = 760.dp).fillMaxWidth()
 
 @Composable
-internal fun Jp(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyLarge, color: Color = Ri.c.text, weight: FontWeight? = null) {
+internal fun Jp(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyLarge, color: Color = Ri.c.textPrimary, weight: FontWeight? = null) {
     Text(text, modifier, style = style.copy(localeList = JA), color = color, fontWeight = weight)
 }
 
 @Composable
 internal fun Body(text: String, modifier: Modifier = Modifier, muted: Boolean = false) {
-    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = if (muted) Ri.c.muted else Ri.c.text)
+    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = if (muted) Ri.c.textSecondary else Ri.c.textPrimary)
 }
 
 @Composable
 internal fun Small(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = Ri.c.muted)
+    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = Ri.c.textSecondary)
 }
 
 /** A button with the speaker icon ("Japanese", "English", "Hear meaning"). */
@@ -190,14 +189,14 @@ internal fun <T> Picker(label: String, options: List<Pair<T, String>>, selected:
     val current = options.firstOrNull { it.first == selected }?.second ?: ""
     Box(modifier) {
         OutlinedButton(
-            { open = true }, Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(10.dp),
-            border = BorderStroke(1.dp, Ri.c.border),
+            { open = true }, Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = Radius.md,
+            border = BorderStroke(1.dp, Ri.c.borderStrong),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.labelMedium, color = Ri.c.muted)
-                Text(current, style = MaterialTheme.typography.bodyLarge, color = Ri.c.text)
+                Text(label, style = MaterialTheme.typography.labelMedium, color = Ri.c.textSecondary)
+                Text(current, style = MaterialTheme.typography.bodyLarge, color = Ri.c.textPrimary)
             }
-            Icon(Icons.Filled.ArrowDropDown, null, tint = Ri.c.muted)
+            Icon(Icons.Filled.ArrowDropDown, null, tint = Ri.c.textSecondary)
         }
         DropdownMenu(open, { open = false }) {
             for ((value, text) in options) {
@@ -218,7 +217,7 @@ internal fun Pager(page: Int, pages: Int, onPage: (Int) -> Unit, select: Boolean
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         com.elgansayer.shimasanpo.ui.SecondaryButton("Previous", { onPage(page - 1) }, enabled = page > 0)
         if (select) Picker("Page", (0 until pages).map { it to "${it + 1}" }, page, onPage, Modifier.weight(1f))
-        else Text("${page + 1} / $pages", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.muted, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        else Text("${page + 1} / $pages", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         com.elgansayer.shimasanpo.ui.SecondaryButton("Next", { onPage(page + 1) }, enabled = page + 1 < pages)
     }
 }
@@ -230,12 +229,12 @@ internal enum class Mark { NONE, CORRECT, WRONG }
 internal fun OptionButton(text: String, mark: Mark, enabled: Boolean, japanese: Boolean, onClick: () -> Unit) {
     val t = Ri.c
     val (edge, fill, ink) = when (mark) {
-        Mark.CORRECT -> Triple(t.accent, t.accentSoft, t.accent)
-        Mark.WRONG -> Triple(t.red, t.red.copy(alpha = 0.08f), t.red)
-        Mark.NONE -> Triple(t.border, t.panelSoft, if (enabled) t.text else t.muted)
+        Mark.CORRECT -> Triple(t.primary, t.primaryContainer, t.primary)
+        Mark.WRONG -> Triple(t.danger, t.danger.copy(alpha = 0.08f), t.danger)
+        Mark.NONE -> Triple(t.borderStrong, t.surface2, if (enabled) t.textPrimary else t.textSecondary)
     }
     Surface(
-        onClick = onClick, enabled = enabled, shape = RoundedCornerShape(12.dp), color = fill,
+        onClick = onClick, enabled = enabled, shape = Radius.md, color = fill,
         border = BorderStroke(if (mark == Mark.NONE) 1.dp else 2.dp, edge),
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
             role = Role.Button
@@ -267,14 +266,14 @@ internal fun RubyText(pieces: List<Piece>, style: TextStyle, modifier: Modifier 
         Jp(written, modifier, style)
         return
     }
-    val rubyStyle = MaterialTheme.typography.labelMedium.copy(localeList = JA, fontWeight = FontWeight.Normal)
+    val rubyStyle = Ri.jp.ruby(style)
     FlowRow(modifier.clearAndSetSemantics { contentDescription = written }) {
         for (p in pieces) {
             if (p.ruby == null) {
                 for (ch in JapaneseText.codePoints(p.text)) Jp(ch, Modifier.align(Alignment.Bottom), style)
             } else {
                 Column(Modifier.align(Alignment.Bottom), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(p.ruby!!, style = rubyStyle, color = Ri.c.muted)
+                    Text(p.ruby!!, style = rubyStyle, color = Ri.c.textSecondary)
                     Jp(p.text, style = style)
                 }
             }
@@ -293,8 +292,8 @@ internal fun Expandable(title: String, initiallyOpen: Boolean, content: @Composa
                 .semantics { stateDescription = if (open) "Expanded" else "Collapsed" },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
-            Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Ri.c.muted)
+            Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
+            Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Ri.c.textSecondary)
         }
         if (open) {
             Spacer(Modifier.size(8.dp))
@@ -310,7 +309,7 @@ internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> U
         Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(checked, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.text)
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textPrimary)
         Spacer(Modifier.width(12.dp))
         Switch(checked, onCheckedChange = null)
     }

@@ -100,7 +100,7 @@ internal fun RetellRecorder(ctl: CourseController, unitId: String) {
         }
     }
 
-    if (denied) Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", color = Ri.c.red, style = MaterialTheme.typography.bodySmall)
+    if (denied) Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", color = Ri.c.danger, style = MaterialTheme.typography.bodySmall)
     Buttons {
         if (recorder == null) SecondaryButton("Record a reply", {
             if (granted(context)) start() else permission.launch(Manifest.permission.RECORD_AUDIO)

@@ -62,6 +62,7 @@ import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /** What the device offers for one language. */
 data class VoiceStatus(val engine: String, val engineLabel: String, val voices: List<Voice>, val chosen: Voice?)
@@ -109,25 +110,25 @@ fun VoicesScreen(model: AppModel, onboarding: Boolean, onBack: () -> Unit) {
     val en = status?.let { VoiceRules.choose(it.voices, Lang.EN, native.enVoice) }
     val bothReady = ja != null && en != null
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             if (!onboarding) IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
             Kicker(if (onboarding) "Welcome to Shima Sanpo" else "Voices")
             Heading(if (onboarding) "Check your voices" else "Offline voices", style = MaterialTheme.typography.headlineMedium)
             Text(
                 "Lessons are spoken on this phone with offline voices: a Japanese voice for Japanese and a UK English voice for meanings. Nothing is sent anywhere and no account is needed.",
-                color = t.muted,
+                color = t.textSecondary,
             )
-            if (checking) Text("Checking voices…", color = t.muted)
-            error?.let { Text(it, color = t.red) }
+            if (checking) Text("Checking voices…", color = t.textSecondary)
+            error?.let { Text(it, color = t.danger) }
             status?.let { st ->
-                Text("Speech engine: ${st.engineLabel}", color = t.faint, style = MaterialTheme.typography.bodySmall)
+                Text("Speech engine: ${st.engineLabel}", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
                 LanguageCard(model, "Japanese (ja-JP)", Lang.JA, st, ja)
                 LanguageCard(model, "English (en-GB)", Lang.EN, st, en)
             }
             RiCard {
-                Text("Hear a bilingual sample", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("おはようございます。 · Good morning.", color = t.muted)
+                Text("Hear a bilingual sample", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+                Text("おはようございます。 · Good morning.", color = t.textSecondary)
                 Spacer(Modifier.height(8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PrimaryButton("Play sample", {
@@ -138,10 +139,10 @@ fun VoicesScreen(model: AppModel, onboarding: Boolean, onBack: () -> Unit) {
             }
             if (!bothReady && !checking) {
                 RiCard(highlighted = true) {
-                    Text("How to install a voice", style = MaterialTheme.typography.titleSmall, color = t.text)
+                    Text("How to install a voice", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                     Text(
                         "1. Tap Install voice data. 2. In your speech engine, download Japanese and English (United Kingdom). 3. Come back here; the check runs again by itself. Your place in the course is kept.",
-                        color = t.muted,
+                        color = t.textSecondary,
                     )
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -154,7 +155,7 @@ fun VoicesScreen(model: AppModel, onboarding: Boolean, onBack: () -> Unit) {
                 PrimaryButton(if (bothReady) "Start learning" else "Continue without both voices", {
                     scope.launch { model.graph.prefs.update { it.copy(onboardingDone = true) } }
                 }, Modifier.fillMaxWidth())
-                if (!bothReady) Text("You can study and read straight away. The player will explain what is missing and let you retry without losing your place.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+                if (!bothReady) Text("You can study and read straight away. The player will explain what is missing and let you retry without losing your place.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
             } else {
                 SecondaryButton("Retry playback with these voices", { model.player.send(Cmd.RETRY) })
             }
@@ -170,17 +171,17 @@ private fun LanguageCard(model: AppModel, title: String, lang: Lang, st: VoiceSt
     val options = st.voices.filter { VoiceRules.matches(it, lang) && VoiceRules.isLocal(it) }.sortedBy { it.name }
     RiCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (chosen != null) Icons.Filled.CheckCircle else Icons.Filled.ErrorOutline, null, tint = if (chosen != null) t.accent else t.red)
+            Icon(if (chosen != null) Icons.Filled.CheckCircle else Icons.Filled.ErrorOutline, null, tint = if (chosen != null) t.primary else t.danger)
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, color = t.text)
+                Text(title, style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                 Text(
                     chosen?.let { "Offline voice ready · ${it.name}" } ?: "No offline voice installed",
-                    style = MaterialTheme.typography.bodySmall, color = if (chosen != null) t.muted else t.red,
+                    style = MaterialTheme.typography.bodySmall, color = if (chosen != null) t.textSecondary else t.danger,
                 )
                 // The course is written for British English; another English accent still works, so say so plainly.
                 if (lang == Lang.EN && chosen != null && chosen.locale.country != "GB") Text(
                     "No British English voice installed, so ${chosen.locale.displayName} is used. Install English (United Kingdom) voice data for en-GB.",
-                    style = MaterialTheme.typography.bodySmall, color = t.muted,
+                    style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
                 )
             }
         }

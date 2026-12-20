@@ -33,16 +33,16 @@ fun LessonSettingsSection(model: AppModel) {
     val s by model.learner.collectAsStateWithLifecycle()
     val t = Ri.c
     RiCard {
-        Text("Island lessons", style = MaterialTheme.typography.titleSmall, color = t.text, modifier = Modifier.semantics { heading() })
+        Text("Island lessons", style = MaterialTheme.typography.titleSmall, color = t.textPrimary, modifier = Modifier.semantics { heading() })
         Toggle("Space between words", LessonRules.spacing(s)) { on -> model.update { LessonRules.withSetting(it, "spacing", on) } }
-        Text("Sentence set", color = t.text)
+        Text("Sentence set", color = t.textPrimary)
         Choices(LessonRules.DECK_FOCUS, LessonRules.deckFocus(s), { v -> model.update { LessonRules.withDeckSetting(it, "deckFocus", v) } }, Modifier.semantics { selectableGroup() })
-        Text("Session", color = t.text)
+        Text("Session", color = t.textPrimary)
         Choices(LessonRules.SESSION_SIZE, LessonRules.sessionSize(s), { v -> model.update { LessonRules.withDeckSetting(it, "sessionSize", v) } }, Modifier.semantics { selectableGroup() })
         Text(
             "The sentence set chooses which lines Study, Recall and Practice use. Parked lines stay in Known only and in All. " +
                 "The session is how many lines Study plays and Recall asks before stopping.",
-            style = MaterialTheme.typography.bodySmall, color = t.muted,
+            style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
         )
     }
 }
@@ -69,7 +69,7 @@ fun LearningControls(model: AppModel, s: UserState, onDeckChange: () -> Unit, on
         Toggle("Just listen for meaning", s.settingBool("inputOnly")) { on ->
             model.update { LessonRules.withSetting(it, "inputOnly", on) }; onStop()
         }
-        Text("Speaking and tests are optional.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+        Text("Speaking and tests are optional.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
     }
 }
 
@@ -77,7 +77,7 @@ fun LearningControls(model: AppModel, s: UserState, onDeckChange: () -> Unit, on
 @Composable
 fun StagePicker(stage: Int, onStage: (Int) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Listening stage", style = MaterialTheme.typography.labelLarge, color = Ri.c.muted)
+        Text("Listening stage", style = MaterialTheme.typography.labelLarge, color = Ri.c.textSecondary)
         Choices(Stage.entries.map { it.value to "${it.value} · ${it.label}" }, stage, onStage, Modifier.semantics { selectableGroup() })
     }
 }

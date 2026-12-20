@@ -103,7 +103,7 @@ internal fun LazyListScope.mapView(ctl: CourseController, s: UserState, c: Cours
     }
     if (pending != null) block("pending") {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("In progress · ${j.pendingLabel(pending)}", Modifier.weight(1f), color = Ri.c.text)
+            Text("In progress · ${j.pendingLabel(pending)}", Modifier.weight(1f), color = Ri.c.textPrimary)
             ActButton(Act("Resume check", "resume"), ctl)
         }
     }
@@ -177,7 +177,7 @@ internal fun LazyListScope.mapView(ctl: CourseController, s: UserState, c: Cours
             Expandable("Skipped islands · ${away.size}", false) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (x in away) Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(x.name, Modifier.weight(1f), color = Ri.c.text, style = MaterialTheme.typography.titleSmall)
+                        Text(x.name, Modifier.weight(1f), color = Ri.c.textPrimary, style = MaterialTheme.typography.titleSmall)
                         SkipButton(ctl, c, x.id, x.name)
                     }
                 }
@@ -199,7 +199,7 @@ private fun WalkResume(ctl: CourseController, s: UserState, c: Course) {
     val title = if (ctl.journey.retired(c, island.id) || ctl.journey.parked(s, id)) "Continue past skipped material"
     else "${island.level} · ${island.name} · Line ${lines.indexOfFirst { it.id == id } + 1}"
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f), color = Ri.c.muted, style = MaterialTheme.typography.bodyMedium)
+        Text(title, Modifier.weight(1f), color = Ri.c.textSecondary, style = MaterialTheme.typography.bodyMedium)
         SecondaryButton("Resume audio", { ctl.act("walk", id) }, icon = Icons.Filled.Headphones)
     }
 }
@@ -214,7 +214,7 @@ private fun LazyListScope.personal(ctl: CourseController, s: UserState, c: Cours
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (x in own) {
                         val root = ctl.book.unit(c.links[x.id])
-                        Text(x.name, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+                        Text(x.name, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                         if (root != null) Small("From ${root.name}")
                         Buttons {
                             SecondaryButton("Practise", { ctl.act("choose-island", x.id) }, Modifier.semantics { contentDescription = "Practise · ${x.name}" })
@@ -236,7 +236,7 @@ private fun Paths(ctl: CourseController, c: Course) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Para("Stay with a familiar subject and try a harder conversation. Choose a level in any row. An undo symbol restores a skipped island.")
             for ((title, ids) in CourseBook.THEMES) {
-                Text(title, style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+                Text(title, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                 Buttons {
                     for (id in ids) {
                         val u: CourseUnit = ctl.book.unit(id) ?: continue

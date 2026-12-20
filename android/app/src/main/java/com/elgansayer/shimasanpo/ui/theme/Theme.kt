@@ -10,91 +10,192 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 
-/** Colour tokens of the reference site (style.css), dark and light. */
+/**
+ * Colour tokens. Text pairs are checked by ThemeContrastTest: primary and secondary text reach at
+ * least 6:1 on every surface, and [borderStrong] reaches 3:1 for controls. There is deliberately
+ * no fainter text colour.
+ */
 @Immutable
 data class RiColors(
-    val bg: Color, val panel: Color, val panelSoft: Color, val panelDeep: Color,
-    val text: Color, val muted: Color, val faint: Color, val border: Color,
-    val accent: Color, val accentInk: Color, val accentSoft: Color,
-    val blue: Color, val gold: Color, val red: Color, val dark: Boolean,
+    /** Screen background. */
+    val bg: Color,
+    /** Cards. */
+    val surface1: Color,
+    /** Inputs, selected options and areas nested in a card. */
+    val surface2: Color,
+    /** Pressed states and segmented-control tracks. */
+    val surface3: Color,
+    /** Card edges and dividers. Decorative: never the only cue for a control. */
+    val borderSubtle: Color,
+    /** Edges of controls: inputs, secondary buttons, unselected options. */
+    val borderStrong: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    /** One filled button per area, selection, progress. */
+    val primary: Color,
+    val onPrimary: Color,
+    /** Tonal buttons and selected options; text on it is [onPrimaryContainer] or [primary]. */
+    val primaryContainer: Color,
+    val onPrimaryContainer: Color,
+    val info: Color,
+    val warning: Color,
+    val danger: Color,
+    val onDanger: Color,
+    val dark: Boolean,
 )
 
 val DarkTokens = RiColors(
-    bg = Color(0xFF10191E), panel = Color(0xFF172329), panelSoft = Color(0xFF1B2A30), panelDeep = Color(0xFF121E24),
-    text = Color(0xFFEDF0E5), muted = Color(0xFFA0B1B1), faint = Color(0xFF7B9395), border = Color(0xFF2C3B40),
-    accent = Color(0xFFBAD6A8), accentInk = Color(0xFF1C3225), accentSoft = Color(0x12BAD6A8),
-    blue = Color(0xFFA7CBD9), gold = Color(0xFFE2C28F), red = Color(0xFFF2ADAB), dark = true,
+    bg = Color(0xFF0A1114), surface1 = Color(0xFF1A272E), surface2 = Color(0xFF23333B), surface3 = Color(0xFF2D3F47),
+    borderSubtle = Color(0xFF3A4E57), borderStrong = Color(0xFF7A939B),
+    textPrimary = Color(0xFFF0F3EA), textSecondary = Color(0xFFB9C7C4),
+    primary = Color(0xFFB9DBA4), onPrimary = Color(0xFF12251A),
+    primaryContainer = Color(0xFF2F4A36), onPrimaryContainer = Color(0xFFD5ECC6),
+    info = Color(0xFFA3D0E1), warning = Color(0xFFEACA94), danger = Color(0xFFF5B0AD), onDanger = Color(0xFF3A0F0E),
+    dark = true,
 )
 
 val LightTokens = RiColors(
-    bg = Color(0xFFF2F4ED), panel = Color(0xFFFFFFFF), panelSoft = Color(0xFFEDF1E9), panelDeep = Color(0xFFF6F7F3),
-    text = Color(0xFF21352D), muted = Color(0xFF52675E), faint = Color(0xFF687C71), border = Color(0xFFD4DED2),
-    accent = Color(0xFF426B3E), accentInk = Color(0xFFFFFFFF), accentSoft = Color(0x10426B3E),
-    blue = Color(0xFF326A83), gold = Color(0xFF87602A), red = Color(0xFFA93938), dark = false,
+    bg = Color(0xFFEDF1EA), surface1 = Color(0xFFFFFFFF), surface2 = Color(0xFFF2F5EF), surface3 = Color(0xFFE2E9DE),
+    borderSubtle = Color(0xFFC9D4C5), borderStrong = Color(0xFF6F7F74),
+    textPrimary = Color(0xFF16291F), textSecondary = Color(0xFF435850),
+    primary = Color(0xFF355F33), onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFD3E8C7), onPrimaryContainer = Color(0xFF17331A),
+    info = Color(0xFF285D76), warning = Color(0xFF6E4E1B), danger = Color(0xFF9A2C2B), onDanger = Color(0xFFFFFFFF),
+    dark = false,
 )
 
+/** Spacing scale (4dp steps). Screens use [gutter] at their edges. */
+object Space {
+    val xs = 4.dp
+    val sm = 8.dp
+    val md = 12.dp
+    val lg = 16.dp
+    val xl = 24.dp
+    val xxl = 32.dp
+    val xxxl = 48.dp
+    /** Screen edge padding on phones. */
+    val gutter = lg
+    /** Inside a card. */
+    val card = lg
+}
+
+/** Corner radii. A shape nested inside another uses the outer radius minus the inset. */
+object Radius {
+    /** Tags, chips, segmented-control items. */
+    val sm = RoundedCornerShape(8.dp)
+    /** Buttons, inputs, option tiles, segmented-control tracks. */
+    val md = RoundedCornerShape(12.dp)
+    /** Cards, sheets, dialogs. */
+    val lg = RoundedCornerShape(16.dp)
+}
+
+private val ShapeScale = Shapes(extraSmall = Radius.sm, small = Radius.sm, medium = Radius.md, large = Radius.lg, extraLarge = Radius.lg)
+
+/** UI text never goes below 13sp; reading text is 14sp or more. */
+internal fun typography(t: RiColors) = Typography(
+    displaySmall = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.5).sp, lineHeight = 40.sp),
+    headlineMedium = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold, lineHeight = 32.sp),
+    headlineSmall = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.SemiBold, lineHeight = 28.sp),
+    titleLarge = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.SemiBold, lineHeight = 26.sp),
+    titleMedium = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 24.sp),
+    titleSmall = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 24.sp),
+    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
+    bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
+    bodySmall = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, color = t.textSecondary),
+    labelLarge = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp),
+    labelMedium = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp, lineHeight = 18.sp),
+    labelSmall = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp, lineHeight = 18.sp),
+)
+
+val JA = LocaleList("ja-JP")
+
+/** The Player's line size in sp for the web `fontSize` setting (30 to 68 px). */
+fun jaSize(webPx: Double): Float = (webPx.toFloat() * 0.62f).coerceIn(20f, 44f)
+
+/**
+ * Japanese text styles. They carry the ja-JP locale, so kanji use Japanese glyph forms on phones set
+ * to another language, and they follow the learner's Japanese text size setting.
+ */
+@Immutable
+class JpType(webPx: Double) {
+    private val heroSp = jaSize(webPx)
+    private fun style(size: Float, line: Float) = TextStyle(fontSize = size.sp, lineHeight = (size * line).sp, localeList = JA)
+
+    /** The line being studied or played. */
+    val hero = style(heroSp, 1.5f).copy(fontWeight = FontWeight.Medium)
+    /** Lines in lists and practice prompts. */
+    val body = style(maxOf(18f, heroSp * 0.75f), 1.6f)
+    /** Readings and Japanese inside running text. */
+    val inline = style(maxOf(16f, heroSp * 0.6f), 1.6f)
+
+    /** Furigana for [base]: 60% of its size, never below 12sp. */
+    fun ruby(base: TextStyle): TextStyle {
+        val size: TextUnit = base.fontSize
+        val baseSp = if (size.isSpecified) size.value else 16f
+        return style(maxOf(12f, baseSp * 0.6f), 1.2f)
+    }
+}
+
 val LocalRi = staticCompositionLocalOf { DarkTokens }
+val LocalJp = staticCompositionLocalOf { JpType(44.0) }
 
 object Ri {
     val c: RiColors @Composable get() = LocalRi.current
+    val jp: JpType @Composable get() = LocalJp.current
 }
 
-private val shapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(17.dp),
-    extraLarge = RoundedCornerShape(19.dp),
-)
+/** The learner's appearance choice. */
+enum class ThemeMode(val key: String, val label: String) {
+    SYSTEM("system", "System"), LIGHT("light", "Light"), DARK("dark", "Dark");
 
-private fun typography(t: RiColors) = Typography(
-    displaySmall = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.Medium, letterSpacing = (-1).sp, lineHeight = 40.sp),
-    headlineMedium = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.6).sp, lineHeight = 34.sp),
-    headlineSmall = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Medium, lineHeight = 28.sp),
-    titleLarge = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp, lineHeight = 26.sp),
-    titleMedium = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold, lineHeight = 23.sp),
-    titleSmall = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 21.sp),
-    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 25.sp),
-    bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 22.sp),
-    bodySmall = TextStyle(fontSize = 12.5.sp, lineHeight = 18.sp, color = t.muted),
-    labelLarge = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
-    labelMedium = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.6.sp),
-    labelSmall = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp),
-)
+    companion object {
+        /**
+         * The stored choice, or for learners who never chose here: light if they turned dark mode off
+         * in the web app (its default was dark), otherwise the system setting.
+         */
+        fun of(key: String, webDark: Boolean?): ThemeMode =
+            entries.firstOrNull { it.key == key } ?: if (webDark == false) LIGHT else SYSTEM
+    }
+}
 
 @Composable
-fun ShimaSanpoTheme(dark: Boolean? = null, content: @Composable () -> Unit) {
-    val isDark = dark ?: isSystemInDarkTheme()
-    val t = if (isDark) DarkTokens else LightTokens
-    val scheme = if (isDark) {
-        darkColorScheme(
-            primary = t.accent, onPrimary = t.accentInk, primaryContainer = t.panelSoft, onPrimaryContainer = t.accent,
-            secondary = t.blue, onSecondary = t.accentInk, tertiary = t.gold,
-            background = t.bg, onBackground = t.text, surface = t.bg, onSurface = t.text,
-            surfaceVariant = t.panelSoft, onSurfaceVariant = t.muted, surfaceContainer = t.panel,
-            surfaceContainerLow = t.panelDeep, surfaceContainerHigh = t.panelSoft, surfaceContainerHighest = t.panelSoft,
-            surfaceContainerLowest = t.panelDeep, outline = t.faint, outlineVariant = t.border, error = t.red, onError = t.accentInk,
-            secondaryContainer = t.panelSoft, onSecondaryContainer = t.accent,
-        )
-    } else {
-        lightColorScheme(
-            primary = t.accent, onPrimary = t.accentInk, primaryContainer = t.panelSoft, onPrimaryContainer = t.accent,
-            secondary = t.blue, onSecondary = Color.White, tertiary = t.gold,
-            background = t.bg, onBackground = t.text, surface = t.bg, onSurface = t.text,
-            surfaceVariant = t.panelSoft, onSurfaceVariant = t.muted, surfaceContainer = t.panel,
-            surfaceContainerLow = t.panelDeep, surfaceContainerHigh = t.panelSoft, surfaceContainerHighest = t.panelSoft,
-            surfaceContainerLowest = t.panel, outline = t.faint, outlineVariant = t.border, error = t.red, onError = Color.White,
-            secondaryContainer = t.panelSoft, onSecondaryContainer = t.accent,
-        )
-    }
-    CompositionLocalProvider(LocalRi provides t) {
-        MaterialTheme(colorScheme = scheme, typography = typography(t), shapes = shapes, content = content)
+fun ThemeMode.isDark(): Boolean = when (this) {
+    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+}
+
+@Composable
+fun ShimaSanpoTheme(dark: Boolean = isSystemInDarkTheme(), jpWebPx: Double = 44.0, content: @Composable () -> Unit) {
+    val t = if (dark) DarkTokens else LightTokens
+    val base = if (dark) darkColorScheme() else lightColorScheme()
+    val scheme = base.copy(
+        primary = t.primary, onPrimary = t.onPrimary, primaryContainer = t.primaryContainer, onPrimaryContainer = t.onPrimaryContainer,
+        inversePrimary = if (dark) LightTokens.primary else DarkTokens.primary,
+        secondary = t.info, onSecondary = t.onPrimary,
+        secondaryContainer = t.primaryContainer, onSecondaryContainer = t.onPrimaryContainer,
+        tertiary = t.warning,
+        background = t.bg, onBackground = t.textPrimary, surface = t.bg, onSurface = t.textPrimary,
+        surfaceVariant = t.surface2, onSurfaceVariant = t.textSecondary, surfaceTint = Color.Transparent,
+        surfaceContainerLowest = t.bg, surfaceContainerLow = t.surface1, surfaceContainer = t.surface1,
+        surfaceContainerHigh = t.surface2, surfaceContainerHighest = t.surface3,
+        inverseSurface = t.textPrimary, inverseOnSurface = t.bg,
+        outline = t.borderStrong, outlineVariant = t.borderSubtle,
+        error = t.danger, onError = t.onDanger,
+    )
+    val jp = remember(jpWebPx) { JpType(jpWebPx) }
+    CompositionLocalProvider(LocalRi provides t, LocalJp provides jp) {
+        MaterialTheme(colorScheme = scheme, typography = typography(t), shapes = ShapeScale, content = content)
     }
 }
