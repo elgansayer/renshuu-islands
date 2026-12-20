@@ -10,13 +10,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /**
  * A memory hook (`mnemonics`, keyed by kana) for one word: write your own, or ask the AI for a
@@ -32,7 +32,7 @@ internal fun MemoryHookEditor(model: AppModel, session: AiSession, kana: String,
         placeholder = { Text("A familiar sound, a funny image…") },
         minLines = 2,
     )
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         SecondaryButton("Save hook", { session.saveNote(model, kana, draft) }, enabled = draft.isNotBlank())
         PrimaryButton(
             if (session.busy) "Thinking…" else "Ask the AI for a hook", { session.aiMnemonic(model, kana, meaning) },

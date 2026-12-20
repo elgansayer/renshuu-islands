@@ -6,13 +6,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.RiCard
+import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.words.Expandable
 
 /**
@@ -36,7 +36,7 @@ fun CourseSummary(model: AppModel, onOpenCourse: () -> Unit) {
     val covered = book.coreIds.count { it in c.seenSet || j.known(s, it) }
     val u = j.next(c)
     RiCard {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
             Kicker("N5 to N2 · Islands")
             Heading("$done ${if (done == 1) "island" else "islands"} passed · $skipped skipped")
             PrimaryButton("Island map", onOpenCourse)
@@ -44,7 +44,7 @@ fun CourseSummary(model: AppModel, onOpenCourse: () -> Unit) {
             Para(atlas.totals(s, c).joinToString(" · ") { (tag, n) -> "$n $tag" })
             Para(atlas.skillLine(c))
             Expandable("How an island moves up", false) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                     Para("Familiar means you’ve started or used support. Understood requires the reading and listening checks without a transcript. Retained requires another unaided pass on a later day. A miss puts the island back into practice.")
                     Para("Active adds a self-rated spoken retelling on a later day. Mastered combines retention, two separate days of successful retelling and an unscripted follow-up. Speaking is self-assessed. Already known is your choice and gives no test credit.")
                 }
@@ -60,7 +60,7 @@ fun CourseSummary(model: AppModel, onOpenCourse: () -> Unit) {
                 Para("$l checkpoint · ${sc.correct}/6 · ${if (sc.independent) "without listening text" else "with listening text"} · ${sc.date}")
             }
             Expandable("First attempts by skill", false) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                     Para("Only your first answer to each course question counts here. Listening with text appears separately. Repeat the questions as often as you like.")
                     for (f in j.firstScores(c)) {
                         Heading(f.level, style = MaterialTheme.typography.titleSmall)

@@ -7,25 +7,22 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -50,7 +47,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -70,13 +66,14 @@ import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Choices
 import com.elgansayer.shimasanpo.ui.Heading
-import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.PreviewPlayer
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.Tag
+import com.elgansayer.shimasanpo.ui.words.Expandable
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Radius
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -120,12 +117,15 @@ fun ProvidersScreen(model: AppModel, onBack: () -> Unit) {
     val t = Ri.c
 
     Page("Online voices", onBack) {
-        Text(
-            "Lessons use the voice on this phone unless you choose another. Choose a voice below and its setup opens: " +
-                "agree to its terms, add your key if it needs one, and it is used from then on. It receives only the text of the lines you play. " +
-                "Your voice choice is saved with your progress; keys and agreements stay on this phone.",
-            color = t.textSecondary,
-        )
+        Text("Lessons use the voice on this phone unless you choose another.", style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
+        Expandable("How online voices work", initiallyOpen = false) {
+            Text(
+                "Choose a voice below and its setup opens: agree to its terms, add your key if it needs one, and it is used from then on. " +
+                    "It receives only the text of the lines you play. " +
+                    "Your voice choice is saved with your progress; keys and agreements stay on this phone.",
+                style = MaterialTheme.typography.bodyLarge, color = t.textSecondary,
+            )
+        }
         val s = state ?: return@Page
         val selected = ProviderId.fromWeb(learner.settingString("provider"))
         // The provider whose setup is open, and one the learner chose before it was ready.
@@ -176,12 +176,13 @@ private fun LessonVoicePanel(
 ) {
     val t = Ri.c
     Panel {
-        Heading("Voice for lessons", style = MaterialTheme.typography.titleMedium)
+        Heading("Voice for lessons")
         Column(Modifier.selectableGroup()) {
             VoiceOption("Device voice", "Works offline on this phone. No key, no cost, nothing is sent.", selected == null && pending == null, true) {
                 onChoose(null)
             }
             ProviderCatalog.all.forEach { info ->
+                HorizontalDivider(color = t.borderSubtle)
                 val p = info.id
                 val consented = s.consented(p)
                 val keyOk = !p.needsKey || p in savedKeys
@@ -197,7 +198,7 @@ private fun LessonVoicePanel(
         if (pending != null && pending != selected) {
             Text(
                 "Finish setting up ${pending.label} below. Lessons keep using ${selected?.label ?: "the device voice"} until it is ready.",
-                color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodyMedium, color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
         if (selected != null) {
@@ -206,10 +207,10 @@ private fun LessonVoicePanel(
                 selected.needsKey && selected !in savedKeys -> "${selected.label} has no key, so its lines will stop with an error. Add a key below or choose the device voice."
                 else -> null
             }
-            warning?.let { Text(it, color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            warning?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
             Text(
                 "If ${selected.label} cannot speak a line, playback stops and says why. It never switches to another service on its own.",
-                style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
+                style = MaterialTheme.typography.bodyMedium, color = t.textSecondary,
             )
         }
     }
@@ -234,7 +235,7 @@ private fun ProviderPanel(
     val consent = state.consents[p]
     val consented = state.consented(p)
     Panel {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm), itemVerticalAlignment = Alignment.CenterVertically) {
             Heading(info.title)
             Tag(if (p.cloud) "Cloud" else "On this phone", accent = selected == p)
         }
@@ -246,11 +247,11 @@ private fun ProviderPanel(
         Row(
             Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .toggleable(value = consented, role = Role.Switch) { on -> scope.launch { prefs.setConsent(p, on, info.consentVersion) } }
-                .padding(vertical = 8.dp),
+                .padding(vertical = Space.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(info.consentText, Modifier.weight(1f), color = t.textPrimary, style = MaterialTheme.typography.bodyMedium)
-            Spacer(Modifier.width(12.dp))
+            Text(info.consentText, Modifier.weight(1f), color = t.textPrimary, style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.width(Space.md))
             Switch(checked = consented, onCheckedChange = null)
         }
         consent?.let { c ->
@@ -260,7 +261,7 @@ private fun ProviderPanel(
                 c.granted -> "You agreed on $date."
                 else -> "You withdrew your agreement on $date."
             }
-            Text(line, style = MaterialTheme.typography.bodySmall, color = if (c.granted && !consented) t.warning else t.textSecondary)
+            Text(line, style = MaterialTheme.typography.bodyMedium, color = if (c.granted && !consented) t.warning else t.textSecondary)
         }
 
         if (p.needsKey) KeyEditor(model, info, keySaved, scope, onKeysChanged)
@@ -306,8 +307,12 @@ private fun KeyEditor(model: AppModel, info: ProviderInfo, saved: Boolean, scope
     val t = Ri.c
     val name = info.id.keyName ?: return
     if (saved) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            Text("Key saved", color = t.primary, style = MaterialTheme.typography.titleSmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), itemVerticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.CheckCircle, null, Modifier.size(24.dp), tint = t.primary)
+                Spacer(Modifier.width(Space.sm))
+                Text("Key saved", color = t.textPrimary, style = MaterialTheme.typography.titleMedium)
+            }
             QuietButton("Delete key", {
                 scope.launch {
                     withContext(Dispatchers.IO) { model.graph.secrets.put(name, null) }
@@ -341,7 +346,7 @@ private fun KeyEditor(model: AppModel, info: ProviderInfo, saved: Boolean, scope
             keyboardActions = KeyboardActions(onDone = { save() }),
             supportingText = { Text("Stored encrypted on this phone. It is not shown again.") },
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm), itemVerticalAlignment = Alignment.CenterVertically) {
             PrimaryButton("Save key", { save() }, enabled = entry.isNotBlank())
             info.keyUrl?.let { url ->
                 val uri = LocalUriHandler.current
@@ -386,8 +391,8 @@ private fun LocalServerFields(model: AppModel, p: ProviderId, consented: Boolean
             }
         }
     }, enabled = consented && !loading)
-    if (!consented) Text("Agree above before the app contacts the server.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
-    message?.let { Text(it, color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+    if (!consented) Text("Agree above before the app contacts the server.", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+    message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = t.warning, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     if (speakers.isNotEmpty()) {
         // Speaker names can contain kanji, so they are listed by number and ID, as on the web.
         VoiceChoice("Speaker", speakers.mapIndexed { i, s -> s.id to "Speaker ${i + 1} · ID ${s.id}" }, learner.settingString(speakerKey)) {
@@ -402,12 +407,12 @@ private fun TestRow(model: AppModel, info: ProviderInfo, selected: ProviderId?, 
     val p = info.id
     val ready = consented && (!p.needsKey || keySaved)
     val isSelected = selected == p
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         SecondaryButton(if (isSelected) "Used for lessons" else "Use for lessons", { saveWebSetting(model, "provider", p.web) }, enabled = ready || isSelected, selected = isSelected)
         TestButton(model, "providers/${p.web}/ja", "Test Japanese voice", SAMPLE_JA, Lang.JA, ready && isSelected, playing)
         if (p.speaksEnglish) TestButton(model, "providers/${p.web}/en", "Test English voice", SAMPLE_EN, Lang.EN, ready && isSelected, playing)
     }
-    if (ready && !isSelected) Text("Choose “Use for lessons” to test this voice.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+    if (ready && !isSelected) Text("Choose “Use for lessons” to test this voice.", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
 }
 
 @Composable
@@ -425,7 +430,7 @@ private fun TestButton(model: AppModel, key: String, label: String, text: String
 private fun <T> VoiceChoice(label: String, options: List<Pair<T, String>>, current: T, onSelect: (T) -> Unit) {
     // Keep a custom value from a backup visible even if it is not one of the suggestions.
     val all = if (options.any { it.first == current } || current == "") options else options + (current to current.toString())
-    Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
+    Text(label, style = MaterialTheme.typography.titleMedium, color = Ri.c.textPrimary)
     Choices(all, current, onSelect)
 }
 
@@ -456,25 +461,25 @@ private fun SettingField(label: String, saved: String, hint: String?, keyboard: 
 private fun VoiceOption(title: String, note: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val t = Ri.c
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+        Modifier.fillMaxWidth().heightIn(min = 56.dp)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
-            .padding(vertical = 8.dp),
+            .padding(vertical = Space.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = selected, onClick = null, enabled = enabled)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = if (enabled) t.textPrimary else t.textSecondary)
-            Text(note, style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+        Spacer(Modifier.width(Space.md))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = if (enabled) t.textPrimary else t.textSecondary)
+            Text(note, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
         }
     }
 }
 
 @Composable
 private fun Note(label: String, body: String) {
-    Column {
-        Text(label, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
+    Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+        Text(label, style = MaterialTheme.typography.titleMedium, color = Ri.c.textPrimary)
+        Text(body, style = MaterialTheme.typography.bodyLarge, color = Ri.c.textSecondary)
     }
 }
 
@@ -482,8 +487,8 @@ private fun Note(label: String, body: String) {
 @Composable
 private fun Panel(content: @Composable ColumnScope.() -> Unit) {
     val t = Ri.c
-    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = t.surface1, border = BorderStroke(1.dp, t.borderSubtle)) {
-        Column(Modifier.padding(Space.card), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+    Surface(Modifier.fillMaxWidth(), shape = Radius.lg, color = t.surface1, border = BorderStroke(1.dp, t.borderSubtle)) {
+        Column(Modifier.padding(Space.card), verticalArrangement = Arrangement.spacedBy(Space.md), content = content)
     }
 }
 

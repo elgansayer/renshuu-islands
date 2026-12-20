@@ -15,10 +15,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,8 +34,12 @@ import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.BuildConfig
 import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.ui.AppModel
+import com.elgansayer.shimasanpo.ui.DangerButton
 import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.WebPages
+import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /**
  * "Report" on a piece of AI output. The learner picks a reason; the output is hidden or removed on
@@ -70,14 +74,15 @@ internal fun ReportAiDialog(
     onReported: () -> Unit,
 ) {
     val context = LocalContext.current
+    val t = Ri.c
     var reason by rememberSaveable { mutableStateOf(AiReport.Reason.OFFENSIVE) }
     var note by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Report AI content") },
+        title = { Text("Report AI content", style = MaterialTheme.typography.titleLarge, color = t.textPrimary) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("What is wrong with it?")
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                Text("What is wrong with it?", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                 Column(Modifier.selectableGroup()) {
                     AiReport.Reason.entries.forEach { r ->
                         Row(
@@ -86,7 +91,7 @@ internal fun ReportAiDialog(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(selected = r == reason, onClick = null)
-                            Text(r.label, Modifier.padding(start = 12.dp))
+                            Text(r.label, Modifier.padding(start = Space.md), style = MaterialTheme.typography.bodyLarge, color = t.textPrimary)
                         }
                     }
                 }
@@ -99,11 +104,13 @@ internal fun ReportAiDialog(
                     (if (removes) "It is removed from this phone now. " else "It is hidden on this phone now. ") +
                         "Your report then opens on GitHub with the text filled in, ready to send to the developer. " +
                         "Sending needs a free GitHub account, and reports there are public. Your keys and progress are never included.",
+                    style = MaterialTheme.typography.bodyMedium, color = t.textSecondary,
                 )
             }
         },
+        // Reporting hides or removes the item at once, so it confirms with a danger button.
         confirmButton = {
-            TextButton({
+            DangerButton(if (removes) "Report and remove" else "Report and hide", {
                 onReported()
                 val version = BuildConfig.VERSION_NAME
                 if (WebPages.open(context, AiReport.issueUrl(feature, reason, content, note, version))) {
@@ -114,8 +121,9 @@ internal fun ReportAiDialog(
                         ?.setPrimaryClip(ClipData.newPlainText("AI content report", AiReport.plainText(feature, reason, content, note, version)))
                     model.toast("${if (removes) "Removed" else "Hidden"}. No browser was found, so the report is copied for you to send another way.")
                 }
-            }) { Text(if (removes) "Report and remove" else "Report and hide") }
+            })
         },
-        dismissButton = { TextButton(onDismiss) { Text("Cancel") } },
+        dismissButton = { QuietButton("Cancel", onDismiss) },
+        shape = Radius.lg,
     )
 }

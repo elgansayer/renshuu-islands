@@ -3,17 +3,23 @@ package com.elgansayer.shimasanpo.ui.ai
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -52,11 +58,12 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.androidSelectable
 import com.elgansayer.shimasanpo.ui.islandOf
+import com.elgansayer.shimasanpo.ui.Page
+import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.elgansayer.shimasanpo.ui.theme.Radius
-import com.elgansayer.shimasanpo.ui.Page
 
 /**
  * The Lab (app.js 602 `labView`, 634 topic form, 601 sound hooks): build a kana-only listening
@@ -71,16 +78,19 @@ fun LabScreen(model: AppModel, onBack: () -> Unit) {
     val t = Ri.c
 
     Page("Lab", onBack) {
-        Text("Bring a Japanese podcast or video transcript, or a topic. Get a kana-only island of useful sentences and vocabulary before you listen.", color = t.textSecondary)
+        Text(
+            "Turn a transcript or a topic into a kana-only island to study before you listen.",
+            style = MaterialTheme.typography.bodyLarge, color = t.textSecondary,
+        )
         GeminiConnection(model, conn)
         StatusLine(session.error, color = t.warning)
         TranscriptPanel(model, session)
-        HowTo()
         TopicPanel(model, session, s)
         OwnListPanel(model, session, s)
         QuestionsPanel(model, session, s)
         NewIsland(model, session, s)
         StickyWords(model, session, s)
+        HowTo()
         SoundHooks(model, session, s)
     }
 }
@@ -103,12 +113,12 @@ private fun TranscriptPanel(model: AppModel, session: AiSession) {
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             PrimaryButton(
                 if (session.busy) "Building your island…" else "Build a listening island", { session.primeTranscript(model) },
                 icon = Icons.Filled.AutoAwesome, enabled = session.transcript.isNotEmpty() && !session.busy,
             )
-            if (session.transcript.isNotEmpty()) SecondaryButton("Clear", { session.clearTranscript() })
+            if (session.transcript.isNotEmpty()) QuietButton("Clear", { session.clearTranscript() })
         }
         Muted("When you choose Build, the transcript is sent to Gemini using your key. Nothing is sent while you paste.")
     }
@@ -124,7 +134,7 @@ private fun HowTo() {
             "Find the rhythm." to "Shadow the new sentences a few times.",
             "Listen for familiar shapes." to "Return to the original audio with more to recognise.",
         ).forEachIndexed { i, (title, body) ->
-            Column(Modifier.semantics(mergeDescendants = true) { }) {
+            Column(Modifier.semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                 Text("${i + 1}. $title", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                 Muted(body)
             }
@@ -143,7 +153,7 @@ private fun TopicPanel(model: AppModel, session: AiSession, s: UserState) {
             placeholder = { Text("Ordering breakfast at a small café, asking about the menu, and paying by card…") },
             minLines = 3,
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             AiPrompts.TOPIC_EXAMPLES.forEach { example ->
                 SecondaryButton(example, { session.topic = example }, Modifier.semantics { contentDescription = "Use the topic: $example" })
             }
@@ -220,20 +230,24 @@ private fun QuestionsPanel(model: AppModel, session: AiSession, s: UserState) {
             enabled = session.questionTopic.isNotBlank() && !session.busy,
         )
         session.questions.forEachIndexed { i, q ->
-            Column(Modifier.semantics(mergeDescendants = true) { }) {
-                JaText(q.kana, style = MaterialTheme.typography.bodyLarge)
-                Text(q.english, color = t.textSecondary)
+            HorizontalDivider(color = t.borderSubtle)
+            Column(Modifier.semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                JaText(q.kana, style = Ri.jp.body)
+                Text(q.english, style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
             }
-            val key = "question/$i"
-            QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, q.ttsText) },
-                Modifier.semantics { contentDescription = "Listen to question ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
-            ReportAiButton(model, AiReport.Feature.QUESTION, { listOf(q.ttsText, q.kana, q.english).filter { it.isNotEmpty() }.joinToString("\n") }, "question ${i + 1}", { session.removeQuestion(model, i) })
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                val key = "question/$i"
+                QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, q.ttsText) },
+                    Modifier.semantics { contentDescription = "Listen to question ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+                ReportAiButton(model, AiReport.Feature.QUESTION, { listOf(q.ttsText, q.kana, q.english).filter { it.isNotEmpty() }.joinToString("\n") }, "question ${i + 1}", { session.removeQuestion(model, i) })
+            }
             OutlinedTextField(
                 session.answers[i].orEmpty(), { session.answers[i] = it.take(AiPrompts.LIST_LINE_MAX) }, Modifier.fillMaxWidth(),
                 label = { Text("Your answer in English") },
             )
         }
         if (session.questions.isNotEmpty()) {
+            HorizontalDivider(color = t.borderSubtle)
             val answered = session.questions.indices.count { !session.answers[it].isNullOrBlank() }
             PrimaryButton(
                 if (session.busy) "Building your island…" else "Make my Q&A island ($answered answered)", { session.buildAnswers(model) },
@@ -257,12 +271,12 @@ private fun StickyWords(model: AppModel, session: AiSession, s: UserState) {
         Kicker("Words that keep slipping")
         Heading("Give them a hook.")
         Muted("Missed ${com.elgansayer.shimasanpo.core.words.WordBank.STICKY_MISSES} or more times in Vocabulary drills. A vivid picture linking the sound to the meaning helps them stick.")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             words.forEach { w -> SecondaryButton(w.k, { chosen = w.id }, selected = w.id == word.id) }
         }
-        Column(Modifier.semantics(mergeDescendants = true) { }) {
-            JaText(word.k, style = MaterialTheme.typography.headlineSmall)
-            Text(word.meaning + " · missed ${bank.misses(word.id)} times", color = Ri.c.textPrimary)
+        Column(Modifier.semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            JaText(word.k, style = Ri.jp.hero)
+            Text(word.meaning + " · missed ${bank.misses(word.id)} times", style = MaterialTheme.typography.bodyLarge, color = Ri.c.textPrimary)
         }
         MemoryHookEditor(model, session, word.k, word.meaning)
     }
@@ -294,25 +308,33 @@ private fun SoundHooks(model: AppModel, session: AiSession, s: UserState) {
             return@AiPanel
         }
         val word = words.firstOrNull { it.kana == session.wordKana } ?: words.first()
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             words.forEach { w ->
                 val on = w.kana == word.kana
                 val missed = s.vocabMissed[w.kana] != null
-                Box(
+                // The chosen word carries a tick as well as its colour, like the app's other chips.
+                Row(
                     Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clip(Radius.md)
                         .background(if (on) t.primaryContainer else t.surface2)
                         .border(1.dp, if (on) t.primary else t.borderStrong, Radius.md)
                         .androidSelectable(on) { session.wordKana = w.kana }
                         .semantics { if (missed) contentDescription = "${w.kana}, to review" }
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center,
-                ) { JaText(w.kana + if (missed) " ·" else "", style = MaterialTheme.typography.bodyLarge, color = if (on) t.primary else t.textPrimary) }
+                        .padding(horizontal = Space.md, vertical = Space.sm),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (on) {
+                        Icon(Icons.Filled.Check, null, Modifier.size(20.dp), tint = t.onPrimaryContainer)
+                        Spacer(Modifier.width(Space.xs))
+                    }
+                    JaText(w.kana + if (missed) " ·" else "", style = MaterialTheme.typography.bodyLarge, color = if (on) t.onPrimaryContainer else t.textPrimary)
+                }
             }
         }
-        Column(Modifier.semantics(mergeDescendants = true) { }) {
-            JaText(word.kana, style = MaterialTheme.typography.headlineSmall)
-            Text(listOf(word.romaji, word.pos).filter { it.isNotEmpty() }.joinToString(" · "), color = t.textSecondary)
-            Text(word.meaning, color = t.textPrimary)
+        Column(Modifier.semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            JaText(word.kana, style = Ri.jp.hero)
+            Text(listOf(word.romaji, word.pos).filter { it.isNotEmpty() }.joinToString(" · "), style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
+            Text(word.meaning, style = MaterialTheme.typography.bodyLarge, color = t.textPrimary)
         }
         val key = "hook/${word.kana}"
         QuietButton(if (playing == key) "Playing…" else "Listen", {

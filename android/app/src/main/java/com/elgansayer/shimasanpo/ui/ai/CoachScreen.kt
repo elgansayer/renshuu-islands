@@ -38,9 +38,10 @@ import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
-import com.elgansayer.shimasanpo.ui.theme.Ri
-import com.elgansayer.shimasanpo.ui.theme.JA
 import com.elgansayer.shimasanpo.ui.Page
+import com.elgansayer.shimasanpo.ui.theme.JA
+import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /**
  * The kana coach (app.js 603 `coachView`): a one-minute monologue reviewed by the AI, or a relaxed
@@ -63,9 +64,9 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
             session.setMode(mode)
         })
         Text(
-            if (chatMode) "Speak a turn, or type in kana. The coach replies after you finish, so you can take your time."
-            else "Talk about your day, your plans, or something you enjoyed. Speak or type, then ask for a few useful corrections.",
-            color = t.textSecondary,
+            if (chatMode) "Speak or type in kana. The coach replies when you finish, so take your time."
+            else "Talk about your day or your plans. Speak or type, then ask for corrections.",
+            style = MaterialTheme.typography.bodyLarge, color = t.textSecondary,
         )
 
         GeminiConnection(model, conn)
@@ -82,9 +83,9 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
                 minLines = 3,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(localeList = JA),
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm), itemVerticalAlignment = Alignment.CenterVertically) {
                 // The ticking timer is hidden from TalkBack so it is not read every second.
-                if (capture.listening) Text(SpeechRules.timer(capture.seconds), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.primary)
+                if (capture.listening) Text(SpeechRules.timer(capture.seconds), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
                 SecondaryButton(
                     if (capture.busy) "Finish speaking" else "Record & transcribe", { capture.toggle() },
                     icon = if (capture.busy) Icons.Filled.Stop else Icons.Filled.Mic, selected = capture.busy,
@@ -92,7 +93,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
                 if (capture.canDownloadJapanese) SecondaryButton("Get Japanese recognition", { capture.downloadJapanese() })
             }
             StatusLine(capture.status ?: if (session.coachText == SpeechRules.SPOKEN_PLACEHOLDER) SpeechRules.READY_FOR_COACH else null)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 PrimaryButton(
                     when {
                         session.busy -> "Coach is thinking…"
@@ -181,6 +182,7 @@ private fun recogniserNote(capture: SpeechCapture): String = when (capture.choic
     RecognizerChoice.NONE -> if (capture.probed) "This phone has no speech recognition, so type in kana." else ""
 }
 
+/** The conversation so far: one row per turn with its speaker, divided by a thin rule. */
 @Composable
 private fun ChatLog(model: AppModel, session: AiSession, playing: String?) {
     val t = Ri.c
@@ -189,19 +191,23 @@ private fun ChatLog(model: AppModel, session: AiSession, playing: String?) {
         if (session.chat.isEmpty()) Muted("Try introducing yourself, or asking about the weekend.")
         session.chat.forEachIndexed { i, m ->
             val coach = m.role == "assistant"
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }) {
-                    Text(if (coach) "Kana coach" else "You", style = MaterialTheme.typography.labelLarge, color = if (coach) t.primary else t.textSecondary)
+            if (i > 0) HorizontalDivider(color = t.borderSubtle)
+            Row(verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                    Text(
+                        if (coach) "Kana coach" else "You", style = MaterialTheme.typography.titleSmall,
+                        color = if (coach) t.textPrimary else t.textSecondary,
+                    )
                     if (m.hidden) Muted("Reply hidden after your report.")
                     else {
-                        JaText(m.kana.ifEmpty { SpeechRules.SPOKEN_TURN }, style = MaterialTheme.typography.bodyLarge)
+                        JaText(m.kana.ifEmpty { SpeechRules.SPOKEN_TURN }, style = Ri.jp.body)
                         if (m.english.isNotEmpty()) Muted(m.english)
                     }
                 }
                 if (coach && !m.hidden) {
                     val key = "chat/$i"
                     IconButton({ session.play(model, key, m.ttsText) }, Modifier.semantics { contentDescription = if (playing == key) "Playing coach reply" else "Play coach reply" }) {
-                        Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(22.dp))
+                        Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(24.dp), tint = t.primary)
                     }
                 }
             }
@@ -223,27 +229,27 @@ private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
         Heading("A little clearer each time.")
         if (session.coachResults.isEmpty()) {
             Muted("Your coach will suggest useful, natural sentences here. Keep any you want to practise again.")
-            Column(Modifier.semantics(mergeDescendants = true) { }) {
+            Column(Modifier.semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                 Text("Something to talk about", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-                Text("What does a good weekend look like for you?", color = t.textSecondary)
+                Text("What does a good weekend look like for you?", style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
             }
         } else {
             if (session.coachResults.size > 1) {
                 SecondaryButton("Add all ${session.coachResults.size} to a new island", { session.addAllCorrections(model) }, icon = Icons.Filled.Add)
             }
             session.coachResults.forEachIndexed { i, r ->
-            if (i > 0) HorizontalDivider(color = t.borderSubtle)
-            Column(Modifier.semantics(mergeDescendants = true) { }) {
-                JaText(r.kana)
-                Text(r.english, color = t.textPrimary, style = MaterialTheme.typography.bodyMedium)
-                if (r.note.isNotEmpty()) Muted(r.note)
-            }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val key = "coach/$i"
-                QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, r.ttsText) }, Modifier.semantics { contentDescription = "Listen to suggestion ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
-                SecondaryButton("Add to my island", { session.addCorrection(model, r) }, Modifier.semantics { contentDescription = "Add suggestion ${i + 1} to my island" }, icon = Icons.Filled.Add)
-                ReportAiButton(model, AiReport.Feature.COACH_FEEDBACK, { listOf(r.ttsText, r.kana, r.english, r.note).filter { it.isNotEmpty() }.joinToString("\n") }, "suggestion ${i + 1}", { session.removeCoachResult(model, r) })
-            }
+                HorizontalDivider(color = t.borderSubtle)
+                Column(Modifier.semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                    JaText(r.kana, style = Ri.jp.body)
+                    Text(r.english, color = t.textPrimary, style = MaterialTheme.typography.bodyLarge)
+                    if (r.note.isNotEmpty()) Muted(r.note)
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                    val key = "coach/$i"
+                    QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, r.ttsText) }, Modifier.semantics { contentDescription = "Listen to suggestion ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+                    SecondaryButton("Add to my island", { session.addCorrection(model, r) }, Modifier.semantics { contentDescription = "Add suggestion ${i + 1} to my island" }, icon = Icons.Filled.Add)
+                    ReportAiButton(model, AiReport.Feature.COACH_FEEDBACK, { listOf(r.ttsText, r.kana, r.english, r.note).filter { it.isNotEmpty() }.joinToString("\n") }, "suggestion ${i + 1}", { session.removeCoachResult(model, r) })
+                }
             }
         }
     }

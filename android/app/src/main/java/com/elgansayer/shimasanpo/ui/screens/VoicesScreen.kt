@@ -6,26 +6,22 @@ import android.content.Intent
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,8 +36,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -51,13 +45,12 @@ import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.playback.Cmd
 import com.elgansayer.shimasanpo.tts.VoiceRules
 import com.elgansayer.shimasanpo.ui.AppModel
-import com.elgansayer.shimasanpo.ui.Heading
-import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.PreviewPlayer
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
+import com.elgansayer.shimasanpo.ui.TonalButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
@@ -114,45 +107,54 @@ fun VoicesScreen(model: AppModel, onboarding: Boolean, onBack: () -> Unit) {
     Page(if (onboarding) "Check your voices" else "Offline voices", if (onboarding) null else onBack, context = if (onboarding) "Welcome to Shima Sanpo" else null) {
         Text(
             "Lessons are spoken on this phone with offline voices: a Japanese voice for Japanese and a UK English voice for meanings. Nothing is sent anywhere and no account is needed.",
-            color = t.textSecondary,
+            style = MaterialTheme.typography.bodyLarge, color = t.textSecondary,
         )
-        if (checking) Text("Checking voices…", color = t.textSecondary)
-        error?.let { Text(it, color = t.danger) }
+        if (checking) Text("Checking voices…", style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
+        error?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = t.danger) }
         status?.let { st ->
-            Text("Speech engine: ${st.engineLabel}", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+            Text("Speech engine: ${st.engineLabel}", color = t.textSecondary, style = MaterialTheme.typography.bodyMedium)
             LanguageCard(model, "Japanese (ja-JP)", Lang.JA, st, ja)
             LanguageCard(model, "English (en-GB)", Lang.EN, st, en)
         }
         RiCard {
-            Text("Hear a bilingual sample", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-            Text("おはようございます。 · Good morning.", color = t.textSecondary)
-            Spacer(Modifier.height(8.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrimaryButton("Play sample", {
-                    model.preview.play("sample", listOf(PreviewPlayer.Part("おはようございます。", Lang.JA, null, 700), PreviewPlayer.Part("Good morning.", Lang.EN, null)))
-                }, icon = Icons.AutoMirrored.Filled.VolumeUp, enabled = bothReady)
-                SecondaryButton("Check again", { tick++ })
+            Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                    Text("Hear a bilingual sample", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
+                    Text("おはようございます。", style = Ri.jp.inline, color = t.textPrimary)
+                    Text("Good morning.", style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                    TonalButton("Play sample", {
+                        model.preview.play("sample", listOf(PreviewPlayer.Part("おはようございます。", Lang.JA, null, 700), PreviewPlayer.Part("Good morning.", Lang.EN, null)))
+                    }, icon = Icons.AutoMirrored.Filled.VolumeUp, enabled = bothReady)
+                    SecondaryButton("Check again", { tick++ })
+                }
             }
         }
         if (!bothReady && !checking) {
             RiCard(highlighted = true) {
-                Text("How to install a voice", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-                Text(
-                    "1. Tap Install voice data. 2. In your speech engine, download Japanese and English (United Kingdom). 3. Come back here; the check runs again by itself. Your place in the course is kept.",
-                    color = t.textSecondary,
-                )
-                Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PrimaryButton("Install voice data", { open(context, Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)) })
-                    SecondaryButton("Text-to-speech settings", { open(context, Intent("com.android.settings.TTS_SETTINGS")) })
+                Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                        Text("How to install a voice", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
+                        listOf(
+                            "1. Tap Install voice data.",
+                            "2. In your speech engine, download Japanese and English (United Kingdom).",
+                            "3. Come back here; the check runs again by itself. Your place in the course is kept.",
+                        ).forEach { Text(it, style = MaterialTheme.typography.bodyLarge, color = t.textSecondary) }
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                        PrimaryButton("Install voice data", { open(context, Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)) })
+                        SecondaryButton("Text-to-speech settings", { open(context, Intent("com.android.settings.TTS_SETTINGS")) })
+                    }
                 }
             }
         }
         if (onboarding) {
-            PrimaryButton(if (bothReady) "Start learning" else "Continue without both voices", {
-                scope.launch { model.graph.prefs.update { it.copy(onboardingDone = true) } }
-            }, Modifier.fillMaxWidth())
-            if (!bothReady) Text("You can study and read straight away. The player will explain what is missing and let you retry without losing your place.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+            val finish = { scope.launch { model.graph.prefs.update { it.copy(onboardingDone = true) } }; Unit }
+            // Without both voices, installing one is the main step; continuing anyway is the quieter choice.
+            if (bothReady) PrimaryButton("Start learning", finish, Modifier.fillMaxWidth())
+            else SecondaryButton("Continue without both voices", finish, Modifier.fillMaxWidth())
+            if (!bothReady) Text("You can study and read straight away. The player will explain what is missing and let you retry without losing your place.", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
         } else {
             SecondaryButton("Retry playback with these voices", { model.player.send(Cmd.RETRY) })
         }
@@ -166,40 +168,49 @@ private fun LanguageCard(model: AppModel, title: String, lang: Lang, st: VoiceSt
     var menu by remember { mutableStateOf(false) }
     val options = st.voices.filter { VoiceRules.matches(it, lang) && VoiceRules.isLocal(it) }.sortedBy { it.name }
     RiCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (chosen != null) Icons.Filled.CheckCircle else Icons.Filled.ErrorOutline, null, tint = if (chosen != null) t.primary else t.danger)
-            Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+        Row(verticalAlignment = Alignment.Top) {
+            Icon(
+                if (chosen != null) Icons.Filled.CheckCircle else Icons.Filled.ErrorOutline, null,
+                Modifier.padding(top = Space.xs).size(24.dp), tint = if (chosen != null) t.primary else t.danger,
+            )
+            Column(Modifier.weight(1f).padding(start = Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
                 Text(
                     chosen?.let { "Offline voice ready · ${it.name}" } ?: "No offline voice installed",
-                    style = MaterialTheme.typography.bodySmall, color = if (chosen != null) t.textSecondary else t.danger,
+                    style = MaterialTheme.typography.bodyMedium, color = if (chosen != null) t.textSecondary else t.danger,
                 )
                 // The course is written for British English; another English accent still works, so say so plainly.
                 if (lang == Lang.EN && chosen != null && chosen.locale.country != "GB") Text(
                     "No British English voice installed, so ${chosen.locale.displayName} is used. Install English (United Kingdom) voice data for en-GB.",
-                    style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
+                    style = MaterialTheme.typography.bodyMedium, color = t.textSecondary,
                 )
             }
         }
-        if (options.size > 1) {
-            Column {
-                QuietButton("Choose a different voice", { menu = true })
-                DropdownMenu(menu, { menu = false }) {
-                    options.forEach { v ->
-                        DropdownMenuItem({ Text(v.name + " · " + v.locale.displayName) }, {
-                            menu = false
-                            scope.launch {
-                                model.graph.prefs.update { if (lang == Lang.JA) it.copy(jaVoice = v.name, jaEngine = st.engine) else it.copy(enVoice = v.name, enEngine = st.engine) }
-                                model.graph.renderer.reset()
-                            }
-                        })
+        if (chosen != null || options.size > 1) {
+            Spacer(Modifier.height(Space.md))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (chosen != null) SecondaryButton("Hear this voice", {
+                    model.preview.play("voice-${lang.tag}", listOf(PreviewPlayer.Part(if (lang == Lang.JA) "これは日本語の声です。" else "This is the English voice.", lang, null)))
+                }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+                if (options.size > 1) Box {
+                    QuietButton("Choose a different voice", { menu = true })
+                    DropdownMenu(menu, { menu = false }) {
+                        options.forEach { v ->
+                            DropdownMenuItem({ Text(v.name + " · " + v.locale.displayName, style = MaterialTheme.typography.bodyLarge) }, {
+                                menu = false
+                                scope.launch {
+                                    model.graph.prefs.update { if (lang == Lang.JA) it.copy(jaVoice = v.name, jaEngine = st.engine) else it.copy(enVoice = v.name, enEngine = st.engine) }
+                                    model.graph.renderer.reset()
+                                }
+                            })
+                        }
                     }
                 }
             }
         }
-        if (chosen != null) QuietButton("Hear this voice", {
-            model.preview.play("voice-${lang.tag}", listOf(PreviewPlayer.Part(if (lang == Lang.JA) "これは日本語の声です。" else "This is the English voice.", lang, null)))
-        }, icon = Icons.AutoMirrored.Filled.VolumeUp)
     }
 }
 

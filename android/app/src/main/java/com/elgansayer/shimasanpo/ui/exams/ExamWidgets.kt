@@ -29,25 +29,28 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.elgansayer.shimasanpo.core.exams.ExamCentre
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.JA
 
 /** Japanese text tagged ja-JP so fonts pick Japanese glyph forms and TalkBack reads it in Japanese. */
 internal fun ja(text: String): AnnotatedString = buildAnnotatedString { withStyle(SpanStyle(localeList = JA)) { append(text) } }
 
-/** The web `.exam-jp` text: original script, larger than body text. */
+/**
+ * The web `.exam-jp` text: original script in the Japanese reading style, larger than body text, that
+ * follows the learner's Japanese text size.
+ */
 @Composable
 internal fun ExamJp(text: String, modifier: Modifier = Modifier, bold: Boolean = false) {
     Text(
         ja(text), modifier.fillMaxWidth(),
-        style = TextStyle(fontSize = 20.sp, lineHeight = 31.sp, fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal),
+        style = Ri.jp.body.copy(fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal),
         color = Ri.c.textPrimary,
     )
 }
@@ -60,7 +63,7 @@ internal fun Body(text: String, modifier: Modifier = Modifier, muted: Boolean = 
 /** Buttons that wrap onto new lines instead of overflowing at large font sizes. */
 @Composable
 internal fun Actions(content: @Composable () -> Unit) {
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) { content() }
 }
 
 /** `<details>`: a 48 dp header that expands; TalkBack hears "expanded"/"collapsed". */
@@ -73,17 +76,29 @@ internal fun Fold(title: String, modifier: Modifier = Modifier, id: String = tit
             Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .clickable(role = Role.Button, onClickLabel = if (open) "Collapse" else "Expand") { open = !open }
                 .semantics { stateDescription = if (open) "Expanded" else "Collapsed" }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = Space.lg, vertical = Space.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
             Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = t.textSecondary)
         }
-        if (open) Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        if (open) Column(Modifier.fillMaxWidth().padding(start = Space.lg, end = Space.lg, bottom = Space.lg), verticalArrangement = Arrangement.spacedBy(Space.sm), content = content)
     }
 }
 
-internal fun sectionsLine(level: String): String =
-    com.elgansayer.shimasanpo.core.exams.ExamCentre.times(level).mapIndexed { i, m ->
-        com.elgansayer.shimasanpo.core.exams.ExamCentre.sectionTitle(level, i) + " " + m + " min"
-    }.joinToString(" · ")
+/** A level's sections and their minutes as a short list, one section to a row; TalkBack reads each row as one. */
+@Composable
+internal fun SectionTimes(level: String) {
+    val t = Ri.c
+    Column(Modifier.fillMaxWidth()) {
+        ExamCentre.times(level).forEachIndexed { i, m ->
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = Space.xs).semantics(mergeDescendants = true) {},
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm),
+            ) {
+                Text(ExamCentre.sectionTitle(level, i), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = t.textPrimary)
+                Text("$m min", style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
+            }
+        }
+    }
+}
