@@ -70,7 +70,7 @@ internal fun ExamHome(ctl: ExamController, e: ExamsState) {
             val on = k == l
             val accent = t.level(k)
             Column(
-                Modifier.weight(1f).widthIn(min = 150.dp).heightIn(min = 48.dp)
+                Modifier.weight(1f).widthIn(min = 150.dp * Ri.fontScale).heightIn(min = 48.dp)
                     .clip(Radius.md)
                     .background(if (on) accent.container else t.surface1)
                     .border(if (on) 2.dp else 1.dp, if (on) accent.fg else t.borderStrong, Radius.md)
