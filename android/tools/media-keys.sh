@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Headset-style media key check for Renshuu Islands, with the display off.
+# Headset-style media key check for Shima Sanpo, with the display off.
 #
 #   tools/media-keys.sh [-s SERIAL] [--out FILE]
 #
@@ -19,7 +19,7 @@
 #   - previous later in a sentence restarts that sentence.
 set -euo pipefail
 
-PKG=com.elgansayer.renshuuislands
+PKG=com.elgansayer.shimasanpo
 ADB=${ADB:-adb}
 SERIAL=""
 OUT=""

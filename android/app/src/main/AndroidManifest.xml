@@ -31,7 +31,7 @@
     </queries>
 
     <application
-        android:name=".RenshuuApp"
+        android:name=".ShimaSanpoApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
@@ -40,7 +40,7 @@
         android:localeConfig="@xml/locales_config"
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Renshuu"
+        android:theme="@style/Theme.ShimaSanpo"
         tools:targetApi="37">
 
         <activity

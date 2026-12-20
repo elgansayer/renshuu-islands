@@ -2,7 +2,7 @@
 
 Use this list on a physical phone before relying on a build. Each step names the acceptance
 journey it proves. Record the device model, Android version, app version
-(Settings > Apps > Renshuu Islands) and the result of every step.
+(Settings > Apps > Shima Sanpo) and the result of every step.
 
 **Status:** no physical device was available while building this version. Every step below is
 **unverified on hardware**. The emulator results are in `TEST-RESULTS.md`.
@@ -12,7 +12,7 @@ journey it proves. Record the device model, Android version, app version
 Connect the phone with USB debugging on and run, from `android/`:
 
 ```sh
-adb uninstall com.elgansayer.renshuuislands    # the test runner will not replace an installed app
+adb uninstall com.elgansayer.shimasanpo    # the test runner will not replace an installed app
 ./gradlew connectedDebugAndroidTest           # instrumented tests (playback journey, import, migration, UI, builder, exams, AI on a mock server)
 tools/device-soak.sh -m 60 --offline --apk app/build/outputs/apk/debug/app-debug.apk
 tools/media-keys.sh                             # right after the soak, display off

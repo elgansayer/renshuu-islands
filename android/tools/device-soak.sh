@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Screen-off playback soak test for Renshuu Islands on an emulator or a physical device.
+# Screen-off playback soak test for Shima Sanpo on an emulator or a physical device.
 #
 #   tools/device-soak.sh [-s SERIAL] [-m MINUTES] [--apk PATH] [--offline] [--doze] [--out DIR]
 #
@@ -22,7 +22,7 @@
 # Requirements: adb on PATH (or ADB=/path/to/adb), python3 on the host.
 set -euo pipefail
 
-PKG=com.elgansayer.renshuuislands
+PKG=com.elgansayer.shimasanpo
 ADB=${ADB:-adb}
 SERIAL=""
 MINUTES=60

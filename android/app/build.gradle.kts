@@ -7,7 +7,7 @@ plugins {
 }
 
 // Release identity stays configurable: -PriApplicationId=... -PriVersionCode=... -PriVersionName=...
-val riApplicationId = providers.gradleProperty("riApplicationId").orElse("com.elgansayer.renshuuislands")
+val riApplicationId = providers.gradleProperty("riApplicationId").orElse("com.elgansayer.shimasanpo")
 val riVersionCode = providers.gradleProperty("riVersionCode").orElse("1")
 val riVersionName = providers.gradleProperty("riVersionName").orElse("1.0.0")
 // Optional release signing, supplied only from outside source control (e.g. ~/.gradle/gradle.properties
@@ -15,7 +15,7 @@ val riVersionName = providers.gradleProperty("riVersionName").orElse("1.0.0")
 val riStoreFile = providers.gradleProperty("riStoreFile").orNull
 
 android {
-    namespace = "com.elgansayer.renshuuislands"
+    namespace = "com.elgansayer.shimasanpo"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
@@ -105,7 +105,7 @@ val contentDb = tasks.register<ContentDbTask>("generateContentDb") {
     dataDir.set(rootProject.layout.projectDirectory.dir("../data"))
     outputDir.set(layout.buildDirectory.dir("generated/contentAssets"))
     classpath = contentGen
-    mainClass.set("com.elgansayer.renshuuislands.contentgen.MainKt")
+    mainClass.set("com.elgansayer.shimasanpo.contentgen.MainKt")
     val d = dataDir
     val o = outputDir
     argumentProviders.add(CommandLineArgumentProvider { listOf(d.get().asFile.absolutePath, o.get().asFile.absolutePath) })
