@@ -13,6 +13,8 @@ returns to exactly the right place.
 - Works offline with the phone's own voices; no account, no tracking, no adverts
 - Optional online voices and AI practice with your own key, only after you agree
 
+**[Help test it on Google Play](test/)**
+
 [Privacy policy](privacy/) · [Source code](https://github.com/elgansayer/shima-sanpo) ·
 [Report a problem](https://github.com/elgansayer/shima-sanpo/issues)
 
