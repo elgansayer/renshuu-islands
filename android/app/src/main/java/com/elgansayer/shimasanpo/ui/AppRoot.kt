@@ -23,10 +23,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -72,7 +72,7 @@ import com.elgansayer.shimasanpo.ui.screens.BackupScreen
 import com.elgansayer.shimasanpo.ui.screens.BuilderScreen
 import com.elgansayer.shimasanpo.ui.screens.IslandScreen
 import com.elgansayer.shimasanpo.ui.screens.IslandsScreen
-import com.elgansayer.shimasanpo.ui.screens.MoreScreen
+import com.elgansayer.shimasanpo.ui.screens.StudyScreen
 import com.elgansayer.shimasanpo.ui.screens.PlayerScreen
 import com.elgansayer.shimasanpo.ui.screens.ProgressScreen
 import com.elgansayer.shimasanpo.ui.screens.ReviewScreen
@@ -86,6 +86,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
+import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.theme.ThemeMode
 import com.elgansayer.shimasanpo.ui.theme.isDark
 
@@ -93,10 +94,10 @@ private data class Tab(val route: String, val label: String, val icon: ImageVect
 
 private val TABS = listOf(
     Tab("islands", "Islands", Icons.Filled.Map),
-    Tab("player", "Player", Icons.Filled.Headphones),
+    Tab("study", "Study", Icons.Filled.School),
     Tab("review", "Review", Icons.AutoMirrored.Filled.MenuBook),
     Tab("progress", "Progress", Icons.Filled.Insights),
-    Tab("more", "More", Icons.Filled.MoreHoriz),
+    Tab("settings", "Settings", Icons.Filled.Settings),
 )
 
 @Composable
@@ -151,6 +152,8 @@ private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>
     LaunchedEffect(openRoute) { openRoute?.first?.let { r -> nav.navigate(r) { launchSingleTop = true } } }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "islands"
+    // The tab whose stack is showing stays highlighted on the screens opened from it.
+    val tab = remember(entry) { TABS.map { it.route }.lastOrNull { r -> runCatching { nav.getBackStackEntry(r) }.isSuccess } ?: "islands" }
     val density = androidx.compose.ui.platform.LocalDensity.current
     // Island focus mode (app.js:604) hides the app's own navigation while the island is open.
     var focus by remember { mutableStateOf(false) }
@@ -177,7 +180,7 @@ private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>
                 Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.heightIn(min = 12.dp))
                     TABS.forEach { t ->
-                        NavigationRailItem(selected = route == t.route, onClick = { go(t.route) }, icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) })
+                        NavigationRailItem(selected = tab == t.route, onClick = { go(t.route) }, icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) })
                     }
                 }
             }
@@ -188,12 +191,12 @@ private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>
             snackbarHost = { SnackbarHost(snack) },
             bottomBar = {
                 Column {
-                    if (route != "player" && !focus) MiniPlayer(model) { go("player") }
+                    if (route != "player" && !focus) MiniPlayer(model) { nav.navigate("player") { launchSingleTop = true } }
                     if (!wide && !focus) {
                         NavigationBar(containerColor = Ri.c.surface1) {
                             TABS.forEach { t ->
                                 NavigationBarItem(
-                                    selected = route == t.route, onClick = { go(t.route) },
+                                    selected = tab == t.route, onClick = { go(t.route) },
                                     icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) },
                                     colors = NavigationBarItemDefaults.colors(
                                         selectedIconColor = Ri.c.onPrimaryContainer, selectedTextColor = Ri.c.textPrimary, indicatorColor = Ri.c.primaryContainer,
@@ -278,12 +281,12 @@ private fun Routes(model: AppModel, nav: NavHostController, onFocusChange: (Bool
             )
         }
         composable("player") {
-            PlayerScreen(model, openIsland = { nav.navigate("island/$it") }, openVoices = { nav.navigate("voices") })
+            PlayerScreen(model, onBack = back, openIsland = { nav.navigate("island/$it") }, openVoices = { nav.navigate("voices") })
         }
         composable("review") { ReviewScreen(model, openIsland = { nav.navigate("island/$it") }) }
         composable("progress") { ProgressScreen(model, onOpen = { r -> nav.navigate(r) }) }
-        composable("more") { MoreScreen(model, open = { nav.navigate(it) }) }
-        composable("settings") { SettingsScreen(model, onBack = back, open = { nav.navigate(it) }) }
+        composable("study") { StudyScreen(open = { nav.navigate(it) }) }
+        composable("settings") { SettingsScreen(model, open = { nav.navigate(it) }) }
         composable("voices") { VoicesScreen(model, onboarding = false, onBack = back) }
         composable("backup") { BackupScreen(model, onBack = back) }
         composable("builder") { BuilderScreen(model, onBack = back, openIsland = { id -> nav.popBackStack(); nav.navigate("island/$id") }) }
@@ -299,11 +302,11 @@ fun MiniPlayer(model: AppModel, open: () -> Unit) {
     HorizontalDivider(color = t.borderSubtle)
     Row(
         Modifier.fillMaxWidth().background(t.surface1).clickable(role = Role.Button, onClickLabel = "Open the player", onClick = open)
-            .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+            .padding(start = Space.lg, end = Space.xs, top = Space.sm, bottom = Space.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IslandArtwork(islandColor(null, v.level), v.level, Modifier.size(44.dp))
-        Spacer(Modifier.width(12.dp))
+        IslandArtwork(islandColor(null, v.level), v.level, Modifier.size(48.dp))
+        Spacer(Modifier.width(Space.md))
         Column(Modifier.weight(1f)) {
             Text(v.islandName.ifEmpty { "Island player" }, style = MaterialTheme.typography.titleSmall, color = t.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
@@ -313,7 +316,7 @@ fun MiniPlayer(model: AppModel, open: () -> Unit) {
                     v.inGap -> v.clipLabel ?: "Pause"
                     else -> "Line ${v.lineInIsland} of ${v.islandLineCount}"
                 },
-                style = MaterialTheme.typography.bodySmall, color = t.textSecondary, maxLines = 1,
+                style = MaterialTheme.typography.bodyMedium, color = t.textSecondary, maxLines = 1,
             )
         }
         IconButton(onClick = { model.player.playPause() }, Modifier.size(48.dp).semantics { contentDescription = if (v.playWhenReady) "Pause" else "Play" }) {

@@ -41,7 +41,7 @@ class ProductFlowTest {
     @Test
     fun builderCreatesAPersonalIslandFromTheScreen() {
         finishOnboarding()
-        openFromMore("New personal island")
+        rule.openFromStudy("New personal island")
         rule.waitUntil(15_000) { rule.onAllNodesWithText("Create island").fetchSemanticsNodes().isNotEmpty() }
         val fields = rule.onAllNodes(hasSetTextAction())
         fields[0].performTextInput("Station phrases")
@@ -61,7 +61,7 @@ class ProductFlowTest {
     @Test
     fun quickDiagnosticRunsToResultsAndIsSavedInHistory() {
         finishOnboarding()
-        openFromMore("Exam centre")
+        rule.openFromStudy("Exam centre")
         rule.waitUntil(30_000) { rule.onAllNodesWithText("Quick diagnostic").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Quick diagnostic").performScrollTo().performClick()
 
@@ -88,11 +88,6 @@ class ProductFlowTest {
     private fun has(text: String, substring: Boolean = false) =
         rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
 
-    private fun openFromMore(link: String) {
-        rule.onNodeWithText("More").performClick()
-        rule.waitUntil(15_000) { has("Tools and settings") }
-        rule.onNodeWithText(link).performScrollTo().performClick()
-    }
 
     private fun finishOnboarding() {
         rule.waitUntil(30_000) { has("Start learning") || has("Continue without both voices") }

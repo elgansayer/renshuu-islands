@@ -53,9 +53,7 @@ class ProviderSetupTest {
     @Test
     fun choosingGeminiOpensItsSetupAndSwitchesOnceReady() {
         finishOnboarding()
-        rule.onNodeWithText("More").performClick()
-        rule.waitUntil(15_000) { has("Tools and settings") }
-        rule.onNodeWithText("Online voices (optional)").performScrollTo().performClick()
+        rule.openFromSettings("Online voices (optional)")
         rule.waitUntil(15_000) { has("Voice for lessons") }
         assertFalse("no setup is open before a choice", has("Gemini API key"))
 
