@@ -76,6 +76,7 @@ import androidx.navigation.navArgument
 import com.elgansayer.shimasanpo.ui.screens.BackupScreen
 import com.elgansayer.shimasanpo.ui.screens.BuilderScreen
 import com.elgansayer.shimasanpo.ui.screens.IslandScreen
+import com.elgansayer.shimasanpo.ui.screens.OfflineScreen
 import com.elgansayer.shimasanpo.ui.screens.IslandsScreen
 import com.elgansayer.shimasanpo.ui.screens.StudyScreen
 import com.elgansayer.shimasanpo.ui.screens.PlayerScreen
@@ -297,6 +298,7 @@ private fun Routes(model: AppModel, nav: NavHostController, onFocusChange: (Bool
         composable("settings") { SettingsScreen(model, open = { nav.navigate(it) }) }
         composable("voices") { VoicesScreen(model, onboarding = false, onBack = back) }
         composable("backup") { BackupScreen(model, onBack = back) }
+        composable("offline") { OfflineScreen(model, onBack = back, open = { nav.navigate(it) }) }
         composable("builder") { BuilderScreen(model, onBack = back, openIsland = { id -> nav.popBackStack(); nav.navigate("island/$id") }) }
         extraRoutes(model, nav)
     }

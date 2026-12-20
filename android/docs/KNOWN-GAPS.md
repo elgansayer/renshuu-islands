@@ -82,6 +82,13 @@ are summarised here.
 - One-off "speak" buttons (replay, word, English, "Play the model") never count as listening, as
   on the website. Only the player, loops, stories, the course audio and listening drills credit
   completed Japanese speech, and listening never marks a line as known.
+- Exam "Hear options" speaks each number ("1番。") and its option as two clips; the website speaks
+  them as one. The options are shuffled per sitting, so only separate clips can be downloaded for
+  offline use.
+- Offline downloads (Settings) render whole levels ahead with the voice and speed in use and keep
+  them out of the cache limit. They are 16-bit WAV, so the whole course is large (estimated 1.1 GB
+  for N5 up to about 5 GB for N2 at 90% speed). Coach and Lab speech is made by AI on demand and
+  is never downloaded.
 - A website import keeps this phone's voice choices and takes everything else from the file.
 - Reset also removes online voice and AI keys and consent. Keys are never in backups, so a later
   Restore does not bring them back.

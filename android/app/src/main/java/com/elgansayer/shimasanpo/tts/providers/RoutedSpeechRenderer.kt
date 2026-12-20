@@ -22,7 +22,7 @@ import com.elgansayer.shimasanpo.tts.DeviceSpeechRenderer
  *   voice or service on its own.
  */
 class RoutedSpeechRenderer(
-    private val device: SpeechRenderer,
+    private val device: DeviceSpeechRenderer,
     private val provider: ProviderSpeechRenderer,
     private val englishWithProvider: Boolean = true,
 ) : SpeechRenderer {
@@ -38,8 +38,14 @@ class RoutedSpeechRenderer(
         return provider.render(request, p)
     }
 
+    /** Cache keys for [lang] text with the voice [render] would use now. */
+    suspend fun keys(lang: Lang, speed: Float): (String) -> String {
+        val p = routeFor(lang) ?: return device.keys(lang, speed)
+        return provider.keys(p, lang, speed)
+    }
+
     /** Same as [DeviceSpeechRenderer.reset], so existing `graph.renderer.reset()` calls keep working. */
-    fun reset() { (device as? DeviceSpeechRenderer)?.reset() }
+    fun reset() = device.reset()
 
     override fun pin(keys: Set<String>) {
         // Both renderers normally share one ClipCache; pinning the same set twice is harmless.

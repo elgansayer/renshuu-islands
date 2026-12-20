@@ -441,6 +441,35 @@ The installed APK was compared by SHA-256 with the built one before and after th
 The build includes the practice features merged just before it (pull request #2). The API 37
 emulator was not rerun for this change.
 
+## 9c. Change after the final run: offline downloads
+
+On 20 December 2026 Settings gained **Offline downloads**: tick levels (N5 to N2, and personal
+islands when there are any) and download all of their speech with the voice and speed in use.
+`core/offline/OfflineCatalog.kt` lists every clip the screens can speak from bundled content;
+`OfflineDownloader.kt` renders the missing ones and keeps them; `app/offline/` runs it in a
+`dataSync` foreground service. Kept clips are listed in `kept.txt` in the clip cache and are
+never evicted or cleared by Clear audio cache. An island's menu item "Pre-render audio for
+offline" became "Download island audio" on the same path. Exam "Hear options" now speaks the
+number and the option as separate clips, so all of them can be downloaded.
+
+| Check | Result |
+|---|---|
+| `./gradlew testDebugUnitTest :core:test lintDebug` | BUILD SUCCESSFUL, 329 tests, 0 failures (`OfflineCatalogTest` 7, `OfflineDownloaderTest` 6, `ClipCacheTest` 3); lint 0 issues |
+| `OfflineCatalogTest` on the real content | every built-in line, word, kanji cue, exam script, Read aloud, option (in reverse order) and explanation is in its level's download. N5 10,151 clips, N4 13,751, N3 20,982, N2 25,151 |
+| Download N5, API 26 emulator (`ri_api26 -read-only`), device voices at 90% | 10,151 of 10,151 clips in about 18 minutes, 984 MB on disk (the screen estimated 1.1 GB); "Offline audio ready" notification; the screen then reads "All 10,151 clips downloaded" |
+| ...with the display off (`KEYCODE_SLEEP`) | 2,101 clips in 90 s while `mWakefulness=Asleep`, partial wake lock `ShimaSanpo:offline-download` held |
+| Playback after the download | an N5 island played for 15 to 20 s with 0 TTS synthesis requests; negative control at 100% speed (not downloaded): 3 requests in 15 s; back at 90%: 0 |
+| Cancel in the screen, then Download again | "Download stopped" card with the count kept; the next run started from that count |
+| Clear audio cache | ordinary cache removed, all 10,855 kept clips stayed |
+| Remove downloads (confirmed) | speech folder from 1,028,692 KiB to 1,028 KiB, `kept.txt` deleted |
+| Island menu, Download island audio | 93 clips; notification "Meeting your neighbours: 93 clips are on this phone." |
+| Exam N5 practice, Hear options | 8 clips (4 numbers, 4 options) spoken, no "Audio did not finish" warning |
+| API 37 (temporary AVD from `android-37.0;google_apis_playstore`) | `dataSync` service `isForeground=true`, no SecurityException; island download finished; notification Cancel stopped the service and the count; resume continued from 1,763 |
+| Offline downloads screen at font scale 2.0, dark | no words broken, all rows readable |
+
+Not verified: an online voice (needs the owner's key and is billed), a download long enough to
+reach Android 15's six-hour `dataSync` limit, and the owner's phone.
+
 ## 10. Not verified
 
 See `KNOWN-GAPS.md`. In short, the following were not verified:

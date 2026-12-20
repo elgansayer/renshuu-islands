@@ -30,6 +30,9 @@ data class Section(val island: Island, val firstLine: Sentence)
 
 /** Exact port of `RIWalk.clips(S, s, section, starting)`. */
 object ClipPlanner {
+    /** The spoken island title that opens an island when announcements are on. */
+    fun title(u: Island): String = if (u.number != null && u.number != 0) "Level ${u.level}. Island ${u.number}. ${u.name}" else u.name
+
     fun clips(
         walk: WalkSettings,
         settings: PracticeSettings,
@@ -50,9 +53,7 @@ object ClipPlanner {
         val gap = if (repeat) (settings.shadowGap.takeIf { it != 0 } ?: 2500) else walk.gap
         val out = ArrayList<Clip>()
         if (walk.announce && section != null && (starting || section.firstLine.id == s.id)) {
-            val u = section.island
-            val title = if (u.number != null && u.number != 0) "Level ${u.level}. Island ${u.number}. ${u.name}" else u.name
-            out += Clip(title, Lang.EN, walk.gap, "Listen for the first line", Phase.TITLE)
+            out += Clip(title(section.island), Lang.EN, walk.gap, "Listen for the first line", Phase.TITLE)
         }
         if (walk.mode == WalkMode.LISTEN && walk.englishOnly) {
             out += Clip(s.english, Lang.EN, gap, "Next line", Phase.TRANSLATION)

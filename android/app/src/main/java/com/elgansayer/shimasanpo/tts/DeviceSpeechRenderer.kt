@@ -83,9 +83,19 @@ class DeviceSpeechRenderer(
         }
     }
 
+    /** Cache keys for [lang] text with the voice now chosen, exactly as [render] keys its clips. */
+    suspend fun keys(lang: Lang, speed: Float): (String) -> String {
+        val synth = synthFor(lang)
+        val voice = synth.voice ?: throw missing(lang)
+        return { text -> key(synth, voice, lang, speed, text) }
+    }
+
+    private fun key(synth: Synth, voice: Voice, lang: Lang, speed: Float, text: String): String =
+        listOf("v1", "device", synth.engine, synth.engineVersion, voice.name, lang.tag, "%.2f".format(Locale.ROOT, speed), "wav16", text).joinToString("|")
+
     private suspend fun renderWith(synth: Synth, request: RenderRequest): RenderedClip {
         val voice = synth.voice ?: throw missing(request.lang)
-        val key = listOf("v1", "device", synth.engine, synth.engineVersion, voice.name, request.lang.tag, "%.2f".format(Locale.ROOT, request.speed), "wav16", request.text).joinToString("|")
+        val key = key(synth, voice, request.lang, request.speed, request.text)
         withContext(Dispatchers.IO) { cache.lookup(key) }?.let { (file, info) ->
             return RenderedClip(file.toURI().toString(), info.durationMs, key, fromCache = true)
         }

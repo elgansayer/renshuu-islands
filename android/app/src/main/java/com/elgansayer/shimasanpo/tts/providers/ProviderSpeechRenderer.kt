@@ -9,6 +9,7 @@ import com.elgansayer.shimasanpo.core.playback.SpeechRenderer
 import com.elgansayer.shimasanpo.core.providers.ProviderId
 import com.elgansayer.shimasanpo.core.providers.ProviderSettings
 import com.elgansayer.shimasanpo.core.providers.SpeechProviders
+import com.elgansayer.shimasanpo.core.providers.VoiceConfig
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.data.SecretStore
 import com.elgansayer.shimasanpo.tts.ClipCache
@@ -50,20 +51,31 @@ class ProviderSpeechRenderer(
         return render(request, provider)
     }
 
-    /** Renders with [provider]. Failures are thrown as they are; there is no fallback here. */
-    suspend fun render(request: RenderRequest, provider: ProviderId): RenderedClip {
-        if (request.text.isBlank()) throw SpeechFailure.CorruptAudio("Empty speech text.")
+    /** Cache keys for [lang] text with [provider]'s current voice, exactly as [render] keys its clips. */
+    suspend fun keys(provider: ProviderId, lang: Lang, speed: Float): (String) -> String {
+        val config = config(provider, lang)
+        return { text -> config.cacheKey(text, speed) }
+    }
+
+    /** The voice [provider] uses for [lang] now; refuses without consent or for a language it cannot speak. */
+    private suspend fun config(provider: ProviderId, lang: Lang): VoiceConfig {
         val state = prefs.current()
         if (!state.consented(provider)) {
             throw SpeechFailure.Provider("You have not agreed to send text to ${provider.label}. Turn on consent in Voice providers, or choose the device voice.", false)
         }
-        if (!providers.supports(provider, request.lang)) {
-            throw SpeechFailure.VoiceMissing(request.lang, "${provider.label} speaks Japanese only. English lines need the device voice or a cloud voice.")
+        if (!providers.supports(provider, lang)) {
+            throw SpeechFailure.VoiceMissing(lang, "${provider.label} speaks Japanese only. English lines need the device voice or a cloud voice.")
         }
         val user = learner()
         val settings = ProviderSettings.read { k -> state.extra(k).ifEmpty { user.settingString(k) } }
+        return withContext(Dispatchers.IO) { providers.resolve(provider, settings, lang) }
+    }
+
+    /** Renders with [provider]. Failures are thrown as they are; there is no fallback here. */
+    suspend fun render(request: RenderRequest, provider: ProviderId): RenderedClip {
+        if (request.text.isBlank()) throw SpeechFailure.CorruptAudio("Empty speech text.")
+        val config = config(provider, request.lang)
         return withContext(Dispatchers.IO) {
-            val config = providers.resolve(provider, settings, request.lang)
             val key = config.cacheKey(request.text, request.speed)
             cache.lookup(key)?.let { (file, info) ->
                 return@withContext RenderedClip(file.toURI().toString(), info.durationMs, key, fromCache = true)

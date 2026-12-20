@@ -59,6 +59,6 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_OPEN_PLAYER = "open_player"
         const val EXTRA_OPEN_ROUTE = "open_route"
         /** Screens a notification may open. */
-        private val OPENABLE = setOf("listening")
+        private val OPENABLE = setOf("listening", "offline")
     }
 }
