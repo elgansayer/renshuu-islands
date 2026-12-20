@@ -8,3 +8,6 @@ __pycache__/
 *.apk
 *.aab
 *.zip
+
+# make bundle output
+dist/

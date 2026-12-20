@@ -108,14 +108,44 @@ Items marked **you** need the account owner.
 ## 6. Store listing
 
 Listing files use the fastlane layout in `fastlane/metadata/android/en-GB/`, ready for manual
-copying now and for `fastlane supply` later.
+copying and for `make listing`.
 
 - [x] Title, short description (79 characters) and full description.
 - [x] App icon 512 × 512 and feature graphic 1024 × 500, rendered by `store-art/render.sh`.
 - [x] Phone screenshots (1080 × 2160) in `images/phoneScreenshots/`.
 - [ ] **You:** category Education, contact email, privacy policy URL.
 
-## 7. Release tracks
+## 7. Publishing from this computer
+
+The root `Makefile` drives releases; `make help` lists every target.
+
+- `make bundle VERSION=x.y.z` builds the signed bundle into `dist/` and prints its signing
+  certificate.
+- `make publish VERSION=x.y.z TRACK=internal` builds it and uploads it with
+  `android/tools/play_publish.py` (Play Developer API). The release notes come from
+  `fastlane/metadata/android/en-GB/changelogs/<version code>.txt`. `TRACK` is `internal`,
+  `alpha` (closed), `beta` (open) or `production`; for a staged rollout add
+  `STATUS=inProgress FRACTION=0.1`.
+- `make listing IMAGES=1` uploads the listing text, icon, feature graphic and screenshots.
+- `make install-release VERSION=x.y.z` installs the shrunk release build on a phone, to check
+  R8 did not strip anything.
+- `make tag VERSION=x.y.z` tags the release, and GitHub Actions builds the bundle as well.
+
+One-time setup (**you**):
+
+- [ ] Upload the first bundle by hand (Play Console > Testing > Internal testing > Create new
+  release, with `dist/shima-sanpo-1.0.0.aab`). Google does not let the API create the app.
+- [ ] Play Console > Setup > API access: link or create a Google Cloud project, create a service
+  account, and grant it **Release to testing tracks** (and **Release to production** when
+  ready) for Shima Sanpo. Download its JSON key to
+  `~/.config/shima-sanpo/play-service-account.json` (or pass `PLAY_KEY=path`), with `chmod 600`.
+- [ ] While the app has never been published, Play only accepts draft releases through the API:
+  use `STATUS=draft` and roll the draft out in the console.
+
+`make test-publish` checks the upload script offline against a mock Play API, including the
+service-account sign-in; no live upload has been tried yet.
+
+## 8. Release tracks
 
 1. **Internal testing.** Upload the first bundle by hand in the console. Up to 100 testers, no
    review wait.
@@ -123,8 +153,7 @@ copying now and for `fastlane supply` later.
    phones, opted in for 14 consecutive days, using the app. Emulators and duplicate accounts do
    not count, and applications from tests nobody used get rejected.
 3. **Apply for production.** Review usually takes up to 7 days.
-4. **Staged rollout**, then later uploads can be automated with `fastlane supply` and a Play
-   service account.
+4. **Staged rollout**: `make publish VERSION=x.y.z TRACK=production STATUS=inProgress FRACTION=0.1`.
 
 Expected time from start to production: about a week of preparation, the 14-day closed test,
 then up to a week of review.

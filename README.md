@@ -29,37 +29,48 @@ becomes one Anki note. On Android, use the **More** menu on an island (**Export 
 **Export island pack**) and **Backup & restore → Island packs** to import packs or export all
 personal islands. The website has the same buttons under the island list and in Settings.
 
-## Install on a phone or emulator
+## Everyday commands
 
-Turn on USB debugging on the phone (or start an emulator), then from this folder:
+`make` at the repository root lists everything. The common ones:
 
 ```sh
-./install.sh            # one device attached
-./install.sh SERIAL     # several attached; serials come from `adb devices`
+make install                    # build the debug APK, install it over adb and open it (keeps progress)
+make install SERIAL=R5CT1234    # pick a device when several are attached (`make devices`)
+make test                       # unit tests and lint
+make logs                       # follow the app's log on the phone
+make bundle VERSION=1.0.0       # signed Play bundle in dist/
+make publish VERSION=1.0.1      # build and upload to the Play internal track (TRACK=alpha|beta|production)
+make listing IMAGES=1           # upload the store listing text, icon, feature graphic and screenshots
 ```
 
-It builds the debug APK, installs it with `adb install -r` and opens the app. Reinstalling keeps
-your progress. It needs JDK 21 and the Android SDK: set `ANDROID_HOME`, or put
-`sdk.dir=/path/to/android-sdk` in `android/local.properties`.
+They need JDK 21 and the Android SDK: set `ANDROID_HOME`, or put
+`sdk.dir=/path/to/android-sdk` in `android/local.properties`. `./install.sh [SERIAL]` still works
+on its own.
+
+## Install on your phone
+
+Over USB: turn on Developer options > USB debugging, plug the phone in, accept the prompt, then
+`make install`.
+
+Over Wi-Fi (Android 11 and later): in Developer options > Wireless debugging, choose **Pair
+device with pairing code**, then:
+
+```sh
+make pair PAIR=192.168.1.20:37011 CODE=123456   # address and code from the pairing dialog
+make connect PHONE=192.168.1.20:41234           # address shown on the Wireless debugging screen
+make install SERIAL=192.168.1.20:41234
+```
 
 ## Develop in an emulator
 
 ```sh
 $ANDROID_HOME/emulator/emulator -list-avds          # names of your virtual devices
 $ANDROID_HOME/emulator/emulator -avd NAME &          # opens a window, with sound
-./install.sh                                         # after each change
+make install                                         # after each change
 ```
 
-Android Studio also works: open the `android/` folder.
-
-## Build and test
-
-Run from `android/`:
-
-```sh
-./gradlew clean testDebugUnitTest lintDebug assembleDebug   # unit tests, lint, debug APK
-./gradlew connectedDebugAndroidTest                         # instrumented tests on a device
-```
+Android Studio also works: open the `android/` folder. `make test-device` runs the instrumented
+tests; Gradle uninstalls the app and its data afterwards, so back up first on a device you use.
 
 Setup, SDK packages and release signing are in [`android/docs/BUILD.md`](android/docs/BUILD.md).
 The Google Play release plan is in [`android/docs/PLAY-STORE.md`](android/docs/PLAY-STORE.md).
