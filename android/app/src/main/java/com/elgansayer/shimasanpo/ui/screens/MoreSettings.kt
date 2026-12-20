@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Map
@@ -75,6 +76,7 @@ fun MoreScreen(model: AppModel, open: (String) -> Unit) {
             LinkRow("Vocabulary", "Word list, search and drills", Icons.AutoMirrored.Filled.LibraryBooks) { open("dictionary") }
             LinkRow("Kanji journey", "Learn characters with spaced reviews", Icons.Filled.Translate) { open("kanji") }
             LinkRow("Exam centre", "Timed practice papers by level", Icons.Filled.School) { open("exams") }
+            LinkRow("Native listening", "Timed listening to real Japanese, and how much you understood", Icons.Filled.Headphones) { open("listening") }
             LinkRow("New personal island", "Turn your own phrases into an island", Icons.Filled.AddCircleOutline) { open("builder") }
             LinkRow("Coach (optional AI)", "Conversation practice with your own key", Icons.Filled.Forum) { open("coach") }
             LinkRow("Lab (optional AI)", "Islands from transcripts or topics, sound hooks", Icons.Filled.Science) { open("lab") }
@@ -95,6 +97,40 @@ fun MoreScreen(model: AppModel, open: (String) -> Unit) {
             }
             Spacer(Modifier.height(24.dp))
         }
+    }
+}
+
+/** Native: the optional daily practice reminder. */
+@Composable
+private fun ReminderCard(model: AppModel) {
+    val native by model.native.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val t = Ri.c
+    fun change(f: (com.elgansayer.shimasanpo.data.NativeSettings) -> com.elgansayer.shimasanpo.data.NativeSettings) {
+        // The app scope, so leaving the screen cannot drop the save between it and the alarm.
+        model.graph.scope.launch {
+            model.graph.prefs.update(f)
+            com.elgansayer.shimasanpo.notify.Reminders.scheduleDaily(context, model.graph.prefs.current())
+        }
+    }
+    val permission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) model.toast("Notifications are off for Shima Sanpo, so the reminder cannot show. You can allow them in Android settings.")
+    }
+    RiCard {
+        Text("Daily reminder", style = MaterialTheme.typography.titleSmall, color = t.text)
+        Toggle("Remind me to practise", native.reminderOn) { on ->
+            if (on && android.os.Build.VERSION.SDK_INT >= 33 && !com.elgansayer.shimasanpo.notify.Reminders.canNotify(context)) {
+                permission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }
+            change { it.copy(reminderOn = on) }
+        }
+        if (native.reminderOn) {
+            Choices(
+                com.elgansayer.shimasanpo.core.time.ReminderTime.CHOICES.map { it to com.elgansayer.shimasanpo.core.time.ReminderTime.label(it) },
+                native.reminderMinute, { m -> change { it.copy(reminderMinute = m) } },
+            )
+        }
+        Text("One notification a day at the time you choose. A fixed time, such as before bed, makes the habit easier. It may arrive a few minutes late.", style = MaterialTheme.typography.bodySmall, color = t.muted)
     }
 }
 
@@ -123,6 +159,7 @@ fun SettingsScreen(model: AppModel, onBack: () -> Unit, open: (String) -> Unit) 
                 Choices(listOf(30 to "Small", 44 to "Medium", 56 to "Large", 68 to "Largest"), listOf(30, 44, 56, 68).minBy { kotlin.math.abs(it - s.settingNumber("fontSize")) }, { v -> model.update { it.withSetting("fontSize", v) } })
                 Text("Android's own font size and display size settings also apply.", style = MaterialTheme.typography.bodySmall, color = t.muted)
             }
+            ReminderCard(model)
             RiCard {
                 Text("Practice", style = MaterialTheme.typography.titleSmall, color = t.text)
                 Toggle("Play the Japanese after answering", s.settingBool("autoAudio")) { on -> model.update { it.withSetting("autoAudio", on) } }

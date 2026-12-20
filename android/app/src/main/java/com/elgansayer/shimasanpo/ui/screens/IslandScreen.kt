@@ -60,13 +60,14 @@ import com.elgansayer.shimasanpo.core.ai.AiIslands
 import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.core.audio.Wav
 import com.elgansayer.shimasanpo.core.backup.UserState
-import com.elgansayer.shimasanpo.core.builder.IslandBuilder
 import com.elgansayer.shimasanpo.core.content.Island
 import com.elgansayer.shimasanpo.core.content.Sentence
+import com.elgansayer.shimasanpo.core.interop.IslandPack
 import com.elgansayer.shimasanpo.core.lesson.LessonRules
 import com.elgansayer.shimasanpo.core.playback.RenderRequest
 import com.elgansayer.shimasanpo.core.progress.Progress
 import com.elgansayer.shimasanpo.core.session.Study
+import com.elgansayer.shimasanpo.core.time.Days
 import com.elgansayer.shimasanpo.core.walk.ClipPlanner
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.walk.Section
@@ -86,6 +87,7 @@ import com.elgansayer.shimasanpo.ui.isParked
 import com.elgansayer.shimasanpo.ui.islandColor
 import com.elgansayer.shimasanpo.ui.islandOf
 import com.elgansayer.shimasanpo.ui.lesson.PatternsTab
+import com.elgansayer.shimasanpo.ui.lesson.RecallTab
 import com.elgansayer.shimasanpo.ui.lesson.StudyTab
 import com.elgansayer.shimasanpo.ui.lesson.rememberLessonRunner
 import com.elgansayer.shimasanpo.ui.lesson.rememberPatternsUi
@@ -143,9 +145,14 @@ fun IslandScreen(
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
-    // app.js `exportFile` puts a UTF-8 BOM before every export, so the file matches the website's Anki CSV byte for byte.
-    val csvLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
-        if (uri != null) scope.launch { writeText(context, uri, "\uFEFF" + IslandBuilder.csv(lines)); model.toast("Anki CSV saved.") }
+    // Island pack and Anki exports (spec/island-pack), the same files the website writes. Course lines need the
+    // full catalogue for their word breakdown; "My collection" only has the light one.
+    fun islandPack() = IslandPack.fromIslands(listOf(island to (full?.takeIf { it.isNotEmpty() } ?: lines)), Days.isoNow(model.graph.clock.nowMs()))
+    val ankiLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) scope.launch { writeText(context, uri, IslandPack.anki(islandPack())); model.toast("Anki file saved.") }
+    }
+    val packLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) scope.launch { writeText(context, uri, IslandPack.encode(islandPack())); model.toast("Island pack saved.") }
     }
     val wavLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("audio/wav")) { uri ->
         if (uri != null) scope.launch { exportAudio(model, context, uri, island, lines.filterNot { s.isParked(it.id) }) }
@@ -211,7 +218,14 @@ fun IslandScreen(
                 Column {
                     QuietButton("More", { menu = true })
                     DropdownMenu(menu, { menu = false }) {
-                        DropdownMenuItem({ Text("Export Anki CSV") }, { menu = false; csvLauncher.launch("Shima-Sanpo-${island.id}.csv") })
+                        DropdownMenuItem({ Text("Export for Anki") }, {
+                            menu = false
+                            if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else ankiLauncher.launch("Shima-Sanpo-${island.id}.anki.txt")
+                        })
+                        DropdownMenuItem({ Text("Export island pack") }, {
+                            menu = false
+                            if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else packLauncher.launch("Shima-Sanpo-${island.id}.island-pack.json")
+                        })
                         DropdownMenuItem({ Text("Export island audio (WAV)") }, { menu = false; wavLauncher.launch("Shima-Sanpo-${island.id}.wav") })
                         DropdownMenuItem({ Text("Pre-render audio for offline") }, { menu = false; scope.launch { prerender(model, island, lines) } })
                         val skipped = island.id in s.retired
@@ -347,62 +361,6 @@ private fun LinesTab(
 }
 
 @Composable
-private fun RecallTab(model: AppModel, s: UserState, lines: List<Sentence>, studyDeck: List<Sentence>) {
-    val t = Ri.c
-    // app.js:537 `recallDeck`: the study deck (sentence set, level), shuffled, cut to the session size.
-    val deck = remember { studyDeck }
-    var queue by rememberSaveable { mutableStateOf(LessonRules.recallQueue(deck, s, kotlin.random.Random.Default)) }
-    var at by rememberSaveable { mutableIntStateOf(0) }
-    var reveal by remember { mutableStateOf(false) }
-    var hint by remember { mutableStateOf(false) }
-    var grades by remember { mutableStateOf(listOf<com.elgansayer.shimasanpo.core.session.Study.Grade>()) }
-    if (deck.isEmpty()) { EmptyNote("Start with a few sentences."); return }
-    Column(Modifier.padding(16.dp).widthIn(max = 860.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (at >= queue.size) {
-            Heading("You showed up. That counts.")
-            val e = grades.count { it.name == "EASY" }; val h = grades.count { it.name == "HARD" }; val m = grades.count { it.name == "MISSED" }
-            Text("$e easy · $h hard · $m missed", color = t.muted)
-            PrimaryButton("Practise again", { at = 0; grades = emptyList(); queue = LessonRules.recallQueue(deck, model.learner.value, kotlin.random.Random.Default) })
-            return@Column
-        }
-        val l = lines.firstOrNull { it.id == queue[at] } ?: deck.first { it.id == queue[at] }
-        Kicker("Card ${at + 1} of ${queue.size}")
-        RiCard {
-            Text(l.english, style = MaterialTheme.typography.titleLarge, color = t.text)
-            Spacer(Modifier.height(8.dp))
-            if (reveal) {
-                Text(shown(l, s), fontSize = jaSize(s.settingNumber("fontSize")).sp, lineHeight = (jaSize(s.settingNumber("fontSize")) * 1.5f).sp, color = t.text)
-                if (!s.kanaOnly()) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.accent)
-                if (s.settingBool("romaji")) Text(l.romaji, color = t.muted)
-            } else if (hint) Text((l.tokens.firstOrNull()?.kana ?: "") + "…", color = t.accent)
-            else Text("Say it in Japanese, then reveal the answer.", color = t.faint)
-        }
-        if (!reveal) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SecondaryButton("First-word hint", { hint = true }, enabled = !hint)
-            PrimaryButton("Reveal answer", { reveal = true; if (s.settingBool("autoAudio")) model.preview.line(l, Lang.JA) })
-            QuietButton("Hear English", { model.preview.line(l, Lang.EN) })
-        }
-        // app.js:539 recall tools: the mic check sits beside the hint and reveal, before the answer shows.
-        if (!reveal) com.elgansayer.shimasanpo.ui.ai.SpeakingCheck(model, l.ttsText)
-        else {
-            Text("How did that feel?", color = t.text)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (g in com.elgansayer.shimasanpo.core.session.Study.Grade.entries) {
-                    SecondaryButton(when (g.name) { "MISSED" -> "Missed"; "HARD" -> "Hard"; else -> "Easy" }, {
-                        val usedHint = hint
-                        model.update { st -> com.elgansayer.shimasanpo.core.session.Study.gradeRecall(st, l.id, g, usedHint, model.today()) }
-                        if (g.name == "EASY" && usedHint) model.toast("Saved as supported practice. Try without a hint when you are ready.")
-                        if (g.name == "MISSED") queue = queue.toMutableList().also { it.add(minOf(at + 3, it.size), l.id) }
-                        grades = grades + g; at++; reveal = false; hint = false
-                    })
-                }
-                QuietButton("Listen again", { model.preview.line(l, Lang.JA) })
-            }
-        }
-    }
-}
-
-@Composable
 fun PracticePanel(
     model: AppModel, s: UserState, lines: List<Sentence>, pool: List<Sentence>,
     /** False when [lines] is already the web's `studyDeck` (which keeps parked lines for "All"). */
@@ -513,7 +471,7 @@ fun PracticePanel(
 
 private fun roundSize(s: UserState): Int = when (s.settingString("practiceRound")) { "5" -> 5; "10" -> 10; "continuous" -> 1000; else -> 2 }
 
-private suspend fun writeText(context: Context, uri: Uri, text: String) = withContext(Dispatchers.IO) {
+internal suspend fun writeText(context: Context, uri: Uri, text: String) = withContext(Dispatchers.IO) {
     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
 }
 

@@ -32,7 +32,8 @@ object AiReport {
 
     enum class Feature(val label: String) {
         ISLAND("Lab island"),
-        SOUND_HOOK("Lab sound hook"),
+        SOUND_HOOK("Memory hook"),
+        QUESTION("Lab question"),
         COACH_FEEDBACK("Coach feedback"),
         COACH_REPLY("Coach conversation reply"),
     }

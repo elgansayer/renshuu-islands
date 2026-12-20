@@ -1,10 +1,12 @@
 package com.elgansayer.shimasanpo.core.backup
 
 import com.elgansayer.shimasanpo.core.progress.DayActivity
+import com.elgansayer.shimasanpo.core.progress.ListeningLog
 import com.elgansayer.shimasanpo.core.progress.Progress
 import com.elgansayer.shimasanpo.core.progress.ProgressRecord
 import com.elgansayer.shimasanpo.core.progress.ProgressState
 import com.elgansayer.shimasanpo.core.time.Days
+import com.elgansayer.shimasanpo.core.interop.IslandPack
 import com.elgansayer.shimasanpo.core.walk.WalkMode
 import com.elgansayer.shimasanpo.core.walk.WalkSettings
 import kotlinx.serialization.json.JsonArray
@@ -42,6 +44,8 @@ object WebNormaliser {
         "activeIslandId", "tab", "settings", "comprehension", "speaking", "favorites", "passes", "mnemonics", "vocabMissed",
         "customIslands", "customSentences", "activity", "progress", "storyProgress", "savedAt", "course", "exams",
         "dictionary", "walk", "kanji", "version", "exportedAt",
+        // Native only: the outside-listening log.
+        "listening",
     )
 
     private val BOOL_SETTINGS = linkedMapOf("spacing" to true, "romaji" to false, "autoAudio" to true, "dark" to true, "inputOnly" to false, "keepScreenOn" to false)
@@ -56,6 +60,8 @@ object WebNormaliser {
         "levelFilter" to ("all" to listOf("all") + LEVELS),
         "sessionSize" to ("2" to listOf("2", "5", "all")),
         "provider" to ("browser" to PROVIDERS),
+        // Native only: a daily practice-time goal in minutes; "0" is off.
+        "minutesGoal" to ("0" to listOf("0", "10", "15", "30", "45", "60")),
     )
     private val FREE_SETTINGS = linkedMapOf(
         "geminiVoice" to "Kore", "aivisSpeaker" to "", "voicevoxSpeaker" to "1", "azureRegion" to "japaneast",
@@ -194,7 +200,8 @@ object WebNormaliser {
             val o = v.obj() ?: return@forEach
             fun c(k: String) = maxOf(0.0, o[k].number() ?: o[k].string()?.toDoubleOrNull() ?: 0.0)
             activity[day] = DayActivity(c("shadow"), c("recall"), c("practice"), c("input"),
-                o["ids"].arr()?.mapNotNull { it.string()?.takeIf { s -> s in knownIds } } ?: emptyList())
+                o["ids"].arr()?.mapNotNull { it.string()?.takeIf { s -> s in knownIds } } ?: emptyList(),
+                minOf(DayActivity.MAX_SECONDS, floor(c("seconds"))))
         }
 
         val settings = normaliseSettings(raw["settings"].obj())
@@ -229,6 +236,7 @@ object WebNormaliser {
             activeIslandId, tab, settings, comprehension, speaking, passes, favorites, mnemonics, vocabMissed,
             islands, sentences, activity, progress, storyProgress, savedAt, course, exams, dictionary, walk, kanji,
             JsonObject(unknown),
+            listening = ListeningLog.normalise(raw["listening"].arr()),
         )
         return Result(state, Report(warnings, unsupported))
     }
@@ -274,6 +282,9 @@ object WebNormaliser {
             put("patternNote", safeVisible(o["patternNote"] ?: JsonPrimitive(""), 1000))
             put("tokens", JsonArray(cleanTokens))
             put("level", o["level"].string()?.takeIf { it in LEVELS } ?: "N5")
+            // Where an imported line came from (island packs); kept so exports can name the same Anki note.
+            IslandPack.cleanOrigin(o["origin"])?.let { put("origin", it) }
+            IslandPack.cleanContext(o["context"])?.let { put("context", it) }
         }
     }
 
@@ -437,6 +448,8 @@ object WebNormaliser {
             val o = v.obj() ?: return@forEach
             val entry = buildJsonObject {
                 if (o["parked"].boolean() == true) put("parked", true)
+                // Native only: wrong answers, kept for "keeps slipping" memory-hook suggestions.
+                o["misses"].number()?.takeIf { it >= 1 && it == floor(it) }?.let { put("misses", minOf(it, 9999.0).toInt()) }
                 for (k in listOf("meaning", "reading", "listening")) {
                     val t = o[k].arr() ?: continue
                     val step = t.getOrNull(1).number()
@@ -503,6 +516,8 @@ object WebNormaliser {
                     lastSeen = r["lastSeen"].string()?.takeIf(::dateOk),
                     nextReview = r["nextReview"].string()?.takeIf(::dateOk),
                     speakingDays = days(r["speakingDays"]),
+                    recallMs = r["recallMs"].number()?.takeIf { it >= 0 }?.let { floor(minOf(it, 600_000.0)).toLong() },
+                    quickDays = days(r["quickDays"]),
                 )
             }
             // Keep explicit (possibly default) entries for ids that had comprehension, so a cleared
@@ -564,6 +579,8 @@ object WebNormaliser {
         put("gap", w.gap); put("answer", w.answer); put("order", w.order?.web?.let(::JsonPrimitive) ?: JsonNull)
         put("listenCount", w.listenCount); put("mode", w.mode.web); put("scope", w.scope.web)
         put("mix", w.mix); put("announce", w.announce); put("meaning", w.meaning); put("bilingual", w.bilingual); put("englishOnly", w.englishOnly)
+        // Native only; the website ignores them.
+        put("talkEvery", w.talkEvery); put("talkSeconds", w.talkSeconds)
     }
 
     fun activityJson(a: Map<String, DayActivity>): JsonObject = buildJsonObject {
@@ -571,6 +588,7 @@ object WebNormaliser {
             put(day, buildJsonObject {
                 put("shadow", num(v.shadow)); put("recall", num(v.recall)); put("practice", num(v.practice)); put("input", num(v.input))
                 put("ids", JsonArray(v.ids.map(::JsonPrimitive)))
+                if (v.seconds > 0) put("seconds", num(floor(v.seconds)))
             })
         }
     }
@@ -600,6 +618,7 @@ object WebNormaliser {
         put("dictionary", s.dictionary)
         put("walk", walkJson(s.walk))
         put("kanji", s.kanji)
+        put("listening", ListeningLog.json(s.listening))
         put("version", 1)
         exportedAt?.let { put("exportedAt", it) }
     }

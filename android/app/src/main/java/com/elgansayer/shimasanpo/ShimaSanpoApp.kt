@@ -28,6 +28,12 @@ import java.io.File
 
 class ShimaSanpoApp : Application() {
     val graph: AppGraph by lazy { AppGraph(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // Re-arms the optional daily reminder (after a restore, or if Android dropped the alarm).
+        graph.scope.launch { com.elgansayer.shimasanpo.notify.Reminders.scheduleDaily(this@ShimaSanpoApp, graph.prefs.current()) }
+    }
 }
 
 val Context.graph: AppGraph get() = (applicationContext as ShimaSanpoApp).graph

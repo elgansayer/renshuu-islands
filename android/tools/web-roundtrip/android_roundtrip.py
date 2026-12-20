@@ -10,7 +10,9 @@ one from synthetic activity). The script:
   2. picks the file with the system file picker (Storage Access Framework) and checks that the
      preview counts and bookmark match the file;
   3. imports, then checks the Islands screen ("Continue where you stopped", the personal island)
-     and that the source file on the device is byte-identical afterwards;
+     and that the source file on the device is byte-identical afterwards; exports the personal
+     island for Anki and as an island pack and compares both with the website's own exports
+     (they differ only in the app name: Shima Sanpo here, Renshuu Islands on the website);
   4. taps Resume audio and checks the media session is playing the bookmarked sentence;
   5. pauses, force-stops the app, moves the device clock forward one day, reopens the app and
      checks that it continues from the same sentence, then restores the clock. With `adb root`
@@ -19,7 +21,9 @@ one from synthetic activity). The script:
      If neither works, the clock change is reported as SKIPPED and only a same-day reopen is
      checked;
   6. exports a Website backup through the system save dialog and pulls it to OUT_DIR, so that
-     run.sh can import it into the website.
+     run.sh can import it into the website;
+  7. imports spec/island-pack/examples/kanapanel.json with Import an island pack and checks the
+     report and the new islands.
 
 Every check prints PASS or FAIL; the exit code is the number of failures. Only synthetic data is used.
 """
@@ -207,26 +211,47 @@ tap("My islands")
 mine = texts()
 check(all(n in mine for n in custom_names), f"My islands lists {custom_names}")
 
-# 3b. The personal island's Anki CSV, saved through the system dialog, must match the website's.
+# 3b. The personal island's Anki file and island pack, saved through the system dialog, must match
+#     the website's. The app writes Shima-Sanpo-* files and names itself Shima Sanpo; the website is
+#     still Renshuu Islands. Both use the pack app id renshuu-islands, so only the name may differ:
+#     the Anki file byte for byte apart from the deck prefix, the pack as JSON apart from
+#     exportedAt and app.name.
+APP_NAME, WEB_NAME = "Shima Sanpo", "Renshuu Islands"
+
+
+def pull_export(menu_item, app_name, web_name):
+    sh("shell", "rm", "-f", "/sdcard/Download/" + app_name)  # this script's own output from an earlier run
+    tap("More", top=True)
+    if not check(tap(menu_item), f"island menu offers {menu_item}"):
+        return None, None
+    time.sleep(2)
+    tap("SAVE") or tap("Save")
+    time.sleep(3)
+    app_file, web_file = os.path.join(out, "android-" + app_name), os.path.join(out, "website-" + web_name)
+    subprocess.run(ADB + ["pull", "/sdcard/Download/" + app_name, app_file], capture_output=True)
+    if not (os.path.exists(app_file) and os.path.exists(web_file)):
+        check(False, f"{app_name} saved and the website's {web_name} present")
+        return None, None
+    a, w = open(app_file, "rb").read(), open(web_file, "rb").read()
+    log(f"{app_name}: app {len(a)} bytes, website {len(w)} bytes")
+    return a, w
+
 if data.get("customIslands"):
     cid = data["customIslands"][0]["id"]
-    csv_name = f"Shima-Sanpo-{cid}.csv"
-    sh("shell", "rm", "-f", "/sdcard/Download/" + csv_name)  # this script's own output from an earlier run
     tap(custom_names[0])
-    tap("More", top=True)
-    if check(tap("Export Anki CSV"), "island menu offers Export Anki CSV"):
-        time.sleep(2)
-        tap("SAVE") or tap("Save")
-        time.sleep(3)
-        app_csv = os.path.join(out, "android-" + csv_name)
-        subprocess.run(ADB + ["pull", "/sdcard/Download/" + csv_name, app_csv], capture_output=True)
-        web_csv = os.path.join(out, "website-" + csv_name)
-        if os.path.exists(app_csv) and os.path.exists(web_csv):
-            a, w = open(app_csv, "rb").read(), open(web_csv, "rb").read()
-            log(f"CSV sizes: app {len(a)} bytes, website {len(w)} bytes")
-            check(a == w, "Anki CSV is byte-identical to the website's export of the same island")
-        else:
-            check(False, "Anki CSV saved and the website CSV present")
+    a, w = pull_export("Export for Anki", f"Shima-Sanpo-{cid}.anki.txt", f"Renshuu-Islands-{cid}.anki.txt")
+    if a is not None:
+        deck = lambda name: ("\t" + name + "::").encode()
+        check(deck(APP_NAME) in a and a.replace(deck(APP_NAME), deck(WEB_NAME)) == w,
+              "Anki file is byte-identical to the website's export of the same island apart from the app name in the deck")
+    a, w = pull_export("Export island pack", f"Shima-Sanpo-{cid}.island-pack.json", f"Renshuu-Islands-{cid}.island-pack.json")
+    if a is not None:
+        pa, pw = json.loads(a), json.loads(w)
+        same_app = pa["app"] == {"id": "renshuu-islands", "name": APP_NAME} and pw["app"] == {"id": "renshuu-islands", "name": WEB_NAME}
+        for p in (pa, pw):
+            p.pop("app"); p.pop("exportedAt", None)
+        check(not a.startswith(b"\xef\xbb\xbf") and same_app and pa == pw,
+              "island pack matches the website's export of the same island (no BOM; same app id; same JSON apart from exportedAt and app name)")
     tap("Islands", bottom=True)
     time.sleep(2)
 
@@ -324,6 +349,44 @@ check(os.path.exists(pulled) and open(pulled, "rb").read(3) == b"\xef\xbb\xbf", 
 after = sha(remote)
 log(f"website file SHA-256 before import {before[:12]}, after export {after[:12]}")
 check(after == before, "the website file is still unchanged after the export")
+
+# 7. The island pack spec's KanaPanel example through the system picker: after the website export, so
+#    the website import above still sees exactly the backup's islands.
+pack = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "spec", "island-pack", "examples", "kanapanel.json")
+pack_remote = "/sdcard/Download/kanapanel.island-pack.json"
+sh("push", pack, pack_remote)
+sh("shell", "touch", pack_remote)  # adb push keeps the old file time; the picker lists newest first
+sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", "file://" + pack_remote)
+if check(tap("Import an island pack", scroll=True), "Import an island pack opens the system picker"):
+    time.sleep(2)
+    if not tap(os.path.basename(pack_remote), tries=1):
+        tap("Show roots", tries=2)
+        tap("Downloads", tries=2)
+        check(tap(os.path.basename(pack_remote)), "picker lists the island pack in Downloads")
+    time.sleep(3)
+    seen = texts()
+    if not any(t and t.startswith("Island pack imported") for t in seen):
+        sh("shell", "input", "swipe", "500", "1500", "500", "900", "300")
+        seen += texts()
+    shot("4-island-pack-imported")
+    log("after pack import: " + " | ".join(t for t in seen if t and ("pack" in t or "skipped" in t))[:600])
+    check(any(t and t.startswith("Island pack imported: 2 new islands, 3 sentences. 1 skipped.") for t in seen),
+          "island pack import reports 2 new islands, 3 sentences, 1 skipped")
+    tap("Islands", bottom=True)
+    # The Islands tab restores its saved screens; after step 4 that is the Player, which Back closes.
+    if not tap("My islands", tries=2):
+        sh("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(2)
+        tap("My islands")
+    mine = texts()
+    for _ in range(3):  # the second island can sit below the fold
+        if "Wind & Trees" in mine:
+            break
+        sh("shell", "input", "swipe", "500", "1500", "500", "800", "300")
+        time.sleep(1.2)
+        mine += texts()
+    check("ほしの まち" in mine and "Wind & Trees" in mine, "My islands lists the KanaPanel islands")
+sh("shell", "rm", "-f", pack_remote)
 log(f"done: {failures} failure(s)")
 open(os.path.join(out, "android-roundtrip.txt"), "w").write("\n".join(log_lines) + "\n")
 sys.exit(failures)

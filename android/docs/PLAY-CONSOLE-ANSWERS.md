@@ -84,8 +84,8 @@ unlisted to YouTube and paste the link.
 
 ## AI-generated content
 
-Every AI output has an in-app **Report** button: each Coach suggestion and reply, each Lab sound
-hook, a newly generated island (Lab) and **Report AI content** in a personal island's menu. The
+Every AI output has an in-app **Report** button: each Coach suggestion and reply, each memory hook
+(Lab and Vocabulary), each Lab question, a newly generated island (Lab) and **Report AI content** in a personal island's menu. The
 item is hidden or removed on the phone at once, and a prefilled report opens on GitHub with the
 label `ai-report`. The system instruction forbids sexual, hateful, harassing, violent, self-harm
 and dangerous content (`core/ai/AiPrompts.kt`). Review `ai-report` issues to tighten that

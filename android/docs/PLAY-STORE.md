@@ -70,8 +70,8 @@ Items marked **you** need the account owner.
 ## 4. Policy work in the app
 
 - [x] **AI-generated content.** Every AI output has a **Report** button: Coach suggestions and
-  replies, Lab sound hooks, a newly generated island, and **Report AI content** in a personal
-  island's menu. The item is hidden or removed at once and a prefilled GitHub issue (template
+  replies, memory hooks (Lab and Vocabulary), Lab questions, a newly generated island, and
+  **Report AI content** in a personal island's menu. The item is hidden or removed at once and a prefilled GitHub issue (template
   `ai-content-report.yml`, label `ai-report`) opens in an in-app browser tab. The Gemini system
   instruction now forbids sexual, hateful, harassing, violent, self-harm and dangerous content.
   Limitation: sending the report needs a GitHub account and the issue is public; the dialog says

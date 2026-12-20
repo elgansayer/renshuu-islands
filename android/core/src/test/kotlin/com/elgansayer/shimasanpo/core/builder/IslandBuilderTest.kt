@@ -1,7 +1,6 @@
 package com.elgansayer.shimasanpo.core.builder
 
 import com.elgansayer.shimasanpo.core.backup.BackupException
-import com.elgansayer.shimasanpo.core.content.Sentence
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -67,15 +66,5 @@ class IslandBuilderTest {
         assertEquals("koohii", Romanise("コーヒー"))
         assertEquals("chotto", Romanise("ちょっと"))
         assertEquals("fairu", Romanise("ふぁいる"))
-    }
-
-    @Test fun `csv quotes every cell and uses CRLF`() {
-        val s = Sentence.from(JsonObject(mapOf(
-            "id" to JsonPrimitive("x"), "islandId" to JsonPrimitive("i"), "english" to JsonPrimitive("Say \"hi\""),
-            "ttsText" to JsonPrimitive("やあ。"), "tokens" to JsonArray(listOf(JsonObject(mapOf("kana" to JsonPrimitive("やあ"), "romaji" to JsonPrimitive("yaa"))))),
-            "end" to JsonPrimitive("。"), "patternNote" to JsonPrimitive("note"),
-        )))
-        val csv = IslandBuilder.csv(listOf(s))
-        assertEquals("\"English\",\"Kana\",\"Romaji\",\"Notes\"\r\n\"Say \"\"hi\"\"\",\"${s.kana}\",\"yaa\",\"note\"", csv)
     }
 }

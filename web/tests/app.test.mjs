@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 // These are integration tests of the real application handlers and persistence
 // logic. DOM, media, and timers are small fixtures; no browser or network is used.
-const sources = await Promise.all(['data', 'atlas','dictionary','exam','builder', 'journey', 'art', 'characters', 'kanji', 'walk', 'progress', 'app'].map(async name =>
+const sources = await Promise.all(['data', 'atlas','dictionary','exam','builder', 'pack', 'journey', 'art', 'characters', 'kanji', 'walk', 'progress', 'app'].map(async name =>
   [name, await readFile(new URL(`../src/${name}.js`, import.meta.url), 'utf8')]
 ));
 const source = Object.fromEntries(sources);
@@ -153,7 +153,7 @@ function runtime({ initial, storage = new Map(), now, failWrites = false, deferr
     removeEventListener: windowEvents.removeEventListener.bind(windowEvents),
   });
   context.window = context;
-  for (const name of ['data', 'book', 'papers', 'atlas','dictionary','exam','builder', 'journey', 'art', 'characters', 'kanji', 'walk', 'progress']) vm.runInContext(source[name], context, { filename: `src/${name}.js` });
+  for (const name of ['data', 'book', 'papers', 'atlas','dictionary','exam','builder', 'pack', 'journey', 'art', 'characters', 'kanji', 'walk', 'progress']) vm.runInContext(source[name], context, { filename: `src/${name}.js` });
   // Only the in-memory test copy exposes internal handlers. Production remains
   // unmodified; the handlers being exercised are the application's real code.
   const instrumented = source.app.replace(/\}\)\(\);\s*$/, `
@@ -1367,4 +1367,84 @@ test('Japanese-first prepared tracks wait for the English translation before adv
   await r.action('background-play');p.config.onHeard(ja.cue);
   assert.equal(r.snapshot().walk.id,a.id);p.config.onHeard(en.cue);
   assert.equal(r.snapshot().walk.id,b.id);
+});
+
+const examplePack = name => readFile(new URL(`../../spec/island-pack/examples/${name}`, import.meta.url), 'utf8');
+const importPackText = async (r, text) => {
+  await r.action('import-pack');
+  const input = r.document.created.findLast(el => el.type === 'file');
+  input.files = [{ size: Buffer.byteLength(text), text: async () => text }];
+  await input.onchange(); await flush();
+};
+const exported = async r => {
+  const anchor = r.document.clicked.findLast(el => el.tagName === 'A');
+  return { name: anchor.download, text: await r.urls.get(anchor.href).text() };
+};
+
+test('a KanaPanel island pack becomes personal islands that keep their origin, and re-importing adds nothing', async () => {
+  const r = runtime();
+  await importPackText(r, await examplePack('kanapanel.json'));
+  const s = r.snapshot();
+  assert.deepEqual(s.customIslands.map(i => i.id), ['kanapanel-hoshi-no-machi', 'kanapanel-kaze-to-ki']);
+  assert.equal(s.customSentences.length, 3);
+  assert.deepEqual(s.customSentences[0].origin, { app: 'kanapanel', id: 'sentence_1a2b3c4d5e6f7a8b' });
+  assert.match(r.document.querySelector('#toast').textContent, /2 new islands, 3 sentences\. 1 skipped/);
+  await importPackText(r, await examplePack('kanapanel.json'));
+  assert.deepEqual(r.snapshot().customSentences, s.customSentences);
+  assert.match(r.document.querySelector('#toast').textContent, /2 updated, 3 sentences/);
+  const reloaded = runtime({ storage: r.storage }).snapshot();
+  assert.deepEqual(reloaded.customSentences.map(x => x.context?.work), ['ほしの まち', 'ほしの まち', undefined]);
+  // Exported again from here, each line names the note KanaPanel itself writes for it in Anki.
+  await r.action('export-my-islands');
+  const pack = await exported(r);
+  assert.equal(pack.name, 'Renshuu-Islands-my-islands.island-pack.json');
+  assert.ok(!pack.text.startsWith('\uFEFF'));
+  const guids = text => text.split('\n').slice(7).filter(Boolean).map(line => line.split('\t')[0]);
+  const ours = guids(r.context.RIPack.anki(r.context.RIPack.parse(pack.text)));
+  const theirs = new Set(guids(await examplePack('kanapanel.anki.txt')));
+  assert.equal(ours.length, 3);
+  assert.ok(ours.every(g => theirs.has(g)), ours.join());
+});
+
+test('a personal island goes out as an island pack and comes back unchanged in another browser', async () => {
+  const r = runtime(); await act(r, 'build');
+  r.document.querySelector('#island-name').value = 'My commute'; r.document.querySelector('#island-level').value = 'N4';
+  r.document.querySelector('#island-source').value = 'I take the train. | でんしゃ に のります。\nI get off at Ueno. | うえの で おります。 | で marks the place.';
+  await r.document.emit('submit', { target: { id: 'island-form' }, preventDefault() {} });
+  const before = r.snapshot();
+  await r.action('export-pack');
+  const file = await exported(r);
+  assert.match(file.name, /^Renshuu-Islands-custom-.*\.island-pack\.json$/);
+  const other = runtime();
+  await importPackText(other, file.text);
+  assert.deepEqual(other.snapshot().customIslands.map(i => [i.id, i.name, i.level]), before.customIslands.map(i => [i.id, i.name, i.level]));
+  assert.deepEqual(other.snapshot().customSentences, before.customSentences);
+});
+
+test('the Anki export is the spec text file with one note per line of the island', async () => {
+  const r = runtime();
+  await r.action('export-anki');
+  const file = await exported(r);
+  const lines = file.text.split('\n');
+  assert.equal(file.name, 'Renshuu-Islands-routine.anki.txt');
+  assert.deepEqual(lines.slice(0, 7), ['#separator:tab', '#html:true', '#notetype:Basic', '#guid column:1', '#deck column:2', '#tags column:3', '#columns:GUID\tDeck\tTags\tFront\tBack']);
+  const deck = r.data.sentences.filter(s => s.islandId === 'routine');
+  assert.equal(lines.length, 7 + deck.length + 1);
+  assert.equal(lines.at(-1), '');
+  assert.ok(lines[7].startsWith(`renshuu-islands:${deck[0].id}\tRenshuu Islands::Daily routine\trenshuu-islands::routine N5\t<div lang="ja">`));
+  assert.ok(lines.slice(7, -1).every(line => line.split('\t').length === 5));
+});
+
+test('a damaged or newer island pack changes nothing', async () => {
+  const r = runtime();
+  const before = r.snapshot();
+  const ok = await examplePack('kanapanel.json');
+  await importPackText(r, ok.replace('"version": 1', '"version": 2'));
+  assert.match(r.document.querySelector('#toast').textContent, /newer version/);
+  await importPackText(r, ok.replace('"translation": { "en": "star" }', '"translation": "star"'));
+  assert.match(r.document.querySelector('#toast').textContent, /could not be read \(island 1 item 2 translation\)\. Nothing was changed/);
+  await importPackText(r, '{"format":"something-else"}');
+  assert.match(r.document.querySelector('#toast').textContent, /not an island pack/);
+  assert.deepEqual(r.snapshot().customIslands, before.customIslands);
+  assert.deepEqual(r.snapshot().customSentences, before.customSentences);
 });

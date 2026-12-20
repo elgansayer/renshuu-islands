@@ -44,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.core.backup.BackupException
 import com.elgansayer.shimasanpo.core.backup.BackupFile
+import com.elgansayer.shimasanpo.core.interop.IslandPack
+import com.elgansayer.shimasanpo.core.time.Days
 import com.elgansayer.shimasanpo.data.BackupManager
 import com.elgansayer.shimasanpo.playback.Cmd
 import com.elgansayer.shimasanpo.ui.AppModel
@@ -54,7 +56,10 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.JsonObject
 
 @Composable
 fun BackupScreen(model: AppModel, onBack: () -> Unit) {
@@ -70,6 +75,7 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
     var confirmReset by remember { mutableStateOf(false) }
     var confirmDeleteLocals by remember { mutableStateOf(false) }
     var locals by remember { mutableStateOf(manager.localBackups()) }
+    var packReport by remember { mutableStateOf<List<String>>(emptyList()) }
 
     fun run(block: suspend () -> Unit) {
         busy = true; error = null
@@ -88,6 +94,32 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
     }
     val saveNative = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) run { manager.exportNative(uri); model.toast("Android backup saved.") }
+    }
+    // Island packs (spec/island-pack): personal islands to and from KanaPanel and other apps, and to Anki.
+    fun myIslandsPack(): JsonObject {
+        val s = model.learner.value
+        return IslandPack.fromIslands(s.islands.map { u -> u to s.sentences.filter { it.islandId == u.id } }, Days.isoNow(model.graph.clock.nowMs()))
+    }
+    val openPack = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) run {
+            val pack = manager.readPack(uri)
+            val ids = r.content.contentIds
+            val now = model.learner.value
+            // Checked here so problems are reported; applied to the latest state so nothing saved meanwhile is lost.
+            val result = withContext(Dispatchers.Default) { IslandPack.merge(pack, now.customIslands, now.customSentences, ids) }
+            model.update { st ->
+                runCatching { IslandPack.merge(pack, st.customIslands, st.customSentences, ids) }.getOrNull()
+                    ?.let { m -> st.copy(customIslands = m.customIslands, customSentences = m.customSentences) } ?: st
+            }
+            packReport = listOf(IslandPack.headline(result)) + result.skipped.take(10)
+            model.toast(IslandPack.headline(result))
+        }
+    }
+    val savePack = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) run { writeText(context, uri, IslandPack.encode(myIslandsPack())); model.toast("Island pack saved.") }
+    }
+    val saveAnki = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) run { writeText(context, uri, IslandPack.anki(myIslandsPack())); model.toast("Anki file saved.") }
     }
     val saveRecovery = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) run { manager.exportRecovery(uri); model.toast("Saved data exported.") }
@@ -166,6 +198,25 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
                     }
                 }
                 if (locals.isNotEmpty()) SecondaryButton("Delete safety backups", { confirmDeleteLocals = true })
+            }
+            RiCard {
+                Text("Island packs", style = MaterialTheme.typography.titleSmall, color = t.text)
+                Text("Move personal islands between this app, the Renshuu Islands website, KanaPanel and other apps that read island packs, or send them to Anki. Importing adds or updates islands and never removes any.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(8.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SecondaryButton("Import an island pack", { openPack.launch(arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")) }, icon = Icons.Filled.Upload, enabled = !busy)
+                    fun hasIslands() = model.learner.value.customIslands.isNotEmpty()
+                    SecondaryButton("Export my islands", {
+                        if (hasIslands()) savePack.launch("Shima-Sanpo-my-islands.island-pack.json") else model.toast("You have no personal islands to export yet.")
+                    }, icon = Icons.Filled.Download)
+                    SecondaryButton("My islands for Anki", {
+                        if (hasIslands()) saveAnki.launch("Shima-Sanpo-my-islands.anki.txt") else model.toast("You have no personal islands to export yet.")
+                    }, icon = Icons.Filled.Download)
+                }
+                packReport.forEachIndexed { i, line ->
+                    Text(if (i == 0) line else "• $line", color = if (i == 0) t.text else t.gold, style = MaterialTheme.typography.bodySmall,
+                        modifier = if (i == 0) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
+                }
             }
             RiCard {
                 Text("Start again", style = MaterialTheme.typography.titleSmall, color = t.red)

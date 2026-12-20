@@ -179,6 +179,36 @@ object AiIslands {
         return AddedLine(state.copy(customIslands = islands, customSentences = state.customSentences + sentence, favorites = favorites), id, target)
     }
 
+    /**
+     * Native: every coach suggestion becomes a sentence of one new personal island named [name],
+     * which becomes the active island. Lines that cannot be used (kanji, no kana) are skipped.
+     */
+    fun addLines(state: UserState, name: String, lines: List<CoachLine>, level: String?, idSeed: String): Added {
+        if (state.customIslands.size >= MAX_ISLANDS) throw AiFailure("You have reached the limit of $MAX_ISLANDS personal islands.", AiFailure.Kind.INPUT)
+        if (lines.size > MAX_SENTENCES - state.customSentences.size) throw AiFailure("You have room for ${maxOf(0, MAX_SENTENCES - state.customSentences.size)} more personal sentences.", AiFailure.Kind.INPUT)
+        val used = ids(state)
+        // The island and every sentence ID it will hold must be new.
+        var seed = idSeed
+        var n = 0
+        while ("custom-$seed" in used || lines.indices.any { "sentence-$seed-$it" in used }) seed = "$idSeed-${++n}"
+        val id = "custom-$seed"
+        val lvl = level?.takeIf { it in AiPrompts.LEVELS } ?: "N5"
+        val island = buildJsonObject {
+            put("id", id); put("name", name.take(120)); put("kana", "かいわ の しま")
+            put("description", "Corrected sentences from your conversation."); put("icon", "leaf"); put("color", "#9dbb8d")
+            put("track", "personal"); put("level", lvl)
+        }
+        var next = state.copy(customIslands = state.customIslands + island, activeIslandId = id, tab = "shadow")
+        var added = 0
+        lines.forEachIndexed { i, l ->
+            val r = runCatching { addManual(next, l.english, l.kana, "", l.note, l.ttsText, lvl, "$seed-$i") }.getOrNull() ?: return@forEachIndexed
+            next = r.state
+            added++
+        }
+        if (added == 0) throw AiFailure(UNUSABLE)
+        return Added(next, id, added)
+    }
+
     private fun validated(raw: JsonObject, islandId: String, sentenceIds: MutableSet<String>): JsonObject = try {
         WebNormaliser.validateSentence(raw, setOf(islandId), sentenceIds)
     } catch (_: BackupException) {

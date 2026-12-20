@@ -35,10 +35,20 @@ are summarised here.
 - **On-device speech recognition.** The mic check and transcription use Android's
   `SpeechRecognizer`, preferring the on-device recogniser. Their behaviour depends on the
   phone's recogniser and Japanese model, which were not exercised in tests.
+- **Shorts-review features (December 2026).** The speaking break, answer timer, question and
+  answer drill, repeat-until-clean rounds, listening log, sticky-word hooks, practice minutes and
+  reminder have core unit tests and were opened on the API 37 emulator. The AI list translation,
+  topic questions and "Add all corrections" were tested only against a local mock server, not the
+  live Gemini service. Hands-free Coach conversation depends on the phone's speech recogniser and
+  was not tried with real speech.
 - **Accessibility on hardware.** 200% font and landscape were checked with screenshots on the
   emulator, and two layout defects were fixed (see `TEST-RESULTS.md` section 6). TalkBack
   labels, 48 dp targets and countdown announcements were checked by code review only, not by a
   TalkBack user on a phone.
+- **Anki apps.** The Anki export was checked with the Anki 26.11 Python backend, which
+  desktop Anki uses for File → Import, not by importing through the desktop window or
+  AnkiDroid. KanaPanel does not write island packs yet, so its side was tested with the
+  spec's example pack only.
 
 ## Platform limits
 
@@ -52,6 +62,14 @@ are summarised here.
 - **Local voice servers.** VOICEVOX and AivisSpeech only work with a server on the phone's own
   loopback address (for example Termux, or `adb reverse` for testing). Other local-network
   addresses are refused, as in the website's importer.
+
+- **Reminders may arrive late.** The daily reminder and the "listening time is up" notice use
+  inexact alarms, so the app needs no exact-alarm permission. Android may deliver them a few
+  minutes late (for a 5-minute listening timer, up to about 3¾ minutes late; at most 10 minutes).
+  While a listening timer runs, a silent notification shows the exact time left. The daily
+  reminder fires even if you already practised that day.
+- **Hands-free Coach needs the screen on.** The microphone stops when the app leaves the
+  screen, so hands-free conversation keeps the screen awake while it is on.
 
 ## Intentional differences from the website
 
@@ -69,6 +87,13 @@ are summarised here.
   Restore does not bring them back.
 - AI features use Gemini only, as on the website, but with their own consent, separate from the
   voice consent.
+- Native-only additions from the December 2026 shorts review (see `docs/SHORTS-REVIEW.md`):
+  speaking breaks, the answer timer and "said at once" count, question and answer recall,
+  repeat-until-clean rounds, the native-listening log, sticky-word memory hooks, practice minutes
+  with a minutes goal, a daily reminder, AI list translation, topic questions, hands-free Coach and
+  "Add all corrections". Their data is saved in backups (`listening`, and extra fields in `walk`,
+  `settings`, `progress`, `activity` and `dictionary`). The website ignores these fields, so a
+  backup that goes through the website loses them.
 
 ## Not yet ported or partial
 
@@ -105,4 +130,8 @@ are summarised here.
 - `connectedDebugAndroidTest` can print `BUILD SUCCESSFUL` when the APK failed to install and no
   test ran. This happens whenever the app is already installed, because this AGP test runner
   does not replace it; uninstall it first. Check the test count
-  in the result XML; see `TEST-RESULTS.md` section 2.
+  in the result XML; see `TEST-RESULTS.md` section 2. On the API 26 emulator on 20 December 2026
+  it failed even after uninstalling (`INSTALL_FAILED_VERSION_DOWNGRADE`); installing both APKs with
+  `adb install -r -t` and running `adb shell am instrument -w -r
+  com.elgansayer.shimasanpo.test/androidx.test.runner.AndroidJUnitRunner` ran every test
+  (`TEST-RESULTS.md` section 9b).

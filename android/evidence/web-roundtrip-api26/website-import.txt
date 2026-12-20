@@ -4,12 +4,12 @@ site messages: [
 ]
 custom islands: [ 'Synthetic commute' ] | sentences: 3
 favorites: [ 'n4-rail-6' ] | walk.id: n4-rail-6 | speaking: {"n4-rail-6":1}
-records: {"n4-rail-7":{"attempts":1,"lastSeen":"2026-12-20","nextReview":"2026-12-20"},"n4-rail-11":{"attempts":1,"lastSeen":"2026-12-20","nextReview":"2026-12-20"}}
+records: {"n4-rail-7":{"attempts":1,"lastSeen":"2026-12-20","nextReview":"2026-12-20"},"n4-rail-9":{"attempts":1,"lastSeen":"2026-12-20","nextReview":"2026-12-20"}}
 PASS round trip keeps personal islands
 PASS round trip keeps personal sentences
 PASS round trip keeps favourites
 PASS round trip keeps the bookmark
 PASS round trip keeps speaking scores
 PASS round trip keeps result n4-rail-7
-PASS round trip keeps result n4-rail-11
+PASS round trip keeps result n4-rail-9
 site resume buttons: [ 'Player', 'Player' ]

@@ -7,8 +7,11 @@ enum class Lang(val tag: String) { JA("ja-JP"), EN("en-GB");
     companion object { fun fromTag(t: String) = entries.first { it.tag == t } }
 }
 
-/** What a clip is for. Matches the web `phase` strings. */
-enum class Phase(val web: String) { TITLE("title"), MODEL("model"), PROMPT("prompt"), TRANSLATION("translation"), REPEAT("repeat"), FINISH("finish");
+/**
+ * What a clip is for. Matches the web `phase` strings. [TALK] is native only: a speaking break
+ * between lines (see `WalkActions.withTalkBreak`) that never counts as hearing the line.
+ */
+enum class Phase(val web: String) { TITLE("title"), MODEL("model"), PROMPT("prompt"), TRANSLATION("translation"), REPEAT("repeat"), FINISH("finish"), TALK("talk");
     companion object { fun fromWeb(s: String) = entries.first { it.web == s } }
 }
 

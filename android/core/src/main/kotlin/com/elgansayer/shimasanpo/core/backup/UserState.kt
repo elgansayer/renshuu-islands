@@ -4,6 +4,7 @@ import com.elgansayer.shimasanpo.core.content.Island
 import com.elgansayer.shimasanpo.core.content.Sentence
 import com.elgansayer.shimasanpo.core.content.str
 import com.elgansayer.shimasanpo.core.progress.DayActivity
+import com.elgansayer.shimasanpo.core.progress.ListeningSession
 import com.elgansayer.shimasanpo.core.progress.ProgressState
 import com.elgansayer.shimasanpo.core.walk.PracticeSettings
 import com.elgansayer.shimasanpo.core.walk.WalkSettings
@@ -59,6 +60,8 @@ data class UserState(
     val kanji: JsonObject = WebNormaliser.defaultKanji(),
     /** Unknown top-level fields from an imported backup, kept for recovery and reported. */
     val retained: JsonObject = JsonObject(emptyMap()),
+    /** Native only (backup field `listening`): timed outside-listening sessions. */
+    val listening: List<ListeningSession> = emptyList(),
 ) {
     val islands: List<Island> get() = customIslands.map { Island.from(it, custom = true) }
     val sentences: List<Sentence> get() = customSentences.map { Sentence.from(it, custom = true) }

@@ -71,6 +71,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
         GeminiConnection(model, conn)
         if (capture.probed && (capture.choice == RecognizerChoice.NEEDS_CONSENT || capture.choice == RecognizerChoice.ONLINE)) OnlineSpeechConsent(conn)
 
+        if (chatMode) HandsFree(model, session, capture)
         if (chatMode) ChatLog(model, session, playing)
 
         AiPanel {
@@ -100,7 +101,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
                     },
                     { if (chatMode) session.send(model) else session.review(model) },
                     icon = Icons.Filled.AutoAwesome,
-                    enabled = !session.busy && !capture.busy,
+                    enabled = !session.busy && !capture.busy && !session.handsFree,
                 )
                 if (chatMode && session.chat.isNotEmpty()) SecondaryButton("Finish & review", { session.endChat(model) }, enabled = !session.busy && !capture.busy)
             }
@@ -112,6 +113,64 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
         }
 
         Feedback(model, session, playing)
+    }
+}
+
+/**
+ * Native hands-free turns: the coach's reply plays, the microphone opens, the turn is sent when
+ * you pause, and so on. The screen stays on while it runs because the microphone stops whenever
+ * the app is hidden.
+ */
+@Composable
+private fun HandsFree(model: AppModel, session: AiSession, capture: SpeechCapture) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    fun stop(message: String? = null) {
+        if (!session.handsFree) return
+        session.handsFree = false
+        capture.cancel()
+        message?.let(model::toast)
+    }
+    // Every turn ends here exactly once. The microphone opens again only after the coach's reply
+    // played to the end while the app is in view; anything else ends hands-free, so it never
+    // waits silently or picks up the coach's own voice.
+    fun next(replyPlayed: Boolean) {
+        if (!session.handsFree) return
+        if (replyPlayed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) capture.start() else stop()
+    }
+    androidx.compose.runtime.SideEffect {
+        capture.singleTurn = session.handsFree
+        capture.onTurnEnd = { turn ->
+            when {
+                !session.handsFree -> Unit
+                turn == null -> stop("Hands-free paused after a silence. Turn it on again to carry on.")
+                else -> session.send(model, ::next)
+            }
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(session.handsFree) {
+        view.keepScreenOn = session.handsFree
+        onDispose { view.keepScreenOn = false }
+    }
+    // Hidden app: the microphone has stopped, so end hands-free and drop a reply still on its way.
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) {
+        if (session.handsFree) { stop(); session.cancel() }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose {
+            session.handsFree = false
+            capture.singleTurn = false
+            capture.onTurnEnd = {}
+        }
+    }
+    AiPanel {
+        com.elgansayer.shimasanpo.ui.screens.Toggle("Hands-free conversation", session.handsFree) { on ->
+            if (on) { session.handsFree = true; session.greet(model, ::next) } else { stop(); model.preview.stop() }
+        }
+        Muted(
+            if (session.handsFree) "Speak when the coach has finished. A pause sends your turn, and the coach replies aloud. The screen stays on; hold the phone as if you were recording a voice message. Leaving the app ends hands-free."
+            else "Talk while you walk: the coach replies aloud and listens again after each reply. Finish & review turns your turns into corrected sentences.",
+        )
     }
 }
 
@@ -168,7 +227,11 @@ private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
                 Text("Something to talk about", style = MaterialTheme.typography.titleSmall, color = t.text)
                 Text("What does a good weekend look like for you?", color = t.muted)
             }
-        } else session.coachResults.forEachIndexed { i, r ->
+        } else {
+            if (session.coachResults.size > 1) {
+                SecondaryButton("Add all ${session.coachResults.size} to a new island", { session.addAllCorrections(model) }, icon = Icons.Filled.Add)
+            }
+            session.coachResults.forEachIndexed { i, r ->
             if (i > 0) HorizontalDivider(color = t.border)
             Column(Modifier.semantics(mergeDescendants = true) { }) {
                 JaText(r.kana)
@@ -180,6 +243,7 @@ private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
                 QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, r.ttsText) }, Modifier.semantics { contentDescription = "Listen to suggestion ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
                 SecondaryButton("Add to my island", { session.addCorrection(model, r) }, Modifier.semantics { contentDescription = "Add suggestion ${i + 1} to my island" }, icon = Icons.Filled.Add)
                 ReportAiButton(model, AiReport.Feature.COACH_FEEDBACK, { listOf(r.ttsText, r.kana, r.english, r.note).filter { it.isNotEmpty() }.joinToString("\n") }, "suggestion ${i + 1}", { session.removeCoachResult(model, r) })
+            }
             }
         }
     }

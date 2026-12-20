@@ -39,9 +39,15 @@ data class WalkSettings(
     val meaning: Boolean = false,
     val bilingual: Boolean = true,
     val englishOnly: Boolean = false,
+    /** Native only: a speaking break after every [talkEvery] lines; 0 is off. */
+    val talkEvery: Int = 0,
+    /** Native only: length of the speaking break in seconds. */
+    val talkSeconds: Int = 60,
 ) {
     companion object {
         val GAP_CHOICES = listOf(0, 500, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 8000, 10000)
+        val TALK_EVERY_CHOICES = listOf(0, 5, 10, 20)
+        val TALK_SECONDS_CHOICES = listOf(30, 60, 120)
         val ANSWER_CHOICES = listOf(2000, 3000, 4000, 5000, 6000, 8000, 10000, 15000)
 
         /** Recommended one-tap routine for new installs: Guided bilingual practice. */
@@ -89,6 +95,8 @@ data class WalkSettings(
                 meaning = isTrue("meaning"),
                 bilingual = bilingual,
                 englishOnly = isTrue("englishOnly"),
+                talkEvery = intOf("talkEvery").takeIf { it in TALK_EVERY_CHOICES } ?: 0,
+                talkSeconds = intOf("talkSeconds").takeIf { it in TALK_SECONDS_CHOICES } ?: 60,
             )
         }
 
