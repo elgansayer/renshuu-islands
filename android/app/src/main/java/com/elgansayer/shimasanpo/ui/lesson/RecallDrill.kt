@@ -3,11 +3,17 @@ package com.elgansayer.shimasanpo.ui.lesson
 import android.os.SystemClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
@@ -31,7 +38,7 @@ import com.elgansayer.shimasanpo.core.session.Study
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Choices
-import com.elgansayer.shimasanpo.ui.EmptyNote
+import com.elgansayer.shimasanpo.ui.EmptyState
 import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.PreviewPlayer
@@ -42,6 +49,8 @@ import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.screens.Toggle
 import com.elgansayer.shimasanpo.ui.screens.kanaOnly
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
+import com.elgansayer.shimasanpo.ui.words.Jp
 import kotlinx.coroutines.delay
 
 /**
@@ -55,12 +64,19 @@ fun RecallTab(model: AppModel, s: UserState, lines: List<Sentence>, studyDeck: L
     var answerMode by rememberSaveable { mutableStateOf(false) }
     var untilClean by rememberSaveable { mutableStateOf(false) }
     val questions = answerMode && pairs.isNotEmpty()
-    Column(Modifier.padding(16.dp).widthIn(max = 860.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (pairs.isNotEmpty()) {
-            Choices(listOf(false to "Say it in Japanese", true to "Answer the questions"), questions, { answerMode = it })
+    // Scrolls like the Study and Patterns tabs, so a revealed answer and its grades are never cut off at a large text size.
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.md)) {
+            if (pairs.isNotEmpty()) {
+                Choices(listOf(false to "Say it in Japanese", true to "Answer the questions"), questions, { answerMode = it })
+            }
+            Toggle("Repeat until every card is clean", untilClean) { untilClean = it }
+            key(questions, untilClean) { RecallCards(model, s, lines, studyDeck, if (questions) pairs else null, untilClean) }
+            Spacer(Modifier.height(Space.xl))
         }
-        Toggle("Repeat until every card is clean", untilClean) { untilClean = it }
-        key(questions, untilClean) { RecallCards(model, s, lines, studyDeck, if (questions) pairs else null, untilClean) }
     }
 }
 
@@ -94,7 +110,7 @@ private fun RecallCards(
     var elapsed by remember { mutableStateOf<Long?>(null) }
     var now by remember { mutableLongStateOf(0L) }
 
-    if (queue.isEmpty() || (pairs == null && studyDeck.isEmpty())) { EmptyNote("Start with a few sentences."); return }
+    if (queue.isEmpty() || (pairs == null && studyDeck.isEmpty())) { EmptyState(Icons.Filled.RecordVoiceOver, "Start with a few sentences."); return }
 
     fun restart(next: List<String>, nextRound: Int) {
         queue = next; at = 0; round = nextRound; log = ""; reveal = false; hint = false
@@ -148,28 +164,31 @@ private fun RecallCards(
         } else {
             Text(target.english, style = MaterialTheme.typography.titleLarge, color = t.textPrimary)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Space.sm))
         if (reveal) {
             Text(shown(target, s), style = Ri.jp.hero, color = t.textPrimary)
-            if (!s.kanaOnly()) Text(LessonRules.kana(target, LessonRules.spacing(s)), color = t.primary)
+            if (!s.kanaOnly()) Jp(LessonRules.kana(target, LessonRules.spacing(s)), color = t.textSecondary, style = Ri.jp.inline)
             if (s.settingBool("romaji")) Text(target.romaji, color = t.textSecondary)
             if (pair != null) Text(target.english, color = t.textSecondary)
-        } else if (hint) Text((target.tokens.firstOrNull()?.kana ?: "") + "…", color = t.primary)
+        } else if (hint) Jp((target.tokens.firstOrNull()?.kana ?: "") + "…", style = Ri.jp.body)
         else Text(if (pair != null) "Answer aloud in Japanese, then reveal a model answer." else "Say it in Japanese, then reveal the answer.", color = t.textSecondary)
         // The ticking clock is hidden from TalkBack so it is not read every 100 ms.
         if (!reveal && startedAt > 0) {
-            Text(RecallRounds.seconds((now - startedAt).coerceAtLeast(0)), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.primary)
+            Text(RecallRounds.seconds((now - startedAt).coerceAtLeast(0)), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
         }
     }
-    if (!reveal) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SecondaryButton("First-word hint", { hint = true }, enabled = !hint)
+    // Two helpers side by side, then the one step every card needs, full width.
+    if (!reveal) {
+        EqualButtons {
+            SecondaryButton("First-word hint", { hint = true }, enabled = !hint)
+            if (pair != null) SecondaryButton("Hear the question", { model.preview.line(pair.question, Lang.JA) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+            else SecondaryButton("Hear English", { model.preview.line(target, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+        }
         PrimaryButton("Reveal answer", {
             elapsed = if (startedAt > 0 && !hint) SystemClock.elapsedRealtime() - startedAt else null
             reveal = true
             if (s.settingBool("autoAudio")) model.preview.line(target, Lang.JA)
-        })
-        if (pair != null) QuietButton("Hear the question", { model.preview.line(pair.question, Lang.JA) })
-        else QuietButton("Hear English", { model.preview.line(target, Lang.EN) })
+        }, Modifier.fillMaxWidth())
     }
     // app.js:539 recall tools: the mic check sits beside the hint and reveal, before the answer shows.
     if (!reveal) com.elgansayer.shimasanpo.ui.ai.SpeakingCheck(model, target.ttsText)
@@ -177,11 +196,11 @@ private fun RecallCards(
         elapsed?.let { ms ->
             Text(
                 "Answered in ${RecallRounds.seconds(ms)}" + (last?.let { " · last time ${RecallRounds.seconds(it)}" } ?: "") + ". " + RecallRounds.timeNote(ms),
-                color = t.textSecondary, style = MaterialTheme.typography.bodySmall,
+                color = t.textSecondary, style = MaterialTheme.typography.bodyMedium,
             )
         }
         Text("How did that feel?", color = t.textPrimary)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        EqualButtons {
             for (g in Study.Grade.entries) {
                 SecondaryButton(when (g) { Study.Grade.MISSED -> "Missed"; Study.Grade.HARD -> "Hard"; Study.Grade.EASY -> "Easy" }, {
                     val usedHint = hint
@@ -193,7 +212,7 @@ private fun RecallCards(
                     at++; reveal = false; hint = false
                 })
             }
-            QuietButton("Listen again", { model.preview.line(target, Lang.JA) })
         }
+        QuietButton("Listen again", { model.preview.line(target, Lang.JA) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
     }
 }

@@ -1,5 +1,7 @@
 package com.elgansayer.shimasanpo.ui.lesson
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
@@ -45,6 +47,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -60,8 +63,8 @@ import com.elgansayer.shimasanpo.core.lesson.Stage
 import com.elgansayer.shimasanpo.core.progress.Progress
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.ui.AppModel
+import com.elgansayer.shimasanpo.ui.EmptyState
 import com.elgansayer.shimasanpo.ui.Grow
-import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.Meter
 import com.elgansayer.shimasanpo.ui.PrimaryButton
@@ -72,7 +75,9 @@ import com.elgansayer.shimasanpo.ui.Tag
 import com.elgansayer.shimasanpo.ui.isFavourite
 import com.elgansayer.shimasanpo.ui.screens.RecordPanel
 import com.elgansayer.shimasanpo.ui.screens.kanaOnly
+import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.toggleFavourite
 import com.elgansayer.shimasanpo.ui.words.Jp
 import com.elgansayer.shimasanpo.ui.words.Picker
@@ -160,10 +165,10 @@ fun StudyTab(
     }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.md)) {
             StudyChoices(model, s, onDeckChange = { runner.stop(); ui.index = 0; ui.word = -1; onDeckChange() }, onStop = { runner.stop() })
             StagePicker(stage) { v ->
                 runner.stop()
@@ -172,13 +177,13 @@ fun StudyTab(
             }
             if (line == null) EmptyStudy(stage, ui, runner, model, onExploreIslands)
             else {
-                StudyCard(model, s, island, line, at, list.size, ui, runner, ::nav, ::shadowLoop)
+                StudyCard(model, s, line, at, list.size, ui, runner, ::nav, ::shadowLoop)
                 DifficultyCard(model, s, line, deck, ui, runner, onDeckChange)
                 if (!s.settingBool("inputOnly")) RecordPanel(model, line)
                 if (line.tokens.isNotEmpty() || !line.patternNote.isNullOrBlank()) Breakdown(model, line, ui, runner)
             }
             if (!focus) IslandQueue(model, s, deck, line?.id, ui, runner)
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(Space.xl))
         }
     }
 }
@@ -192,7 +197,7 @@ private fun StudyChoices(model: AppModel, s: UserState, onDeckChange: () -> Unit
         LessonRules.DECK_FOCUS.first { it.first == LessonRules.deckFocus(s) }.second,
         LessonRules.LEVELS.firstOrNull { it.first == LessonRules.levelFilter(s) }?.second ?: "All levels",
     ).joinToString(" · ") + if (s.settingBool("inputOnly")) " · Just listening" else ""
-    RiCard(padding = 12.dp) {
+    RiCard(padding = Space.md) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .clickable(role = Role.Button, onClickLabel = if (open) "Hide study choices" else "Show study choices") { open = !open }
@@ -201,7 +206,7 @@ private fun StudyChoices(model: AppModel, s: UserState, onDeckChange: () -> Unit
         ) {
             Column(Modifier.weight(1f)) {
                 Text("Study choices", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
-                Text(summary, style = MaterialTheme.typography.bodySmall, color = Ri.c.textSecondary)
+                Text(summary, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
             }
             Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Ri.c.textSecondary)
         }
@@ -212,25 +217,23 @@ private fun StudyChoices(model: AppModel, s: UserState, onDeckChange: () -> Unit
 @Composable
 private fun EmptyStudy(stage: Int, ui: StudyUi, runner: LessonRunner, model: AppModel, onExploreIslands: () -> Unit) {
     val known = stage == Stage.KNOWN.value
-    RiCard {
-        Icon(Icons.Filled.Headphones, null, tint = Ri.c.primary, modifier = Modifier.size(36.dp))
-        Heading(if (known) "A playlist you already understand." else "A little island of your own.")
-        Text(
-            if (known) "Mark a sentence as known yourself, or pass an unaided listening check on two different days. Previous known marks are kept and labelled."
-            else "This filter has no sentences. Show all sentences, change the level, or choose another island.",
-            color = Ri.c.textSecondary,
-        )
-        Spacer(Modifier.height(8.dp))
-        if (known) PrimaryButton("Return to Study", {
-            runner.stop(); ui.chosen = Stage.STUDY.value; ui.index = 0; ui.peek = false
-            model.update { LessonRules.setStage(it, Stage.STUDY.value) }
-        }) else PrimaryButton("Explore islands", onExploreIslands)
+    val backToStudy: () -> Unit = {
+        runner.stop(); ui.chosen = Stage.STUDY.value; ui.index = 0; ui.peek = false
+        model.update { LessonRules.setStage(it, Stage.STUDY.value) }
     }
+    EmptyState(
+        Icons.Filled.Headphones,
+        if (known) "A playlist you already understand." else "A little island of your own.",
+        body = if (known) "Mark a sentence as known yourself, or pass an unaided listening check on two different days. Previous known marks are kept and labelled."
+        else "This filter has no sentences. Show all sentences, change the level, or choose another island.",
+        action = if (known) "Return to Study" else "Explore islands",
+        onAction = if (known) backToStudy else onExploreIslands,
+    )
 }
 
 @Composable
 private fun StudyCard(
-    model: AppModel, s: UserState, island: Island, line: Sentence, at: Int, size: Int,
+    model: AppModel, s: UserState, line: Sentence, at: Int, size: Int,
     ui: StudyUi, runner: LessonRunner, nav: (Int) -> Unit, play: () -> Unit,
 ) {
     val t = Ri.c
@@ -239,7 +242,8 @@ private fun StudyCard(
     val status = Progress.status(s.progress.record(line.id))
     RiCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { Tag("${island.name} · ${line.level}") }
+            // The island's name is already in the page header above the tabs.
+            Box(Modifier.weight(1f)) { Tag(line.level) }
             Text("%02d / %02d".format(at + 1, size), style = MaterialTheme.typography.labelMedium, color = t.textPrimary,
                 modifier = Modifier.semantics { contentDescription = "Sentence ${at + 1} of $size" })
             IconButton({ model.update { it.toggleFavourite(line.id) } }, Modifier.semantics {
@@ -250,20 +254,20 @@ private fun StudyCard(
         val stage = ui.stage(s)
         Kicker(LessonRules.overline(s, stage))
         Jp(shown(line, s), style = Ri.jp.hero)
-        if (!s.kanaOnly()) Jp(LessonRules.kana(line, LessonRules.spacing(s)), color = t.primary, style = Ri.jp.inline)
+        if (!s.kanaOnly()) Jp(LessonRules.kana(line, LessonRules.spacing(s)), color = t.textSecondary, style = Ri.jp.inline)
         if (s.settingBool("romaji")) Text(line.romaji, color = t.textSecondary)
         if (LessonRules.showEnglish(stage, ui.peek)) Text(line.english, color = t.textSecondary, style = MaterialTheme.typography.bodyLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        EqualButtons(Modifier.padding(top = Space.xs)) {
             if (!LessonRules.showEnglish(stage, ui.peek)) QuietButton("Reveal English", { ui.peek = !ui.peek }, icon = Icons.Filled.Visibility)
             QuietButton("Hear English", { model.single(runner, "${line.id}/en-GB", line.english, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.textSecondary)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Space.sm))
         Text(
             if (running && runner.status.isNotEmpty()) runner.status else "Listen for the meaning. Speaking is optional.",
-            style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
+            style = MaterialTheme.typography.bodyMedium, color = t.textSecondary,
         )
-        Meter(if (running) runner.fraction else 0f, Modifier.padding(vertical = 6.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Meter(if (running) runner.fraction else 0f, Modifier.padding(vertical = Space.sm))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
             IconButton({ nav(-1) }, Modifier.semantics { contentDescription = "Previous sentence" }) { Icon(Icons.Filled.SkipPrevious, null) }
             PrimaryButton(LessonRules.playLabel(s, running), play, Modifier.weight(1f).semantics { stateDescription = if (running) "Playing" else "Stopped" },
                 icon = if (running) Icons.Filled.Pause else Icons.Filled.PlayArrow)
@@ -273,8 +277,9 @@ private fun StudyCard(
                 Icon(Icons.AutoMirrored.Filled.VolumeUp, null)
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-            val pick = Modifier.widthIn(min = 150.dp, max = 260.dp)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm), modifier = Modifier.padding(top = Space.sm)) {
+            // Equal shares of each row: one picker per row on narrow phones, all three on a tablet.
+            val pick = Modifier.weight(1f).widthIn(min = 150.dp)
             Picker("Repeat", listOf(1 to "1 time", 2 to "2 times", 3 to "3 times", 5 to "5 times"), s.settingNumber("shadowReps").toInt(), { v ->
                 runner.stop(); model.update { LessonRules.withSetting(it, "shadowReps", v) }
             }, pick)
@@ -284,13 +289,13 @@ private fun StudyCard(
             Picker("Your speaking time", listOf(0 to "No gap · shadow together", 1500 to "1.5 seconds", 2500 to "2.5 seconds", 3000 to "3 seconds", 4000 to "4 seconds"),
                 s.settingNumber("shadowGap").toInt(), { v -> runner.stop(); model.update { LessonRules.withSetting(it, "shadowGap", v) } }, pick)
         }
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(top = Space.sm), verticalAlignment = Alignment.CenterVertically) {
             QuietButton(if (status.known) status.label else "I understand this without English", {
                 // app.js:729 `understood`.
                 model.update { LessonRules.understood(it, line.id, model.today()) }
                 model.toast(LessonRules.UNDERSTOOD_TOAST)
             }, Modifier.weight(1f), icon = Icons.Filled.Check, color = if (status.known) t.primary else t.textSecondary)
-            Text("${s.passes[line.id] ?: 0} listens", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+            Text("${s.passes[line.id] ?: 0} listens", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
         }
     }
 }
@@ -312,14 +317,15 @@ private fun DifficultyCard(model: AppModel, s: UserState, line: Sentence, deck: 
     }
     RiCard {
         Text("Does this sentence fit?", style = MaterialTheme.typography.titleSmall, color = t.textPrimary, modifier = Modifier.semantics { heading() })
-        Text("${status.label}. ${LessonRules.statusReason(s, line.id)}", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
+        Text("${status.label}. ${LessonRules.statusReason(s, line.id)}", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+        EqualButtons(Modifier.padding(vertical = Space.sm)) {
+            val kept = record.difficulty == "just-right"
             SecondaryButton("Too easy · park it", { choose("easy") })
-            SecondaryButton("Keep practising", { choose("restore") }, selected = record.difficulty == "just-right")
+            SecondaryButton("Keep practising", { choose("restore") }, icon = if (kept) Icons.Filled.Check else null, selected = kept)
             SecondaryButton("Needs support", { choose("hard") })
         }
         Text("Parked sentences leave your learning sessions and stay available in Known only or All. You can bring them back at any time.",
-            style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+            style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
     }
 }
 
@@ -329,31 +335,31 @@ private fun Breakdown(model: AppModel, line: Sentence, ui: StudyUi, runner: Less
     val t = Ri.c
     RiCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("A sentence, piece by piece", style = MaterialTheme.typography.titleSmall, color = t.textPrimary, modifier = Modifier.semantics { heading() })
-            Grow()
-            if (line.tokens.isNotEmpty()) Text("Tap to listen", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+            Text("A sentence, piece by piece", style = MaterialTheme.typography.titleSmall, color = t.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
+            if (line.tokens.isNotEmpty()) Text("Tap to listen", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
         }
         if (line.tokens.isNotEmpty()) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm), modifier = Modifier.padding(vertical = Space.sm)) {
                 line.tokens.forEachIndexed { i, tk ->
+                    val on = ui.word == i
                     SecondaryButton(tk.kana, {
                         ui.word = i
                         model.single(runner, "word-${line.id}-$i", tk.tts.ifEmpty { tk.kana }, Lang.JA)
-                    }, Modifier.semantics { contentDescription = "${tk.kana} — ${tk.meaning}"; selected = ui.word == i }, selected = ui.word == i)
+                    }, Modifier.semantics { contentDescription = "${tk.kana} — ${tk.meaning}"; selected = on }, icon = if (on) Icons.Filled.Check else null, selected = on)
                 }
             }
             val tk = line.tokens.getOrNull(ui.word)
             if (tk != null) {
-                Jp(tk.kana, style = MaterialTheme.typography.titleLarge)
-                Text("${tk.romaji} · ${tk.pos}", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+                Jp(tk.kana, style = Ri.jp.body)
+                Text("${tk.romaji} · ${tk.pos}", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
                 Text(tk.meaning, style = MaterialTheme.typography.bodyLarge, color = t.textPrimary)
                 QuietButton("English", { model.single(runner, "token-${line.id}-${ui.word}", tk.meaning, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
-            } else Text("Tap a word to hear it and explore its meaning.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+            } else Text("Tap a word to hear it and explore its meaning.", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
         }
         line.patternNote?.takeIf { it.isNotBlank() }?.let {
-            Row(Modifier.padding(top = 8.dp)) {
-                Icon(Icons.Filled.AutoAwesome, null, tint = t.primary, modifier = Modifier.size(16.dp).padding(top = 2.dp))
-                Spacer(Modifier.size(8.dp))
+            Row(Modifier.padding(top = Space.sm)) {
+                Icon(Icons.Filled.AutoAwesome, null, tint = t.primary, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.size(Space.sm))
                 Text(it, color = t.textSecondary, style = MaterialTheme.typography.bodyMedium)
             }
         }
@@ -365,19 +371,21 @@ private fun Breakdown(model: AppModel, line: Sentence, ui: StudyUi, runner: Less
 private fun IslandQueue(model: AppModel, s: UserState, deck: List<Sentence>, currentId: String?, ui: StudyUi, runner: LessonRunner) {
     val t = Ri.c
     val known = deck.count { LessonRules.known(s, it.id) }
-    RiCard(padding = 12.dp) {
+    RiCard(padding = Space.md) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("On this island", style = MaterialTheme.typography.titleSmall, color = t.textPrimary, modifier = Modifier.semantics { heading() })
             Grow()
             Tag("${deck.size}")
         }
-        Text("$known / ${deck.size} familiar sentences. Known marks are separate from speaking confidence.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+        Text("$known / ${deck.size} familiar sentences. Known marks are separate from speaking confidence.", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
         deck.forEachIndexed { i, l ->
             val parked = s.progress.records[l.id]?.parked == true
             val isKnown = LessonRules.known(s, l.id)
             val active = l.id == currentId
+            // The sentence being studied has a 2dp edge as well as its fill, so it never rests on colour alone.
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(Radius.sm)
+                    .then(if (active) Modifier.background(t.surface2).border(2.dp, t.primary, Radius.sm) else Modifier)
                     .clickable(role = Role.Button, onClickLabel = "Study this sentence") {
                         runner.stop()
                         val stage = ui.stage(s)
@@ -386,15 +394,15 @@ private fun IslandQueue(model: AppModel, s: UserState, deck: List<Sentence>, cur
                         ui.chosen = j.stage; ui.index = j.index; ui.word = -1; ui.peek = false
                     }
                     .semantics { selected = active; stateDescription = listOfNotNull(if (isKnown) "Known" else null, if (parked) "Parked" else null).joinToString(", ") }
-                    .padding(vertical = 6.dp),
+                    .padding(horizontal = Space.sm, vertical = Space.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("%02d".format(i + 1), style = MaterialTheme.typography.labelMedium, color = if (active) t.primary else t.textSecondary, modifier = Modifier.padding(end = 10.dp))
+                Text("%02d".format(i + 1), style = MaterialTheme.typography.labelMedium, color = if (active) t.textPrimary else t.textSecondary, modifier = Modifier.padding(end = Space.md))
                 Column(Modifier.weight(1f)) {
-                    Text(l.english, color = if (active) t.primary else t.textPrimary, style = MaterialTheme.typography.bodyMedium)
+                    Text(l.english, color = t.textPrimary, style = MaterialTheme.typography.bodyMedium)
                     if (parked) Text("Parked", style = MaterialTheme.typography.labelSmall, color = t.textSecondary)
                 }
-                if (isKnown) Icon(Icons.Filled.Check, null, tint = t.primary, modifier = Modifier.size(16.dp))
+                if (isKnown) Icon(Icons.Filled.Check, null, tint = t.primary, modifier = Modifier.size(20.dp))
             }
         }
     }
