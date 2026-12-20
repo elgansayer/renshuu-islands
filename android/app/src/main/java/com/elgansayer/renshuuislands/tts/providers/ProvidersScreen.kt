@@ -33,18 +33,21 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -85,7 +88,7 @@ import java.util.Date
 
 private const val SAMPLE_JA = "こんにちは。きょうも いっしょに れんしゅう しましょう。"
 private const val SAMPLE_EN = "Hello. Let's practise together today."
-private val GEMINI_VOICES = listOf("Kore", "Aoede", "Puck", "Charon", "Fenrir", "Leda", "Orus", "Zephyr")
+private val GEMINI_VOICES = listOf("Kore", "Zephyr", "Puck", "Charon", "Fenrir", "Aoede", "Leda", "Orus")
 private val OPENAI_VOICES = listOf("coral", "nova", "alloy", "ash", "sage", "shimmer")
 private val AZURE_JA_VOICES = listOf("ja-JP-NanamiNeural" to "Nanami", "ja-JP-KeitaNeural" to "Keita")
 private val MODEL_NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$")
@@ -120,19 +123,44 @@ fun ProvidersScreen(model: AppModel, onBack: () -> Unit) {
             Kicker("Voice providers")
             Heading("Connected voices", style = MaterialTheme.typography.headlineMedium)
             Text(
-                "Lessons use the voice on this phone unless you choose another. A connected voice is used only after you agree to it below, " +
-                    "and it receives only the text of the lines you play. Your voice choice is saved with your progress; keys and agreements stay on this phone.",
+                "Lessons use the voice on this phone unless you choose another. Choose a voice below and its setup opens: " +
+                    "agree to its terms, add your key if it needs one, and it is used from then on. It receives only the text of the lines you play. " +
+                    "Your voice choice is saved with your progress; keys and agreements stay on this phone.",
                 color = t.muted,
             )
             val s = state ?: return@Column
             val selected = ProviderId.fromWeb(learner.settingString("provider"))
+            // The provider whose setup is open, and one the learner chose before it was ready.
+            var shownWeb by rememberSaveable { mutableStateOf(selected?.web) }
+            var pendingWeb by rememberSaveable { mutableStateOf<String?>(null) }
+            val shown = shownWeb?.let { ProviderId.fromWeb(it) }
+            val pending = pendingWeb?.let { ProviderId.fromWeb(it) }
+            val ready = { p: ProviderId -> s.consented(p) && (!p.needsKey || p in savedKeys) }
 
-            LessonVoicePanel(model, s, selected, savedKeys)
+            // Finishing the setup of a chosen voice switches lessons to it.
+            val pendingReady = pending != null && ready(pending)
+            LaunchedEffect(pendingReady) {
+                if (pending != null && pendingReady) {
+                    pendingWeb = null
+                    if (saveWebSetting(model, "provider", pending.web) == null) model.toast("Lessons now use ${pending.label}.")
+                }
+            }
 
-            ProviderCatalog.all.forEach { info ->
+            LessonVoicePanel(selected, pending, savedKeys, s) { p ->
+                shownWeb = p?.web
+                pendingWeb = null
+                when {
+                    p == null -> saveWebSetting(model, "provider", "browser")
+                    ready(p) -> saveWebSetting(model, "provider", p.web)
+                    else -> { pendingWeb = p.web }
+                }
+            }
+
+            shown?.let { p ->
+                val info = ProviderCatalog.of(p)
                 ProviderPanel(
                     model = model, info = info, prefs = prefs, state = s, learner = learner, selected = selected,
-                    keySaved = info.id in savedKeys, playing = playing, providers = providers, scope = scope,
+                    keySaved = p in savedKeys, playing = playing, providers = providers, scope = scope,
                     onKeysChanged = { keysChanged++ },
                 )
             }
@@ -140,29 +168,40 @@ fun ProvidersScreen(model: AppModel, onBack: () -> Unit) {
     }
 }
 
+/** The voice choice. Every option can be chosen; [onChoose] gets null for the device voice. */
 @Composable
-private fun LessonVoicePanel(model: AppModel, s: ProviderPrefsState, selected: ProviderId?, savedKeys: Set<ProviderId>) {
+private fun LessonVoicePanel(
+    selected: ProviderId?,
+    pending: ProviderId?,
+    savedKeys: Set<ProviderId>,
+    s: ProviderPrefsState,
+    onChoose: (ProviderId?) -> Unit,
+) {
     val t = Ri.c
     Panel {
         Heading("Voice for lessons", style = MaterialTheme.typography.titleMedium)
         Column(Modifier.selectableGroup()) {
-            VoiceOption("Device voice", "Works offline on this phone. No key, no cost, nothing is sent.", selected == null, true) {
-                saveWebSetting(model, "provider", "browser")
+            VoiceOption("Device voice", "Works offline on this phone. No key, no cost, nothing is sent.", selected == null && pending == null, true) {
+                onChoose(null)
             }
             ProviderCatalog.all.forEach { info ->
                 val p = info.id
                 val consented = s.consented(p)
                 val keyOk = !p.needsKey || p in savedKeys
                 val note = when {
-                    !consented -> "Agree to its terms below first."
-                    !keyOk -> "Add a key below first."
-                    p.cloud -> "Ready. Sends line text to ${info.title}."
-                    else -> "Ready. Uses the server on this phone; English uses the device voice."
+                    consented && keyOk && p.cloud -> "Ready. Sends line text to ${info.title}."
+                    consented && keyOk -> "Ready. Uses the server on this phone; English uses the device voice."
+                    p.needsKey -> "Choose to set up: agree to its terms and add your ${info.title} key."
+                    else -> "Choose to set up: agree to its terms and connect to its server."
                 }
-                VoiceOption(info.title, note, selected == p, (consented && keyOk) || selected == p) {
-                    saveWebSetting(model, "provider", p.web)
-                }
+                VoiceOption(info.title, note, selected == p || pending == p, true) { onChoose(p) }
             }
+        }
+        if (pending != null && pending != selected) {
+            Text(
+                "Finish setting up ${pending.label} below. Lessons keep using ${selected?.label ?: "the device voice"} until it is ready.",
+                color = t.gold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
         }
         if (selected != null) {
             val warning = when {
@@ -305,7 +344,13 @@ private fun KeyEditor(model: AppModel, info: ProviderInfo, saved: Boolean, scope
             keyboardActions = KeyboardActions(onDone = { save() }),
             supportingText = { Text("Stored encrypted on this phone. It is not shown again.") },
         )
-        PrimaryButton("Save key", { save() }, enabled = entry.isNotBlank())
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            PrimaryButton("Save key", { save() }, enabled = entry.isNotBlank())
+            info.keyUrl?.let { url ->
+                val uri = LocalUriHandler.current
+                QuietButton("Get a ${info.title} key", { runCatching { uri.openUri(url) } })
+            }
+        }
     }
 }
 

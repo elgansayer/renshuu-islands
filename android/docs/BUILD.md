@@ -48,7 +48,7 @@ Run every command from `android/`.
 
 # Instrumented tests on a connected emulator or device. With several devices attached, pick
 # one with ANDROID_SERIAL. Uninstall the app first: the test runner does not replace an
-# installed copy, and then Gradle reports success although nothing ran. Check tests="14" in
+# installed copy, and then Gradle reports success although nothing ran. Check tests="15" in
 # the result XML.
 adb -s emulator-5554 uninstall com.elgansayer.renshuuislands
 ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest

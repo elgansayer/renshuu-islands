@@ -391,6 +391,23 @@ All paths are relative to `android/`:
 | Website untouched; clean clone rebuild | `evidence/website-untouched.txt`, `evidence/clone-rebuild.txt` |
 | Docs | `docs/BUILD.md`, `docs/IMPORT.md`, `docs/TEST-RESULTS.md`, `docs/DEVICE-CHECKLIST.md`, `docs/KNOWN-GAPS.md`, `PARITY.md` |
 
+## 9a. Change after the final run: online voice setup
+
+On 20 December 2026 the Online voices screen was changed so that choosing a provider opens only
+that provider's setup (agreement, key with a link to get one, voice and test). Lessons switch to
+the provider as soon as its agreement and key are in place; until then they keep the current
+voice. The new instrumented test `ProviderSetupTest.choosingGeminiOpensItsSetupAndSwitchesOnceReady`
+checks this through the real screen without sending anything.
+
+| Check | Result |
+|---|---|
+| `./gradlew testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` | BUILD SUCCESSFUL, lint "No issues found" |
+| `connectedDebugAndroidTest` on API 37 (emulator-5554), 12:50:31 to 12:52:16 UTC | `tests="15" failures="0" errors="0"` |
+| Negative control: the previous screen with the new test | fails with `AssertionError: no setup is open before a choice` |
+
+The XML and log are in `evidence/connected-emulator-5554-provider-setup/`. The API 26 emulator
+was not rerun for this change.
+
 ## 10. Not verified
 
 See `KNOWN-GAPS.md`. In short, the following were not verified:
