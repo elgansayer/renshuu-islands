@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/elgansayer/renshuu-islands/blob/main/spec/island-pack/island-pack.schema.json",
+  "$id": "https://github.com/elgansayer/shima-sanpo/blob/main/spec/island-pack/island-pack.schema.json",
   "title": "Island Pack",
   "description": "Study material shared between language apps. Version 1. See README.md in this folder.",
   "type": "object",
