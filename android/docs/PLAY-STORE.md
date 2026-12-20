@@ -127,7 +127,9 @@ A release is two commands:
    the release notes (`make changelog`) and builds the signed bundle. The screenshots come from
    `android/tools/store_shots.py`: it switches the phone to dark mode, a 1080 × 2160 screen and
    a clean status bar, captures Islands, Player, Course journey, Vocabulary and Kanji journey,
-   and restores the phone afterwards. The notes come from `android/tools/changelog.py`: the
+   and restores the phone afterwards. It also works on a fresh install (it scrolls to "Start
+   learning") and on Android 8 emulators, whose captures keep the physical height with the
+   screen centred between bars: it crops those (needs Pillow). The notes come from `android/tools/changelog.py`: the
    titles of pull requests merged since the last tag that changed app or course code, within
    Play's 500 characters. An existing notes file is kept (`FORCE=1` redrafts). Rewrite the
    draft for learners, then commit the store files through a pull request.

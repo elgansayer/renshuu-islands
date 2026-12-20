@@ -68,14 +68,49 @@ class Phone:
         self.shell("input", "keyevent", "KEYCODE_BACK")
         time.sleep(1.5)
 
+    def swipe_up(self):
+        self.shell("input", "swipe", "540", "1600", "540", "500", "300")
+        time.sleep(1)
+
     def screenshot(self, path):
         with open(path, "wb") as f:
             subprocess.run(self.base + ["exec-out", "screencap", "-p"], stdout=f, stdin=subprocess.DEVNULL, check=True)
-        with open(path, "rb") as f:
-            head = f.read(24)
-        size = (int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big"))
-        if head[:8] != b"\x89PNG\r\n\x1a\n" or size != SIZE:
+        size = png_size(path)
+        box = letterbox(size, SIZE)
+        if box:
+            crop(path, box)
+            size = png_size(path)
+        if size != SIZE:
             raise RuntimeError(f"{os.path.basename(path)} is {size}, expected {SIZE}")
+
+
+def png_size(path):
+    with open(path, "rb") as f:
+        head = f.read(24)
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def letterbox(size, wanted):
+    """The crop box of a capture that shows the wanted screen centred between bars, else None.
+
+    Older Android (8.x) keeps the physical size in screencap and draws a `wm size` override centred
+    inside it, so a 1080 x 2340 capture holds the 1080 x 2160 screen between 90px bars.
+    """
+    if not size or size == wanted or size[0] != wanted[0] or size[1] < wanted[1]:
+        return None
+    top = (size[1] - wanted[1]) // 2
+    return 0, top, wanted[0], top + wanted[1]
+
+
+def crop(path, box):
+    try:
+        from PIL import Image
+    except ImportError:
+        raise RuntimeError("this device letterboxes the screenshot size; install Pillow to crop it") from None
+    with Image.open(path) as im:
+        im.crop(box).save(path)
 
 
 def demo(phone, *args):
@@ -145,7 +180,11 @@ def take(phone, workdir):
     phone.shell("am", "force-stop", PKG)
     phone.shell("am", "start", "-W", "-n", f"{PKG}/.MainActivity")
     time.sleep(5)
-    if phone.has("Start learning"):
+    if phone.has("Welcome to Shima Sanpo"):  # a fresh install: its button is below the fold
+        for _ in range(4):
+            if phone.has("Start learning"):
+                break
+            phone.swipe_up()
         phone.tap("Start learning", wait=3)
     open_tab(phone, "Islands", "Your islands")
     ensure_mini_player(phone)
