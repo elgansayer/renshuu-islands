@@ -49,7 +49,7 @@ class ProductFlowTest {
         rule.onNodeWithText("Create island").performScrollTo().performClick()
 
         // The new island opens, and both sentences are saved with it.
-        rule.waitUntil(15_000) { rule.onAllNodesWithContentDescription("Enter focus mode").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(15_000) { rule.onAllNodesWithContentDescription("Island options").fetchSemanticsNodes().isNotEmpty() }
         rule.waitUntil(15_000) { rule.onAllNodesWithText("Station phrases").fetchSemanticsNodes().isNotEmpty() }
         val s = state()
         val island = s.customIslands.single()

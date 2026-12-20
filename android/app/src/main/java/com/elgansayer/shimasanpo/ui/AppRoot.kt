@@ -1,8 +1,13 @@
 package com.elgansayer.shimasanpo.ui
 
 import android.os.SystemClock
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
@@ -109,7 +114,7 @@ fun AppRoot(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>? = nu
     val loadError by model.loadError.collectAsStateWithLifecycle()
     val dark = ThemeMode.of(native.themeMode, learner.setting("dark")?.booleanOrNull).isDark()
     SystemBarIcons(dark)
-    ShimaSanpoTheme(dark, learner.settingNumber("fontSize")) {
+    ShimaSanpoTheme(dark, learner.settingNumber("fontSize"), native.textScale / 100f) {
         Surface(Modifier.fillMaxSize(), color = Ri.c.bg) {
             when {
                 // Outside the shell's Scaffold, these screens keep clear of the system bars themselves.
@@ -179,8 +184,9 @@ private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>
                 // Scrolls so every tab stays reachable in landscape at large font sizes.
                 Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.heightIn(min = 12.dp))
+                    val labelStyle = navLabelStyle(RAIL_LABEL_WIDTH)
                     TABS.forEach { t ->
-                        NavigationRailItem(selected = tab == t.route, onClick = { go(t.route) }, icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) })
+                        NavigationRailItem(selected = tab == t.route, onClick = { go(t.route) }, icon = { Icon(t.icon, null) }, label = { NavLabel(t.label, labelStyle) })
                     }
                 }
             }
@@ -192,14 +198,16 @@ private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>
             bottomBar = {
                 Column {
                     if (route != "player" && !focus) MiniPlayer(model) { nav.navigate("player") { launchSingleTop = true } }
-                    if (!wide && !focus) {
+                    if (!wide && !focus) BoxWithConstraints {
+                        // NavigationBar spaces its items 8dp apart; keep 4dp clear of each label's neighbours.
+                        val labelStyle = navLabelStyle((maxWidth - 8.dp * (TABS.size - 1)) / TABS.size - 4.dp)
                         NavigationBar(containerColor = Ri.c.surface1) {
                             TABS.forEach { t ->
                                 NavigationBarItem(
                                     selected = tab == t.route, onClick = { go(t.route) },
-                                    icon = { Icon(t.icon, null) }, label = { NavLabel(t.label) },
+                                    icon = { Icon(t.icon, null) }, label = { NavLabel(t.label, labelStyle) },
                                     colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = Ri.c.onPrimaryContainer, selectedTextColor = Ri.c.textPrimary, indicatorColor = Ri.c.primaryContainer,
+                                        selectedIconColor = Ri.c.onPrimaryContainer, selectedTextColor = Ri.c.primary, indicatorColor = Ri.c.primaryContainer,
                                         unselectedIconColor = Ri.c.textSecondary, unselectedTextColor = Ri.c.textSecondary,
                                     ),
                                 )
@@ -328,14 +336,32 @@ fun MiniPlayer(model: AppModel, open: () -> Unit) {
     }
 }
 
+/** Width a navigation rail item gives its label. */
+private val RAIL_LABEL_WIDTH = 72.dp
+
+/** Smallest tab label size; below this a label is clipped rather than shrunk further. */
+private const val MIN_NAV_LABEL_SP = 8f
+
 /**
- * A navigation label on one line. With very large font settings the text shrinks to fit rather
- * than breaking a word across lines; TalkBack still reads the full label.
+ * One label size for every tab: the largest, up to labelMedium, at which the longest label fits
+ * [itemWidth] on one line. Shrinking each label on its own left the tabs at uneven sizes.
  */
 @Composable
-private fun NavLabel(text: String) {
-    Text(
-        text, maxLines = 1, softWrap = false,
-        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
-    )
+private fun navLabelStyle(itemWidth: Dp): TextStyle {
+    val base = MaterialTheme.typography.labelMedium
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(base, itemWidth, density) {
+        val maxPx = with(density) { itemWidth.roundToPx() }
+        fun fits(size: Float) = TABS.all { measurer.measure(it.label, base.copy(fontSize = size.sp), softWrap = false, maxLines = 1).size.width <= maxPx }
+        var size = base.fontSize.value
+        while (size > MIN_NAV_LABEL_SP && !fits(size)) size -= 0.5f
+        base.copy(fontSize = size.sp, lineHeight = (size * 1.25f).sp)
+    }
+}
+
+/** A navigation label on one line, at the size every tab shares. TalkBack reads the full label. */
+@Composable
+private fun NavLabel(text: String, style: TextStyle) {
+    Text(text, style = style, maxLines = 1, softWrap = false)
 }

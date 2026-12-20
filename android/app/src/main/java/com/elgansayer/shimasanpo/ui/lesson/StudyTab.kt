@@ -66,6 +66,7 @@ import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.EmptyState
 import com.elgansayer.shimasanpo.ui.Grow
 import com.elgansayer.shimasanpo.ui.Kicker
+import com.elgansayer.shimasanpo.ui.LevelTag
 import com.elgansayer.shimasanpo.ui.Meter
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
@@ -243,7 +244,7 @@ private fun StudyCard(
     RiCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // The island's name is already in the page header above the tabs.
-            Box(Modifier.weight(1f)) { Tag(line.level) }
+            Box(Modifier.weight(1f)) { LevelTag(line.level) }
             Text("%02d / %02d".format(at + 1, size), style = MaterialTheme.typography.labelMedium, color = t.textPrimary,
                 modifier = Modifier.semantics { contentDescription = "Sentence ${at + 1} of $size" })
             IconButton({ model.update { it.toggleFavourite(line.id) } }, Modifier.semantics {

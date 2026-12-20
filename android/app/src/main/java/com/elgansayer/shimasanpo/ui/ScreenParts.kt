@@ -2,6 +2,7 @@ package com.elgansayer.shimasanpo.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.widthIn
@@ -35,10 +36,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
@@ -63,16 +64,25 @@ fun ScreenHeader(
     val t = Ri.c
     val pushed = onBack != null
     Row(
-        modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = if (pushed) Space.xs else 0.dp, end = if (pushed) Space.xs else 0.dp),
+        modifier.fillMaxWidth().heightIn(min = if (pushed) 56.dp else 64.dp).padding(start = if (pushed) Space.xs else 0.dp, end = if (pushed) Space.xs else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backLabel) }
-        Column(Modifier.weight(1f).padding(start = if (pushed) Space.xs else 0.dp, top = Space.sm, bottom = Space.sm)) {
-            Text(
-                title, Modifier.semantics { heading() }, color = t.textPrimary,
-                style = if (pushed) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
-            )
-            if (context != null) Text(context, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+        Column(Modifier.weight(1f).padding(start = if (pushed) Space.xs else 0.dp, top = Space.xs, bottom = Space.xs)) {
+            if (pushed) {
+                // One line, so the bar stays one row tall at large text sizes: the title shrinks a
+                // step before it is shortened, and TalkBack always reads it whole.
+                val type = MaterialTheme.typography
+                Text(
+                    title, Modifier.semantics { heading() }, color = t.textPrimary, style = type.titleLarge,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(minFontSize = type.titleMedium.fontSize, maxFontSize = type.titleLarge.fontSize),
+                )
+                if (context != null) Text(context, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            } else {
+                Text(title, Modifier.semantics { heading() }, color = t.textPrimary, style = MaterialTheme.typography.headlineMedium)
+                if (context != null) Text(context, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+            }
         }
         actions()
     }
@@ -139,7 +149,7 @@ fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
 /** Stat tiles two to a row, or one to a row at a large font scale. Pairs are value to label. */
 @Composable
 fun StatGrid(stats: List<Pair<String, String>>, modifier: Modifier = Modifier) {
-    val perRow = if (LocalDensity.current.fontScale > 1.5f) 1 else 2
+    val perRow = if (Ri.fontScale > 1.5f) 1 else 2
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.md)) {
         for (row in stats.chunked(perRow)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.md)) {

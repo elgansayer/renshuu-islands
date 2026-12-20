@@ -40,7 +40,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -342,7 +341,7 @@ private fun LazyListScope.hub(
  */
 @Composable
 private fun Grid(keys: List<String>, tile: @Composable (String) -> Unit) {
-    val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val scale = Ri.fontScale.coerceAtLeast(1f)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val cols = (maxWidth / (168.dp * scale)).toInt().coerceIn(1, 4)
         Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {

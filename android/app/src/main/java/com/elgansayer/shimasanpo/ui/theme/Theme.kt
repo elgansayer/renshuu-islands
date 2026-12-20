@@ -13,6 +13,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
@@ -22,9 +23,16 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 
 /**
- * Colour tokens. Text pairs are checked by ThemeContrastTest: primary and secondary text reach at
- * least 6:1 on every surface, and [borderStrong] reaches 3:1 for controls. There is deliberately
- * no fainter text colour.
+ * A colour family. [fg] reads as text and icons on every surface (4.5:1 or more); [container] is a
+ * tinted fill for tags, icon tiles and selected cards, on which [fg] and textPrimary both read.
+ */
+@Immutable
+data class Accent(val fg: Color, val container: Color)
+
+/**
+ * Colour tokens ("Matcha"). Text pairs are checked by ThemeContrastTest: primary and secondary text
+ * reach at least 6:1 on every surface, accents 4.5:1, and [borderStrong] 3:1 for controls. There is
+ * deliberately no fainter text colour.
  */
 @Immutable
 data class RiColors(
@@ -52,26 +60,51 @@ data class RiColors(
     val warning: Color,
     val danger: Color,
     val onDanger: Color,
+    /** Kana readings and romaji under Japanese, so they stand apart from the line and its meaning. */
+    val reading: Color,
+    val green: Accent,
+    val blue: Accent,
+    val violet: Accent,
+    val amber: Accent,
+    val pink: Accent,
     val dark: Boolean,
-)
+) {
+    /** JLPT levels keep one colour everywhere: N5 green, N4 blue, N3 violet, N2 amber; personal islands pink. */
+    fun level(level: String?): Accent = when (level?.trim()?.uppercase()) {
+        "N5" -> green; "N4" -> blue; "N3" -> violet; "N2" -> amber; "MINE" -> pink
+        else -> green
+    }
+}
 
 val DarkTokens = RiColors(
-    bg = Color(0xFF0A1114), surface1 = Color(0xFF1A272E), surface2 = Color(0xFF23333B), surface3 = Color(0xFF2D3F47),
-    borderSubtle = Color(0xFF3A4E57), borderStrong = Color(0xFF7A939B),
-    textPrimary = Color(0xFFF0F3EA), textSecondary = Color(0xFFB9C7C4),
-    primary = Color(0xFFB9DBA4), onPrimary = Color(0xFF12251A),
-    primaryContainer = Color(0xFF2F4A36), onPrimaryContainer = Color(0xFFD5ECC6),
-    info = Color(0xFFA3D0E1), warning = Color(0xFFEACA94), danger = Color(0xFFF5B0AD), onDanger = Color(0xFF3A0F0E),
+    bg = Color(0xFF0F1611), surface1 = Color(0xFF1C281F), surface2 = Color(0xFF253429), surface3 = Color(0xFF2F4034),
+    borderSubtle = Color(0xFF475D4C), borderStrong = Color(0xFF85A28D),
+    textPrimary = Color(0xFFEAF3EA), textSecondary = Color(0xFFB8CABB),
+    primary = Color(0xFF7FD99A), onPrimary = Color(0xFF0A2413),
+    primaryContainer = Color(0xFF24482F), onPrimaryContainer = Color(0xFFCDF3D7),
+    info = Color(0xFF8CC0FF), warning = Color(0xFFFFB870), danger = Color(0xFFFF9DA0), onDanger = Color(0xFF3A0A0C),
+    reading = Color(0xFFA3CFFF),
+    green = Accent(Color(0xFF7FD99A), Color(0xFF1F3D29)),
+    blue = Accent(Color(0xFF8CC0FF), Color(0xFF1B3049)),
+    violet = Accent(Color(0xFFCDA8FF), Color(0xFF34274B)),
+    amber = Accent(Color(0xFFFFB870), Color(0xFF45311B)),
+    pink = Accent(Color(0xFFFF9DBF), Color(0xFF472131)),
     dark = true,
 )
 
 val LightTokens = RiColors(
-    bg = Color(0xFFEDF1EA), surface1 = Color(0xFFFFFFFF), surface2 = Color(0xFFF2F5EF), surface3 = Color(0xFFE2E9DE),
-    borderSubtle = Color(0xFFC9D4C5), borderStrong = Color(0xFF6F7F74),
-    textPrimary = Color(0xFF16291F), textSecondary = Color(0xFF435850),
-    primary = Color(0xFF355F33), onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFD3E8C7), onPrimaryContainer = Color(0xFF17331A),
-    info = Color(0xFF285D76), warning = Color(0xFF6E4E1B), danger = Color(0xFF9A2C2B), onDanger = Color(0xFFFFFFFF),
+    bg = Color(0xFFF0F5EA), surface1 = Color(0xFFFFFFFF), surface2 = Color(0xFFF5F9F1), surface3 = Color(0xFFE2EBDC),
+    borderSubtle = Color(0xFFC3D2BF), borderStrong = Color(0xFF687C6D),
+    textPrimary = Color(0xFF16241B), textSecondary = Color(0xFF3B5143),
+    primary = Color(0xFF155C30), onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFCDEBD5), onPrimaryContainer = Color(0xFF0B2E17),
+    info = Color(0xFF1F5FA8), warning = Color(0xFF7A4A00), danger = Color(0xFFA12A2A), onDanger = Color(0xFFFFFFFF),
+    reading = Color(0xFF1A5599),
+    green = Accent(Color(0xFF155C30), Color(0xFFD6EFDD)),
+    blue = Accent(Color(0xFF1F5FA8), Color(0xFFDDE9FA)),
+    violet = Accent(Color(0xFF6A3FA0), Color(0xFFECE1F8)),
+    amber = Accent(Color(0xFF8F4700), Color(0xFFFBE6D0)),
+    pink = Accent(Color(0xFFA8325E), Color(0xFFF9DEE8)),
     dark = false,
 )
 
@@ -102,8 +135,11 @@ object Radius {
 
 private val ShapeScale = Shapes(extraSmall = Radius.sm, small = Radius.sm, medium = Radius.md, large = Radius.lg, extraLarge = Radius.lg)
 
-/** UI text never goes below 13sp; reading text is 14sp or more. */
-internal fun typography(t: RiColors) = Typography(
+/**
+ * UI text never goes below 13sp; reading text is 14sp or more. [scale] is the learner's app text
+ * size; Android's own font size applies on top of it.
+ */
+internal fun typography(t: RiColors, scale: Float = 1f) = Typography(
     displaySmall = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Medium, letterSpacing = (-0.5).sp, lineHeight = 40.sp),
     headlineMedium = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold, lineHeight = 32.sp),
     headlineSmall = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.SemiBold, lineHeight = 28.sp),
@@ -116,6 +152,16 @@ internal fun typography(t: RiColors) = Typography(
     labelLarge = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp),
     labelMedium = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp, lineHeight = 18.sp),
     labelSmall = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp, lineHeight = 18.sp),
+).let { if (scale == 1f) it else it.scaled(scale) }
+
+private fun TextStyle.scaled(f: Float) = copy(fontSize = fontSize * f, lineHeight = lineHeight * f)
+
+private fun Typography.scaled(f: Float) = copy(
+    displayLarge = displayLarge.scaled(f), displayMedium = displayMedium.scaled(f), displaySmall = displaySmall.scaled(f),
+    headlineLarge = headlineLarge.scaled(f), headlineMedium = headlineMedium.scaled(f), headlineSmall = headlineSmall.scaled(f),
+    titleLarge = titleLarge.scaled(f), titleMedium = titleMedium.scaled(f), titleSmall = titleSmall.scaled(f),
+    bodyLarge = bodyLarge.scaled(f), bodyMedium = bodyMedium.scaled(f), bodySmall = bodySmall.scaled(f),
+    labelLarge = labelLarge.scaled(f), labelMedium = labelMedium.scaled(f), labelSmall = labelSmall.scaled(f),
 )
 
 val JA = LocaleList("ja-JP")
@@ -149,10 +195,13 @@ class JpType(webPx: Double) {
 
 val LocalRi = staticCompositionLocalOf { DarkTokens }
 val LocalJp = staticCompositionLocalOf { JpType(44.0) }
+val LocalTextScale = staticCompositionLocalOf { 1f }
 
 object Ri {
     val c: RiColors @Composable get() = LocalRi.current
     val jp: JpType @Composable get() = LocalJp.current
+    /** Android's font size times the app text size: what layouts compare against to stack or wrap. */
+    val fontScale: Float @Composable get() = LocalDensity.current.fontScale * LocalTextScale.current
 }
 
 /** The learner's appearance choice. */
@@ -177,7 +226,7 @@ fun ThemeMode.isDark(): Boolean = when (this) {
 }
 
 @Composable
-fun ShimaSanpoTheme(dark: Boolean = isSystemInDarkTheme(), jpWebPx: Double = 44.0, content: @Composable () -> Unit) {
+fun ShimaSanpoTheme(dark: Boolean = isSystemInDarkTheme(), jpWebPx: Double = 44.0, textScale: Float = 1f, content: @Composable () -> Unit) {
     val t = if (dark) DarkTokens else LightTokens
     val base = if (dark) darkColorScheme() else lightColorScheme()
     val scheme = base.copy(
@@ -195,7 +244,8 @@ fun ShimaSanpoTheme(dark: Boolean = isSystemInDarkTheme(), jpWebPx: Double = 44.
         error = t.danger, onError = t.onDanger,
     )
     val jp = remember(jpWebPx) { JpType(jpWebPx) }
-    CompositionLocalProvider(LocalRi provides t, LocalJp provides jp) {
-        MaterialTheme(colorScheme = scheme, typography = typography(t), shapes = ShapeScale, content = content)
+    val type = remember(t, textScale) { typography(t, textScale) }
+    CompositionLocalProvider(LocalRi provides t, LocalJp provides jp, LocalTextScale provides textScale) {
+        MaterialTheme(colorScheme = scheme, typography = type, shapes = ShapeScale, content = content)
     }
 }

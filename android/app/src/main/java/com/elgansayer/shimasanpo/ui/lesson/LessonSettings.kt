@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.semantics
@@ -97,7 +96,7 @@ private const val SIDE_BY_SIDE_MAX_FONT_SCALE = 1.3f
  */
 @Composable
 internal fun EqualButtons(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val stack = LocalDensity.current.fontScale > SIDE_BY_SIDE_MAX_FONT_SCALE
+    val stack = Ri.fontScale > SIDE_BY_SIDE_MAX_FONT_SCALE
     Layout(content, modifier.fillMaxWidth()) { items, constraints ->
         val gap = Space.sm.roundToPx()
         val width = constraints.maxWidth
