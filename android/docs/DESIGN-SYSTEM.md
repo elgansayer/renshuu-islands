@@ -27,7 +27,8 @@ Use `Ri.c.<token>`. Never write a colour literal in a screen.
 | `green`, `blue`, `violet`, `amber`, `pink` | Accent pairs (`fg` ink, `container` fill) for levels and feature icons |
 
 `Ri.c.level(level)` gives a level's accent: N5 green, N4 blue, N3 violet, N2 amber, personal
-islands ("mine") pink. Use it for level tags (`LevelTag`) and level progress meters.
+islands ("mine") pink. Use it for level tags (`LevelTag`), level progress meters and level choice
+tiles (Course journey, Exam centre: the chosen tile is filled with its level's `container`).
 Every accent `fg` reads at 4.5:1 or more on every surface and on its own `container`.
 Colour never carries meaning alone: a level tag always shows the level name.
 

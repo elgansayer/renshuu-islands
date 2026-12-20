@@ -190,23 +190,24 @@ internal fun LevelsBar(ctl: CourseController, c: Course) {
             val on = l == c.level
             val list = book.group(l)
             val n = list.count { ctl.journey.covered(c, it) }
-            val ink = if (on) t.onPrimaryContainer else t.textPrimary
-            val meta = if (on) t.onPrimaryContainer else t.textSecondary
+            // Each level keeps its own colour (N5 green, N4 blue, ...); the chosen one is filled with it.
+            val accent = t.level(l)
+            val meta = if (on) t.textPrimary else t.textSecondary
             Column(
                 Modifier.weight(1f).widthIn(min = 140.dp).heightIn(min = 48.dp).fillMaxRowHeight()
                     .clip(Radius.md)
-                    .background(if (on) t.primaryContainer else t.surface1)
-                    .border(if (on) 2.dp else 1.dp, if (on) t.primary else t.borderStrong, Radius.md)
+                    .background(if (on) accent.container else t.surface1)
+                    .border(if (on) 2.dp else 1.dp, if (on) accent.fg else t.borderStrong, Radius.md)
                     .selectable(on, role = Role.RadioButton) { ctl.act("level", l) }
                     .padding(Space.md),
                 verticalArrangement = Arrangement.spacedBy(Space.xs),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(l, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = ink)
-                    if (on) Icon(Icons.Filled.Check, null, Modifier.size(20.dp), tint = ink)
+                    Text(l, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = accent.fg)
+                    if (on) Icon(Icons.Filled.Check, null, Modifier.size(20.dp), tint = accent.fg)
                 }
-                Text(CourseBook.STAGES.getOrElse(i) { "" }, style = MaterialTheme.typography.bodyMedium, color = ink)
-                Meter(if (list.isEmpty()) 0f else n.toFloat() / list.size)
+                Text(CourseBook.STAGES.getOrElse(i) { "" }, style = MaterialTheme.typography.bodyMedium, color = t.textPrimary)
+                Meter(if (list.isEmpty()) 0f else n.toFloat() / list.size, color = accent.fg)
                 Text("$n / ${list.size}", style = MaterialTheme.typography.bodyMedium, color = meta)
             }
         }
