@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.DownloadForOffline
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Forum
@@ -187,10 +188,14 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
                 Toggle("Announce each phase to TalkBack", native.announcePhases) { on -> scope.launch { model.graph.prefs.update { it.copy(announcePhases = on) } } }
                 Text("Playback continues with the screen off. The app never keeps the screen awake.", style = MaterialTheme.typography.bodySmall)
             }
+            LinkCard {
+                LinkRow("Offline downloads", "Download audio for whole levels to use without the internet", Icons.Filled.DownloadForOffline, Ri.c.green) { open("offline") }
+            }
             RiCard {
                 Heading("Storage", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Spoken audio is cached so lines replay instantly: " + (if (cacheBytes < 0) "…" else "%.1f MB".format(cacheBytes / 1_048_576.0)) + " used.",
+                    "Spoken audio is cached so lines replay instantly: " + (if (cacheBytes < 0) "…" else "%.1f MB".format(cacheBytes / 1_048_576.0)) + " used. " +
+                        "Offline downloads are kept apart from this cache and its limit.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 FieldLabel("Cache limit")
@@ -199,7 +204,7 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
                     scope.launch {
                         withContext(Dispatchers.IO) { model.graph.cache.clear() }
                         cacheBytes = withContext(Dispatchers.IO) { model.graph.cache.sizeBytes() }
-                        model.toast("Audio cache cleared. Clips in use were kept.")
+                        model.toast("Audio cache cleared. Clips in use and offline downloads were kept.")
                     }
                 })
             }

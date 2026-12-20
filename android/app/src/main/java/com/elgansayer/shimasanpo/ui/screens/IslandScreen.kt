@@ -70,6 +70,7 @@ import com.elgansayer.shimasanpo.core.time.Days
 import com.elgansayer.shimasanpo.core.walk.ClipPlanner
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.walk.Section
+import com.elgansayer.shimasanpo.offline.OfflineDownloads
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.EmptyNote
 import com.elgansayer.shimasanpo.ui.Heading
@@ -228,7 +229,10 @@ fun IslandScreen(
                             if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else packLauncher.launch("Shima-Sanpo-${island.id}.island-pack.json")
                         },
                         MenuItem("Export island audio (WAV)") { wavLauncher.launch("Shima-Sanpo-${island.id}.wav") },
-                        MenuItem("Pre-render audio for offline") { scope.launch { prerender(model, island, lines) } },
+                        MenuItem("Download island audio") {
+                            model.graph.offline.start(context, listOf(OfflineDownloads.ISLAND + island.id), island.name)
+                            model.toast("Downloading this island's audio. The notification shows progress.")
+                        },
                         MenuItem(if (skipped) "Bring back this island" else "I know this island · skip it") {
                             model.update { it.retire(island.id, !skipped) }; deckGen++
                             model.toast(if (skipped) "Island brought back." else "Island skipped. You can bring it back from Islands.")
@@ -512,18 +516,3 @@ private suspend fun exportAudio(model: AppModel, context: Context, uri: Uri, isl
     }
 }
 
-/** Optional per-island pre-render so this island plays instantly later. Bounded to one island. */
-private suspend fun prerender(model: AppModel, island: Island, lines: List<Sentence>) {
-    val s = model.learner.value
-    var n = 0
-    try {
-        lines.forEachIndexed { i, l ->
-            for (c in ClipPlanner.clips(s.walk, s.practice, l, Section(island, lines.first()), i == 0)) {
-                model.graph.renderer.render(RenderRequest(c.text, c.lang, s.speed)); n++
-            }
-        }
-        model.toast("$n clips ready for ${island.name}.")
-    } catch (e: Exception) {
-        model.toast(e.message ?: "Pre-rendering stopped.")
-    }
-}

@@ -307,8 +307,19 @@ class ExamCentre(val bank: PaperBank) {
         /** Untimed "Read aloud": the passage and question; a blank is read as かっこ. */
         fun readAloud(item: ExamItem): List<String> = listOf(item.passage, item.ask).filter { it.isNotEmpty() }.map(::blank)
 
-        /** Untimed "Hear options" in display order. */
-        fun optionsAloud(item: ExamItem, order: List<Int>): List<String> = order.mapIndexed { j, k -> blank("${j + 1}番。${item.options[k]}") }
+        /**
+         * Untimed "Hear options" in display order: each number ("1番。") and then its option. The
+         * web speaks them as one utterance; here they are separate clips so that every clip can be
+         * downloaded ahead (see [optionNumber]), because the order is shuffled per sitting.
+         */
+        fun optionsAloud(item: ExamItem, order: List<Int>): List<String> =
+            order.flatMapIndexed { j, k -> listOf(optionNumber(j), blank(item.options[k])) }
+
+        /** The spoken number before the option at display position [j] (from 0). */
+        fun optionNumber(j: Int): String = "${j + 1}番。"
+
+        /** Every option as "Hear options" speaks it, in any order. */
+        fun optionTexts(item: ExamItem): List<String> = item.options.map(::blank)
 
         private fun blank(t: String) = t.replace("（　）", "、かっこ、")
 

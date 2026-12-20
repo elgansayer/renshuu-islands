@@ -5,7 +5,10 @@
     <!-- Playback: a mediaPlayback foreground service started from a visible user action. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- Media3 holds a partial wake lock only while audio is playing (setWakeMode). -->
+    <!-- Offline downloads: a dataSync foreground service started when the learner taps Download. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Media3 holds a partial wake lock only while audio is playing (setWakeMode); an offline
+         download holds one only while it runs. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Media notification on Android 13+. Playback still works if the user declines. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -68,6 +71,12 @@
                 <action android:name="android.media.browse.MediaBrowserService" />
             </intent-filter>
         </service>
+
+        <!-- Downloads audio for offline use with the screen off. Not exported: only the app starts it. -->
+        <service
+            android:name=".offline.OfflineDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <!-- The optional daily reminder and the end of an outside-listening timer. Not exported:
              only the app's own alarms and system broadcasts reach it. -->

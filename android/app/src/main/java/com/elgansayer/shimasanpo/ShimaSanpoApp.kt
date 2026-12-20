@@ -67,6 +67,8 @@ class AppGraph(private val app: Application) {
         learner = { runCatching { ready.getCompleted().repo.state.value }.getOrDefault(UserState()) })
     /** Device voices unless the learner chose a consented provider; never falls back silently. */
     val renderer = RoutedSpeechRenderer(deviceRenderer, providerRenderer)
+    /** Audio downloaded ahead for offline use (Settings, Offline downloads). */
+    val offline by lazy { com.elgansayer.shimasanpo.offline.OfflineDownloads(this) }
 
     /**
      * Gemini text client for the Coach and Lab. Instrumented tests point it at a loopback mock

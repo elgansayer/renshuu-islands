@@ -31,7 +31,8 @@ feature and agree to its terms, and then only to the service you chose.
 Each of these is off until you turn it on and agree to its terms in the app.
 
 - **Online voices** (Google Gemini, OpenAI, Microsoft Azure Speech, ElevenLabs). The text of
-  the lines you play is sent to the provider you chose, using your own API key, over HTTPS.
+  the lines you play, or download for offline use, is sent to the provider you chose, using
+  your own API key, over HTTPS.
   No audio and no progress is sent. The provider's own terms and privacy policy apply.
 - **AI helper** (Google Gemini) in the Coach and the Lab. Only the text you choose to send is
   sent: a topic, a pasted transcript, your typed or transcribed kana, or a word and its meaning,

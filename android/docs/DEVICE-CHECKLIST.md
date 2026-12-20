@@ -88,6 +88,16 @@ of previous. It does not replace pressing a real headset button (see the manual 
       bookmark. A safety backup is listed.
 - [ ] Import the same file again. Nothing is duplicated.
 
+### 6. Offline downloads
+- [ ] Settings > Offline downloads. Each level shows its clip count, how many are on the phone
+      and the size still to download. With an online voice it also shows the characters to send.
+- [ ] Tick N5 and press Download. A "Downloading audio for offline use" notification shows the
+      count and a Cancel button. Lock the phone for a few minutes: the count keeps rising.
+- [ ] Cancel from the notification, then press Download again: it carries on from the same count.
+- [ ] When it finishes, N5 reads "All 10,151 clips downloaded". Turn on aeroplane mode and play an
+      N5 island, a dictionary word and an exam's Hear options: each starts at once.
+- [ ] Settings > Clear audio cache leaves "Downloaded audio" unchanged. Remove downloads empties it.
+
 ### Accessibility and layouts
 - [ ] Set the system font size to the largest and display size to large. All screens remain
       usable with no clipped buttons.

@@ -67,6 +67,8 @@ Category: Reference, news or educational.
 
 ## Foreground service declaration
 
+Declare both types below.
+
 Type: `mediaPlayback` (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`).
 
 Description to paste:
@@ -81,6 +83,22 @@ Description to paste:
 Video: record about 30 seconds that show pressing Play in the app, locking the screen, the lesson
 continuing (lock-screen media controls and audio), then pausing from the lock screen. Upload it
 unlisted to YouTube and paste the link.
+
+Second type: `dataSync` (`FOREGROUND_SERVICE_DATA_SYNC`), for **Offline downloads**.
+
+Description to paste:
+
+> Shima Sanpo lets the user download the spoken audio of whole course levels for offline use.
+> The user opens Settings > Offline downloads, ticks the levels they want and presses Download.
+> Each level is thousands of short audio clips, made with the user's chosen voice and saved in
+> the app's own storage, which takes from minutes to hours. The download must keep going when
+> the user leaves the app or locks the phone, so it runs in a foreground service with a progress
+> notification and a Cancel button. The service stops as soon as the download finishes, fails or
+> is cancelled. It never starts on its own.
+
+Video: record about 30 seconds that show Settings > Offline downloads, ticking N5, pressing
+Download, the progress notification with its Cancel button, then locking the phone and unlocking
+it to show the count has moved on. Upload it unlisted to YouTube and paste the link.
 
 ## AI-generated content
 
