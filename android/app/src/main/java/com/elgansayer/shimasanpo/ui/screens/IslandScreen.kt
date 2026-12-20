@@ -56,6 +56,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.elgansayer.shimasanpo.core.ai.AiIslands
+import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.core.audio.Wav
 import com.elgansayer.shimasanpo.core.backup.UserState
 import com.elgansayer.shimasanpo.core.builder.IslandBuilder
@@ -94,6 +96,7 @@ import com.elgansayer.shimasanpo.ui.retire
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.toggleFavourite
 import java.io.File
+import com.elgansayer.shimasanpo.ui.ai.ReportAiDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -139,6 +142,7 @@ fun IslandScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
+    var reporting by remember { mutableStateOf(false) }
     // app.js `exportFile` puts a UTF-8 BOM before every export, so the file matches the website's Anki CSV byte for byte.
     val csvLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) scope.launch { writeText(context, uri, "\uFEFF" + IslandBuilder.csv(lines)); model.toast("Anki CSV saved.") }
@@ -215,9 +219,10 @@ fun IslandScreen(
                             menu = false; model.update { it.retire(island.id, !skipped) }; deckGen++
                             model.toast(if (skipped) "Island brought back." else "Island skipped. You can bring it back from Islands.")
                         })
+                        if (island.custom) DropdownMenuItem({ Text("Report AI content") }, { menu = false; reporting = true })
                         if (island.custom) DropdownMenuItem({ Text("Delete this personal island") }, {
                             menu = false
-                            model.update { st -> st.copy(customIslands = st.customIslands.filter { (it["id"] as? JsonPrimitive)?.content != island.id }, customSentences = st.customSentences.filter { (it["islandId"] as? JsonPrimitive)?.content != island.id }) }
+                            model.update { st -> AiIslands.removeIsland(st, island.id) }
                             onBack()
                         })
                     }
@@ -241,6 +246,16 @@ fun IslandScreen(
                 )
             }
             else -> PatternsTab(model, s, patterns, runner, focus)
+        }
+    }
+    if (reporting) {
+        ReportAiDialog(
+            model, AiReport.Feature.ISLAND, AiIslands.reportText(s, island.id) ?: island.name, removes = true,
+            onDismiss = { reporting = false },
+        ) {
+            reporting = false
+            model.update { st -> AiIslands.removeIsland(st, island.id) }
+            onBack()
         }
     }
 }

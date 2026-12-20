@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.core.ai.RecognizerChoice
 import com.elgansayer.shimasanpo.core.ai.SpeechRules
 import com.elgansayer.shimasanpo.ui.AppModel
@@ -132,15 +133,21 @@ private fun ChatLog(model: AppModel, session: AiSession, playing: String?) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }) {
                     Text(if (coach) "Kana coach" else "You", style = MaterialTheme.typography.labelLarge, color = if (coach) t.accent else t.muted)
-                    JaText(m.kana.ifEmpty { SpeechRules.SPOKEN_TURN }, style = MaterialTheme.typography.bodyLarge)
-                    if (m.english.isNotEmpty()) Muted(m.english)
+                    if (m.hidden) Muted("Reply hidden after your report.")
+                    else {
+                        JaText(m.kana.ifEmpty { SpeechRules.SPOKEN_TURN }, style = MaterialTheme.typography.bodyLarge)
+                        if (m.english.isNotEmpty()) Muted(m.english)
+                    }
                 }
-                if (coach) {
+                if (coach && !m.hidden) {
                     val key = "chat/$i"
                     IconButton({ session.play(model, key, m.ttsText) }, Modifier.semantics { contentDescription = if (playing == key) "Playing coach reply" else "Play coach reply" }) {
                         Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(22.dp))
                     }
                 }
+            }
+            if (coach && !m.hidden) {
+                ReportAiButton(model, AiReport.Feature.COACH_REPLY, { "${m.ttsText}\n${m.kana}\n${m.english}" }, "this coach reply", { session.hideReply(model, i) })
             }
         }
         // One polite announcement per reply; the log itself is not a live region, so it is never re-read.
@@ -172,6 +179,7 @@ private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
                 val key = "coach/$i"
                 QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, r.ttsText) }, Modifier.semantics { contentDescription = "Listen to suggestion ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
                 SecondaryButton("Add to my island", { session.addCorrection(model, r) }, Modifier.semantics { contentDescription = "Add suggestion ${i + 1} to my island" }, icon = Icons.Filled.Add)
+                ReportAiButton(model, AiReport.Feature.COACH_FEEDBACK, { listOf(r.ttsText, r.kana, r.english, r.note).filter { it.isNotEmpty() }.joinToString("\n") }, "suggestion ${i + 1}", { session.removeCoachResult(model, r) })
             }
         }
     }

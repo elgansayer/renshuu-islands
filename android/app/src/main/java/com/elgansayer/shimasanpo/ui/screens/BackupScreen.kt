@@ -68,6 +68,7 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var confirmReset by remember { mutableStateOf(false) }
+    var confirmDeleteLocals by remember { mutableStateOf(false) }
     var locals by remember { mutableStateOf(manager.localBackups()) }
 
     fun run(block: suspend () -> Unit) {
@@ -164,6 +165,7 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
                         QuietButton("Restore", { run { staged = manager.stageFile(f) } })
                     }
                 }
+                if (locals.isNotEmpty()) SecondaryButton("Delete safety backups", { confirmDeleteLocals = true })
             }
             RiCard {
                 Text("Start again", style = MaterialTheme.typography.titleSmall, color = t.red)
@@ -171,6 +173,23 @@ fun BackupScreen(model: AppModel, onBack: () -> Unit) {
                 SecondaryButton("Reset this app…", { confirmReset = true })
             }
         }
+    }
+
+    if (confirmDeleteLocals) {
+        AlertDialog(
+            onDismissRequest = { confirmDeleteLocals = false },
+            title = { Text("Delete safety backups?") },
+            text = { Text("This deletes ${locals.size} safety backup${if (locals.size == 1) "" else "s"} from this phone. They cannot be restored afterwards. Your current progress stays.") },
+            confirmButton = {
+                TextButton({
+                    confirmDeleteLocals = false
+                    manager.deleteLocalBackups()
+                    locals = manager.localBackups()
+                    model.toast("Safety backups deleted.")
+                }) { Text("Delete") }
+            },
+            dismissButton = { TextButton({ confirmDeleteLocals = false }) { Text("Cancel") } },
+        )
     }
 
     if (confirmReset) {

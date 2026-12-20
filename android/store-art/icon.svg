@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shima Sanpo icon master: an island with a walking trail to the top, sea and morning sun.
+     Same shapes as app/src/main/res/drawable/ic_launcher_*.xml (108-unit adaptive icon grid). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <rect width="108" height="108" fill="#10191E"/>
+  <circle cx="71" cy="35" r="7.5" fill="#E2C28F"/>
+  <path d="M27,68 C33,52 45,42.5 54.5,43.5 C64.5,44.5 74,55 81,68 Z" fill="#ADC788"/>
+  <g fill="#F4EAD5">
+    <circle cx="43" cy="64.6" r="1.5"/>
+    <circle cx="47.6" cy="62.4" r="1.5"/>
+    <circle cx="51.8" cy="60.2" r="1.5"/>
+    <circle cx="54.6" cy="56.8" r="1.5"/>
+    <circle cx="52.9" cy="53.0" r="1.5"/>
+    <circle cx="53.6" cy="49.2" r="1.5"/>
+    <circle cx="56.4" cy="46.4" r="1.5"/>
+  </g>
+  <path d="M25,68 L83,68 C79.5,74 71.5,76.5 64,74.5 C55.5,78.5 45.5,78.5 37,74.5 C31,75.5 26.5,72.5 25,68 Z" fill="#7FBDB6"/>
+  <path d="M35,81 C40.5,79 45.5,83 51,81 C56.5,79 61.5,83 67,81 C70,80 72,80.5 73.5,81.5" fill="none" stroke="#7FBDB6" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+</svg>

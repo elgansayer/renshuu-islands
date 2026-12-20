@@ -12,6 +12,7 @@ This repository holds two apps and the course they share:
 | `android/` | The native Android app (Kotlin, Jetpack Compose, Media3). |
 | `web/` | The version 8 website it was ported from, kept as the reference. |
 | `data/` | The course content (JSON). The Android build packages it; nothing writes to it. |
+| `docs/` | The GitHub Pages site: the app's web page and privacy policy. |
 
 `extract.mjs` regenerates `data/` from `web/` with Node 24. `Renshuu-Islands-Android-Prompt.md`
 is the original specification for the Android app, `START-HERE.md` is the original handoff note
@@ -51,6 +52,8 @@ Run from `android/`:
 
 Setup, SDK packages and release signing are in [`android/docs/BUILD.md`](android/docs/BUILD.md).
 The Google Play release plan is in [`android/docs/PLAY-STORE.md`](android/docs/PLAY-STORE.md).
+The app's web page and privacy policy are published from `docs/` at
+<https://elgansayer.github.io/shima-sanpo/>.
 Importing a website backup is in [`android/docs/IMPORT.md`](android/docs/IMPORT.md).
 Feature parity with the website is tracked in [`android/PARITY.md`](android/PARITY.md), test
 results in [`android/docs/TEST-RESULTS.md`](android/docs/TEST-RESULTS.md) and what is still

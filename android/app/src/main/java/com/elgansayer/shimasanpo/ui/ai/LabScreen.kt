@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.elgansayer.shimasanpo.core.ai.AiIslands
 import com.elgansayer.shimasanpo.core.ai.AiPrompts
+import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.core.backup.UserState
 import com.elgansayer.shimasanpo.core.content.Sentence
 import com.elgansayer.shimasanpo.core.content.Token
@@ -73,6 +74,7 @@ fun LabScreen(model: AppModel, onBack: () -> Unit) {
         TranscriptPanel(model, session)
         HowTo()
         TopicPanel(model, session, s)
+        NewIsland(model, session, s)
         SoundHooks(model, session, s)
     }
 }
@@ -151,6 +153,19 @@ private fun TopicPanel(model: AppModel, session: AiSession, s: UserState) {
     }
 }
 
+/** The island the AI just made, with a way to report it (it is then removed). */
+@Composable
+private fun NewIsland(model: AppModel, session: AiSession, s: UserState) {
+    val id = session.lastIslandId ?: return
+    val text = AiIslands.reportText(s, id) ?: return
+    AiPanel {
+        Kicker("Your new island")
+        Heading(text.lines().first())
+        Muted("It is on your island map now. If anything in it is offensive, harmful or wrong, report it here.")
+        ReportAiButton(model, AiReport.Feature.ISLAND, { text }, "the new island", { session.removeIsland(model, id) }, removes = true)
+    }
+}
+
 /** Lines of the active island with their tokens (the web's `deck()`), loaded off the main thread. */
 private fun deck(content: ContentStore, s: UserState): List<Sentence> =
     if (s.activeIslandId == "saved") s.favorites.mapNotNull { id -> content.fullSentence(id) ?: s.sentences.firstOrNull { it.id == id } }
@@ -214,6 +229,11 @@ private fun SoundHooks(model: AppModel, session: AiSession, s: UserState) {
                 if (session.busy) "Thinking…" else "Find a sound hook", { session.aiMnemonic(model, word.kana, word.meaning) },
                 icon = Icons.Filled.AutoAwesome, enabled = !session.busy,
             )
+            // Any saved note can be reported: an AI hook stays reportable after edits and restarts.
+            val saved = s.mnemonics[word.kana].orEmpty()
+            if (saved.isNotBlank()) {
+                ReportAiButton(model, AiReport.Feature.SOUND_HOOK, { "${word.kana} (${word.meaning}): $saved" }, "the sound hook for ${word.kana}", { session.clearHook(model, word.kana) })
+            }
         }
         Muted("AI sound hooks need the Gemini AI helper above. They are memory cues, not pronunciation guides.")
     }

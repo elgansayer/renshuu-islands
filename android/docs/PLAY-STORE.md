@@ -12,8 +12,13 @@ Decisions made on 20 December 2026:
 | Application id | `com.elgansayer.shimasanpo`. It can never change after the first upload. |
 | Price | Free, no ads, no in-app purchases. A free Play app can never become paid. |
 | AI and online voices | Bring your own key, as now. The developer runs no server. |
+| Repository | <https://github.com/elgansayer/shima-sanpo> (renamed from `renshuu-islands`; GitHub redirects the old address). |
+| Version codes | `major × 10000 + minor × 100 + patch`, so v1.0.0 is 10000. |
 
-## 1. Developer account
+Everything the console asks for is drafted in [`PLAY-CONSOLE-ANSWERS.md`](PLAY-CONSOLE-ANSWERS.md).
+Items marked **you** need the account owner.
+
+## 1. Developer account (you)
 
 - [ ] Sign in at <https://play.google.com/console> with the Google account you want to publish
   under. If the console offers to create a developer account, none exists yet: register as a
@@ -26,72 +31,89 @@ Decisions made on 20 December 2026:
   accounts are exempt. The console dashboard shows the closed-testing tasks when the rule
   applies. Source: [Play Console Help 14151465](https://support.google.com/googleplay/android-developer/answer/14151465).
 
-## 2. Name checks
+## 2. Name and brand
 
-- [ ] Trademark search for "Shima Sanpo" and 島散歩: UK IPO, EUIPO, USPTO and J-PlatPat. A
-  web search on 20 December 2026 found no app with this name; "Sanpo: Japanese Walking"
-  (`com.hopper.sanpo`) is a walking-fitness app with a different name.
-- [ ] New launcher icon and adaptive icon to match the name.
+- [ ] **You:** trademark search for "Shima Sanpo" and 島散歩 on the UK IPO, EUIPO, USPTO and
+  J-PlatPat registers. A web search on 20 December 2026 found no app with this name; "Sanpo:
+  Japanese Walking" (`com.hopper.sanpo`) is a walking-fitness app with a different name.
+- [x] New launcher icon, adaptive and themed (monochrome): an island with a walking trail, sea
+  and sun. Master artwork in `store-art/icon.svg`.
 
 ## 3. Release build
 
-- [x] Rename the package, application id, app name and exported file names (this change).
-- [ ] Create an upload keystore outside the repository and back it up in two places. Supply it
-  with the `riStoreFile`, `riStorePassword`, `riKeyAlias` and `riKeyPassword` properties
-  (`docs/BUILD.md`). Never commit it.
-- [ ] Enrol in Play App Signing when creating the app. Google then holds the app signing key and
-  a lost upload key can be reset.
-- [ ] Build the bundle: `./gradlew bundleRelease -PriVersionCode=N -PriVersionName=X.Y.Z`. Play
-  takes app bundles (`.aab`), not APKs. Every upload needs a higher version code.
-- [ ] Confirm 16 KB page-size support in the console's app bundle explorer. The bundle carries
-  two AndroidX native libraries (`libandroidx.graphics.path.so`, `libdatastore_shared_counter.so`)
-  for four ABIs.
+- [x] Package, application id, app name and exported file names renamed.
+- [x] Upload keystore created outside the repository: `~/.config/shima-sanpo/upload-keystore.jks`
+  (alias `upload`, PKCS12, RSA 4096, valid 30 years). Its password is in
+  `~/.config/shima-sanpo/upload-key.txt`, and `~/.gradle/gradle.properties` supplies the
+  `ri*` signing properties, so `bundleRelease` on this computer signs with it.
+  Upload certificate SHA-256:
+  `76:0C:A3:36:05:34:CD:DD:11:8A:4D:70:E8:9E:F2:A1:E9:B3:EE:2A:9A:2E:7E:A1:49:26:85:60:65:D4:9A:4D`.
+- [ ] **You:** back up the keystore and its password file somewhere other than this computer
+  (a password manager is ideal). With Play App Signing a lost upload key can be reset, but only
+  through Google support.
+- [ ] **You:** enrol in Play App Signing when creating the app (the default). Google then holds
+  the app signing key.
+- [x] Bundle build: `./gradlew bundleRelease -PriVersionCode=10000 -PriVersionName=1.0.0`.
+  Play takes app bundles (`.aab`), not APKs.
+- [x] GitHub Actions: `.github/workflows/android.yml` runs unit tests, lint, the debug APK and
+  the release bundle on every pull request and push to `main`. `.github/workflows/release.yml`
+  builds the bundle for a `v*` tag and keeps it as a workflow artifact. It signs the bundle only
+  if the repository has the secrets `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
+  `UPLOAD_KEY_ALIAS` and `UPLOAD_KEY_PASSWORD`; none are set, so the signing key never leaves
+  this computer unless you add them.
+- [ ] After the first upload, check 16 KB page-size support in the console's app bundle
+  explorer. The bundle carries two AndroidX native libraries (`libandroidx.graphics.path.so`,
+  `libdatastore_shared_counter.so`) for four ABIs.
 - [ ] Smoke-test the shrunk release build on a device (`tools/ui-walk.py`), because R8 can strip
   code that only reflection uses.
 
 ## 4. Policy work in the app
 
-- [ ] **AI-generated content.** Lab and Coach generate text from the learner's prompts with
-  Gemini or OpenAI. Play's AI-generated content policy requires a way to report or flag offensive
-  output without leaving the app. Add a "Report this" action on each generated island and
-  sentence. A contact email on a settings screen does not meet the rule.
-- [ ] **Foreground service declaration.** Playback runs as a `mediaPlayback` foreground service.
-  The console asks for a description and a short video showing playback continuing with the
-  screen locked.
-- [ ] **Privacy policy** at a public URL (for example GitHub Pages from this repository). It
-  must cover: microphone use for recording and speech checks; recordings and progress staying
-  on the device; API keys stored only on the device in the Android keystore; text sent only to
-  the provider the learner chooses and only after they agree; on-device or system speech
-  recognition; no analytics, no ads, no accounts.
-- [ ] **Data safety form.** Draft the answers from an audit of every network call and
-  permission. Declare conservatively where the system speech recogniser may send audio to
-  Google.
-- [ ] **Content rating** (IARC questionnaire) and **target audience** of 13 and over, so the
-  Families policy does not apply to the AI features.
-- [ ] **JLPT wording.** "JLPT" is a trademark of the Japan Foundation and JEES. Keep it out of
-  the title and icon. Describe the levels as "N5 to N2" and state that the app is not affiliated
-  with either body. The app's About text already calls the levels practice bands.
-- [ ] **Course data provenance.** Record where `data/words.json` (5,602 words) and
-  `data/characters.json` (kanji glosses) came from. If they derive from JMdict or KANJIDIC, the
-  app must show EDRDG attribution and those files are under CC BY-SA.
+- [x] **AI-generated content.** Every AI output has a **Report** button: Coach suggestions and
+  replies, Lab sound hooks, a newly generated island, and **Report AI content** in a personal
+  island's menu. The item is hidden or removed at once and a prefilled GitHub issue (template
+  `ai-content-report.yml`, label `ai-report`) opens in an in-app browser tab. The Gemini system
+  instruction now forbids sexual, hateful, harassing, violent, self-harm and dangerous content.
+  Limitation: sending the report needs a GitHub account and the issue is public; the dialog says
+  so. Once you have a public contact email, an email option could be added.
+- [x] **Foreground service declaration.** Description drafted in `PLAY-CONSOLE-ANSWERS.md`.
+  **You:** upload the demo video unlisted to YouTube and paste its link.
+- [x] **Privacy policy** at <https://elgansayer.github.io/shima-sanpo/privacy/> (GitHub Pages
+  from `docs/`), linked from More > Privacy policy in the app.
+- [x] **Data safety form.** Answers drafted from an audit of every network call, permission and
+  SDK. Deletion is complete in the app: Reset, then the new **Delete safety backups** button.
+- [x] **Content rating** and **target audience** (13 and over) answers drafted.
+- [x] **JLPT wording.** The title and icon avoid "JLPT"; the About text, website and store
+  description say the app is not affiliated with the Japan Foundation or JEES.
+- [x] **Course data provenance.** No source dataset is named anywhere in the code or docs. The
+  glosses in `words.json` and `characters.json` do not follow JMdict or KANJIDIC wording
+  (no semicolon-separated senses, paraphrased "X or Y" glosses, two or three curated meanings
+  per kanji), the sentences are template-generated rather than Tatoeba, and the papers are
+  described as original forms. No attribution appears to be required. Not provable from the
+  repository alone: if you know any list was pasted in from JMdict, KANJIDIC or a Tanos list,
+  add an EDRDG or Tanos credit to the About text.
 
 ## 5. Real-device verification
 
 `KNOWN-GAPS.md` lists what only ran on emulators. Before production:
 
-- [ ] Work through `DEVICE-CHECKLIST.md` on a physical phone: screen-off playback for an hour,
-  wired and Bluetooth buttons, a real phone call, the manufacturer's battery saver.
-- [ ] TalkBack and 200% font pass on the phone.
+- [ ] **You:** work through `DEVICE-CHECKLIST.md` on a physical phone: screen-off playback for
+  an hour, wired and Bluetooth buttons, a real phone call, the manufacturer's battery saver.
+- [ ] **You:** TalkBack and 200% font pass on the phone.
 - [ ] Move your own progress from the old debug install (`com.elgansayer.renshuuislands`) to
   the new app id: in the old app choose More > Backup & restore > Android backup, then import
-  that file in Shima Sanpo from the same screen. The
-  backup format id is unchanged, so old Android backups still import.
+  that file in Shima Sanpo from the same screen. The backup format id is unchanged, so old
+  Android backups still import.
 
 ## 6. Store listing
 
-- [ ] Short description (80 characters) and full description (4,000 characters).
-- [ ] App icon 512 × 512, feature graphic 1024 × 500, at least two phone screenshots.
-- [ ] Category Education, contact email, privacy policy URL.
+Listing files use the fastlane layout in `fastlane/metadata/android/en-GB/`, ready for manual
+copying now and for `fastlane supply` later.
+
+- [x] Title, short description (79 characters) and full description.
+- [x] App icon 512 × 512 and feature graphic 1024 × 500, rendered by `store-art/render.sh`.
+- [x] Phone screenshots (1080 × 2160) in `images/phoneScreenshots/`.
+- [ ] **You:** category Education, contact email, privacy policy URL.
 
 ## 7. Release tracks
 
@@ -101,8 +123,8 @@ Decisions made on 20 December 2026:
    phones, opted in for 14 consecutive days, using the app. Emulators and duplicate accounts do
    not count, and applications from tests nobody used get rejected.
 3. **Apply for production.** Review usually takes up to 7 days.
-4. **Staged rollout**, then later uploads can be automated (Gradle Play Publisher or fastlane
-   with a service account).
+4. **Staged rollout**, then later uploads can be automated with `fastlane supply` and a Play
+   service account.
 
 Expected time from start to production: about a week of preparation, the 14-day closed test,
 then up to a week of review.

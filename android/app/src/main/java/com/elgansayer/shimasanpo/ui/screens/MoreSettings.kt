@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.School
@@ -38,6 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -50,6 +52,7 @@ import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.LinkRow
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
+import com.elgansayer.shimasanpo.ui.WebPages
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.withCourse
 import com.elgansayer.shimasanpo.ui.withSetting
@@ -61,6 +64,7 @@ import kotlinx.serialization.json.JsonPrimitive
 @Composable
 fun MoreScreen(model: AppModel, open: (String) -> Unit) {
     val t = Ri.c
+    val context = LocalContext.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth()) {
             Column(Modifier.padding(20.dp)) {
@@ -79,10 +83,13 @@ fun MoreScreen(model: AppModel, open: (String) -> Unit) {
             LinkRow("Online voices (optional)", "Only with your consent and your own key", Icons.Filled.Cloud) { open("providers") }
             LinkRow("Settings", "Display, audio, lock screen and storage", Icons.Filled.Settings) { open("settings") }
             LinkRow("Backup & restore", "Import from the website, export, reset", Icons.Filled.Backup) { open("backup") }
+            LinkRow("Privacy policy", "What stays on this phone and what is sent", Icons.Filled.PrivacyTip) {
+                if (!WebPages.open(context, WebPages.PRIVACY)) model.toast("No browser was found. The privacy policy is at ${WebPages.PRIVACY}")
+            }
             HorizontalDivider(color = t.border)
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("About", style = MaterialTheme.typography.titleSmall, color = t.text)
-                Text("Shima Sanpo ${BuildConfig.VERSION_NAME}. Course levels N5 to N2 are practice bands for this course, not official JLPT results.", color = t.muted, style = MaterialTheme.typography.bodySmall)
+                Text("Shima Sanpo ${BuildConfig.VERSION_NAME}. Course levels N5 to N2 are practice bands for this course, not official JLPT results. Not affiliated with the Japan Foundation or JEES, which run the JLPT.", color = t.muted, style = MaterialTheme.typography.bodySmall)
                 Text("Works offline. No account, no tracking, no adverts. Online voices are off unless you turn them on.", color = t.muted, style = MaterialTheme.typography.bodySmall)
                 Text("Course content from the Renshuu Islands website (${BuildConfig.REFERENCE_COMMIT.take(10)}).", color = t.faint, style = MaterialTheme.typography.bodySmall)
             }
