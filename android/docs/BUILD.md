@@ -1,4 +1,4 @@
-# Building Renshuu Islands for Android
+# Building Shima Sanpo for Android
 
 The Android app lives in `android/` next to the reference website (`web/`) and the shared course
 data (`data/`). The build reads `data/` and never writes to it. Nothing in `web/` is used or
@@ -48,9 +48,9 @@ Run every command from `android/`.
 
 # Instrumented tests on a connected emulator or device. With several devices attached, pick
 # one with ANDROID_SERIAL. Uninstall the app first: the test runner does not replace an
-# installed copy, and then Gradle reports success although nothing ran. Check tests="14" in
+# installed copy, and then Gradle reports success although nothing ran. Check tests="15" in
 # the result XML.
-adb -s emulator-5554 uninstall com.elgansayer.renshuuislands
+adb -s emulator-5554 uninstall com.elgansayer.shimasanpo
 ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
 
 # Release APK. It is unsigned unless signing properties are supplied (see below).
@@ -99,7 +99,7 @@ The application id, version code and version name are Gradle properties:
 ./gradlew assembleRelease -PriApplicationId=com.example.other -PriVersionCode=7 -PriVersionName=1.2.0
 ```
 
-The defaults are `com.elgansayer.renshuuislands`, 1 and 1.0.0.
+The defaults are `com.elgansayer.shimasanpo`, 1 and 1.0.0.
 
 The release build is signed only when the signing properties come from outside source control,
 for example from `~/.gradle/gradle.properties` or `-P` flags:

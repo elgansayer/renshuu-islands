@@ -11,4 +11,4 @@ dependencies {
     testImplementation(libs.junit)
 }
 
-application { mainClass.set("com.elgansayer.renshuuislands.contentgen.MainKt") }
+application { mainClass.set("com.elgansayer.shimasanpo.contentgen.MainKt") }

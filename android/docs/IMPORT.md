@@ -20,7 +20,7 @@ changes the file or the website.
 2. Under **Import a backup**, tap **Choose a file** and pick the `.json` file. The system picker
    gives the app read access to that one file only. No storage permission is requested.
 3. The app checks the file before changing anything. It reads at most 24 MiB, rejects anything
-   that is not a Renshuu Islands backup, and normalises the content the same way the website
+   that is not a Shima Sanpo or Renshuu Islands backup, and normalises the content the same way the website
    does. It then shows a preview headed **Check before importing**, with counts of personal
    islands, personal sentences, progress records, known lines, favourites, days of activity,
    finished mock exams, kanji records and vocabulary entries, plus the bookmark it will resume
@@ -51,7 +51,7 @@ changes the file or the website.
   backup of the current data.
 - **Website backup** writes a website-format file (`Renshuu-Islands-backup.json`) that the
   website's own import accepts.
-- **Android backup** writes `Renshuu-Islands-android-backup.json`. It holds the same learner
+- **Android backup** writes `Shima-Sanpo-backup.json`. It holds the same learner
   data plus the Android-only settings (player and cache choices). API keys for optional online
   voices are never included in any export and never written to logs.
 
@@ -65,7 +65,7 @@ so a Restore brings back the learner data and settings but not the keys.
 ## If the saved data is damaged
 
 If the app cannot read its own saved data, it opens in recovery mode. Editing is blocked, and
-**Export the saved data** writes the raw stored data to `Renshuu-Islands-recovery.json` so
+**Export the saved data** writes the raw stored data to `Shima-Sanpo-recovery.json` so
 nothing is lost. You can then import a backup or restore a safety backup.
 
 ## Testing
