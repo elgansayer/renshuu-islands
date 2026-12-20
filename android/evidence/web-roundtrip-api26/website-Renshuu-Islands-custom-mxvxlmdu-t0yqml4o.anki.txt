@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#notetype:Basic
+#guid column:1
+#deck column:2
+#tags column:3
+#columns:GUID	Deck	Tags	Front	Back
+renshuu-islands:custom-mxvxlmdu-t0yqml4o-0	Renshuu Islands::Synthetic commute	renshuu-islands::custom-mxvxlmdu-t0yqml4o N4	<div lang="ja">えきまで あるきます。</div>	<b>I walk to the station.</b><br><i>ekimade arukimasu</i><br><small>Say this in your own words, then change one detail and try it again.</small>
+renshuu-islands:custom-mxvxlmdu-t0yqml4o-1	Renshuu Islands::Synthetic commute	renshuu-islands::custom-mxvxlmdu-t0yqml4o N4	<div lang="ja">でんしゃが おくれています。</div>	<b>The train is late.</b><br><i>denshaga okureteimasu</i><br><small>Say this in your own words, then change one detail and try it again.</small>
+renshuu-islands:custom-mxvxlmdu-t0yqml4o-2	Renshuu Islands::Synthetic commute	renshuu-islands::custom-mxvxlmdu-t0yqml4o N4	<div lang="ja">バスに のりましょう。</div>	<b>Let’s take the bus.</b><br><i>basuni norimashou</i><br><small>Say this in your own words, then change one detail and try it again.</small>

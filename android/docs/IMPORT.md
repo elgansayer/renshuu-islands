@@ -55,6 +55,36 @@ changes the file or the website.
   data plus the Android-only settings (player and cache choices). API keys for optional online
   voices are never included in any export and never written to logs.
 
+## Island packs (KanaPanel and other apps)
+
+Island packs move islands, not progress. The format is in
+[`spec/island-pack`](../../spec/island-pack/README.md).
+
+- **Import an island pack** (Backup & restore → Island packs) reads the file and adds each
+  island in it as a personal island. Nothing is replaced wholesale and no safety backup is
+  needed: an island that was imported before is updated in place, lines are matched by their
+  id, and lines you added yourself stay.
+- Islands from another app get that app's name in front of their id, for example
+  `kanapanel-hoshi-no-machi`. A copy of a course island is saved as `my-<island id>` so it
+  never clashes with the course.
+- A line is skipped, and listed under the buttons, when it has no English translation or its
+  reading is not plain kana (for example 「」 brackets). A note or word meaning that this app
+  cannot show is replaced by the usual default. A damaged pack, or one from a newer version of
+  the format, changes nothing.
+- Each line keeps where it came from (`origin`, plus series and chapter in `context`). Backups
+  carry both, and exports write them back, so the line keeps a single Anki note.
+- **Export my islands** writes every personal island to one pack. **Export island pack** in
+  an island's **More** menu writes just that island, course islands included.
+
+## Anki
+
+**Export for Anki** (an island's **More** menu) and **My islands for Anki** (Backup & restore)
+write a text file for Anki's **File → Import**, Anki 2.1.54 or later. The header lines set the
+note type (Basic), the deck (`Shima Sanpo::<island>`) and tags. The front is the spaced
+kana; the back has the English, the written Japanese, romaji, the note and the source. Each
+line has a fixed GUID, so importing a newer file updates the notes instead of adding copies,
+and a line that came from KanaPanel updates the note KanaPanel's own export made.
+
 ## Reset
 
 **Start again**, then **Reset this app…**, asks you to type RESET. A safety backup is made

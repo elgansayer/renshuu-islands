@@ -1,5 +1,5 @@
 ﻿{
-  "activeIslandId": "custom-mxvk3u5y-mvymh5ew",
+  "activeIslandId": "custom-mxvxlmdu-t0yqml4o",
   "tab": "shadow",
   "settings": {
     "spacing": true,
@@ -20,6 +20,7 @@
     "levelFilter": "all",
     "sessionSize": "2",
     "provider": "browser",
+    "minutesGoal": "0",
     "dailyGoal": 2,
     "geminiVoice": "Kore",
     "aivisSpeaker": "",
@@ -35,7 +36,7 @@
   },
   "comprehension": {
     "n4-rail-7": 0,
-    "n4-rail-11": 0
+    "n4-rail-9": 0
   },
   "speaking": {
     "n4-rail-6": 1
@@ -48,7 +49,7 @@
   "vocabMissed": {},
   "customIslands": [
     {
-      "id": "custom-mxvk3u5y-mvymh5ew",
+      "id": "custom-mxvxlmdu-t0yqml4o",
       "name": "Synthetic commute",
       "kana": "わたしの しま",
       "description": "I walk to the station.",
@@ -60,8 +61,8 @@
   ],
   "customSentences": [
     {
-      "id": "custom-mxvk3u5y-mvymh5ew-0",
-      "islandId": "custom-mxvk3u5y-mvymh5ew",
+      "id": "custom-mxvxlmdu-t0yqml4o-0",
+      "islandId": "custom-mxvxlmdu-t0yqml4o",
       "english": "I walk to the station.",
       "ttsText": "えきまであるきます。",
       "blankIndex": 1,
@@ -90,8 +91,8 @@
       "level": "N4"
     },
     {
-      "id": "custom-mxvk3u5y-mvymh5ew-1",
-      "islandId": "custom-mxvk3u5y-mvymh5ew",
+      "id": "custom-mxvxlmdu-t0yqml4o-1",
+      "islandId": "custom-mxvxlmdu-t0yqml4o",
       "english": "The train is late.",
       "ttsText": "でんしゃがおくれています。",
       "blankIndex": 1,
@@ -120,8 +121,8 @@
       "level": "N4"
     },
     {
-      "id": "custom-mxvk3u5y-mvymh5ew-2",
-      "islandId": "custom-mxvk3u5y-mvymh5ew",
+      "id": "custom-mxvxlmdu-t0yqml4o-2",
+      "islandId": "custom-mxvxlmdu-t0yqml4o",
       "english": "Let’s take the bus.",
       "ttsText": "バスにのりましょう。",
       "blankIndex": 1,
@@ -159,25 +160,34 @@
       "ids": [
         "n4-rail-6",
         "n4-rail-7",
-        "n4-rail-11"
-      ]
+        "n4-rail-9"
+      ],
+      "seconds": 26
+    },
+    "2026-12-21": {
+      "shadow": 0,
+      "recall": 0,
+      "practice": 0,
+      "input": 0,
+      "ids": [],
+      "seconds": 6
     }
   },
   "progress": {
     "records": {
-      "n4-rail-7": {
+      "n4-rail-9": {
         "attempts": 1,
         "lastSeen": "2026-12-20",
         "nextReview": "2026-12-20"
       },
-      "n4-rail-11": {
+      "n4-rail-7": {
         "attempts": 1,
         "lastSeen": "2026-12-20",
         "nextReview": "2026-12-20"
       }
     },
     "sessions": [],
-    "lastBackupAt": "2026-12-20T08:03:32.028Z",
+    "lastBackupAt": "2026-12-20T14:21:34.877Z",
     "resume": {
       "islandId": "n4-rail",
       "tab": "walk",
@@ -193,7 +203,7 @@
     }
   },
   "storyProgress": {},
-  "savedAt": "2026-12-20T08:01:12.959Z",
+  "savedAt": "2026-12-20T14:18:57.770Z",
   "course": {
     "level": "N4",
     "unit": "n4-rail",
@@ -237,7 +247,9 @@
     "announce": false,
     "meaning": false,
     "bilingual": true,
-    "englishOnly": false
+    "englishOnly": false,
+    "talkEvery": 0,
+    "talkSeconds": 60
   },
   "kanji": {
     "mode": "learned",
@@ -246,6 +258,7 @@
     "last": null,
     "session": null
   },
+  "listening": [],
   "version": 1,
-  "exportedAt": "2026-12-20T08:03:32.028Z"
+  "exportedAt": "2026-12-20T14:21:34.877Z"
 }

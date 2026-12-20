@@ -1,0 +1,135 @@
+{
+  "format": "island-pack",
+  "version": 1,
+  "language": "ja",
+  "app": {
+    "id": "renshuu-islands",
+    "name": "Shima Sanpo"
+  },
+  "exportedAt": "2026-12-20T14:20:17.827Z",
+  "islands": [
+    {
+      "id": "custom-mxvxlmdu-t0yqml4o",
+      "name": "Synthetic commute",
+      "kana": "わたしの しま",
+      "description": "I walk to the station.",
+      "level": "N4",
+      "items": [
+        {
+          "id": "custom-mxvxlmdu-t0yqml4o-0",
+          "kind": "sentence",
+          "kana": "えきまで あるきます。",
+          "text": "えきまであるきます。",
+          "romaji": "ekimade arukimasu",
+          "translation": {
+            "en": "I walk to the station."
+          },
+          "tokens": [
+            {
+              "kana": "えきまで",
+              "romaji": "ekimade",
+              "pos": "word"
+            },
+            {
+              "kana": "あるきます",
+              "romaji": "arukimasu",
+              "pos": "word"
+            }
+          ],
+          "note": "Say this in your own words, then change one detail and try it again.",
+          "level": "N4",
+          "extra": {
+            "renshuu-islands": {
+              "blankIndex": 1,
+              "distractors": [
+                "おくれています",
+                "のりましょう",
+                "わかります"
+              ],
+              "tts": [
+                "えきまで",
+                "あるきます"
+              ]
+            }
+          }
+        },
+        {
+          "id": "custom-mxvxlmdu-t0yqml4o-1",
+          "kind": "sentence",
+          "kana": "でんしゃが おくれています。",
+          "text": "でんしゃがおくれています。",
+          "romaji": "denshaga okureteimasu",
+          "translation": {
+            "en": "The train is late."
+          },
+          "tokens": [
+            {
+              "kana": "でんしゃが",
+              "romaji": "denshaga",
+              "pos": "word"
+            },
+            {
+              "kana": "おくれています",
+              "romaji": "okureteimasu",
+              "pos": "word"
+            }
+          ],
+          "note": "Say this in your own words, then change one detail and try it again.",
+          "level": "N4",
+          "extra": {
+            "renshuu-islands": {
+              "blankIndex": 1,
+              "distractors": [
+                "あるきます",
+                "のりましょう",
+                "わかります"
+              ],
+              "tts": [
+                "でんしゃが",
+                "おくれています"
+              ]
+            }
+          }
+        },
+        {
+          "id": "custom-mxvxlmdu-t0yqml4o-2",
+          "kind": "sentence",
+          "kana": "バスに のりましょう。",
+          "text": "バスにのりましょう。",
+          "romaji": "basuni norimashou",
+          "translation": {
+            "en": "Let’s take the bus."
+          },
+          "tokens": [
+            {
+              "kana": "バスに",
+              "romaji": "basuni",
+              "pos": "word"
+            },
+            {
+              "kana": "のりましょう",
+              "romaji": "norimashou",
+              "pos": "word"
+            }
+          ],
+          "note": "Say this in your own words, then change one detail and try it again.",
+          "level": "N4",
+          "extra": {
+            "renshuu-islands": {
+              "blankIndex": 1,
+              "distractors": [
+                "あるきます",
+                "おくれています",
+                "わかります"
+              ],
+              "tts": [
+                "バスに",
+                "のりましょう"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

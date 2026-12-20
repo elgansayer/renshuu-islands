@@ -29,15 +29,17 @@ const visible = (page, sel) => page.$$eval(sel, es => es.filter(e => e.offsetPar
   let s = await state(page);
   console.log('custom islands:', (s.customIslands || []).map(i => i.name), 'sentences:', (s.customSentences || []).length);
 
-  // The site's Anki CSV of the new island (My islands > Anki CSV), to compare with the app's.
+  // The site's Anki file and island pack of the new island (My islands), to compare with the app's.
   await page.click('[data-action="tab"][data-tab="islands"]');
   await page.waitForTimeout(600);
   await page.click('[data-action="hub"]:has-text("My islands")');
   await page.waitForTimeout(600);
-  const [csv] = await Promise.all([page.waitForEvent('download'), page.click('[data-action="export-csv"]')]);
-  const csvPath = require('path').join(require('path').dirname(OUT), 'website-' + csv.suggestedFilename());
-  await csv.saveAs(csvPath);
-  console.log('island CSV', csv.suggestedFilename(), '->', csvPath);
+  for (const action of ['export-anki', 'export-pack']) {
+    const [file] = await Promise.all([page.waitForEvent('download'), page.click(`[data-action="${action}"]`)]);
+    const filePath = require('path').join(require('path').dirname(OUT), 'website-' + file.suggestedFilename());
+    await file.saveAs(filePath);
+    console.log('island', action, file.suggestedFilename(), '->', filePath);
+  }
 
   // 2. Open the course island N4 "Take the right train".
   const map = await page.$('[data-action="hub"]:has-text("Island map")');

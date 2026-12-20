@@ -15,6 +15,8 @@ dependencies {
 tasks.test {
     // Golden data lives beside the Android project in ../data.
     systemProperty("ri.dataDir", rootProject.file("../data").absolutePath)
+    // The island pack spec and its conformance examples live in ../spec.
+    systemProperty("ri.specDir", rootProject.file("../spec").absolutePath)
     maxHeapSize = "2g"
     testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }

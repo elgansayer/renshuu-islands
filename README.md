@@ -12,10 +12,21 @@ This repository holds two apps and the course they share:
 | `android/` | The native Android app (Kotlin, Jetpack Compose, Media3). |
 | `web/` | The version 8 website it was ported from, kept as the reference. |
 | `data/` | The course content (JSON). The Android build packages it; nothing writes to it. |
+| `spec/` | The island pack format shared with KanaPanel and other apps, with its Anki export. |
 
 `extract.mjs` regenerates `data/` from `web/` with Node 24. `Renshuu-Islands-Android-Prompt.md`
-is the original specification for the Android app, `START-HERE.md` is the original handoff note
-and `SHA256SUMS` checks that the handed-over files are unchanged (`sha256sum -c SHA256SUMS`).
+is the original specification for the Android app and `START-HERE.md` is the original handoff
+note. `SHA256SUMS` lists checksums of the handed-over files and is updated with every intended
+change to them, so `sha256sum -c SHA256SUMS` catches accidental edits.
+
+## Island packs and Anki
+
+Islands travel between apps as island packs, a small JSON format described in
+[`spec/island-pack`](spec/island-pack/README.md). The app, the website and KanaPanel all read
+and write it, and all turn islands into the same Anki import file, so a line saved in any of them
+becomes one Anki note. On Android, use the **More** menu on an island (**Export for Anki**,
+**Export island pack**) and **Backup & restore → Island packs** to import packs or export all
+personal islands. The website has the same buttons under the island list and in Settings.
 
 ## Install on a phone or emulator
 

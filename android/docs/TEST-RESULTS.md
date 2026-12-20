@@ -182,6 +182,10 @@ fell in a Doze maintenance window.
 
 ## 4. Website backup round trip, Anki CSV and next-day continue
 
+The Anki CSV export described here was later replaced by the Anki text file and island packs, and
+`evidence/web-roundtrip-api26/` now holds the run from that change: see section 9b. The API 37
+directory and the table below are from the final run.
+
 ```sh
 ADB=~/.local/opt/android-sdk/platform-tools/adb tools/web-roundtrip/run.sh emulator-5556 evidence/web-roundtrip-api26
 ADB=~/.local/opt/android-sdk/platform-tools/adb tools/web-roundtrip/run.sh emulator-5554 evidence/web-roundtrip-api37
@@ -385,6 +389,7 @@ All paths are relative to `android/`:
 | Soak (earlier build) | `evidence/soak-emulator-api37/` |
 | Media keys | `evidence/media-keys-api37.txt`, `evidence/media-keys-api26.txt` |
 | Website round trip, CSV, next day | `evidence/web-roundtrip-api26/`, `evidence/web-roundtrip-api37/` (and `.log`) |
+| Island packs and Anki (section 9b) | `evidence/web-roundtrip-api26/`, `evidence/connected-emulator-5556-island-packs/` |
 | Release walk and cold start | `evidence/release-walk-api26-final/` |
 | Accessibility screenshots | `evidence/a11y-api37/` |
 | Gate and release logs | `evidence/gradle-check.log`, `evidence/release-build.log` |
@@ -407,6 +412,34 @@ checks this through the real screen without sending anything.
 
 The XML and log are in `evidence/connected-emulator-5554-provider-setup/`. The API 26 emulator
 was not rerun for this change.
+
+## 9b. Change after the final run: island packs and Anki
+
+On 20 December 2026 islands gained a shared file format, the island pack
+(`spec/island-pack/`), and an Anki export that replaces the Anki CSV. The app, the website and
+KanaPanel write the same Anki file for the same lines. On Android an island's **More** menu has
+**Export for Anki** and **Export island pack**, and Backup & restore has an **Island packs** card
+(import a pack, export all personal islands, all personal islands for Anki).
+`core/interop/IslandPack.kt` is a port of `web/src/pack.js`; both are checked against the same
+conformance files in `spec/island-pack/examples/`.
+
+| Check | Result |
+|---|---|
+| `./gradlew clean testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest --no-build-cache` | BUILD SUCCESSFUL. Core 33 suites, 286 tests, 0 failures (`IslandPackTest` 9/9, `IslandBuilderTest` 5/5); app unit 4/4; lint "No issues found" |
+| Website `node --test tests/*.mjs` | 122 pass, 0 fail (113 before; `pack.test.mjs` and 4 new cases in `app.test.mjs`) |
+| Instrumented tests on API 26 (emulator-5556), `am instrument -w -r` | `OK (15 tests)`. `connectedDebugAndroidTest` could not install the APK on this emulator and ran 0 tests (see KNOWN-GAPS, Release), so the installed APKs were run directly; log in `evidence/connected-emulator-5556-island-packs/instrument.log` |
+| `tools/web-roundtrip/run.sh emulator-5556 evidence/web-roundtrip-api26` | Device 30/30 PASS (including the next-day reopen with `adb root`), website 7/7 PASS |
+| ...the personal island's Anki file from the app against the website's | identical apart from the app name in the deck (`Shima Sanpo::` here, `Renshuu Islands::` on the website): 1081 and 1093 bytes |
+| ...its island pack against the website's | same JSON apart from `exportedAt` and `app.name`, both with app id `renshuu-islands`, no byte order mark |
+| ...`spec/island-pack/examples/kanapanel.json` through Import an island pack | "Island pack imported: 2 new islands, 3 sentences. 1 skipped." and My islands lists ほしの まち and Wind & Trees |
+| JSON Schema 2020-12 (`jsonschema`) on both examples and both exported packs | all valid; a pack with `format` removed and an unknown `kind` gives 2 errors |
+| Anki 26.11 Python backend (`Collection.import_csv`) on both example Anki files and the app's export | header read as tab, HTML, GUID column 1, deck column 2, tags column 3, note type Basic; 4 + 2 (1 updated, the shared KanaPanel GUID) + 3 new notes; importing all three again adds 0 notes (9 notes, 9 cards) |
+| The website code and the Kotlin port on both examples | identical islands, sentences and skipped lines after the import |
+| Negative control: one byte changed in `kanapanel.anki.txt` | the website conformance test and `IslandPackTest` each fail 1 case; restored with `cmp` |
+
+The installed APK was compared by SHA-256 with the built one before and after the device run.
+The build includes the practice features merged just before it (pull request #2). The API 37
+emulator was not rerun for this change.
 
 ## 10. Not verified
 
