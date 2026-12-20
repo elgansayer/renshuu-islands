@@ -1,7 +1,8 @@
 # Shima Sanpo: one entry point to test, build, install over adb and publish to Google Play.
 # `make` or `make help` lists the targets. Variables go on the command line:
 #   make install SERIAL=R5CT1234        make bundle VERSION=1.0.0
-#   make publish VERSION=1.0.1 TRACK=alpha
+#   make prepare                        make release TRACK=alpha
+# VERSION defaults to the patch after the last vX.Y.Z tag (1.0.0 before the first tag).
 
 SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
@@ -17,7 +18,8 @@ ADB      := $(if $(wildcard $(SDK)/platform-tools/adb),$(SDK)/platform-tools/adb
 SERIAL   ?=
 ADB_S    := $(ADB) $(if $(SERIAL),-s $(SERIAL))
 
-VERSION  ?=
+LAST_TAG := $(shell git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null)
+VERSION  ?= $(shell echo '$(patsubst v%,%,$(LAST_TAG))' | awk -F. 'NF == 3 { printf "%d.%d.%d", $$1, $$2, $$3 + 1; next } { print "1.0.0" }')
 # Version codes are major*10000 + minor*100 + patch (1.0.0 -> 10000), as in .github/workflows/release.yml.
 VERSION_CODE = $(shell echo '$(VERSION)' | awk -F. '{ printf "%d", $$1 * 10000 + $$2 * 100 + $$3 }')
 TRACK    ?= internal
@@ -26,6 +28,9 @@ FRACTION ?=
 PLAY_KEY ?= $(HOME)/.config/shima-sanpo/play-service-account.json
 METADATA := $(ANDROID)/fastlane/metadata/android
 NOTES    = $(METADATA)/en-GB/changelogs/$(VERSION_CODE).txt
+SHOTS_DIR := $(METADATA)/en-GB/images/phoneScreenshots
+SCREENSHOTS ?= 1
+THEME    ?= dark
 DIST     := dist
 AAB      = $(DIST)/shima-sanpo-$(VERSION).aab
 PY       := uv run -q --python 3.12 --with google-auth --with requests
@@ -33,8 +38,8 @@ PUBLISH  := $(PY) python -I $(ANDROID)/tools/play_publish.py
 BUNDLETOOL_JAR ?= $(HOME)/.local/opt/bundletool/bundletool.jar
 SIGNING  := $(or $(GRADLE_USER_HOME),$(HOME)/.gradle)/gradle.properties
 
-.PHONY: help test test-device test-publish build install install-release uninstall devices pair connect \
-        logs bundle publish listing art tag clean need-version
+.PHONY: help test test-device test-publish build install install-release install-bundle uninstall devices \
+        pair connect logs screenshots changelog prepare release bundle publish listing art tag clean need-version
 
 help: ## List the targets
 	@awk 'BEGIN { FS = ":.*## " } /^[a-z-]+:.*## / { printf "  make %-16s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -48,8 +53,9 @@ test-device: ## Instrumented tests on SERIAL. Gradle UNINSTALLS the app and its 
 	$(if $(SERIAL),export ANDROID_SERIAL=$(SERIAL))
 	$(GRADLE) connectedDebugAndroidTest
 
-test-publish: ## Offline test of the Play upload script against a mock API
-	uv run -q --python 3.12 --with google-auth --with requests --with cryptography python -I $(ANDROID)/tools/test_play_publish.py
+test-publish: ## Offline tests of the release scripts: Play upload (mock API) and release notes
+	uv run -q --python 3.12 --with google-auth --with requests --with cryptography \
+	  python -I -m unittest discover -s $(ANDROID)/tools -p 'test_*.py'
 
 # ---- Phone ----------------------------------------------------------------------------------
 
@@ -107,6 +113,33 @@ install-bundle: bundle ## Install the Play bundle split for this phone, as Play 
 	fi
 	$(ADB_S) shell am start -n $(PACKAGE)/.MainActivity >/dev/null
 	echo "Installed the $(VERSION) bundle ($(VERSION_CODE)) as Play would split it for this device."
+
+# ---- Release --------------------------------------------------------------------------------
+
+screenshots: install ## Retake the Play screenshots on the phone from the current code (SERIAL=..., THEME=dark|light)
+	python3 -I $(ANDROID)/tools/store_shots.py --out $(SHOTS_DIR) --adb "$(ADB)" --theme $(THEME) $(if $(SERIAL),--serial $(SERIAL))
+
+changelog: need-version ## Draft VERSION's release notes from pull requests merged since the last tag (FORCE=1 redrafts)
+	python3 -I $(ANDROID)/tools/changelog.py --out $(NOTES) $(if $(FORCE),--force)
+
+prepare: need-version ## Get VERSION ready: tests, new screenshots (SCREENSHOTS=0 skips), release notes, signed bundle
+	echo "Preparing $(VERSION) ($(VERSION_CODE)); last tag: $(or $(LAST_TAG),none)"
+	$(MAKE) --no-print-directory test
+	if [ "$(SCREENSHOTS)" != 0 ]; then $(MAKE) --no-print-directory screenshots; else echo "Keeping the current screenshots."; fi
+	$(MAKE) --no-print-directory changelog VERSION=$(VERSION)
+	$(MAKE) --no-print-directory bundle VERSION=$(VERSION)
+	echo
+	git status --short -- $(METADATA)
+	echo "Check the notes and screenshots above, commit them (PR to main), then: make release VERSION=$(VERSION) TRACK=$(TRACK)"
+
+release: need-version ## Publish VERSION to TRACK: bundle, notes, listing and screenshots, then tag vVERSION
+	[ -z "$$(git status --porcelain -- $(METADATA))" ] || { git status --short -- $(METADATA); echo "Commit these store files first."; exit 1; }
+	[ -f "$(NOTES)" ] || { echo "No release notes at $(NOTES): run 'make prepare' or 'make changelog'."; exit 1; }
+	if git rev-parse -q --verify "refs/tags/v$(VERSION)" >/dev/null; then echo "v$(VERSION) is already tagged."; exit 1; fi
+	$(MAKE) --no-print-directory publish VERSION=$(VERSION)
+	$(MAKE) --no-print-directory listing IMAGES=1
+	$(MAKE) --no-print-directory tag VERSION=$(VERSION)
+	echo "Released $(VERSION) ($(VERSION_CODE)) to $(TRACK)."
 
 # ---- Google Play ----------------------------------------------------------------------------
 
