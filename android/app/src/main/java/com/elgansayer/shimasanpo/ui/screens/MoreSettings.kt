@@ -153,7 +153,11 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
             Spacer(Modifier.height(Space.xs))
             Choices(listOf(30 to "Small", 44 to "Medium", 56 to "Large", 68 to "Largest"), listOf(30, 44, 56, 68).minBy { kotlin.math.abs(it - s.settingNumber("fontSize")) }, { v -> model.update { it.withSetting("fontSize", v) } })
             Text("Japanese lines, readings and furigana.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = Space.xs, bottom = Space.sm))
-            Toggle("Show kanji (with kana above)", kanji) { on -> model.update { it.withCourse("kanji", JsonPrimitive(on)) } }
+            Toggle("Show kanji spelling", kanji) { on -> model.update { it.withCourse("kanji", JsonPrimitive(on)) } }
+            Text(
+                "Island lines and the Player keep the kana reading underneath. For kana above each kanji (furigana), use Kanji journey's writing settings.",
+                style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = Space.sm),
+            )
             Toggle("Show romaji", s.settingBool("romaji")) { on -> model.update { it.withSetting("romaji", on) } }
         } }
         Section("Voices") {
