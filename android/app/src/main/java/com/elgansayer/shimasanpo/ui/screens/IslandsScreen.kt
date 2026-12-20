@@ -2,7 +2,6 @@ package com.elgansayer.shimasanpo.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +14,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Landscape
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -40,10 +41,10 @@ import com.elgansayer.shimasanpo.core.progress.Progress
 import com.elgansayer.shimasanpo.data.ContentStore
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Choices
-import com.elgansayer.shimasanpo.ui.EmptyNote
+import com.elgansayer.shimasanpo.ui.EmptyState
+import com.elgansayer.shimasanpo.ui.ScreenHeader
 import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.IslandArtwork
-import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.Meter
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
@@ -54,6 +55,7 @@ import com.elgansayer.shimasanpo.ui.islandColor
 import com.elgansayer.shimasanpo.ui.line
 import com.elgansayer.shimasanpo.ui.linesOf
 import com.elgansayer.shimasanpo.ui.retire
+import com.elgansayer.shimasanpo.ui.theme.JA
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.withSetting
 import com.elgansayer.shimasanpo.ui.theme.Space
@@ -100,60 +102,66 @@ fun IslandsScreen(model: AppModel, openIsland: (String) -> Unit, openPlayer: () 
     LazyColumn(
         Modifier.fillMaxWidth(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = Space.gutter, vertical = Space.lg),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Space.md),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item {
-            Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Kicker("Shima Sanpo")
-                Heading("Your islands", style = MaterialTheme.typography.headlineMedium)
+            Column(Modifier.widthIn(max = MAX).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.md)) {
+                ScreenHeader("Your islands")
                 ContinueCard(model, content, s, openIsland, openPlayer)
                 Choices(
                     listOf("N5", "N4", "N3", "N2").map { it to it } + ("mine" to "My islands"),
                     tab,
                     { v -> tab = v; if (v != "mine") model.update { it.withSetting("levelFilter", v) } },
                 )
-                if (tab != "mine") Text(STAGES[tab] ?: "", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+                if (tab != "mine") Text(STAGES[tab] ?: "", color = t.textSecondary, style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth(),
                     label = { Text("Find an island or a sentence") }, singleLine = true,
                     leadingIcon = { Icon(Icons.Filled.Search, null) },
                 )
-                if (tab == "mine") SecondaryButton("New island", openBuilder, icon = Icons.Filled.Add)
+                if (tab == "mine") SecondaryButton("New island", openBuilder, Modifier.fillMaxWidth(), icon = Icons.Filled.Add)
             }
         }
         if (lineHits.isNotEmpty()) {
-            item { Text("Sentences", Modifier.widthIn(max = 860.dp).fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = t.textPrimary) }
+            item { Heading("Sentences", Modifier.widthIn(max = MAX).fillMaxWidth().padding(top = Space.sm), style = MaterialTheme.typography.titleMedium) }
             items(lineHits.take(12), key = { "line-" + it.id }) { l ->
-                RiCard(Modifier.widthIn(max = 860.dp), onClick = { openIsland(l.islandId) }, padding = 14.dp) {
-                    Text(l.kana, color = t.textPrimary)
-                    Text(l.english, color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
+                RiCard(Modifier.widthIn(max = MAX), onClick = { openIsland(l.islandId) }) {
+                    Text(l.kana, style = Ri.jp.inline, color = t.textPrimary)
+                    Text(l.english, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
                 }
             }
+            item { Heading("Islands", Modifier.widthIn(max = MAX).fillMaxWidth().padding(top = Space.sm), style = MaterialTheme.typography.titleMedium) }
         }
         if (active.isEmpty() && skipped.isEmpty()) item {
-            EmptyNote(if (tab == "mine" && q.isEmpty()) "You have no personal islands yet. Create one with the phrases you wish you'd had." else "No islands match that search.")
+            if (tab == "mine" && q.isEmpty()) EmptyState(
+                Icons.Filled.Landscape, "No personal islands yet", modifier = Modifier.widthIn(max = MAX),
+                body = "Create one with the phrases you wish you'd had.",
+            )
+            else EmptyState(Icons.Filled.SearchOff, "No islands match that search", modifier = Modifier.widthIn(max = MAX), body = "Try part of a word, the English meaning or another level.")
         }
         items(active, key = { it.id }) { island ->
-            IslandRow(content, s, island, Modifier.widthIn(max = 860.dp)) { openIsland(island.id) }
+            IslandRow(content, s, island, Modifier.widthIn(max = MAX)) { openIsland(island.id) }
         }
         if (skipped.isNotEmpty()) {
             item {
-                Row(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.widthIn(max = MAX).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("Skipped islands · ${skipped.size}", Modifier.weight(1f), color = t.textSecondary)
                     QuietButton(if (showSkipped) "Hide" else "Show", { showSkipped = !showSkipped })
                 }
             }
             if (showSkipped) items(skipped, key = { "skip-" + it.id }) { island ->
-                Row(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.widthIn(max = MAX).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(island.name, Modifier.weight(1f), color = t.textSecondary)
                     QuietButton("Bring back", { model.update { it.retire(island.id, false) } })
                 }
             }
         }
-        item { Spacer(Modifier.height(24.dp)) }
+        item { Spacer(Modifier.height(Space.xl)) }
     }
 }
+
+private val MAX = 720.dp
 
 @Composable
 private fun ContinueCard(model: AppModel, content: ContentStore, s: UserState, openIsland: (String) -> Unit, openPlayer: () -> Unit) {
@@ -163,29 +171,30 @@ private fun ContinueCard(model: AppModel, content: ContentStore, s: UserState, o
     RiCard(highlighted = bookmark != null) {
         if (bookmark == null || island == null) {
             Text("Start listening", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
-            Text("Guided bilingual practice plays each line in Japanese, gives you the meaning, waits for your answer, then plays the Japanese again.", color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
-            Spacer(Modifier.height(8.dp))
+            Text("Guided bilingual practice plays each line in Japanese, gives you the meaning, waits for your answer, then plays the Japanese again.", color = t.textSecondary, style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(Space.md))
             val first = content.courseIslands.firstOrNull { it.level == s.courseLevel } ?: content.courseIslands.first()
-            PrimaryButton("Start ${first.level} · ${first.name}", { model.playFrom(content.builtinLines(first.id).first().id); openPlayer() }, icon = Icons.Filled.PlayArrow)
+            PrimaryButton("Start ${first.level} · ${first.name}", { model.playFrom(content.builtinLines(first.id).first().id); openPlayer() }, Modifier.fillMaxWidth(), icon = Icons.Filled.PlayArrow)
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IslandArtwork(islandColor(island.color, island.level), island.level, Modifier.size(72.dp))
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(Space.md))
                 Column(Modifier.weight(1f)) {
-                    Text(if (s.walk.done) "End of playlist" else "Continue where you stopped", style = MaterialTheme.typography.labelMedium, color = t.primary)
+                    Text(if (s.walk.done) "End of playlist" else "Continue where you stopped", style = MaterialTheme.typography.labelLarge, color = t.primary)
                     Text(island.name, style = MaterialTheme.typography.titleMedium, color = t.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val n = content.linesOf(s, island.id).indexOfFirst { it.id == bookmark.id } + 1
-                    Text("${island.level} · Line $n · ${bookmark.english}", style = MaterialTheme.typography.bodySmall, color = t.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text("${island.level} · Line $n · ${bookmark.english}", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
-            Spacer(Modifier.height(10.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrimaryButton(if (s.walk.done) "Open player" else "Resume audio", {
-                    if (!s.walk.done) model.player.start(null, null, true)
-                    openPlayer()
-                }, icon = Icons.Filled.PlayArrow)
-                SecondaryButton("Open island", { openIsland(island.id) })
+            Spacer(Modifier.height(Space.md))
+            val resume = if (s.walk.done) "Open player" else "Resume audio"
+            val onResume = {
+                if (!s.walk.done) model.player.start(null, null, true)
+                openPlayer()
             }
+            PrimaryButton(resume, onResume, Modifier.fillMaxWidth(), icon = Icons.Filled.PlayArrow)
+            Spacer(Modifier.height(Space.sm))
+            SecondaryButton("Open island", { openIsland(island.id) }, Modifier.fillMaxWidth())
         }
     }
 }
@@ -195,19 +204,19 @@ fun IslandRow(content: ContentStore, s: UserState, island: Island, modifier: Mod
     val t = Ri.c
     val st = remember(island.id, s.progress, s.passes) { stats(content, s, island.id) }
     val current = s.activeIslandId == island.id
-    RiCard(modifier, onClick = onClick, highlighted = current, padding = 14.dp) {
+    RiCard(modifier, onClick = onClick, highlighted = current) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IslandArtwork(islandColor(island.color, island.level), island.level, Modifier.size(width = 96.dp, height = 64.dp))
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(Space.md))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
                     Tag(if (island.custom) "${island.level} · your island" else island.level, accent = current)
-                    island.number?.takeIf { it > 0 }?.let { Text("Island $it", style = MaterialTheme.typography.bodySmall, color = t.textSecondary) }
+                    island.number?.takeIf { it > 0 }?.let { Text("Island $it", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary) }
                 }
-                Text(island.name, style = MaterialTheme.typography.titleSmall, color = t.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(island.kana, style = MaterialTheme.typography.bodySmall, color = t.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${st.heard} / ${st.total} heard · ${st.known} known", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
-                Spacer(Modifier.height(4.dp))
+                Text(island.name, style = MaterialTheme.typography.titleMedium, color = t.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(island.kana, style = MaterialTheme.typography.bodyLarge.copy(localeList = JA), color = t.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("${st.heard} / ${st.total} heard · ${st.known} known", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+                Spacer(Modifier.height(Space.sm))
                 Meter(if (st.total == 0) 0f else st.heard.toFloat() / st.total, label = "${st.heard} of ${st.total} lines heard")
             }
         }
