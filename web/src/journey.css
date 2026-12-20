@@ -1,0 +1,161 @@
+/* Course shares the quiet palette, type controls and original island artwork. */
+#topbar{height:56px}
+#topbar .tabs{height:44px}
+#topbar .tab{height:36px;font-size:.875rem;padding-inline:13px}
+#topbar .island-trigger{font-size:.875rem}
+#topbar .top-actions .btn{width:40px;height:40px}
+.journey,.route-fold{font-size:1rem;line-height:1.65}
+.journey h1{font-size:clamp(1.8rem,3vw,2.35rem);letter-spacing:-.035em;font-weight:500;margin:0}
+.journey h2,.journey h3{margin:0;letter-spacing:-.02em}
+.journey h2{font-size:1.38rem}
+.journey h3{font-size:1.15rem}
+.journey p,.journey .muted{color:var(--muted);margin:8px 0}
+.journey .btn,.route-fold .btn,.course-strip .btn,.shelf-item>.btn{min-height:44px;font-size:.9375rem;white-space:normal}
+.journey .eyebrow,.journey .section-kicker{font-size:.8125rem;letter-spacing:.12em;margin:0}
+.journey .eyebrow{margin-bottom:9px}
+.route-flex,.route-actions,.course-strip,.course-strip>span{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.route-flex{justify-content:space-between}
+.route-actions{gap:10px}
+.journey .levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 20px;gap:12px}
+.journey .level{padding:15px 19px 12px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;border:1px solid var(--border);border-radius:14px;background:var(--panel);transition:background .15s,border-color .15s}
+.journey .level:hover,.journey .level.active{background:var(--accent-soft);border-color:var(--accent)}
+.level strong{font-size:1.38rem;font-weight:550;line-height:1.35}
+.level>span,.level small,.route-info small{font-size:.875rem;color:var(--muted)}
+.level small{grid-area:1/2;text-align:right}
+.level>span,.level .meter{grid-column:1/-1}
+.level.active strong,.level.active small,.route-info small,.route-status>span{color:var(--accent)}
+.journey .meter{height:6px;background:var(--border);margin:12px 0 5px;border-radius:10px;overflow:hidden}
+.journey .meter>span{display:block;height:100%;background:var(--accent)}
+.destination{background:radial-gradient(ellipse 39% 130% at 82% 56%,#518c7330,transparent),var(--panel);display:flex;justify-content:space-between;align-items:center;padding:28px 36px;position:relative;overflow:hidden;gap:15px}
+.destination-art{width:31%;max-width:305px;flex-shrink:0}
+.destination-art svg{width:100%;height:auto;display:block}
+.destination h2{font-size:clamp(1.65rem,2.7vw,2rem);font-weight:500;margin-top:9px}
+.destination p{margin:9px 0 22px}
+.route-status,.return-quiz,.study-links{margin:18px 0}
+.route-status .muted{font-size:.9375rem}
+.route-list{overflow:hidden}
+.route-intro,.route-final,.course-summary{padding:23px 28px}
+.course-summary{margin-bottom:24px}
+.course-summary .route-flex{margin-top:8px}
+.course-summary .levels{margin-top:18px}
+.route-intro p,.route-final p{margin:4px 0 0}
+.route-final{background:var(--accent-soft)}
+.route-row,.route-final{border-top:1px solid var(--border)}
+.route-row,.route-open{display:flex;align-items:center}
+.route-row{padding-right:28px;gap:16px}
+.route-open{flex:1;background:none;padding:20px 0 20px 28px;gap:18px;text-align:left;min-width:0}
+.route-open:focus-visible{outline-offset:-4px}
+.route-row.current{background:var(--accent-soft)}
+.route-row:hover{background:var(--panel-soft)}
+.route-dot{display:grid;place-items:center;width:38px;height:38px;background:var(--panel-deep);color:var(--accent);border:1px solid var(--border);border-radius:50%;flex:none;font-weight:500}
+.current .route-dot{background:var(--accent);color:var(--accent-ink)}
+.route-info{display:grid;gap:3px}
+.route-info b{font-size:1.12rem;font-weight:550}
+.route-info>span{color:var(--muted)}
+.route-fold{padding:16px 24px;margin-top:14px}
+.route-fold summary,.route-help summary{cursor:pointer;color:var(--accent);padding:7px 0;line-height:1.65}
+.route-fold summary:focus-visible,.route-help summary:focus-visible{outline:3px solid var(--accent)}
+.retired-row{padding:12px 0;border-top:1px solid var(--border)}
+.course-strip{background:var(--accent-soft);border:1px solid var(--border);border-radius:14px;padding:10px 16px;gap:10px;color:var(--accent);font-size:1rem;margin:0 0 20px}
+.course-strip>span{flex:1}
+.shelf-item{display:flex;flex-direction:column;gap:8px;min-width:0}
+.shelf-item>.island-card{flex:1;width:100%}
+.route-narrow{max-width:860px;margin:auto}
+.route-top{margin-bottom:18px;color:var(--muted);font-size:.9375rem}
+.pair-tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:8px;margin:20px 0}
+.pair-info{margin:12px 0 16px;color:var(--muted)}
+.task-card{padding:24px 28px;margin:16px 0}
+.task-card h2{margin:14px 0;line-height:1.5}
+.task-card p{margin:12px 0}
+.route-jp{font-size:var(--kana-size);font-weight:450;line-height:1.78;overflow-wrap:anywhere;margin:14px 0;color:var(--text)}
+.route-jp .kana-word{display:inline;white-space:normal}
+.route-help{border-top:1px solid var(--border);padding-top:6px}
+.route-help p{color:var(--text);font-size:1.1rem}
+.route-help .grammar{color:var(--muted);font-size:1rem}
+.route-tokens{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.route-tokens>span{display:grid;align-content:start;background:var(--panel-deep);padding:8px 13px;border-radius:10px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.route-tokens b{font-size:calc(var(--kana-size)*.52);font-weight:500;color:var(--blue)}
+.study-links{border-top:1px solid var(--border);padding-top:18px}
+.pair-actions{margin:22px 0}
+.route-options{display:grid;gap:12px}
+.route-options .btn{justify-content:flex-start;text-align:left;padding:16px;font-size:1.05rem}
+.route-options .btn.correct,.route-options .btn.incorrect{opacity:1}
+.route-options .correct{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.route-options .incorrect{color:var(--red);border-color:var(--red)}
+.answer-note{border-top:1px solid var(--border);padding-top:21px;margin-top:20px}
+.answer-note .btn{margin-top:10px}
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin:18px 0}
+.sound-grid button{display:grid;gap:6px;place-items:center;padding:18px;color:var(--muted);font-size:1.12rem}
+.sound-grid button:hover{border-color:var(--accent)}
+.sound-grid b{color:var(--accent);font-weight:500;overflow-wrap:anywhere;font-size:calc(var(--kana-size)*.65)}
+.sound-grid .route-jp{margin:0}
+#kana-select{width:auto;max-width:100%;height:48px;margin:16px 0}
+.kana-word,.tile,.word-chip,.tag,.queue-text,.kana-options .option{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:1000px){#topbar .tab{padding-inline:9px}.journey .level{padding:14px}.level>span{font-size:.84rem}.destination{padding:24px}}
+@media(max-width:850px){
+ #topbar{display:grid;grid-template-columns:1fr auto;gap:1px 8px;height:auto;padding:4px 12px 5px}
+ #topbar .island-trigger{max-width:100%;width:auto;min-width:0;justify-self:start}
+ #topbar .island-trigger>span{display:block}
+ #topbar .tabs{grid-column:1/-1;grid-row:2;justify-content:space-between;overflow-x:auto;max-width:100%}
+ #topbar .tab{flex:1 0 auto;padding:0 12px}
+ .journey .level{padding:13px 11px}
+ .journey .levels{gap:8px}
+ .level>span{display:none}
+ .destination-art{width:29%}
+ .journey .eyebrow{font-size:.75rem}
+}
+@media(max-width:610px){
+ #topbar .tab{padding:0 10px}
+ .journey .levels{margin:17px 0 14px;gap:7px}
+ .journey .level{display:flex;flex-direction:column;align-items:stretch;gap:1px;text-align:center;padding:10px 5px}
+ .level small{text-align:center;font-size:.875rem}
+ .level strong{font-size:1.22rem}
+ .level .meter{margin:6px 5px}
+ .destination,.task-card,.route-fold,.course-summary{padding:18px 16px}
+ .destination-art{position:absolute;right:6px;top:0;width:96px}
+ .destination .section-kicker{margin-bottom:20px;font-size:.75rem}
+ .destination h2{font-size:1.55rem}
+ .journey .btn,.course-strip .btn,.shelf-item>.btn{padding:10px 12px;font-size:.88rem}
+ .route-status{gap:9px}
+ .route-intro,.route-final{padding:18px 16px}
+ .route-row{padding:16px;align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .route-open{padding:0;gap:12px;flex-basis:100%;align-items:flex-start}
+ .route-dot{width:32px;height:32px}
+ .route-row>.btn{margin-left:44px;min-height:40px}
+ .route-info>span{font-size:.94rem}
+ .course-strip{padding:10px 11px;font-size:.9rem}
+ .course-strip>svg{display:none}
+ .route-top,.pair-info{gap:8px}
+ .pair-tabs{gap:5px}
+ .journey .pair-tabs .btn{padding:7px 2px}
+ .task-card .section-kicker{font-size:.75rem}
+ .route-jp{line-height:1.6}
+ .route-actions{gap:8px}
+ .route-narrow .route-options .btn{font-size:1rem}
+ .route-narrow .task-card .route-flex{gap:8px}
+ .island-toolbar{flex-wrap:wrap}
+ .tag{white-space:normal}
+ .sound-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .sound-grid button{min-width:0;padding:12px 8px}
+ .sound-grid .route-jp{font-size:min(9vw,var(--kana-size))}
+ .top-actions{justify-self:end}
+}
+@media(max-width:390px){.destination-art{display:none}.destination .section-kicker{margin-bottom:10px}.sound-grid{grid-template-columns:1fr}}
+
+#course-stop{position:fixed;bottom:20px;right:22px;z-index:30;font-size:1rem;box-shadow:var(--shadow)}
+.shelf-item .island-description{overflow-wrap:anywhere}
+.route-fold+.route-list{margin-top:16px}.theme-row{padding:10px 0;border-top:1px solid var(--border)}.theme-row .btn{min-width:50px}.route-fold .route-jp{font-size:calc(.82*var(--kana-size))}.route-fold h3,.route-help h3{margin-top:16px}.route-fold>summary{font-size:1rem}
+.route-status>div:first-child{color:var(--accent)}
+.route-today{color:var(--muted);font-size:.9rem;margin-top:3px}
+.route-jp .kana-word{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.island-builder .form-field>span{font-size:.9rem}
+@media(max-width:560px){
+ #topbar .tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:40px 40px;gap:1px;height:auto;padding:2px;overflow:visible}
+ #topbar .tab{grid-column:span 3;width:100%;min-width:0;padding:0 1px;height:40px;line-height:1.2}
+ #topbar .tab:nth-child(n+5){grid-column:span 4}
+ #topbar .island-trigger{overflow:hidden}
+ #topbar{position:relative}
+ .island-builder .builder-fields{gap:.35rem}
+}
+@media(min-width:365px) and (max-width:610px){.destination-art{display:block;width:93px;top:-3px;right:3px}.destination .section-kicker{margin-bottom:20px}}
+@media(max-width:350px){#topbar .tab{font-size:.82rem}}

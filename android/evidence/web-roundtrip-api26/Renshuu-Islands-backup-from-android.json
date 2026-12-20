@@ -1,0 +1,251 @@
+﻿{
+  "activeIslandId": "custom-mxvk3u5y-mvymh5ew",
+  "tab": "shadow",
+  "settings": {
+    "spacing": true,
+    "romaji": false,
+    "autoAudio": true,
+    "dark": true,
+    "inputOnly": false,
+    "keepScreenOn": false,
+    "fontSize": 44,
+    "speed": 0.9,
+    "shadowReps": 3,
+    "shadowGap": 2500,
+    "handsFreeGap": 3000,
+    "handsFreeJpReps": 1,
+    "listeningStage": 1,
+    "practiceRound": "2",
+    "deckFocus": "learning",
+    "levelFilter": "all",
+    "sessionSize": "2",
+    "provider": "browser",
+    "dailyGoal": 2,
+    "geminiVoice": "Kore",
+    "aivisSpeaker": "",
+    "voicevoxSpeaker": "1",
+    "azureRegion": "japaneast",
+    "azureVoice": "ja-JP-NanamiNeural",
+    "openaiModel": "gpt-4o-mini-tts",
+    "openaiVoice": "coral",
+    "elevenVoiceId": "",
+    "browserVoiceURI": "",
+    "aivisUrl": "http://127.0.0.1:10101",
+    "voicevoxUrl": "http://127.0.0.1:50021"
+  },
+  "comprehension": {
+    "n4-rail-7": 0,
+    "n4-rail-11": 0
+  },
+  "speaking": {
+    "n4-rail-6": 1
+  },
+  "favorites": [
+    "n4-rail-6"
+  ],
+  "passes": {},
+  "mnemonics": {},
+  "vocabMissed": {},
+  "customIslands": [
+    {
+      "id": "custom-mxvk3u5y-mvymh5ew",
+      "name": "Synthetic commute",
+      "kana": "わたしの しま",
+      "description": "I walk to the station.",
+      "icon": "leaf",
+      "color": "#9dbb8d",
+      "track": "personal",
+      "level": "N4"
+    }
+  ],
+  "customSentences": [
+    {
+      "id": "custom-mxvk3u5y-mvymh5ew-0",
+      "islandId": "custom-mxvk3u5y-mvymh5ew",
+      "english": "I walk to the station.",
+      "ttsText": "えきまであるきます。",
+      "blankIndex": 1,
+      "distractors": [
+        "おくれています",
+        "のりましょう",
+        "わかります"
+      ],
+      "patternNote": "Say this in your own words, then change one detail and try it again.",
+      "tokens": [
+        {
+          "kana": "えきまで",
+          "romaji": "ekimade",
+          "pos": "word",
+          "meaning": "＿ あるきます",
+          "tts": "えきまで"
+        },
+        {
+          "kana": "あるきます",
+          "romaji": "arukimasu",
+          "pos": "word",
+          "meaning": "えきまで ＿",
+          "tts": "あるきます"
+        }
+      ],
+      "level": "N4"
+    },
+    {
+      "id": "custom-mxvk3u5y-mvymh5ew-1",
+      "islandId": "custom-mxvk3u5y-mvymh5ew",
+      "english": "The train is late.",
+      "ttsText": "でんしゃがおくれています。",
+      "blankIndex": 1,
+      "distractors": [
+        "あるきます",
+        "のりましょう",
+        "わかります"
+      ],
+      "patternNote": "Say this in your own words, then change one detail and try it again.",
+      "tokens": [
+        {
+          "kana": "でんしゃが",
+          "romaji": "denshaga",
+          "pos": "word",
+          "meaning": "＿ おくれています",
+          "tts": "でんしゃが"
+        },
+        {
+          "kana": "おくれています",
+          "romaji": "okureteimasu",
+          "pos": "word",
+          "meaning": "でんしゃが ＿",
+          "tts": "おくれています"
+        }
+      ],
+      "level": "N4"
+    },
+    {
+      "id": "custom-mxvk3u5y-mvymh5ew-2",
+      "islandId": "custom-mxvk3u5y-mvymh5ew",
+      "english": "Let’s take the bus.",
+      "ttsText": "バスにのりましょう。",
+      "blankIndex": 1,
+      "distractors": [
+        "あるきます",
+        "おくれています",
+        "わかります"
+      ],
+      "patternNote": "Say this in your own words, then change one detail and try it again.",
+      "tokens": [
+        {
+          "kana": "バスに",
+          "romaji": "basuni",
+          "pos": "word",
+          "meaning": "＿ のりましょう",
+          "tts": "バスに"
+        },
+        {
+          "kana": "のりましょう",
+          "romaji": "norimashou",
+          "pos": "word",
+          "meaning": "バスに ＿",
+          "tts": "のりましょう"
+        }
+      ],
+      "level": "N4"
+    }
+  ],
+  "activity": {
+    "2026-12-20": {
+      "shadow": 0,
+      "recall": 1,
+      "practice": 2,
+      "input": 0,
+      "ids": [
+        "n4-rail-6",
+        "n4-rail-7",
+        "n4-rail-11"
+      ]
+    }
+  },
+  "progress": {
+    "records": {
+      "n4-rail-7": {
+        "attempts": 1,
+        "lastSeen": "2026-12-20",
+        "nextReview": "2026-12-20"
+      },
+      "n4-rail-11": {
+        "attempts": 1,
+        "lastSeen": "2026-12-20",
+        "nextReview": "2026-12-20"
+      }
+    },
+    "sessions": [],
+    "lastBackupAt": "2026-12-20T08:03:32.028Z",
+    "resume": {
+      "islandId": "n4-rail",
+      "tab": "walk",
+      "shadowId": "n4-rail-6",
+      "stage": 1,
+      "recallQueue": [],
+      "recallAt": 0,
+      "recallMode": "cards",
+      "practice": null,
+      "pattern": "matrix",
+      "monologue": 0,
+      "storySpan": 2
+    }
+  },
+  "storyProgress": {},
+  "savedAt": "2026-12-20T08:01:12.959Z",
+  "course": {
+    "level": "N4",
+    "unit": "n4-rail",
+    "line": "n4-rail-6",
+    "view": "lesson",
+    "revision": 4,
+    "part": 2,
+    "grammar": [],
+    "memory": {
+      "n4-rail": {}
+    },
+    "links": {},
+    "seen": [],
+    "retired": [],
+    "spoken": [],
+    "first": {},
+    "passed": {},
+    "scores": {},
+    "quiz": null,
+    "kanji": false,
+    "kanaRows": [],
+    "kanaRow": 0
+  },
+  "exams": {
+    "level": "N5",
+    "history": [],
+    "active": null
+  },
+  "dictionary": {},
+  "walk": {
+    "id": "n4-rail-6",
+    "done": false,
+    "playerVersion": 3,
+    "gap": 2000,
+    "answer": 5000,
+    "order": null,
+    "listenCount": 2,
+    "mode": "listen",
+    "scope": "all",
+    "mix": false,
+    "announce": false,
+    "meaning": false,
+    "bilingual": true,
+    "englishOnly": false
+  },
+  "kanji": {
+    "mode": "learned",
+    "ruby": true,
+    "records": {},
+    "last": null,
+    "session": null
+  },
+  "version": 1,
+  "exportedAt": "2026-12-20T08:03:32.028Z"
+}

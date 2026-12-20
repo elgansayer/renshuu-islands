@@ -1,0 +1,2 @@
+12-20 06:40:51.085 23035 23052 I TestRunner: started: v1ToV2KeepsLearnerData(com.elgansayer.renshuuislands.MigrationTest)
+12-20 06:40:51.127 23035 23052 I TestRunner: finished: v1ToV2KeepsLearnerData(com.elgansayer.renshuuislands.MigrationTest)

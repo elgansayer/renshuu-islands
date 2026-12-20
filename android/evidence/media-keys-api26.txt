@@ -1,0 +1,18 @@
+[06:52:52] device: Android SDK built for x86_64 / Android 8.0.0
+[06:52:54] display: mWakefulness=Asleep
+[06:53:00] after play: 3	I’m an English teacher., Say it in Japanese
+[06:53:00] PASS play starts playback with the display off
+[06:53:16] after pause: 2	I’m a teacher too., Say it in Japanese
+[06:53:16] PASS pause stops playback
+[06:53:46] 30 s later: 2	I’m a teacher too., Say it in Japanese
+[06:53:46] PASS still paused on the same sentence after 30 s (no auto-resume)
+[06:53:46] after play: 3	I’m a teacher too., Say it in Japanese
+[06:53:46] PASS play resumes the same sentence
+[06:53:48] after next: 3	こちらは妹のユキです。, Listen
+[06:53:48] PASS next moves to another sentence and keeps playing
+[06:53:49] after previous (within 3 s): 3	私も教師です。, Listen
+[06:53:49] PASS previous within 3 s goes back a sentence and keeps playing
+[06:53:50] after next: 3	こちらは妹のユキです。, Listen
+[06:53:55] after previous (after 4 s): 3	こちらは妹のユキです。, Listen
+[06:53:55] PASS previous after 3 s restarts the same sentence
+[06:53:56] done: 0 failure(s)

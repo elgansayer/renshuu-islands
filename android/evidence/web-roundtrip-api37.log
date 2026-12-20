@@ -1,0 +1,63 @@
+== 1. website export
+custom islands: [ 'Synthetic commute' ] sentences: 3
+island CSV Renshuu-Islands-custom-mxvk3u5z-mxgwahy4.csv -> /home/elgan/dev/Renshuu-Islands/android/evidence/web-roundtrip-api37/website-Renshuu-Islands-custom-mxvk3u5z-mxgwahy4.csv
+recall card: [ 'n4-rail-6' ]
+favorites [ 'n4-rail-6' ] | records [ 'n4-rail-6', 'n4-rail-7' ]
+walk.id: n4-rail-6
+exported Renshuu-Islands-backup.json -> /home/elgan/dev/Renshuu-Islands/android/evidence/web-roundtrip-api37/Renshuu-Islands-backup.json
+== 2. Android import, resume, next day, export
+[08:01:13] device: sdk_gphone64_x86_64 / Android 17
+[08:01:13] backup: Renshuu-Islands-backup.json bookmark=n4-rail-6 (Yes, but you'd be better off taking this one.) island=Take the right train custom=['Synthetic commute']
+[08:01:35] PASS Backup & restore opens
+[08:01:39] PASS Choose a file opens the system picker
+[08:01:50] preview: Back | BACKUP & RESTORE | Keep your progress safe | Check before importing | Renshuu-Islands-backup.json · website backup | Personal islands | 1 | Personal sentences | 3 | Progress records | 2 | Known lines | 0 | Favourites | 1 | Days of activity | 1 | Finished mock exams | 0 | Kanji records | 0 | Vocabulary entries | 0 | Bookmark: Yes, but you'd be better off taking this one. | Saved 2026-12-20T08:01:12.943Z | Importing replaces the progress on this phone. A safety backup of your current progress is saved first. | Import | Cancel | Import a backup | Choose Renshuu-Islands-backup.json from the website, or an Android backup. The file is only read. | Meeting your neighbours | Line 1 of 15 | Play | Next line | Islands | Player | Review | Progress | More
+[08:01:50] PASS preview is shown before anything changes
+[08:01:50] PASS preview personal islands = 1
+[08:01:50] PASS preview personal sentences = 3
+[08:01:50] PASS preview progress records = 2
+[08:01:50] PASS preview favourites = 1
+[08:01:50] PASS preview bookmark is the website's sentence
+[08:01:54] PASS Import tapped
+[08:01:59] PASS a safety backup was made before the import
+[08:01:59] PASS the source file is unchanged (SHA-256)
+[08:02:07] PASS Islands shows Continue: Take the right train, line 6
+[08:02:14] PASS My islands lists ['Synthetic commute']
+[08:02:26] PASS island menu offers Export Anki CSV
+[08:02:35] CSV sizes: app 497 bytes, website 497 bytes
+[08:02:35] PASS Anki CSV is byte-identical to the website's export of the same island
+[08:02:48] PASS Resume audio tapped
+[08:02:53] session after resume: state=3 はい、でも、この電車に乗ったほうがいいですよ。, Again
+[08:02:53] PASS playing the bookmarked sentence
+[08:02:55] paused at: はい、でも、この電車に乗ったほうがいいですよ。, Again
+[08:02:55] bookmark when stopped: n4-rail-6
+[08:02:56] PASS app process stopped
+[08:03:01] device clock moved to Mon Dec 21 08:03:01 GMT 2026 with telephony time suggestion (no root)
+[08:03:13] next day card: N4 · Line 6 · Yes, but you'd be better off taking this one.
+[08:03:13] PASS next day: Continue shows the line where playback stopped
+[08:03:13] PASS next day: did not restart at N5
+[08:03:23] next day session: state=3 はい、でも、この電車に乗ったほうがいいですよ。, Again
+[08:03:23] PASS next day: continues the same sentence
+[08:03:26] device clock restored to Sun Dec 20 08:03:26 GMT 2026
+[08:03:26] PASS device clock is back to the real time
+[08:03:42] PASS Website backup opens the save dialog
+[08:03:56] PASS export saved (UTF-8 BOM, website format)
+[08:03:56] website file SHA-256 before import 8052dd183e19, after export 8052dd183e19
+[08:03:56] PASS the website file is still unchanged after the export
+[08:03:56] done: 0 failure(s)
+== 3. website import of the Android export
+site messages: [
+  'No prepared session yet. Preparing may use your connected voice service.',
+  'Backup restored and saved on this device.'
+]
+custom islands: [ 'Synthetic commute' ] | sentences: 3
+favorites: [ 'n4-rail-6' ] | walk.id: n4-rail-6 | speaking: {"n4-rail-6":1}
+records: {"n4-rail-6":{"attempts":1,"lastSeen":"2026-12-20","nextReview":"2026-12-20"},"n4-rail-7":{"attempts":1,"lastSeen":"2026-12-20","nextReview":"2026-12-20"}}
+PASS round trip keeps personal islands
+PASS round trip keeps personal sentences
+PASS round trip keeps favourites
+PASS round trip keeps the bookmark
+PASS round trip keeps speaking scores
+PASS round trip keeps result n4-rail-6
+PASS round trip keeps result n4-rail-7
+site resume buttons: [ 'Player', 'Player' ]
+Android failures: 0; website round-trip failures: 0

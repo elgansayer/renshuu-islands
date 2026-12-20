@@ -1,0 +1,2 @@
+12-20 06:41:59.951 23035 23052 I TestRunner: started: scriptClassesCompileAndMatchOnThisDevice(com.elgansayer.renshuuislands.RegexCompatTest)
+12-20 06:41:59.953 23035 23052 I TestRunner: finished: scriptClassesCompileAndMatchOnThisDevice(com.elgansayer.renshuuislands.RegexCompatTest)

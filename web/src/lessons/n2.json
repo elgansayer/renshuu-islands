@@ -1,0 +1,806 @@
+[
+  {
+    "id": "n2-rail",
+    "name": "The last connection",
+    "kana": "しゅうでんの のりつぎ",
+    "goal": "Work out which parts of a night service will actually run.",
+    "prompt": "Explain a change to your usual journey and give a friend two ways to get home.",
+    "lines": [
+      [
+        "線路の点検に伴い、今夜は終電の時刻が繰り上がります。",
+        "Tonight’s last train will leave earlier due to a track inspection.",
+        "せんろの|track~てんけんにともない、|in connection with an inspection~こんやは|tonight~しゅうでんのじこくが|the time of the last train~くりあがります|will move forward",
+        "にともない links a change to an event in formal announcements."
+      ],
+      [
+        "中央駅を出る最終列車は、通常より三十分早い十一時発です。",
+        "The last train from Chuo Station departs at eleven, half an hour earlier than usual.",
+        "ちゅうおうえきをでる|leaving Chuo Station~さいしゅうれっしゃは、|the last train~つうじょうより|than usual~さんじゅっぷんはやい|thirty minutes earlier~じゅういちじはつです|departs at eleven",
+        "はつ after a time gives a departure. After a place it gives the point of origin."
+      ],
+      [
+        "ただし、この列車は港駅には停車いたしません。",
+        "This train, however, will skip Minato Station.",
+        "ただし、|however~このれっしゃは|this train~みなとえきには|at Minato Station in particular~ていしゃいたしません|will not stop",
+        "には singles out a stop as an exception. いたしません is formal and humble."
+      ],
+      [
+        "港駅をご利用の方は、一本前の列車にお乗りください。",
+        "Passengers travelling to Minato should take the train immediately before it.",
+        "みなとえきを|Minato Station~ごりようのかたは、|passengers using~いっぽんまえの|one service earlier~れっしゃに|the train~おのりください|please board",
+        "お followed by a verb stem and ください makes a respectful request."
+      ],
+      [
+        "なお、到着が遅れた場合でも、接続バスは定刻どおりに発車します。",
+        "Please also note that the connecting bus will leave on time even if the train arrives late.",
+        "なお、|also of note~とうちゃくがおくれた|arrival is delayed~ばあいでも、|even in the event that~せつぞくバスは|the connecting bus~ていこくどおりに|on schedule~はっしゃします|will depart",
+        "ばあいでも extends the rule to a situation passengers might expect to be an exception."
+      ],
+      [
+        "お時間に余裕を持ってお越しくださいますようお願いいたします。",
+        "We kindly ask you to arrive with time to spare.",
+        "おじかんに|in your schedule~よゆうをもって|allowing a margin~おこしくださいますよう|that you kindly come~おねがいいたします|we request",
+        "くださいますよう softens a public request. The requested action comes before it."
+      ]
+    ],
+    "checks": [
+      [
+        "今夜に限り、北口の閉鎖に伴って最終バスは南口から出ます。",
+        "こんやにかぎり、 きたぐちの へいさにともなって さいしゅうバスは みなみぐちから でます",
+        "Tonight only, the last bus leaves from the south exit because the north exit is closed.",
+        "A passenger usually boards the last bus at the north exit. What should they do?",
+        "Use the south exit tonight.",
+        "Switch to the south exit permanently.",
+        "Catch an earlier bus from the north exit tonight.",
+        "にかぎり limits the change to tonight. The stated change concerns the last bus."
+      ],
+      [
+        "最終便の出発は十分繰り下げますが、搭乗手続きは従来どおりの時刻に締め切ります。",
+        "さいしゅうびんの しゅっぱつは じゅっぷん くりさげますが、 とうじょうてつづきは じゅうらいどおりの じこくに しめきります",
+        "The final flight will depart ten minutes later, but check-in will close at the usual time.",
+        "How much extra time is available to check in?",
+        "None at all.",
+        "Ten minutes.",
+        "Until the new departure time.",
+        "くりさげます moves departure later. The contrast after が keeps the check-in deadline fixed."
+      ]
+    ]
+  },
+  {
+    "id": "n2-rental",
+    "name": "The small print",
+    "kana": "けいやくの じょうけん",
+    "goal": "Separate an advertised benefit from the conditions attached to it.",
+    "prompt": "Describe a flat you would rent, then name a condition that would make you reconsider.",
+    "lines": [
+      [
+        "駅に近い割に家賃が安い部屋を見つけた。",
+        "I found a flat with surprisingly low rent for somewhere so close to the station.",
+        "えきにちかい|close to the station~わりに|considering that~やちんがやすい|with low rent~へやを|a flat~みつけた|I found",
+        "わりに signals that the result differs from the expectation set up by the first phrase."
+      ],
+      [
+        "広告には、入居後二か月間は家賃がかからないとある。",
+        "The advert says there is no rent for the first two months after moving in.",
+        "こうこくには、|in the advert~にゅうきょご|after moving in~にかげつかんは|for two months~やちんがかからない|no rent is charged~とある|it says",
+        "とある reports the wording of a written source."
+      ],
+      [
+        "ところが、管理費まで無料になるわけではないらしい。",
+        "It turns out that apparently the service charge is still payable.",
+        "ところが、|as it turns out~かんりひまで|even the service charge~むりょうになる|becomes free~わけではないらしい|apparently that does not follow",
+        "わけではない rejects an inference. まで identifies the extra item the speaker had hoped was included."
+      ],
+      [
+        "一年未満で退去する場合には、違約金も発生する。",
+        "There is also a penalty for moving out in less than a year.",
+        "いちねんみまんで|in under a year~たいきょするばあいには、|in the event of moving out~いやくきんも|a penalty as well~はっせいする|will arise",
+        "みまん excludes the stated boundary. Someone staying exactly a year falls outside this condition."
+      ],
+      [
+        "半年で引っ越す可能性がある以上、見過ごせない条件だ。",
+        "Given that I might move again in six months, I can’t overlook that condition.",
+        "はんとしで|in six months~ひっこす|move home~かのうせいがあるいじょう、|given that it is possible~みすごせない|cannot overlook~じょうけんだ|a condition",
+        "いじょう presents an accepted fact as the basis for a consequence."
+      ],
+      [
+        "結局、契約に先立って、半年分の総額を出してもらうことにした。",
+        "In the end I decided to have them work out the total for six months before I signed.",
+        "けっきょく、|in the end~けいやくにさきだって、|before signing the contract~はんとしぶんの|for six months~そうがくを|the total amount~だしてもらう|have them calculate~ことにした|decided to do",
+        "にさきだって highlights a preparatory step before a formal event."
+      ]
+    ],
+    "checks": [
+      [
+        "更新料は不要ですが、契約の更新に当たっては事務手数料を申し受けます。",
+        "こうしんりょうは ふようですが、 けいやくの こうしんにあたっては じむてすうりょうを もうしうけます",
+        "There is no renewal fee, but we charge an administration fee when renewing the contract.",
+        "What should a tenant renewing the agreement budget for?",
+        "An administration charge only.",
+        "Both the renewal fee and administration charge.",
+        "No fees because renewal is free.",
+        "にあたっては sets the occasion. The two fees have different names and only one is waived."
+      ],
+      [
+        "六か月以上ご入居の方に限り、退去時の清掃費を当社が負担します。",
+        "ろっかげついじょう ごにゅうきょの かたにかぎり、 たいきょじの せいそうひを とうしゃが ふたんします",
+        "Our company covers the move-out cleaning charge only for tenants who stay at least six months.",
+        "Who pays for cleaning after a stay of exactly six months?",
+        "The company covers it.",
+        "The tenant pays the whole amount.",
+        "The tenant and company split it.",
+        "いじょう includes the six-month mark. とうしゃ identifies the company as the party paying."
+      ]
+    ]
+  },
+  {
+    "id": "n2-trail",
+    "name": "The ridge reopens",
+    "kana": "おねみちを あるく",
+    "goal": "Identify the limits of a reopening from a walking club bulletin.",
+    "prompt": "Tell a walking partner which route you would choose and why a tempting alternative is unsuitable.",
+    "lines": [
+      [
+        "先月の大雨以来、通行止めとなっていた尾根道の一部が開放された。",
+        "Part of the ridge trail closed since last month’s heavy rain has reopened.",
+        "せんげつのおおあめいらい、|since last month’s heavy rain~つうこうどめとなっていた|had been closed to traffic~おねみちの|of the ridge trail~いちぶが|one section~かいほうされた|has been opened",
+        "いらい gives the starting point of a state that lasted until the reported change."
+      ],
+      [
+        "歩けるのは、登山口から展望台に至る区間に限られる。",
+        "Walking is restricted to the stretch from the trailhead to the lookout.",
+        "あるけるのは、|the part one can walk~とざんぐちから|from the trailhead~てんぼうだいにいたる|leading to the lookout~くかんに|to the section~かぎられる|is limited",
+        "にいたる marks an endpoint. にかぎられる then limits access to that stretch."
+      ],
+      [
+        "展望台から先は、道が崩れたままになっている。",
+        "Beyond the lookout the path is still washed away.",
+        "てんぼうだいからさきは、|beyond the lookout~みちが|the path~くずれたままに|in its collapsed state~なっている|remains",
+        "たまま describes a state left unchanged after an event."
+      ],
+      [
+        "復旧のめどが立たないことから、山頂を目指すツアーは中止となった。",
+        "With no clear prospect of repairs being completed, tours to the summit were cancelled.",
+        "ふっきゅうの|of restoration~めどがたたないことから、|as there is no clear prospect~さんちょうをめざす|aiming for the summit~ツアーは|the tours~ちゅうしとなった|were cancelled",
+        "ことから gives the grounds for a decision in a factual report."
+      ],
+      [
+        "その代わり、地元のガイドの案内で森を巡る企画が持ち上がった。",
+        "Instead, someone proposed a walk through the forest led by a local guide.",
+        "そのかわり、|instead~じもとのガイドのあんないで|led by a local guide~もりをめぐる|touring the forest~きかくが|a plan~もちあがった|came up",
+        "もちあがった signals that an idea has surfaced. It leaves approval open."
+      ],
+      [
+        "実施するかどうかは、参加希望者の数次第だという。",
+        "Whether it goes ahead will reportedly depend on how many people want to join.",
+        "じっしするかどうかは、|whether it will go ahead~さんかきぼうしゃの|of people wishing to join~かずしだいだ|depends on the number~という|it is reported",
+        "しだいだ after a noun expresses dependence. The final という attributes this to a source."
+      ]
+    ],
+    "checks": [
+      [
+        "工事が終わり次第、湖を一周できるようになりますが、当面は橋で折り返してください。",
+        "こうじが おわりしだい、 みずうみを いっしゅうできるように なりますが、 とうめんは はしで おりかえしてください",
+        "You’ll be able to walk all the way round the lake as soon as construction ends, but for now please turn back at the bridge.",
+        "What is possible on today’s walk while work continues?",
+        "Go as far as the bridge and return.",
+        "Cross the bridge and complete a circuit.",
+        "Walk around the lake in one direction only.",
+        "After a verb stem, しだい means as soon as. とうめん gives the instruction that applies now."
+      ],
+      [
+        "山小屋の営業再開にかかわらず、宿泊の受け付けは来月まで見合わせます。",
+        "やまごやの えいぎょうさいかいにかかわらず、 しゅくはくの うけつけは らいげつまで みあわせます",
+        "Whether or not the mountain hut reopens, we’re suspending overnight bookings until next month.",
+        "If the hut reopens this month, what happens to overnight bookings?",
+        "They remain suspended until next month.",
+        "Only overnight guests may use the hut this month.",
+        "Overnight reservations can now be made for next month.",
+        "にかかわらず means regardless of. Reopening does not change the booking policy."
+      ]
+    ]
+  },
+  {
+    "id": "n2-work",
+    "name": "A conditional launch",
+    "kana": "こうかいの はんだん",
+    "goal": "Distinguish a firm decision from a tentative plan in a project meeting.",
+    "prompt": "Propose a release date and explain what would make you push it back.",
+    "lines": [
+      [
+        "新しい予約システムは、来週の公開を目指して準備を進めています。",
+        "We’re preparing to launch the new booking system next week.",
+        "あたらしいよやくシステムは、|as for the new booking system~らいしゅうのこうかいを|a launch next week~めざして|aiming for~じゅんびをすすめています|we are moving ahead with preparations",
+        "めざして describes a target and leaves room for a change of plan."
+      ],
+      [
+        "機能の面では、ほぼ要望に応えられたと思います。",
+        "In terms of features, I think we’ve met most of the requests.",
+        "きのうのめんでは、|in terms of features~ほぼ|almost entirely~ようぼうに|to the requests~こたえられたとおもいます|I think we were able to respond",
+        "のめんでは limits an evaluation to one aspect of the project."
+      ],
+      [
+        "ただ、利用が集中すると、画面が固まることがあるんです。",
+        "The trouble is, the screen sometimes freezes when lots of people use it at once.",
+        "ただ、|the trouble is~りようがしゅうちゅうすると、|when usage peaks~がめんが|the screen~かたまることがあるんです|sometimes freezes",
+        "The dictionary form before ことがある describes occasional events. The past form would express experience."
+      ],
+      [
+        "原因を突き止めないことには、安心して公開できません。",
+        "Until we pinpoint the cause, we can’t launch with confidence.",
+        "げんいんを|the cause~つきとめないことには、|unless we pinpoint~あんしんして|with confidence~こうかいできません|we cannot launch",
+        "ないことには sets a necessary condition, often followed by a negative conclusion."
+      ],
+      [
+        "とはいえ、現時点で延期を決めるのは早いでしょう。",
+        "Even so, it would probably be premature to decide on a delay now.",
+        "とはいえ、|even so~げんじてんで|at this point~えんきをきめるのは|deciding to postpone~はやいでしょう|would probably be premature",
+        "とはいえ acknowledges the concern before limiting the conclusion drawn from it."
+      ],
+      [
+        "金曜の再テストの結果を踏まえて、最終判断を下しましょう。",
+        "Let’s make the final call in light of Friday’s retest results.",
+        "きんようのさいテストの|of Friday’s retest~けっかをふまえて、|in light of the results~さいしゅうはんだんを|the final decision~くだしましょう|let’s make",
+        "をふまえて treats earlier information as the basis for a subsequent action."
+      ]
+    ],
+    "checks": [
+      [
+        "予算が認められたからといって、人員の確保まで保証されたわけではありません。",
+        "よさんが みとめられたからといって、 じんいんの かくほまで ほしょうされた わけではありません",
+        "Just because the budget was approved, that doesn’t guarantee that staff can be secured too.",
+        "Which part of the plan is still uncertain?",
+        "Whether people will be available.",
+        "Whether the budget has been approved.",
+        "Whether the budget needs approval.",
+        "からといって challenges the leap from approved funding to guaranteed staffing."
+      ],
+      [
+        "試作品をお見せすることはできますが、正式なご注文をいただかないことには製造に取りかかれません。",
+        "しさくひんを おみせすることは できますが、 せいしきな ごちゅうもんを いただかないことには せいぞうに とりかかれません",
+        "We can show you a prototype, but we can’t begin manufacturing until we receive a formal order.",
+        "What can the client do before placing an order?",
+        "Inspect a prototype.",
+        "Have production start in small batches.",
+        "Take delivery of the first batch.",
+        "The formal order is a condition for manufacture. Viewing the prototype is already possible."
+      ]
+    ]
+  },
+  {
+    "id": "n2-water",
+    "name": "A pilot in the news",
+    "kana": "きゅうすいきの しけんどうにゅう",
+    "goal": "Follow the purpose, scale and limits of a council trial.",
+    "prompt": "Summarise a change you would like to trial locally and say how you would evaluate it.",
+    "lines": [
+      [
+        "市は、使い捨て容器の削減に向けて、新たな取り組みに乗り出した。",
+        "The city has launched a new initiative to cut the use of disposable containers.",
+        "しは、|the city~つかいすてようきの|of disposable containers~さくげんにむけて、|with a view to reducing~あらたなとりくみに|a new initiative~のりだした|embarked on",
+        "にむけて introduces a goal that guides action."
+      ],
+      [
+        "来月から半年にわたり、市内の公共施設五か所に給水機を設置する。",
+        "For six months starting next month, water dispensers will be in place at five public facilities in the city.",
+        "らいげつから|from next month~はんとしにわたり、|over six months~しないの|in the city~こうきょうしせつごかしょに|at five public facilities~きゅうすいきを|water dispensers~せっちする|will install",
+        "にわたり emphasises the span of time covered by an activity."
+      ],
+      [
+        "水筒さえ持参すれば、誰でも無料で水をくめる仕組みだ。",
+        "Anyone can fill up with water for free as long as they bring a reusable bottle.",
+        "すいとうさえ|just a water bottle~じさんすれば、|if you bring~だれでも|anyone~むりょうで|free of charge~みずをくめる|can draw water~しくみだ|that is how it works",
+        "さえ with a conditional singles out a sufficient requirement."
+      ],
+      [
+        "商店からは、飲み物の売り上げに響きかねないとの声も上がっている。",
+        "Some shops have voiced concerns that the move could hurt drink sales.",
+        "しょうてんからは、|from shops~のみもののうりあげに|on drink sales~ひびきかねない|might have a negative effect~とのこえも|such concerns too~あがっている|have been raised",
+        "かねない flags an unwelcome possibility. とのこえ attributes the concern to others."
+      ],
+      [
+        "一方で、給水機を目当てに人通りが増えると期待する店主もいる。",
+        "Other shopkeepers hope the dispensers will attract more passers-by.",
+        "いっぽうで、|on the other hand~きゅうすいきをめあてに|drawn by the dispensers~ひとどおりがふえると|that foot traffic will increase~きたいする|who hope~てんしゅもいる|there are shopkeepers too",
+        "をめあてに identifies what draws people to a place."
+      ],
+      [
+        "市は利用状況を調べた上で、設置場所を増やすかどうかを決める方針だ。",
+        "The city plans to study usage before it decides whether to add more locations.",
+        "しは|the city~りようじょうきょうを|usage patterns~しらべたうえで、|after studying~せっちばしょを|installation sites~ふやすかどうかを|whether to increase~きめるほうしんだ|plans to decide",
+        "たうえで makes the first step a considered prerequisite for the second."
+      ]
+    ],
+    "checks": [
+      [
+        "駅前の自転車貸し出し事業は好評を得ているものの、採算が取れず、継続が危ぶまれている。",
+        "えきまえの じてんしゃかしだしじぎょうは こうひょうを えているものの、 さいさんが とれず、 けいぞくが あやぶまれている",
+        "The bike hire scheme by the station is popular, yet it fails to cover its costs and its future is in doubt.",
+        "Why might the scheme end despite a favourable reception?",
+        "The money coming in cannot sustain it.",
+        "Residents have opposed the scheme.",
+        "A decision to close has already been announced.",
+        "ものの contrasts favourable reviews with the financial problem. あやぶまれている leaves the outcome open."
+      ],
+      [
+        "容器を返却しさえすれば、購入した店舗にかかわらず、どの支店でも預かり金をお返しします。",
+        "ようきを へんきゃくしさえすれば、 こうにゅうした てんぽにかかわらず、 どのしてんでも あずかりきんを おかえしします",
+        "As long as you return the container, any branch will refund your deposit regardless of where you bought it.",
+        "You bought a container in another town. What is enough to get your deposit back locally?",
+        "Return it to the local branch.",
+        "Travel back to the branch where you bought it.",
+        "Show the receipt and keep the container.",
+        "しさえすれば singles out the return. にかかわらず removes the purchase location as a restriction."
+      ]
+    ]
+  },
+  {
+    "id": "n2-library",
+    "name": "A quiet objection",
+    "kana": "しずかな はんろん",
+    "goal": "Recognise disagreement expressed through concessions in a reader’s letter.",
+    "prompt": "Concede a strong point in a proposal, then offer your own practical alternative.",
+    "lines": [
+      [
+        "図書館に会話のできる席を設けてほしいという要望が寄せられている。",
+        "The library has received requests for seating where people can talk.",
+        "としょかんに|in the library~かいわのできるせきを|seats where conversation is possible~もうけてほしいという|asking for the provision of~ようぼうが|requests~よせられている|have come in",
+        "という links the content of a request to the noun ようぼう."
+      ],
+      [
+        "仲間と意見を交わしながら学ぶことの大切さは、私もよく分かる。",
+        "I too fully appreciate the value of learning through discussion with others.",
+        "なかまと|with peers~いけんをかわしながら|while exchanging views~まなぶことの|of learning~たいせつさは、|the importance~わたしもよくわかる|I too understand well",
+        "さ turns たいせつ into an abstract noun. も signals common ground."
+      ],
+      [
+        "だからといって、静かな席を減らしていいものだろうか。",
+        "But does that really justify reducing the number of quiet seats?",
+        "だからといって、|even granting that~しずかなせきを|quiet seats~へらしていい|is it right to reduce~ものだろうか|I wonder",
+        "ものだろうか often signals a doubtful rhetorical question."
+      ],
+      [
+        "家では集中しようにも、落ち着ける場所がない人も少なくない。",
+        "Quite a few people have nowhere quiet at home, however much they want to concentrate.",
+        "いえでは|at home~しゅうちゅうしようにも、|even if they try to focus~おちつけるばしょがない|have nowhere they can settle~ひとも|people who~すくなくない|are quite numerous",
+        "A volitional form followed by にも introduces an attempt blocked by circumstances."
+      ],
+      [
+        "そうした人にとって、ここは何ものにも代えがたい場所なのだ。",
+        "For those people, this place is irreplaceable.",
+        "そうしたひとにとって、|for people in that position~ここは|this place~なにものにも|with anything else~かえがたい|impossible to replace~ばしょなのだ|is a place",
+        "がたい after a verb stem expresses serious difficulty. かえがたい praises something as irreplaceable."
+      ],
+      [
+        "まずは空いている会議室を活用してみてはどうか。",
+        "Why don’t we start by making use of an unoccupied meeting room?",
+        "まずは|to start with~あいている|unused~かいぎしつを|a meeting room~かつようしてみてはどうか|why not try using",
+        "てみてはどうか offers an alternative in the form of a question."
+      ]
+    ],
+    "checks": [
+      [
+        "開館時間を延ばすのに反対というわけではないが、職員の負担を考えずに進めていいものだろうか。",
+        "かいかんじかんを のばすのに はんたいというわけではないが、 しょくいんの ふたんを かんがえずに すすめていいものだろうか",
+        "I’m not opposed to longer opening hours as such, but should we proceed without considering the burden on staff?",
+        "Which change would best address the writer’s concern?",
+        "Review staffing needs before extending the hours.",
+        "Abandon any idea of staying open later.",
+        "Extend hours first and consider staff next year.",
+        "The writer questions the process and explicitly leaves room for an extension."
+      ],
+      [
+        "若者向けの催しも結構だが、長年の利用者の声にも耳を傾けてはどうか。",
+        "わかものむけの もよおしも けっこうだが、 ながねんの りようしゃの こえにも みみを かたむけては どうか",
+        "Events for young people are all very well, but why not listen to long-standing users too?",
+        "What does the writer imply is missing?",
+        "A say for people who have used the service for years.",
+        "More events for first-time users.",
+        "A ban on events aimed at young people.",
+        "にも asks for another group to be included. The suggestion reveals the writer’s main concern."
+      ]
+    ]
+  },
+  {
+    "id": "n2-feed",
+    "name": "My shrinking playlist",
+    "kana": "せばまる せんたくし",
+    "goal": "Trace an unintended effect through a first-person account.",
+    "prompt": "Tell a friend about a recommendation that suited you, then explain what it might have crowded out.",
+    "lines": [
+      [
+        "音楽の配信サービスを使い始めて以来、曲選びに迷うことがなくなった。",
+        "Since I started using a music streaming service, I’ve stopped agonising over which song to choose.",
+        "おんがくのはいしんサービスを|a music streaming service~つかいはじめていらい、|ever since I started using~きょくえらびに|over choosing a song~まようことがなくなった|I no longer hesitate",
+        "ことがなくなった describes something that used to happen but has now ceased."
+      ],
+      [
+        "好みに応じて、次に聴く曲まで選んでくれるからだ。",
+        "That’s because it even picks the next track for me based on my tastes.",
+        "このみにおうじて、|according to my tastes~つぎにきくきょくまで|even the next song I’ll listen to~えらんでくれる|it chooses for me~からだ|that is because",
+        "におうじて signals an adjustment to circumstances. からだ explains the previous sentence."
+      ],
+      [
+        "便利な反面、気がつくと、似たような曲ばかり聴いている。",
+        "It’s convenient, but I keep catching myself listening to the same sort of music.",
+        "べんりなはんめん、|convenient though it is~きがつくと、|when I notice~にたようなきょくばかり|nothing but similar songs~きいている|I am listening to",
+        "はんめん contrasts two aspects of the very same thing."
+      ],
+      [
+        "以前なら手に取ったはずのアルバムも、今では目にすら入らない。",
+        "Even albums I would once have picked up don’t so much as catch my eye now.",
+        "いぜんなら|in the past~てにとったはずの|I would surely have picked up~アルバムも、|even albums~いまでは|nowadays~めにすらはいらない|do not even catch my eye",
+        "すら highlights the absence of even a minimal experience, here noticing the album."
+      ],
+      [
+        "選ぶ手間を省いたばかりに、出会いの幅まで狭めてしまったようだ。",
+        "It seems that just by saving myself the trouble of choosing, I’ve narrowed the range of music I encounter.",
+        "えらぶてまを|the trouble of choosing~はぶいたばかりに、|simply because I avoided~であいのはばまで|even the range of discoveries~せばめてしまったようだ|I seem to have narrowed",
+        "たばかりに singles out a cause of an unfortunate result and conveys regret."
+      ],
+      [
+        "そこで週に一度は、友人に曲を選んでもらうことにしている。",
+        "So once a week I make a point of letting a friend choose the music.",
+        "そこで|so in response~しゅうにいちどは、|at least once a week~ゆうじんに|a friend~きょくをえらんでもらう|have them choose a song~ことにしている|I make a habit of",
+        "ことにしている expresses a personal rule that the speaker keeps following."
+      ]
+    ],
+    "checks": [
+      [
+        "通知を切ったおかげで作業には集中できるようになった反面、急な予定変更を見落としがちになった。",
+        "つうちを きったおかげで さぎょうには しゅうちゅうできるように なったはんめん、 きゅうな よていへんこうを みおとしがちに なった",
+        "Turning off notifications has helped me focus, but now I tend to miss last-minute schedule changes.",
+        "Which compromise addresses both sides of the speaker’s experience?",
+        "Keep urgent calendar alerts and silence the others.",
+        "Switch off calendar alerts as well.",
+        "Have every app send frequent reminders.",
+        "はんめん introduces the cost of the new arrangement. がち describes a recurring tendency."
+      ],
+      [
+        "好みを細かく登録したばかりに、思いがけない本に出会う楽しみが薄れてしまった。",
+        "このみを こまかく とうろくしたばかりに、 おもいがけない ほんに であう たのしみが うすれてしまった",
+        "Specifying my tastes in such detail has taken some of the pleasure out of discovering unexpected books.",
+        "What does the speaker regret losing?",
+        "The element of surprise in finding a book.",
+        "The ability to specify favourite authors.",
+        "The time needed to read demanding books.",
+        "たばかりに connects detailed preferences with an unwelcome loss of accidental discoveries."
+      ]
+    ]
+  },
+  {
+    "id": "n2-survey",
+    "name": "Who answered the survey?",
+    "kana": "アンケートの おとしあな",
+    "goal": "Spot the limits of a claim by checking who supplied the evidence.",
+    "prompt": "Describe a survey about your neighbourhood and explain whose views it might miss.",
+    "lines": [
+      [
+        "社員食堂の改装を巡って、社内でアンケートが行われた。",
+        "An in-house survey was conducted about the refurbishment of the staff canteen.",
+        "しゃいんしょくどうの|of the staff canteen~かいそうをめぐって、|concerning refurbishment~しゃないで|within the company~アンケートがおこなわれた|a survey was conducted",
+        "をめぐって introduces an issue under discussion from different perspectives."
+      ],
+      [
+        "回答者の八割が、座席を増やすよりもメニューを充実させてほしいと答えた。",
+        "Eight in ten respondents said they would prefer a wider menu to more seats.",
+        "かいとうしゃのはちわりが、|eighty per cent of respondents~ざせきをふやすよりも|rather than increasing seating~メニューを|the menu~じゅうじつさせてほしいと|that they want it expanded~こたえた|answered",
+        "わり counts tenths. The group before の is the denominator."
+      ],
+      [
+        "この数字だけを見る限り、優先すべき課題は明らかに思える。",
+        "Judging by this figure alone, the priority seems obvious.",
+        "このすうじだけを|this figure alone~みるかぎり、|as far as one can tell from~ゆうせんすべきかだいは|the issue to prioritise~あきらかにおもえる|seems obvious",
+        "みるかぎり confines an inference to the evidence mentioned."
+      ],
+      [
+        "ところが、用紙を受け取ったのは、昼食を終えた利用者だけだった。",
+        "Yet only diners who had finished their lunch received a form.",
+        "ところが、|yet~ようしをうけとったのは、|those who received a form~ちゅうしょくをおえた|who had finished lunch~りようしゃだけだった|were only diners",
+        "のは frames the detail that follows as the focus. だけ restricts who was approached."
+      ],
+      [
+        "満席で引き返した人の意見は、そもそも反映されていない。",
+        "The views of people who turned back because every seat was taken were never included in the first place.",
+        "まんせきで|because it was full~ひきかえしたひとの|of those who turned back~いけんは、|opinions~そもそも|in the first place~はんえいされていない|are absent from the results",
+        "そもそも goes back to a basic condition that undermines the initial inference."
+      ],
+      [
+        "これでは、社員全体の希望を把握したとは言い切れない。",
+        "On this basis, we can’t say with certainty that we know what the workforce as a whole wants.",
+        "これでは、|under these circumstances~しゃいんぜんたいのきぼうを|the wishes of all employees~はあくしたとは|that we have grasped~いいきれない|cannot confidently claim",
+        "とはいいきれない questions how firmly a conclusion can be asserted."
+      ]
+    ],
+    "checks": [
+      [
+        "電子版の読者に限って調査した結果をもって、紙の雑誌への需要がないと決めつけるのは早い。",
+        "でんしばんの どくしゃにかぎって ちょうさした けっかをもって、 かみの ざっしへの じゅようがないと きめつけるのは はやい",
+        "It’s too soon to dismiss demand for print magazines on the strength of a survey limited to digital readers.",
+        "What would most directly improve this survey?",
+        "Include readers who buy only the print edition.",
+        "Ask the same digital readers more frequently.",
+        "Collect more responses from the digital edition alone.",
+        "にかぎって identifies who was included. Surveying more people from that same group leaves the gap."
+      ],
+      [
+        "回答者の九割が賛成したとはいえ、回答したのは会員の一割にすぎない。",
+        "かいとうしゃの きゅうわりが さんせいしたとはいえ、 かいとうしたのは かいいんの いちわりにすぎない",
+        "Although ninety per cent of respondents were in favour, only ten per cent of members responded.",
+        "In a club of 100 members, how many actually recorded a vote in favour?",
+        "Nine members.",
+        "Ninety members.",
+        "Ten members.",
+        "Ten members responded. Nine tenths of those ten voted in favour. にすぎない emphasises the small response."
+      ]
+    ]
+  },
+  {
+    "id": "n2-vacancy",
+    "name": "A town after dark",
+    "kana": "あきやと まちづくり",
+    "goal": "Compare two proposals and identify the condition behind a compromise.",
+    "prompt": "Describe two potential uses for an empty property and suggest a way to accommodate both.",
+    "lines": [
+      [
+        "空き家の増加に歯止めをかけようと、町が改修費の補助を始めた。",
+        "Hoping to curb the rise in vacant homes, the town has started subsidising renovation costs.",
+        "あきやのぞうかに|the rise in vacant homes~はどめをかけようと、|in an effort to curb~まちが|the town~かいしゅうひのほじょを|renovation subsidies~はじめた|began",
+        "A volitional form with と gives the intention behind the action. はどめをかける means to put a brake on a trend."
+      ],
+      [
+        "制度の開始を機に、古い家を宿に改める動きが広がった。",
+        "The scheme’s launch prompted a wave of conversions of old homes into lodgings.",
+        "せいどのかいしをきに、|taking the scheme’s launch as a turning point~ふるいいえを|old houses~やどにあらためる|convert into lodgings~うごきがひろがった|a trend spread",
+        "をきに presents an event as the trigger for a wider change."
+      ],
+      [
+        "観光客が増えるにつれて、商店街にも活気が戻りつつある。",
+        "As tourist numbers grow, life is gradually returning to the shopping street too.",
+        "かんこうきゃくがふえるにつれて、|as tourist numbers grow~しょうてんがいにも|to the shopping street too~かっきが|liveliness~もどりつつある|is gradually returning",
+        "につれて shows linked changes. つつある describes a process currently under way."
+      ],
+      [
+        "その一方で、住む家を探しても見つからないと嘆く若者がいる。",
+        "Meanwhile, some young people lament that they can’t find a home however hard they look.",
+        "そのいっぽうで、|meanwhile~すむいえを|a home to live in~さがしてもみつからないと|that even after searching they find none~なげくわかものがいる|some young people lament",
+        "と marks the substance of the complaint before なげく."
+      ],
+      [
+        "宿ばかりが増えても、住民が減っては町の将来が危うい。",
+        "However many lodgings open, the town’s future is at risk if its resident population shrinks.",
+        "やどばかりがふえても、|even if only lodgings multiply~じゅうみんがへっては|if residents dwindle~まちのしょうらいが|the town’s future~あやうい|is at risk",
+        "ては gives a condition with an undesirable consequence. ばかり points to an imbalance."
+      ],
+      [
+        "そこで町は、住宅として貸し出す場合に限って補助額を上乗せする案を検討中だ。",
+        "The town is therefore considering a subsidy top-up exclusively for properties let as homes.",
+        "そこでまちは、|so the town~じゅうたくとして|as housing~かしだすばあいにかぎって|only when letting a property~ほじょがくをうわのせする|add to the subsidy amount~あんをけんとうちゅうだ|is considering a proposal",
+        "けんとうちゅう means the proposal remains under review. The restriction applies to the extra payment."
+      ]
+    ],
+    "checks": [
+      [
+        "店の誘致もさることながら、長く暮らせる環境を整えることこそ、人口の流出を防ぐ鍵だ。",
+        "みせの ゆうちも さることながら、 ながく くらせる かんきょうを ととのえることこそ、 じんこうの りゅうしゅつを ふせぐ かぎだ",
+        "Attracting shops has its merits, but making the place suitable for long-term living is the key to keeping people from moving away.",
+        "Which goal does the speaker prioritise?",
+        "Giving people reasons to put down roots.",
+        "Filling vacant shop units above all else.",
+        "Replacing every shop with housing.",
+        "もさることながら acknowledges one factor. こそ highlights the factor the speaker ranks highest."
+      ],
+      [
+        "補助の対象は町内の全店舗だが、空き店舗を活用する店には家賃の一部も支給される。",
+        "ほじょの たいしょうは ちょうないの ぜんてんぽだが、 あきてんぽを かつようする みせには やちんの いちぶも しきゅうされる",
+        "All shops in town qualify for the subsidy, but those using vacant premises also receive a contribution towards rent.",
+        "An existing shop stays in its long-occupied premises. What can it receive?",
+        "The basic subsidy alone.",
+        "The rent contribution alone.",
+        "Both forms of support.",
+        "も marks the rent contribution as an extra benefit reserved for shops taking vacant space."
+      ]
+    ]
+  },
+  {
+    "id": "n2-subtitles",
+    "name": "What the subtitles leave out",
+    "kana": "じまくに こめる いみ",
+    "goal": "Infer a speaker’s attitude from context and an unfinished remark.",
+    "prompt": "Recall a polite refusal, explain the clues and suggest another way to phrase it.",
+    "lines": [
+      [
+        "字幕の翻訳を手がけるようになって、言葉を削る難しさを思い知った。",
+        "Since taking up subtitling, I’ve learnt the hard way how difficult it is to cut words.",
+        "じまくのほんやくを|subtitle translation~てがけるようになって、|since taking up~ことばをけずる|cutting words~むずかしさを|the difficulty of~おもいしった|I learned the hard way",
+        "おもいしる implies that experience has brought home a difficult truth."
+      ],
+      [
+        "画面に表示できる文字数には、おのずと限りがある。",
+        "There’s a natural limit to the number of characters that can appear on screen.",
+        "がめんに|on screen~ひょうじできる|that can be displayed~もじすうには、|as for the character count~おのずと|by its very nature~かぎりがある|there is a limit",
+        "おのずと attributes the result to the nature of the situation."
+      ],
+      [
+        "一言残らず訳そうものなら、読み終える前に次の場面に移ってしまう。",
+        "If I were to translate every last word, the scene would change before viewers could finish reading.",
+        "ひとことのこらず|every last word~やくそうものなら、|if I were to translate~よみおえるまえに|before finishing reading~つぎのばめんに|to the next scene~うつってしまう|it would move on",
+        "A volitional form followed by ものなら imagines an action with an unwelcome consequence."
+      ],
+      [
+        "かといって、ためらいを表す一言まで省いてしまうと、人物の印象が変わる。",
+        "Yet cutting even a single word of hesitation can change how a character comes across.",
+        "かといって、|even so~ためらいをあらわす|expressing hesitation~ひとことまで|even a single word~はぶいてしまうと、|if you cut out~じんぶつのいんしょうが|the impression of the character~かわる|changes",
+        "かといって blocks a conclusion that might seem reasonable from what came before."
+      ],
+      [
+        "誘いを断る場面では、言いよどむ間にこそ、相手への気遣いがにじむこともある。",
+        "In a scene where someone turns down an invitation, it can be the hesitant pause itself that reveals consideration for the other person.",
+        "さそいをことわるばめんでは、|in a scene of declining an invitation~いいよどむまにこそ、|precisely in the hesitant pause~あいてへのきづかいが|consideration for the other person~にじむこともある|can sometimes show through",
+        "こそ focuses attention on the pause. にじむ describes a feeling showing through indirectly."
+      ],
+      [
+        "結局、字幕を練るたびに、言葉の裏にある思いにまで想像を巡らせずにはいられない。",
+        "In the end, whenever I work on subtitles, I can’t help imagining even the feelings behind the words.",
+        "けっきょく、|in the end~じまくをねるたびに、|each time I refine the subtitles~ことばのうらにある|behind the words~おもいにまで|even about the feelings~そうぞうをめぐらせずにはいられない|cannot help speculating",
+        "ずにはいられない conveys an impulse the speaker cannot resist."
+      ]
+    ],
+    "checks": [
+      [
+        "日曜の手伝いを頼んだら、彼はしばらく黙った末に、「その日はちょっと」と言葉を濁した。",
+        "にちようの てつだいを たのんだら、 かれは しばらく だまったすえに、 そのひは ちょっと、 と ことばを にごした",
+        "When I asked him to help on Sunday, he paused for a while, then gave a vague reply about that day being a bit difficult.",
+        "What is the likeliest intention behind his reply?",
+        "To signal reluctance without a blunt refusal.",
+        "To confirm he can help for a short time.",
+        "To ask for the exact starting time.",
+        "The pause and ことばをにごした suggest an evasive reply. ちょっと trails off before spelling out a refusal."
+      ],
+      [
+        "「賛成です」という台詞をそのまま訳したところ、皮肉を込めた口調が字幕では伝わらなかった。",
+        "さんせいです という せりふを そのまま やくしたところ、 ひにくを こめた くちょうが じまくでは つたわらなかった",
+        "When I translated the line “I agree” literally, its sarcastic tone failed to come across in the subtitles.",
+        "What might someone reading only the subtitles wrongly assume?",
+        "The character sincerely supports the idea.",
+        "The character openly ridicules the proposal.",
+        "The translator left the entire line out.",
+        "ひにく points to irony. The written words convey agreement while the voice suggests otherwise."
+      ]
+    ]
+  },
+  {
+    "id": "n2-market",
+    "name": "Who keeps the market alive?",
+    "kana": "あさいちの にないて",
+    "goal": "Track how a narrator revises an assumption after hearing another perspective.",
+    "prompt": "Describe a tradition worth keeping, then explain one change that could help it survive.",
+    "lines": [
+      [
+        "祖母の代から続く朝市が、存続の危機に直面していると聞いた。",
+        "I heard that the morning market, which dates back to my grandmother’s day, was facing a threat to its survival.",
+        "そぼのだいからつづく|going since my grandmother’s time~あさいちが、|the morning market~そんぞくのききに|a threat to its survival~ちょくめんしていると|that it is facing~きいた|I heard",
+        "にちょくめんする means to face a pressing situation directly."
+      ],
+      [
+        "客足が遠のいたのかと思いきや、週末には行列ができるほどだという。",
+        "I expected to hear that customers had drifted away, yet apparently people even queue at weekends.",
+        "きゃくあしがとおのいたのかと|that customers might have stopped coming~おもいきや、|contrary to what I expected~しゅうまつには|at weekends~ぎょうれつができるほどだという|reportedly enough to form queues",
+        "とおもいきや sets up a surprise that overturns the speaker’s prediction."
+      ],
+      [
+        "問題は、店を出す人の高齢化が進む一方で、後を継ぐ人がいないことにある。",
+        "The problem is that stallholders are getting older while nobody is coming forward to take over.",
+        "もんだいは、|the problem~みせをだすひとの|among stallholders~こうれいかがすすむいっぽうで、|while ageing continues~あとをつぐひとが|people to take over~いないことにある|lies in their absence",
+        "もんだいは followed by ことにある identifies the underlying difficulty."
+      ],
+      [
+        "毎朝四時に起きなければならないとなると、二の足を踏むのも無理はない。",
+        "When it means getting up at four every morning, it’s hardly surprising that people hesitate.",
+        "まいあさよじに|at four every morning~おきなければならないとなると、|if it means having to get up~にのあしをふむのも|that people hesitate~むりはない|is understandable",
+        "となると sets out a practical implication. にのあしをふむ is an idiom for holding back."
+      ],
+      [
+        "若い人が交代で出店できるよう、規約を見直すべきだと祖母は言う。",
+        "My grandmother says they ought to revise the rules so younger people can take turns running stalls.",
+        "わかいひとが|younger people~こうたいで|in rotation~しゅってんできるよう、|so they can set up stalls~きやくをみなおすべきだと|that the rules should be revised~そぼはいう|my grandmother says",
+        "よう after a potential verb describes the situation a proposed change is intended to enable."
+      ],
+      [
+        "昔ながらのやり方にこだわっていたのは、むしろ私の方だった。",
+        "As it turned out, I was the one insisting on doing things the traditional way.",
+        "むかしながらのやりかたに|to traditional ways of doing things~こだわっていたのは、|the one who had clung~むしろ|if anything~わたしのほうだった|was me",
+        "むしろ reverses an implied comparison. のは postpones the identity of the person until the end."
+      ]
+    ],
+    "checks": [
+      [
+        "祭りが縮小されたと聞いて資金難かと思いきや、沿道の混雑を和らげるための措置だった。",
+        "まつりが しゅくしょうされたと きいて しきんなんかと おもいきや、 えんどうの こんざつを やわらげるための そちだった",
+        "When I heard the festival had been scaled back I assumed there was a shortage of funds, but it was a measure to ease crowding along the route.",
+        "What prompted the organisers to change the festival?",
+        "They wanted to reduce congestion.",
+        "They could no longer afford the original event.",
+        "They were trying to attract larger crowds.",
+        "The guess before とおもいきや is overturned. The purpose follows it."
+      ],
+      [
+        "新しい道具の導入に最も積極的だったのは、意外にも、手仕事一筋でやってきた最年長の職人だった。",
+        "あたらしい どうぐの どうにゅうに もっとも せっきょくてきだったのは、 いがいにも、 てしごとひとすじで やってきた さいねんちょうの しょくにんだった",
+        "Surprisingly, the person most eager to introduce new tools was the oldest craftsperson, who had devoted a lifetime to handwork.",
+        "Which assumption does this observation challenge?",
+        "Someone steeped in handwork will resist new tools.",
+        "Experienced craftspeople can teach apprentices.",
+        "New equipment always saves money.",
+        "いがいにも marks the surprising combination of a lifelong commitment to handwork and an eagerness to change tools."
+      ]
+    ]
+  },
+  {
+    "id": "n2-detour",
+    "name": "The value of a detour",
+    "kana": "とおまわりの かち",
+    "goal": "Infer the central argument of a reflective essay from a concrete example.",
+    "prompt": "Tell a short story about an unexpected discovery, then qualify the lesson you draw from it.",
+    "lines": [
+      [
+        "目的地までの最短経路を調べるのに、今や数秒とかからない。",
+        "These days it takes mere seconds to find the shortest route to a destination.",
+        "もくてきちまでの|to the destination~さいたんけいろを|the shortest route~しらべるのに、|to look up~いまや|nowadays~すうびょうとかからない|takes barely a few seconds",
+        "A time expression with とかからない stresses how little time is needed."
+      ],
+      [
+        "おかげで、道に迷って約束に遅れるといった失敗はめっきり減った。",
+        "Thanks to that, mishaps such as getting lost and turning up late have become much rarer.",
+        "おかげで、|thanks to that~みちにまよって|getting lost and~やくそくにおくれるといった|such as being late for an appointment~しっぱいは|mishaps~めっきりへった|have dropped markedly",
+        "といった gives a representative example. めっきり highlights a noticeable change."
+      ],
+      [
+        "ふと思い返せば、通い詰めている古本屋を見つけたのも、道を間違えた日だった。",
+        "Come to think of it, the day I discovered the second-hand bookshop I now frequent was also a day I took a wrong turn.",
+        "ふとおもいかえせば、|come to think of it~かよいつめている|I keep going back to~ふるほんやを|the second-hand bookshop~みつけたのも、|the occasion I discovered it too~みちをまちがえたひだった|was a day I took a wrong turn",
+        "かよいつめる suggests repeated visits to the same place out of strong interest."
+      ],
+      [
+        "あの日、指示どおりに歩いていたとしたら、あの店の存在すら知らずにいただろう。",
+        "Had I followed the directions that day, I probably wouldn’t even know the shop existed.",
+        "あのひ、|that day~しじどおりに|as directed~あるいていたとしたら、|had I walked~あのみせのそんざいすら|even that shop’s existence~しらずにいただろう|I would probably have remained unaware of",
+        "としたら imagines a different past. だろう marks a guess about its consequences."
+      ],
+      [
+        "何も、急いでいるときまで遠回りを勧めるつもりはない。",
+        "I’m hardly suggesting that people take detours even when they’re in a hurry.",
+        "なにも、|by no means~いそいでいるときまで|even when in a hurry~とおまわりをすすめる|recommend taking a detour~つもりはない|I have no intention of",
+        "なにも with a negative softens a correction of a possible misunderstanding."
+      ],
+      [
+        "ただ、せっかく浮いた時間の使い道まで、効率を基準に決める必要があるだろうか。",
+        "Still, must efficiency dictate even how we spend the time we’ve managed to save?",
+        "ただ、|still~せっかくういたじかんの|of the time we have managed to free up~つかいみちまで、|even how we use it~こうりつをきじゅんに|using efficiency as the standard~きめるひつようが|a need to decide~あるだろうか|is there really",
+        "The final question invites the reader to doubt a rule. まで extends that rule into free time."
+      ]
+    ],
+    "checks": [
+      [
+        "料理の手間が省けるのはありがたいが、食卓を囲む時間まで切り詰めることはあるまい。",
+        "りょうりの てまが はぶけるのは ありがたいが、 しょくたくを かこむ じかんまで きりつめることは あるまい",
+        "It’s good to save effort in cooking, but surely there’s no need to cut short the time spent together at the table too.",
+        "Which choice best reflects the writer’s view?",
+        "Use a quicker recipe and linger over the meal.",
+        "Make both cooking and eating as fast as possible.",
+        "Reject every device that makes cooking easier.",
+        "ことはあるまい questions the need to shorten the meal itself. The first clause welcomes easier preparation."
+      ],
+      [
+        "結末を知るだけなら要約で事足りるが、途中であれこれ想像する楽しみは何に代えられるだろう。",
+        "けつまつを しるだけなら ようやくで ことたりるが、 とちゅうで あれこれ そうぞうする たのしみは なにに かえられるだろう",
+        "A summary will do if all you want is the ending, but what could replace the fun of imagining the possibilities along the way?",
+        "What does the writer suggest a summary cannot reproduce?",
+        "The pleasure of wondering how the story might unfold.",
+        "The final outcome of the plot.",
+        "An efficient way to find out what happens.",
+        "だけなら limits what the summary can achieve. The rhetorical question values the experience of reading."
+      ]
+    ]
+  }
+]

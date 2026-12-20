@@ -1,0 +1,3554 @@
+AudioService Dumpsys
+Current time: Sun Dec 20 03:35:26 GMT 2026
+
+# IPC
+## Native audioserver lifecycle events
+12-20 01:29:05:739 AudioService()
+12-20 01:29:05:749 Controller start task complete
+
+## AudioHandler
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {8be7097} @ 7622434
+    Looper (AudioService, tid 146) {9f69c6}
+      (MessageQueue is using DeliQueue implementation)
+      (Total messages: 0, polling=true, quitting=false)
+
+
+# Stream activity
+## PlaybackActivityMonitor
+  playback listeners:
+ PlayMonitorClient:S uid:1000 pid:641
+ PlayMonitorClient:S uid:1000 pid:641
+ PlayMonitorClient:S uid:1000 pid:641
+ PlayMonitorClient:S uid:1002 pid:1282
+
+
+
+  players:
+(not logged)  AudioPlaybackConfiguration piid:103 deviceIds:[] type:android.media.SoundPool u/pid:1000/641 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:111 deviceIds:[] type:android.media.SoundPool u/pid:10199/1104 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:10999 deviceIds:[2] type:android.media.AudioTrack u/pid:10237/7789 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:233 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+
+  ducked players piids:
+
+  faded out players piids:
+
+  muted player piids due to call/ring:
+
+  banned uids:
+
+
+  muted players (piids) awaiting device connection:
+
+
+  current piid to portId map:
+  piid: 10999 portId: 1376
+
+
+### Playback activity
+12-20 03:34:54:054 releasing player piid:10903, uid:10237
+12-20 03:34:56:026 player piid:10911 event:stopped
+12-20 03:34:56:571 new player piid:10919 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:34:56:571 port updated portId:[1366] mapped to player piid:10919
+12-20 03:34:56:571 player piid:10919 event:started
+12-20 03:34:56:571 player piid:10919 event:muted updated source:none 
+12-20 03:34:56:572 player piid:10919 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-20 03:34:56:590 player piid:10911 event:stopped
+12-20 03:34:56:590 releasing player piid:10911, uid:10237
+12-20 03:34:56:590 player piid:10919 event:device updated deviceIds:[2]
+12-20 03:35:01:148 player piid:10919 event:stopped
+12-20 03:35:01:664 new player piid:10927 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:01:664 port updated portId:[1367] mapped to player piid:10927
+12-20 03:35:01:664 player piid:10927 event:started
+12-20 03:35:01:664 player piid:10927 event:muted updated source:none 
+12-20 03:35:01:665 player piid:10927 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=24000}
+12-20 03:35:01:682 player piid:10919 event:stopped
+12-20 03:35:01:682 releasing player piid:10919, uid:10237
+12-20 03:35:01:687 player piid:10927 event:device updated deviceIds:[2]
+12-20 03:35:04:156 player piid:10927 event:stopped
+12-20 03:35:04:685 new player piid:10935 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:04:685 port updated portId:[1368] mapped to player piid:10935
+12-20 03:35:04:685 player piid:10935 event:started
+12-20 03:35:04:685 player piid:10935 event:muted updated source:none 
+12-20 03:35:04:686 player piid:10935 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-20 03:35:04:702 player piid:10935 event:device updated deviceIds:[2]
+12-20 03:35:04:704 player piid:10927 event:stopped
+12-20 03:35:04:704 releasing player piid:10927, uid:10237
+12-20 03:35:06:261 player piid:10935 event:stopped
+12-20 03:35:06:794 new player piid:10943 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:06:794 port updated portId:[1369] mapped to player piid:10943
+12-20 03:35:06:794 player piid:10943 event:started
+12-20 03:35:06:795 player piid:10943 event:muted updated source:none 
+12-20 03:35:06:795 player piid:10943 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=24000}
+12-20 03:35:06:810 player piid:10943 event:device updated deviceIds:[2]
+12-20 03:35:06:813 player piid:10935 event:stopped
+12-20 03:35:06:813 releasing player piid:10935, uid:10237
+12-20 03:35:08:784 player piid:10943 event:stopped
+12-20 03:35:09:318 new player piid:10951 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:09:318 port updated portId:[1370] mapped to player piid:10951
+12-20 03:35:09:318 player piid:10951 event:muted updated source:none 
+12-20 03:35:09:318 player piid:10951 event:started
+12-20 03:35:09:319 player piid:10951 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-20 03:35:09:326 player piid:10951 event:device updated deviceIds:[2]
+12-20 03:35:09:336 player piid:10943 event:stopped
+12-20 03:35:09:336 releasing player piid:10943, uid:10237
+12-20 03:35:10:843 player piid:10951 event:stopped
+12-20 03:35:11:426 new player piid:10959 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:11:426 port updated portId:[1371] mapped to player piid:10959
+12-20 03:35:11:426 player piid:10959 event:started
+12-20 03:35:11:426 player piid:10959 event:muted updated source:none 
+12-20 03:35:11:427 player piid:10959 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=24000}
+12-20 03:35:11:434 player piid:10959 event:device updated deviceIds:[2]
+12-20 03:35:11:445 player piid:10951 event:stopped
+12-20 03:35:11:445 releasing player piid:10951, uid:10237
+12-20 03:35:12:905 player piid:10959 event:stopped
+12-20 03:35:13:351 new player piid:10967 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:13:351 port updated portId:[1372] mapped to player piid:10967
+12-20 03:35:13:351 player piid:10967 event:started
+12-20 03:35:13:351 player piid:10967 event:muted updated source:none 
+12-20 03:35:13:351 player piid:10967 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-20 03:35:13:360 player piid:10967 event:device updated deviceIds:[2]
+12-20 03:35:13:369 player piid:10959 event:stopped
+12-20 03:35:13:369 releasing player piid:10959, uid:10237
+12-20 03:35:17:925 player piid:10967 event:stopped
+12-20 03:35:18:444 new player piid:10975 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:18:444 port updated portId:[1373] mapped to player piid:10975
+12-20 03:35:18:444 player piid:10975 event:started
+12-20 03:35:18:444 player piid:10975 event:muted updated source:none 
+12-20 03:35:18:444 player piid:10975 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=24000}
+12-20 03:35:18:460 player piid:10975 event:device updated deviceIds:[2]
+12-20 03:35:18:462 player piid:10967 event:stopped
+12-20 03:35:18:462 releasing player piid:10967, uid:10237
+12-20 03:35:20:436 player piid:10975 event:stopped
+12-20 03:35:20:964 new player piid:10983 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:20:964 port updated portId:[1374] mapped to player piid:10983
+12-20 03:35:20:965 player piid:10983 event:started
+12-20 03:35:20:965 player piid:10983 event:muted updated source:none 
+12-20 03:35:20:965 player piid:10983 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-20 03:35:20:976 player piid:10983 event:device updated deviceIds:[2]
+12-20 03:35:20:984 player piid:10975 event:stopped
+12-20 03:35:20:984 releasing player piid:10975, uid:10237
+12-20 03:35:22:538 player piid:10983 event:stopped
+12-20 03:35:23:072 new player piid:10991 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:23:073 port updated portId:[1375] mapped to player piid:10991
+12-20 03:35:23:073 player piid:10991 event:started
+12-20 03:35:23:073 player piid:10991 event:muted updated source:none 
+12-20 03:35:23:073 player piid:10991 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=24000}
+12-20 03:35:23:084 player piid:10991 event:device updated deviceIds:[2]
+12-20 03:35:23:091 player piid:10983 event:stopped
+12-20 03:35:23:091 releasing player piid:10983, uid:10237
+12-20 03:35:24:813 player piid:10991 event:stopped
+12-20 03:35:25:264 new player piid:10999 uid/pid:10237/7789 package:com.elgansayer.renshuuislands type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:233
+12-20 03:35:25:264 port updated portId:[1376] mapped to player piid:10999
+12-20 03:35:25:264 player piid:10999 event:started
+12-20 03:35:25:265 player piid:10999 event:muted updated source:none 
+12-20 03:35:25:265 player piid:10999 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-20 03:35:25:283 player piid:10991 event:stopped
+12-20 03:35:25:283 releasing player piid:10991, uid:10237
+12-20 03:35:25:284 player piid:10999 event:device updated deviceIds:[2]
+
+
+  allowed capture policies:
+## RecordActivityMonitor
+
+
+### Recording Activity
+
+  mHardeningOverride=0
+## Hardening enforcement
+
+## MediaFocusControl
+  has focus policy:false
+
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@b2e2284 -- pack: com.elgansayer.renshuuislands -- client: android.media.AudioManager@7b7ea33androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@91c71f0 -- gain: GAIN -- flags: DELAY_OK|PAUSES_ON_DUCKABLE_LOSS -- loss: none -- notified: true -- limbofalse -- uid: 10237 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null -- sdk:37
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+
+focus commands as seen by MediaFocusControl
+12-20 02:35:10:337 requestAudioFocus() from uid/pid 10237/7789 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@7b7ea33androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@91c71f0 callingPack=com.elgansayer.renshuuislands req=1 flags=0x3 sdk=37
+Multi Audio Focus enabled :false
+------------------------------
+AudioFocus isolation - Uid to active focus request:
+<Flag disabled>
+
+
+No additional audio focus environments.
+
+# Routing
+## AudioDeviceBroker
+  Message handler (watch for unhandled messages):
+    Handler (com.android.server.audio.AudioDeviceBroker$BrokerHandler) {7411a6d} @ 7622435
+      Looper (AudioDeviceBroker, tid 143) {43b2d74}
+        (MessageQueue is using DeliQueue implementation)
+        (Total messages: 0, polling=true, quitting=false)
+
+    BECOMING_NOISY_INTENT_DEVICES_SET=
+ 0x400 0x800 0x8000000 0x100 0x200 0x80 0x4000000 0x4000 0x2000 0x20000000 0x20000001 0x20000 0x20000002 0x4 0x20000004 0x8
+    Preferred devices for strategy:
+
+    Non-default devices for strategy:
+
+    Connected devices:
+
+    APM Connected device:
+
+    Preferred devices for capture preset:
+
+    Applied devices roles for strategies (from API):
+
+    Applied devices roles for strategies (internal):
+
+    Applied devices roles for presets (from API):
+
+    Applied devices roles for presets (internal:
+
+devices:
+
+  RouteSelectionStack:
+    Mode owner token: null
+    Clients (top of stack first):
+
+  Computed Preferred communication device: null
+
+  Applied Preferred communication device: null
+  Active communication device: AudioDeviceAttributes: role:output type:speaker addr: name:sdk_gphone64_x86_64 profiles:[] descriptors:[]
+  mCommunicationStrategyId: 1
+  mAccessibilityStrategyId: 7
+
+  mAudioModeOwner: AudioDeviceBroker$AudioModeInfo[mMode=0, mPid=0, mUid=0, mToken=null]
+
+  mScoManagedByAudio: false
+
+  Bluetooth SCO on, requested: false, applied: false
+
+  Bluetooth A2DP suspended, requested ext: false, requested int: false, applied false
+
+  Bluetooth LE Audio suspended, requested ext: false, requested int: false, applied false
+
+  mBluetoothHeadset: android.bluetooth.BluetoothHeadset@1cbb705
+  mBluetoothHeadsetDevice: null
+  mScoAudioState: SCO_STATE_INACTIVE
+  mSupportsBleHearingAids: false
+
+  mHearingAid: android.bluetooth.BluetoothHearingAid@3e53a68
+
+  mLeAudio: null
+  mA2dp: android.bluetooth.BluetoothA2dp@85ea35a
+  mLeAudioPeripheral: null
+  mAvrcpAbsVolSupported: false
+
+## Audio mode: 
+- Requested mode = MODE_NORMAL
+- Actual mode = MODE_NORMAL
+- Mode owner: 
+   None
+- Mode owner stack: 
+   Empty
+
+## Routing events
+### Phone state changes
+
+### Device connections
+12-20 01:29:06:286 setModeOwnerToken: null -> []
+12-20 01:29:06:291 stopBluetoothSco: resetBluetoothSco
+12-20 01:29:06:291 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSco
+12-20 01:29:06:720 getAvailableCommunicationDevices: no EARPIECE!
+12-20 01:29:07:440 BT profile service: connecting A2DP profile
+12-20 01:29:07:440 BT profile A2DP connected to proxy android.bluetooth.BluetoothA2dp@85ea35a
+12-20 01:29:07:447 BT profile service: connecting HEARING_AID profile
+12-20 01:29:07:447 BT profile HEARING_AID connected to proxy android.bluetooth.BluetoothHearingAid@3e53a68
+12-20 01:29:07:448 BT profile service: connecting HEADSET profile
+12-20 01:29:07:448 BT profile HEADSET connected to proxy android.bluetooth.BluetoothHeadset@1cbb705
+
+### Force Uses
+12-20 01:29:05:752 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-20 01:29:05:753 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:29:05:773 setForceUse(FOR_SYSTEM, FORCE_NONE) due to AudioService ctor
+12-20 01:29:05:788 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/641
+12-20 01:29:06:008 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:29:06:295 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/641
+12-20 01:29:06:788 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-20 01:29:06:791 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:29:06:800 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/641
+12-20 01:29:11:939 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:29:12:035 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:29:21:946 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:30:13:398 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:30:14:034 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 01:30:42:498 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-20 02:34:46:586 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+
+
+# Volume state
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:3
+   Current: 2 (speaker): 3, 40000000 (default): 3
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_VOICE_CALL
+
+
+- STREAM_SYSTEM (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_SYSTEM
+
+
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_RING
+
+
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_MUSIC
+
+
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 7
+   streamVolume:6
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ALARM
+
+
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_NOTIFICATION
+
+
+- STREAM_SYSTEM_ENFORCED (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ENFORCED_AUDIBLE
+
+
+- STREAM_DTMF (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:11
+   Current: 2 (speaker): 11, 40000000 (default): 11
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_DTMF
+
+
+- STREAM_TTS (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_TTS
+
+
+- STREAM_ACCESSIBILITY (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:6
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ACCESSIBILITY
+
+
+- STREAM_ASSISTANT:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ASSISTANT
+   Cached [device, index] when driving absolute volume: 
+
+
+- mute affected streams = 0x86f
+
+- user mutable streams = 0x82e
+
+Volume Groups (device: index)
+- VOLUME GROUP AUDIO_STREAM_ACCESSIBILITY:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker
+   Streams: STREAM_ACCESSIBILITY 
+- VOLUME GROUP AUDIO_STREAM_ALARM:
+   Muted: false
+   Min: 1
+   Max: 7
+   Current: 40000000 (default): 6
+   Devices: speaker
+   Streams: STREAM_ALARM 
+- VOLUME GROUP AUDIO_STREAM_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_ASSISTANT 
+- VOLUME GROUP AUDIO_STREAM_DTMF:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 2 (speaker): 11, 40000000 (default): 11
+   Devices: speaker
+   Streams: STREAM_DTMF 
+- VOLUME GROUP AUDIO_STREAM_ENFORCED_AUDIBLE:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_SYSTEM_ENFORCED 
+- VOLUME GROUP AUDIO_STREAM_MUSIC:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_MUSIC 
+- VOLUME GROUP AUDIO_STREAM_NOTIFICATION:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_NOTIFICATION 
+- VOLUME GROUP AUDIO_STREAM_RING:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_RING 
+- VOLUME GROUP AUDIO_STREAM_SYSTEM:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_SYSTEM 
+- VOLUME GROUP AUDIO_STREAM_TTS:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_TTS 
+- VOLUME GROUP AUDIO_STREAM_VOICE_CALL:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 40000000 (default): 3
+   Devices: speaker
+   Streams: STREAM_VOICE_CALL 
+- VOLUME GROUP AUDIO_STREAM_CALL_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: UNKNOWN_STREAM_14 
+
+Ringer mode: 
+- mode (internal) = NORMAL
+- mode (external) = NORMAL
+- zen mode:ZEN_MODE_OFF
+- ringer mode affected streams = 0x1a6 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED,STREAM_DTMF)
+- ringer mode muted streams = 0x0
+- delegate = ZenModeHelper
+
+## Volume events
+### Volume changes
+12-20 01:29:05:764 updateIndexFactors() stream:0 index min/max:1/15 indexStepFactor:3.5
+12-20 01:29:05:765 updateIndexFactors() stream:1 index min/max:0/7 indexStepFactor:1.0
+12-20 01:29:05:765 updateIndexFactors() stream:2 index min/max:0/7 indexStepFactor:1.0
+12-20 01:29:05:765 updateIndexFactors() stream:3 index min/max:0/15 indexStepFactor:1.0
+12-20 01:29:05:765 updateIndexFactors() stream:4 index min/max:1/7 indexStepFactor:1.0
+12-20 01:29:05:765 updateIndexFactors() stream:5 index min/max:0/7 indexStepFactor:1.0
+12-20 01:29:05:766 updateIndexFactors() stream:7 index min/max:0/7 indexStepFactor:1.0
+12-20 01:29:05:766 updateIndexFactors() stream:8 index min/max:0/15 indexStepFactor:1.0
+12-20 01:29:05:766 updateIndexFactors() stream:9 index min/max:0/15 indexStepFactor:1.0
+12-20 01:29:05:766 updateIndexFactors() stream:10 index min/max:1/15 indexStepFactor:1.0
+12-20 01:29:05:766 updateIndexFactors() stream:11 index min/max:0/15 indexStepFactor:1.0
+12-20 01:29:05:974 setRingerMode internal to 2, caller=AS.AudioService.setRingerModeDelegate, delegateModified=2
+
+### Mute commands
+12-20 01:29:05:772 RingerZenMutedStreams 0x0 from onInitStreamsAndVolumes
+12-20 01:29:05:772 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+12-20 01:29:06:291 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+12-20 01:29:06:800 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+
+## Absolute Vol
+  absolute volume devices=
+  adjust-only absolute volume devices=
+Absolute volume devices with their volume driving streams:
+Device type: 0x8000000, driving stream 3
+Device type: 0x20, driving stream 3
+Device type: 0x20000000, driving stream 3
+Device type: 0x10, driving stream 0
+Device type: 0x20000001, driving stream 3
+Device type: 0x20000002, driving stream 3
+Device type: 0x20000004, driving stream 3
+  pre-scale for bluetooth absolute volume = disabled
+
+## SoundDoseHelper
+  mEnableCsd=false
+  mSafeMediaVolumeState=SAFE_MEDIA_VOLUME_DISABLED
+  mSafeMediaVolumeIndex=100
+  mSafeMediaVolumeIndex[4]=100
+  mSafeMediaVolumeIndex[8]=100
+  mSafeMediaVolumeIndex[128]=-1
+  mSafeMediaVolumeIndex[256]=-1
+  mSafeMediaVolumeIndex[67108864]=30
+  mSafeMediaVolumeIndex[536870912]=-1
+  mSafeMediaVolumeIndex[536870914]=-1
+  mSafeMediaVolumeDbfs=-37.0
+  mMusicActiveMs=0
+  mMcc=310
+  mPendingVolumeCommand=null
+
+CSD updates
+
+## Loudness alignment
+
+Registered clients:
+
+Player piid 2055 pid -1 active codec types 
+
+Player piid 4103 pid -1 active codec types 
+
+Player piid 6151 pid -1 active codec types 
+
+Player piid 8199 pid -1 active codec types 
+
+Player piid 10247 pid -1 active codec types 
+
+Player piid 2063 pid -1 active codec types 
+
+Player piid 4111 pid -1 active codec types 
+
+Player piid 6159 pid -1 active codec types 
+
+Player piid 8207 pid -1 active codec types 
+
+Player piid 10255 pid -1 active codec types 
+
+Player piid 2071 pid -1 active codec types 
+
+Player piid 4119 pid -1 active codec types 
+
+Player piid 6167 pid -1 active codec types 
+
+Player piid 8215 pid -1 active codec types 
+
+Player piid 10263 pid -1 active codec types 
+
+Player piid 2079 pid -1 active codec types 
+
+Player piid 4127 pid -1 active codec types 
+
+Player piid 6175 pid -1 active codec types 
+
+Player piid 8223 pid -1 active codec types 
+
+Player piid 10271 pid -1 active codec types 
+
+Player piid 2087 pid -1 active codec types 
+
+Player piid 4135 pid -1 active codec types 
+
+Player piid 6183 pid -1 active codec types 
+
+Player piid 8231 pid -1 active codec types 
+
+Player piid 10279 pid -1 active codec types 
+
+Player piid 2095 pid -1 active codec types 
+
+Player piid 4143 pid -1 active codec types 
+
+Player piid 6191 pid -1 active codec types 
+
+Player piid 8239 pid -1 active codec types 
+
+Player piid 10287 pid -1 active codec types 
+
+Player piid 2103 pid -1 active codec types 
+
+Player piid 4151 pid -1 active codec types 
+
+Player piid 6199 pid -1 active codec types 
+
+Player piid 8247 pid -1 active codec types 
+
+Player piid 10295 pid -1 active codec types 
+
+Player piid 2111 pid -1 active codec types 
+
+Player piid 4159 pid -1 active codec types 
+
+Player piid 6207 pid -1 active codec types 
+
+Player piid 8255 pid -1 active codec types 
+
+Player piid 10303 pid -1 active codec types 
+
+Player piid 2119 pid -1 active codec types 
+
+Player piid 4167 pid -1 active codec types 
+
+Player piid 6215 pid -1 active codec types 
+
+Player piid 8263 pid -1 active codec types 
+
+Player piid 10311 pid -1 active codec types 
+
+Player piid 2127 pid -1 active codec types 
+
+Player piid 4175 pid -1 active codec types 
+
+Player piid 6223 pid -1 active codec types 
+
+Player piid 8271 pid -1 active codec types 
+
+Player piid 10319 pid -1 active codec types 
+
+Player piid 2135 pid -1 active codec types 
+
+Player piid 4183 pid -1 active codec types 
+
+Player piid 6231 pid -1 active codec types 
+
+Player piid 8279 pid -1 active codec types 
+
+Player piid 10327 pid -1 active codec types 
+
+Player piid 2143 pid -1 active codec types 
+
+Player piid 4191 pid -1 active codec types 
+
+Player piid 6239 pid -1 active codec types 
+
+Player piid 8287 pid -1 active codec types 
+
+Player piid 10335 pid -1 active codec types 
+
+Player piid 2151 pid -1 active codec types 
+
+Player piid 4199 pid -1 active codec types 
+
+Player piid 6247 pid -1 active codec types 
+
+Player piid 8295 pid -1 active codec types 
+
+Player piid 10343 pid -1 active codec types 
+
+Player piid 2159 pid -1 active codec types 
+
+Player piid 4207 pid -1 active codec types 
+
+Player piid 6255 pid -1 active codec types 
+
+Player piid 8303 pid -1 active codec types 
+
+Player piid 10351 pid -1 active codec types 
+
+Player piid 2167 pid -1 active codec types 
+
+Player piid 4215 pid -1 active codec types 
+
+Player piid 6263 pid -1 active codec types 
+
+Player piid 8311 pid -1 active codec types 
+
+Player piid 10359 pid -1 active codec types 
+
+Player piid 2175 pid -1 active codec types 
+
+Player piid 4223 pid -1 active codec types 
+
+Player piid 6271 pid -1 active codec types 
+
+Player piid 8319 pid -1 active codec types 
+
+Player piid 10367 pid -1 active codec types 
+
+Player piid 2183 pid -1 active codec types 
+
+Player piid 4231 pid -1 active codec types 
+
+Player piid 6279 pid -1 active codec types 
+
+Player piid 8327 pid -1 active codec types 
+
+Player piid 10375 pid -1 active codec types 
+
+Player piid 2191 pid -1 active codec types 
+
+Player piid 4239 pid -1 active codec types 
+
+Player piid 6287 pid -1 active codec types 
+
+Player piid 8335 pid -1 active codec types 
+
+Player piid 10383 pid -1 active codec types 
+
+Player piid 2199 pid -1 active codec types 
+
+Player piid 4247 pid -1 active codec types 
+
+Player piid 6295 pid -1 active codec types 
+
+Player piid 8343 pid -1 active codec types 
+
+Player piid 10391 pid -1 active codec types 
+
+Player piid 2207 pid -1 active codec types 
+
+Player piid 4255 pid -1 active codec types 
+
+Player piid 6303 pid -1 active codec types 
+
+Player piid 8351 pid -1 active codec types 
+
+Player piid 10399 pid -1 active codec types 
+
+Player piid 2215 pid -1 active codec types 
+
+Player piid 4263 pid -1 active codec types 
+
+Player piid 6311 pid -1 active codec types 
+
+Player piid 8359 pid -1 active codec types 
+
+Player piid 10407 pid -1 active codec types 
+
+Player piid 2223 pid -1 active codec types 
+
+Player piid 4271 pid -1 active codec types 
+
+Player piid 6319 pid -1 active codec types 
+
+Player piid 8367 pid -1 active codec types 
+
+Player piid 10415 pid -1 active codec types 
+
+Player piid 2231 pid -1 active codec types 
+
+Player piid 4279 pid -1 active codec types 
+
+Player piid 6327 pid -1 active codec types 
+
+Player piid 8375 pid -1 active codec types 
+
+Player piid 10423 pid -1 active codec types 
+
+Player piid 191 pid -1 active codec types 
+
+Player piid 2239 pid -1 active codec types 
+
+Player piid 4287 pid -1 active codec types 
+
+Player piid 6335 pid -1 active codec types 
+
+Player piid 8383 pid -1 active codec types 
+
+Player piid 10431 pid -1 active codec types 
+
+Player piid 199 pid -1 active codec types 
+
+Player piid 2247 pid -1 active codec types 
+
+Player piid 4295 pid -1 active codec types 
+
+Player piid 6343 pid -1 active codec types 
+
+Player piid 8391 pid -1 active codec types 
+
+Player piid 10439 pid -1 active codec types 
+
+Player piid 207 pid -1 active codec types 
+
+Player piid 2255 pid -1 active codec types 
+
+Player piid 4303 pid -1 active codec types 
+
+Player piid 6351 pid -1 active codec types 
+
+Player piid 8399 pid -1 active codec types 
+
+Player piid 10447 pid -1 active codec types 
+
+Player piid 215 pid -1 active codec types 
+
+Player piid 2263 pid -1 active codec types 
+
+Player piid 4311 pid -1 active codec types 
+
+Player piid 6359 pid -1 active codec types 
+
+Player piid 8407 pid -1 active codec types 
+
+Player piid 10455 pid -1 active codec types 
+
+Player piid 223 pid -1 active codec types 
+
+Player piid 2271 pid -1 active codec types 
+
+Player piid 4319 pid -1 active codec types 
+
+Player piid 6367 pid -1 active codec types 
+
+Player piid 8415 pid -1 active codec types 
+
+Player piid 10463 pid -1 active codec types 
+
+Player piid 231 pid -1 active codec types 
+
+Player piid 2279 pid -1 active codec types 
+
+Player piid 4327 pid -1 active codec types 
+
+Player piid 6375 pid -1 active codec types 
+
+Player piid 8423 pid -1 active codec types 
+
+Player piid 10471 pid -1 active codec types 
+
+Player piid 239 pid -1 active codec types 
+
+Player piid 2287 pid -1 active codec types 
+
+Player piid 4335 pid -1 active codec types 
+
+Player piid 6383 pid -1 active codec types 
+
+Player piid 8431 pid -1 active codec types 
+
+Player piid 10479 pid -1 active codec types 
+
+Player piid 247 pid -1 active codec types 
+
+Player piid 2295 pid -1 active codec types 
+
+Player piid 4343 pid -1 active codec types 
+
+Player piid 6391 pid -1 active codec types 
+
+Player piid 8439 pid -1 active codec types 
+
+Player piid 10487 pid -1 active codec types 
+
+Player piid 255 pid -1 active codec types 
+
+Player piid 2303 pid -1 active codec types 
+
+Player piid 4351 pid -1 active codec types 
+
+Player piid 6399 pid -1 active codec types 
+
+Player piid 8447 pid -1 active codec types 
+
+Player piid 10495 pid -1 active codec types 
+
+Player piid 263 pid -1 active codec types 
+
+Player piid 2311 pid -1 active codec types 
+
+Player piid 4359 pid -1 active codec types 
+
+Player piid 6407 pid -1 active codec types 
+
+Player piid 8455 pid -1 active codec types 
+
+Player piid 10503 pid -1 active codec types 
+
+Player piid 271 pid -1 active codec types 
+
+Player piid 2319 pid -1 active codec types 
+
+Player piid 4367 pid -1 active codec types 
+
+Player piid 6415 pid -1 active codec types 
+
+Player piid 8463 pid -1 active codec types 
+
+Player piid 10511 pid -1 active codec types 
+
+Player piid 279 pid -1 active codec types 
+
+Player piid 2327 pid -1 active codec types 
+
+Player piid 4375 pid -1 active codec types 
+
+Player piid 6423 pid -1 active codec types 
+
+Player piid 8471 pid -1 active codec types 
+
+Player piid 10519 pid -1 active codec types 
+
+Player piid 287 pid -1 active codec types 
+
+Player piid 2335 pid -1 active codec types 
+
+Player piid 4383 pid -1 active codec types 
+
+Player piid 6431 pid -1 active codec types 
+
+Player piid 8479 pid -1 active codec types 
+
+Player piid 10527 pid -1 active codec types 
+
+Player piid 295 pid -1 active codec types 
+
+Player piid 2343 pid -1 active codec types 
+
+Player piid 4391 pid -1 active codec types 
+
+Player piid 6439 pid -1 active codec types 
+
+Player piid 8487 pid -1 active codec types 
+
+Player piid 10535 pid -1 active codec types 
+
+Player piid 303 pid -1 active codec types 
+
+Player piid 2351 pid -1 active codec types 
+
+Player piid 4399 pid -1 active codec types 
+
+Player piid 6447 pid -1 active codec types 
+
+Player piid 8495 pid -1 active codec types 
+
+Player piid 10543 pid -1 active codec types 
+
+Player piid 311 pid -1 active codec types 
+
+Player piid 2359 pid -1 active codec types 
+
+Player piid 4407 pid -1 active codec types 
+
+Player piid 6455 pid -1 active codec types 
+
+Player piid 8503 pid -1 active codec types 
+
+Player piid 10551 pid -1 active codec types 
+
+Player piid 319 pid -1 active codec types 
+
+Player piid 2367 pid -1 active codec types 
+
+Player piid 4415 pid -1 active codec types 
+
+Player piid 6463 pid -1 active codec types 
+
+Player piid 8511 pid -1 active codec types 
+
+Player piid 10559 pid -1 active codec types 
+
+Player piid 327 pid -1 active codec types 
+
+Player piid 2375 pid -1 active codec types 
+
+Player piid 4423 pid -1 active codec types 
+
+Player piid 6471 pid -1 active codec types 
+
+Player piid 8519 pid -1 active codec types 
+
+Player piid 10567 pid -1 active codec types 
+
+Player piid 335 pid -1 active codec types 
+
+Player piid 2383 pid -1 active codec types 
+
+Player piid 4431 pid -1 active codec types 
+
+Player piid 6479 pid -1 active codec types 
+
+Player piid 8527 pid -1 active codec types 
+
+Player piid 10575 pid -1 active codec types 
+
+Player piid 343 pid -1 active codec types 
+
+Player piid 2391 pid -1 active codec types 
+
+Player piid 4439 pid -1 active codec types 
+
+Player piid 6487 pid -1 active codec types 
+
+Player piid 8535 pid -1 active codec types 
+
+Player piid 10583 pid -1 active codec types 
+
+Player piid 351 pid -1 active codec types 
+
+Player piid 2399 pid -1 active codec types 
+
+Player piid 4447 pid -1 active codec types 
+
+Player piid 6495 pid -1 active codec types 
+
+Player piid 8543 pid -1 active codec types 
+
+Player piid 10591 pid -1 active codec types 
+
+Player piid 359 pid -1 active codec types 
+
+Player piid 2407 pid -1 active codec types 
+
+Player piid 4455 pid -1 active codec types 
+
+Player piid 6503 pid -1 active codec types 
+
+Player piid 8551 pid -1 active codec types 
+
+Player piid 10599 pid -1 active codec types 
+
+Player piid 367 pid -1 active codec types 
+
+Player piid 2415 pid -1 active codec types 
+
+Player piid 4463 pid -1 active codec types 
+
+Player piid 6511 pid -1 active codec types 
+
+Player piid 8559 pid -1 active codec types 
+
+Player piid 10607 pid -1 active codec types 
+
+Player piid 375 pid -1 active codec types 
+
+Player piid 2423 pid -1 active codec types 
+
+Player piid 4471 pid -1 active codec types 
+
+Player piid 6519 pid -1 active codec types 
+
+Player piid 8567 pid -1 active codec types 
+
+Player piid 10615 pid -1 active codec types 
+
+Player piid 383 pid -1 active codec types 
+
+Player piid 2431 pid -1 active codec types 
+
+Player piid 4479 pid -1 active codec types 
+
+Player piid 6527 pid -1 active codec types 
+
+Player piid 8575 pid -1 active codec types 
+
+Player piid 10623 pid -1 active codec types 
+
+Player piid 391 pid -1 active codec types 
+
+Player piid 2439 pid -1 active codec types 
+
+Player piid 4487 pid -1 active codec types 
+
+Player piid 6535 pid -1 active codec types 
+
+Player piid 8583 pid -1 active codec types 
+
+Player piid 10631 pid -1 active codec types 
+
+Player piid 399 pid -1 active codec types 
+
+Player piid 2447 pid -1 active codec types 
+
+Player piid 4495 pid -1 active codec types 
+
+Player piid 6543 pid -1 active codec types 
+
+Player piid 8591 pid -1 active codec types 
+
+Player piid 10639 pid -1 active codec types 
+
+Player piid 407 pid -1 active codec types 
+
+Player piid 2455 pid -1 active codec types 
+
+Player piid 4503 pid -1 active codec types 
+
+Player piid 6551 pid -1 active codec types 
+
+Player piid 8599 pid -1 active codec types 
+
+Player piid 10647 pid -1 active codec types 
+
+Player piid 415 pid -1 active codec types 
+
+Player piid 2463 pid -1 active codec types 
+
+Player piid 4511 pid -1 active codec types 
+
+Player piid 6559 pid -1 active codec types 
+
+Player piid 8607 pid -1 active codec types 
+
+Player piid 10655 pid -1 active codec types 
+
+Player piid 423 pid -1 active codec types 
+
+Player piid 2471 pid -1 active codec types 
+
+Player piid 4519 pid -1 active codec types 
+
+Player piid 6567 pid -1 active codec types 
+
+Player piid 8615 pid -1 active codec types 
+
+Player piid 10663 pid -1 active codec types 
+
+Player piid 431 pid -1 active codec types 
+
+Player piid 2479 pid -1 active codec types 
+
+Player piid 4527 pid -1 active codec types 
+
+Player piid 6575 pid -1 active codec types 
+
+Player piid 8623 pid -1 active codec types 
+
+Player piid 10671 pid -1 active codec types 
+
+Player piid 439 pid -1 active codec types 
+
+Player piid 2487 pid -1 active codec types 
+
+Player piid 4535 pid -1 active codec types 
+
+Player piid 6583 pid -1 active codec types 
+
+Player piid 8631 pid -1 active codec types 
+
+Player piid 10679 pid -1 active codec types 
+
+Player piid 447 pid -1 active codec types 
+
+Player piid 2495 pid -1 active codec types 
+
+Player piid 4543 pid -1 active codec types 
+
+Player piid 6591 pid -1 active codec types 
+
+Player piid 8639 pid -1 active codec types 
+
+Player piid 10687 pid -1 active codec types 
+
+Player piid 455 pid -1 active codec types 
+
+Player piid 2503 pid -1 active codec types 
+
+Player piid 4551 pid -1 active codec types 
+
+Player piid 6599 pid -1 active codec types 
+
+Player piid 8647 pid -1 active codec types 
+
+Player piid 10695 pid -1 active codec types 
+
+Player piid 463 pid -1 active codec types 
+
+Player piid 2511 pid -1 active codec types 
+
+Player piid 4559 pid -1 active codec types 
+
+Player piid 6607 pid -1 active codec types 
+
+Player piid 8655 pid -1 active codec types 
+
+Player piid 10703 pid -1 active codec types 
+
+Player piid 471 pid -1 active codec types 
+
+Player piid 2519 pid -1 active codec types 
+
+Player piid 4567 pid -1 active codec types 
+
+Player piid 6615 pid -1 active codec types 
+
+Player piid 8663 pid -1 active codec types 
+
+Player piid 10711 pid -1 active codec types 
+
+Player piid 479 pid -1 active codec types 
+
+Player piid 2527 pid -1 active codec types 
+
+Player piid 4575 pid -1 active codec types 
+
+Player piid 6623 pid -1 active codec types 
+
+Player piid 8671 pid -1 active codec types 
+
+Player piid 10719 pid -1 active codec types 
+
+Player piid 487 pid -1 active codec types 
+
+Player piid 2535 pid -1 active codec types 
+
+Player piid 4583 pid -1 active codec types 
+
+Player piid 6631 pid -1 active codec types 
+
+Player piid 8679 pid -1 active codec types 
+
+Player piid 10727 pid -1 active codec types 
+
+Player piid 495 pid -1 active codec types 
+
+Player piid 2543 pid -1 active codec types 
+
+Player piid 4591 pid -1 active codec types 
+
+Player piid 6639 pid -1 active codec types 
+
+Player piid 8687 pid -1 active codec types 
+
+Player piid 10735 pid -1 active codec types 
+
+Player piid 503 pid -1 active codec types 
+
+Player piid 2551 pid -1 active codec types 
+
+Player piid 4599 pid -1 active codec types 
+
+Player piid 6647 pid -1 active codec types 
+
+Player piid 8695 pid -1 active codec types 
+
+Player piid 10743 pid -1 active codec types 
+
+Player piid 511 pid -1 active codec types 
+
+Player piid 2559 pid -1 active codec types 
+
+Player piid 4607 pid -1 active codec types 
+
+Player piid 6655 pid -1 active codec types 
+
+Player piid 8703 pid -1 active codec types 
+
+Player piid 10751 pid -1 active codec types 
+
+Player piid 519 pid -1 active codec types 
+
+Player piid 2567 pid -1 active codec types 
+
+Player piid 4615 pid -1 active codec types 
+
+Player piid 6663 pid -1 active codec types 
+
+Player piid 8711 pid -1 active codec types 
+
+Player piid 10759 pid -1 active codec types 
+
+Player piid 527 pid -1 active codec types 
+
+Player piid 2575 pid -1 active codec types 
+
+Player piid 4623 pid -1 active codec types 
+
+Player piid 6671 pid -1 active codec types 
+
+Player piid 8719 pid -1 active codec types 
+
+Player piid 10767 pid -1 active codec types 
+
+Player piid 535 pid -1 active codec types 
+
+Player piid 2583 pid -1 active codec types 
+
+Player piid 4631 pid -1 active codec types 
+
+Player piid 6679 pid -1 active codec types 
+
+Player piid 8727 pid -1 active codec types 
+
+Player piid 10775 pid -1 active codec types 
+
+Player piid 543 pid -1 active codec types 
+
+Player piid 2591 pid -1 active codec types 
+
+Player piid 4639 pid -1 active codec types 
+
+Player piid 6687 pid -1 active codec types 
+
+Player piid 8735 pid -1 active codec types 
+
+Player piid 10783 pid -1 active codec types 
+
+Player piid 551 pid -1 active codec types 
+
+Player piid 2599 pid -1 active codec types 
+
+Player piid 4647 pid -1 active codec types 
+
+Player piid 6695 pid -1 active codec types 
+
+Player piid 8743 pid -1 active codec types 
+
+Player piid 10791 pid -1 active codec types 
+
+Player piid 559 pid -1 active codec types 
+
+Player piid 2607 pid -1 active codec types 
+
+Player piid 4655 pid -1 active codec types 
+
+Player piid 6703 pid -1 active codec types 
+
+Player piid 8751 pid -1 active codec types 
+
+Player piid 10799 pid -1 active codec types 
+
+Player piid 567 pid -1 active codec types 
+
+Player piid 2615 pid -1 active codec types 
+
+Player piid 4663 pid -1 active codec types 
+
+Player piid 6711 pid -1 active codec types 
+
+Player piid 8759 pid -1 active codec types 
+
+Player piid 10807 pid -1 active codec types 
+
+Player piid 575 pid -1 active codec types 
+
+Player piid 2623 pid -1 active codec types 
+
+Player piid 4671 pid -1 active codec types 
+
+Player piid 6719 pid -1 active codec types 
+
+Player piid 8767 pid -1 active codec types 
+
+Player piid 10815 pid -1 active codec types 
+
+Player piid 583 pid -1 active codec types 
+
+Player piid 2631 pid -1 active codec types 
+
+Player piid 4679 pid -1 active codec types 
+
+Player piid 6727 pid -1 active codec types 
+
+Player piid 8775 pid -1 active codec types 
+
+Player piid 10823 pid -1 active codec types 
+
+Player piid 591 pid -1 active codec types 
+
+Player piid 2639 pid -1 active codec types 
+
+Player piid 4687 pid -1 active codec types 
+
+Player piid 6735 pid -1 active codec types 
+
+Player piid 8783 pid -1 active codec types 
+
+Player piid 10831 pid -1 active codec types 
+
+Player piid 599 pid -1 active codec types 
+
+Player piid 2647 pid -1 active codec types 
+
+Player piid 4695 pid -1 active codec types 
+
+Player piid 6743 pid -1 active codec types 
+
+Player piid 8791 pid -1 active codec types 
+
+Player piid 10839 pid -1 active codec types 
+
+Player piid 607 pid -1 active codec types 
+
+Player piid 2655 pid -1 active codec types 
+
+Player piid 4703 pid -1 active codec types 
+
+Player piid 6751 pid -1 active codec types 
+
+Player piid 8799 pid -1 active codec types 
+
+Player piid 10847 pid -1 active codec types 
+
+Player piid 615 pid -1 active codec types 
+
+Player piid 2663 pid -1 active codec types 
+
+Player piid 4711 pid -1 active codec types 
+
+Player piid 6759 pid -1 active codec types 
+
+Player piid 8807 pid -1 active codec types 
+
+Player piid 10855 pid -1 active codec types 
+
+Player piid 623 pid -1 active codec types 
+
+Player piid 2671 pid -1 active codec types 
+
+Player piid 4719 pid -1 active codec types 
+
+Player piid 6767 pid -1 active codec types 
+
+Player piid 8815 pid -1 active codec types 
+
+Player piid 10863 pid -1 active codec types 
+
+Player piid 631 pid -1 active codec types 
+
+Player piid 2679 pid -1 active codec types 
+
+Player piid 4727 pid -1 active codec types 
+
+Player piid 6775 pid -1 active codec types 
+
+Player piid 8823 pid -1 active codec types 
+
+Player piid 10871 pid -1 active codec types 
+
+Player piid 639 pid -1 active codec types 
+
+Player piid 2687 pid -1 active codec types 
+
+Player piid 4735 pid -1 active codec types 
+
+Player piid 6783 pid -1 active codec types 
+
+Player piid 8831 pid -1 active codec types 
+
+Player piid 10879 pid -1 active codec types 
+
+Player piid 647 pid -1 active codec types 
+
+Player piid 2695 pid -1 active codec types 
+
+Player piid 4743 pid -1 active codec types 
+
+Player piid 6791 pid -1 active codec types 
+
+Player piid 8839 pid -1 active codec types 
+
+Player piid 10887 pid -1 active codec types 
+
+Player piid 655 pid -1 active codec types 
+
+Player piid 2703 pid -1 active codec types 
+
+Player piid 4751 pid -1 active codec types 
+
+Player piid 6799 pid -1 active codec types 
+
+Player piid 8847 pid -1 active codec types 
+
+Player piid 10895 pid -1 active codec types 
+
+Player piid 663 pid -1 active codec types 
+
+Player piid 2711 pid -1 active codec types 
+
+Player piid 4759 pid -1 active codec types 
+
+Player piid 6807 pid -1 active codec types 
+
+Player piid 8855 pid -1 active codec types 
+
+Player piid 10903 pid -1 active codec types 
+
+Player piid 671 pid -1 active codec types 
+
+Player piid 2719 pid -1 active codec types 
+
+Player piid 4767 pid -1 active codec types 
+
+Player piid 6815 pid -1 active codec types 
+
+Player piid 8863 pid -1 active codec types 
+
+Player piid 10911 pid -1 active codec types 
+
+Player piid 679 pid -1 active codec types 
+
+Player piid 2727 pid -1 active codec types 
+
+Player piid 4775 pid -1 active codec types 
+
+Player piid 6823 pid -1 active codec types 
+
+Player piid 8871 pid -1 active codec types 
+
+Player piid 10919 pid -1 active codec types 
+
+Player piid 687 pid -1 active codec types 
+
+Player piid 2735 pid -1 active codec types 
+
+Player piid 4783 pid -1 active codec types 
+
+Player piid 6831 pid -1 active codec types 
+
+Player piid 8879 pid -1 active codec types 
+
+Player piid 10927 pid -1 active codec types 
+
+Player piid 695 pid -1 active codec types 
+
+Player piid 2743 pid -1 active codec types 
+
+Player piid 4791 pid -1 active codec types 
+
+Player piid 6839 pid -1 active codec types 
+
+Player piid 8887 pid -1 active codec types 
+
+Player piid 10935 pid -1 active codec types 
+
+Player piid 703 pid -1 active codec types 
+
+Player piid 2751 pid -1 active codec types 
+
+Player piid 4799 pid -1 active codec types 
+
+Player piid 6847 pid -1 active codec types 
+
+Player piid 8895 pid -1 active codec types 
+
+Player piid 10943 pid -1 active codec types 
+
+Player piid 711 pid -1 active codec types 
+
+Player piid 2759 pid -1 active codec types 
+
+Player piid 4807 pid -1 active codec types 
+
+Player piid 6855 pid -1 active codec types 
+
+Player piid 8903 pid -1 active codec types 
+
+Player piid 10951 pid -1 active codec types 
+
+Player piid 719 pid -1 active codec types 
+
+Player piid 2767 pid -1 active codec types 
+
+Player piid 4815 pid -1 active codec types 
+
+Player piid 6863 pid -1 active codec types 
+
+Player piid 8911 pid -1 active codec types 
+
+Player piid 10959 pid -1 active codec types 
+
+Player piid 727 pid -1 active codec types 
+
+Player piid 2775 pid -1 active codec types 
+
+Player piid 4823 pid -1 active codec types 
+
+Player piid 6871 pid -1 active codec types 
+
+Player piid 8919 pid -1 active codec types 
+
+Player piid 10967 pid -1 active codec types 
+
+Player piid 735 pid -1 active codec types 
+
+Player piid 2783 pid -1 active codec types 
+
+Player piid 4831 pid -1 active codec types 
+
+Player piid 6879 pid -1 active codec types 
+
+Player piid 8927 pid -1 active codec types 
+
+Player piid 10975 pid -1 active codec types 
+
+Player piid 743 pid -1 active codec types 
+
+Player piid 2791 pid -1 active codec types 
+
+Player piid 4839 pid -1 active codec types 
+
+Player piid 6887 pid -1 active codec types 
+
+Player piid 8935 pid -1 active codec types 
+
+Player piid 10983 pid -1 active codec types 
+
+Player piid 751 pid -1 active codec types 
+
+Player piid 2799 pid -1 active codec types 
+
+Player piid 4847 pid -1 active codec types 
+
+Player piid 6895 pid -1 active codec types 
+
+Player piid 8943 pid -1 active codec types 
+
+Player piid 10991 pid -1 active codec types 
+
+Player piid 759 pid -1 active codec types 
+
+Player piid 2807 pid -1 active codec types 
+
+Player piid 4855 pid -1 active codec types 
+
+Player piid 6903 pid -1 active codec types 
+
+Player piid 8951 pid -1 active codec types 
+
+Player piid 10999 pid -1 active codec types 
+
+Player piid 767 pid -1 active codec types 
+
+Player piid 2815 pid -1 active codec types 
+
+Player piid 4863 pid -1 active codec types 
+
+Player piid 6911 pid -1 active codec types 
+
+Player piid 8959 pid -1 active codec types 
+
+Player piid 775 pid -1 active codec types 
+
+Player piid 2823 pid -1 active codec types 
+
+Player piid 4871 pid -1 active codec types 
+
+Player piid 6919 pid -1 active codec types 
+
+Player piid 8967 pid -1 active codec types 
+
+Player piid 783 pid -1 active codec types 
+
+Player piid 2831 pid -1 active codec types 
+
+Player piid 4879 pid -1 active codec types 
+
+Player piid 6927 pid -1 active codec types 
+
+Player piid 8975 pid -1 active codec types 
+
+Player piid 791 pid -1 active codec types 
+
+Player piid 2839 pid -1 active codec types 
+
+Player piid 4887 pid -1 active codec types 
+
+Player piid 6935 pid -1 active codec types 
+
+Player piid 8983 pid -1 active codec types 
+
+Player piid 799 pid -1 active codec types 
+
+Player piid 2847 pid -1 active codec types 
+
+Player piid 4895 pid -1 active codec types 
+
+Player piid 6943 pid -1 active codec types 
+
+Player piid 8991 pid -1 active codec types 
+
+Player piid 807 pid -1 active codec types 
+
+Player piid 2855 pid -1 active codec types 
+
+Player piid 4903 pid -1 active codec types 
+
+Player piid 6951 pid -1 active codec types 
+
+Player piid 8999 pid -1 active codec types 
+
+Player piid 815 pid -1 active codec types 
+
+Player piid 2863 pid -1 active codec types 
+
+Player piid 4911 pid -1 active codec types 
+
+Player piid 6959 pid -1 active codec types 
+
+Player piid 9007 pid -1 active codec types 
+
+Player piid 823 pid -1 active codec types 
+
+Player piid 2871 pid -1 active codec types 
+
+Player piid 4919 pid -1 active codec types 
+
+Player piid 6967 pid -1 active codec types 
+
+Player piid 9015 pid -1 active codec types 
+
+Player piid 831 pid -1 active codec types 
+
+Player piid 2879 pid -1 active codec types 
+
+Player piid 4927 pid -1 active codec types 
+
+Player piid 6975 pid -1 active codec types 
+
+Player piid 9023 pid -1 active codec types 
+
+Player piid 839 pid -1 active codec types 
+
+Player piid 2887 pid -1 active codec types 
+
+Player piid 4935 pid -1 active codec types 
+
+Player piid 6983 pid -1 active codec types 
+
+Player piid 9031 pid -1 active codec types 
+
+Player piid 847 pid -1 active codec types 
+
+Player piid 2895 pid -1 active codec types 
+
+Player piid 4943 pid -1 active codec types 
+
+Player piid 6991 pid -1 active codec types 
+
+Player piid 9039 pid -1 active codec types 
+
+Player piid 855 pid -1 active codec types 
+
+Player piid 2903 pid -1 active codec types 
+
+Player piid 4951 pid -1 active codec types 
+
+Player piid 6999 pid -1 active codec types 
+
+Player piid 9047 pid -1 active codec types 
+
+Player piid 863 pid -1 active codec types 
+
+Player piid 2911 pid -1 active codec types 
+
+Player piid 4959 pid -1 active codec types 
+
+Player piid 7007 pid -1 active codec types 
+
+Player piid 9055 pid -1 active codec types 
+
+Player piid 871 pid -1 active codec types 
+
+Player piid 2919 pid -1 active codec types 
+
+Player piid 4967 pid -1 active codec types 
+
+Player piid 7015 pid -1 active codec types 
+
+Player piid 9063 pid -1 active codec types 
+
+Player piid 879 pid -1 active codec types 
+
+Player piid 2927 pid -1 active codec types 
+
+Player piid 4975 pid -1 active codec types 
+
+Player piid 7023 pid -1 active codec types 
+
+Player piid 9071 pid -1 active codec types 
+
+Player piid 887 pid -1 active codec types 
+
+Player piid 2935 pid -1 active codec types 
+
+Player piid 4983 pid -1 active codec types 
+
+Player piid 7031 pid -1 active codec types 
+
+Player piid 9079 pid -1 active codec types 
+
+Player piid 895 pid -1 active codec types 
+
+Player piid 2943 pid -1 active codec types 
+
+Player piid 4991 pid -1 active codec types 
+
+Player piid 7039 pid -1 active codec types 
+
+Player piid 9087 pid -1 active codec types 
+
+Player piid 903 pid -1 active codec types 
+
+Player piid 2951 pid -1 active codec types 
+
+Player piid 4999 pid -1 active codec types 
+
+Player piid 7047 pid -1 active codec types 
+
+Player piid 9095 pid -1 active codec types 
+
+Player piid 911 pid -1 active codec types 
+
+Player piid 2959 pid -1 active codec types 
+
+Player piid 5007 pid -1 active codec types 
+
+Player piid 7055 pid -1 active codec types 
+
+Player piid 9103 pid -1 active codec types 
+
+Player piid 919 pid -1 active codec types 
+
+Player piid 2967 pid -1 active codec types 
+
+Player piid 5015 pid -1 active codec types 
+
+Player piid 7063 pid -1 active codec types 
+
+Player piid 9111 pid -1 active codec types 
+
+Player piid 927 pid -1 active codec types 
+
+Player piid 2975 pid -1 active codec types 
+
+Player piid 5023 pid -1 active codec types 
+
+Player piid 7071 pid -1 active codec types 
+
+Player piid 9119 pid -1 active codec types 
+
+Player piid 935 pid -1 active codec types 
+
+Player piid 2983 pid -1 active codec types 
+
+Player piid 5031 pid -1 active codec types 
+
+Player piid 7079 pid -1 active codec types 
+
+Player piid 9127 pid -1 active codec types 
+
+Player piid 943 pid -1 active codec types 
+
+Player piid 2991 pid -1 active codec types 
+
+Player piid 5039 pid -1 active codec types 
+
+Player piid 7087 pid -1 active codec types 
+
+Player piid 9135 pid -1 active codec types 
+
+Player piid 951 pid -1 active codec types 
+
+Player piid 2999 pid -1 active codec types 
+
+Player piid 5047 pid -1 active codec types 
+
+Player piid 7095 pid -1 active codec types 
+
+Player piid 9143 pid -1 active codec types 
+
+Player piid 959 pid -1 active codec types 
+
+Player piid 3007 pid -1 active codec types 
+
+Player piid 5055 pid -1 active codec types 
+
+Player piid 7103 pid -1 active codec types 
+
+Player piid 9151 pid -1 active codec types 
+
+Player piid 967 pid -1 active codec types 
+
+Player piid 3015 pid -1 active codec types 
+
+Player piid 5063 pid -1 active codec types 
+
+Player piid 7111 pid -1 active codec types 
+
+Player piid 9159 pid -1 active codec types 
+
+Player piid 975 pid -1 active codec types 
+
+Player piid 3023 pid -1 active codec types 
+
+Player piid 5071 pid -1 active codec types 
+
+Player piid 7119 pid -1 active codec types 
+
+Player piid 9167 pid -1 active codec types 
+
+Player piid 983 pid -1 active codec types 
+
+Player piid 3031 pid -1 active codec types 
+
+Player piid 5079 pid -1 active codec types 
+
+Player piid 7127 pid -1 active codec types 
+
+Player piid 9175 pid -1 active codec types 
+
+Player piid 991 pid -1 active codec types 
+
+Player piid 3039 pid -1 active codec types 
+
+Player piid 5087 pid -1 active codec types 
+
+Player piid 7135 pid -1 active codec types 
+
+Player piid 9183 pid -1 active codec types 
+
+Player piid 999 pid -1 active codec types 
+
+Player piid 3047 pid -1 active codec types 
+
+Player piid 5095 pid -1 active codec types 
+
+Player piid 7143 pid -1 active codec types 
+
+Player piid 9191 pid -1 active codec types 
+
+Player piid 1007 pid -1 active codec types 
+
+Player piid 3055 pid -1 active codec types 
+
+Player piid 5103 pid -1 active codec types 
+
+Player piid 7151 pid -1 active codec types 
+
+Player piid 9199 pid -1 active codec types 
+
+Player piid 1015 pid -1 active codec types 
+
+Player piid 3063 pid -1 active codec types 
+
+Player piid 5111 pid -1 active codec types 
+
+Player piid 7159 pid -1 active codec types 
+
+Player piid 9207 pid -1 active codec types 
+
+Player piid 1023 pid -1 active codec types 
+
+Player piid 3071 pid -1 active codec types 
+
+Player piid 5119 pid -1 active codec types 
+
+Player piid 7167 pid -1 active codec types 
+
+Player piid 9215 pid -1 active codec types 
+
+Player piid 1031 pid -1 active codec types 
+
+Player piid 3079 pid -1 active codec types 
+
+Player piid 5127 pid -1 active codec types 
+
+Player piid 7175 pid -1 active codec types 
+
+Player piid 9223 pid -1 active codec types 
+
+Player piid 1039 pid -1 active codec types 
+
+Player piid 3087 pid -1 active codec types 
+
+Player piid 5135 pid -1 active codec types 
+
+Player piid 7183 pid -1 active codec types 
+
+Player piid 9231 pid -1 active codec types 
+
+Player piid 1047 pid -1 active codec types 
+
+Player piid 3095 pid -1 active codec types 
+
+Player piid 5143 pid -1 active codec types 
+
+Player piid 7191 pid -1 active codec types 
+
+Player piid 9239 pid -1 active codec types 
+
+Player piid 1055 pid -1 active codec types 
+
+Player piid 3103 pid -1 active codec types 
+
+Player piid 5151 pid -1 active codec types 
+
+Player piid 7199 pid -1 active codec types 
+
+Player piid 9247 pid -1 active codec types 
+
+Player piid 1063 pid -1 active codec types 
+
+Player piid 3111 pid -1 active codec types 
+
+Player piid 5159 pid -1 active codec types 
+
+Player piid 7207 pid -1 active codec types 
+
+Player piid 9255 pid -1 active codec types 
+
+Player piid 1071 pid -1 active codec types 
+
+Player piid 3119 pid -1 active codec types 
+
+Player piid 5167 pid -1 active codec types 
+
+Player piid 7215 pid -1 active codec types 
+
+Player piid 9263 pid -1 active codec types 
+
+Player piid 1079 pid -1 active codec types 
+
+Player piid 3127 pid -1 active codec types 
+
+Player piid 5175 pid -1 active codec types 
+
+Player piid 7223 pid -1 active codec types 
+
+Player piid 9271 pid -1 active codec types 
+
+Player piid 1087 pid -1 active codec types 
+
+Player piid 3135 pid -1 active codec types 
+
+Player piid 5183 pid -1 active codec types 
+
+Player piid 7231 pid -1 active codec types 
+
+Player piid 9279 pid -1 active codec types 
+
+Player piid 1095 pid -1 active codec types 
+
+Player piid 3143 pid -1 active codec types 
+
+Player piid 5191 pid -1 active codec types 
+
+Player piid 7239 pid -1 active codec types 
+
+Player piid 9287 pid -1 active codec types 
+
+Player piid 1103 pid -1 active codec types 
+
+Player piid 3151 pid -1 active codec types 
+
+Player piid 5199 pid -1 active codec types 
+
+Player piid 7247 pid -1 active codec types 
+
+Player piid 9295 pid -1 active codec types 
+
+Player piid 1111 pid -1 active codec types 
+
+Player piid 3159 pid -1 active codec types 
+
+Player piid 5207 pid -1 active codec types 
+
+Player piid 7255 pid -1 active codec types 
+
+Player piid 9303 pid -1 active codec types 
+
+Player piid 1119 pid -1 active codec types 
+
+Player piid 3167 pid -1 active codec types 
+
+Player piid 5215 pid -1 active codec types 
+
+Player piid 7263 pid -1 active codec types 
+
+Player piid 9311 pid -1 active codec types 
+
+Player piid 1127 pid -1 active codec types 
+
+Player piid 3175 pid -1 active codec types 
+
+Player piid 5223 pid -1 active codec types 
+
+Player piid 7271 pid -1 active codec types 
+
+Player piid 9319 pid -1 active codec types 
+
+Player piid 1135 pid -1 active codec types 
+
+Player piid 3183 pid -1 active codec types 
+
+Player piid 5231 pid -1 active codec types 
+
+Player piid 7279 pid -1 active codec types 
+
+Player piid 9327 pid -1 active codec types 
+
+Player piid 1143 pid -1 active codec types 
+
+Player piid 3191 pid -1 active codec types 
+
+Player piid 5239 pid -1 active codec types 
+
+Player piid 7287 pid -1 active codec types 
+
+Player piid 9335 pid -1 active codec types 
+
+Player piid 1151 pid -1 active codec types 
+
+Player piid 3199 pid -1 active codec types 
+
+Player piid 5247 pid -1 active codec types 
+
+Player piid 7295 pid -1 active codec types 
+
+Player piid 9343 pid -1 active codec types 
+
+Player piid 1159 pid -1 active codec types 
+
+Player piid 3207 pid -1 active codec types 
+
+Player piid 5255 pid -1 active codec types 
+
+Player piid 7303 pid -1 active codec types 
+
+Player piid 9351 pid -1 active codec types 
+
+Player piid 1167 pid -1 active codec types 
+
+Player piid 3215 pid -1 active codec types 
+
+Player piid 5263 pid -1 active codec types 
+
+Player piid 7311 pid -1 active codec types 
+
+Player piid 9359 pid -1 active codec types 
+
+Player piid 1175 pid -1 active codec types 
+
+Player piid 3223 pid -1 active codec types 
+
+Player piid 5271 pid -1 active codec types 
+
+Player piid 7319 pid -1 active codec types 
+
+Player piid 9367 pid -1 active codec types 
+
+Player piid 1183 pid -1 active codec types 
+
+Player piid 3231 pid -1 active codec types 
+
+Player piid 5279 pid -1 active codec types 
+
+Player piid 7327 pid -1 active codec types 
+
+Player piid 9375 pid -1 active codec types 
+
+Player piid 1191 pid -1 active codec types 
+
+Player piid 3239 pid -1 active codec types 
+
+Player piid 5287 pid -1 active codec types 
+
+Player piid 7335 pid -1 active codec types 
+
+Player piid 9383 pid -1 active codec types 
+
+Player piid 1199 pid -1 active codec types 
+
+Player piid 3247 pid -1 active codec types 
+
+Player piid 5295 pid -1 active codec types 
+
+Player piid 7343 pid -1 active codec types 
+
+Player piid 9391 pid -1 active codec types 
+
+Player piid 1207 pid -1 active codec types 
+
+Player piid 3255 pid -1 active codec types 
+
+Player piid 5303 pid -1 active codec types 
+
+Player piid 7351 pid -1 active codec types 
+
+Player piid 9399 pid -1 active codec types 
+
+Player piid 1215 pid -1 active codec types 
+
+Player piid 3263 pid -1 active codec types 
+
+Player piid 5311 pid -1 active codec types 
+
+Player piid 7359 pid -1 active codec types 
+
+Player piid 9407 pid -1 active codec types 
+
+Player piid 1223 pid -1 active codec types 
+
+Player piid 3271 pid -1 active codec types 
+
+Player piid 5319 pid -1 active codec types 
+
+Player piid 7367 pid -1 active codec types 
+
+Player piid 9415 pid -1 active codec types 
+
+Player piid 1231 pid -1 active codec types 
+
+Player piid 3279 pid -1 active codec types 
+
+Player piid 5327 pid -1 active codec types 
+
+Player piid 7375 pid -1 active codec types 
+
+Player piid 9423 pid -1 active codec types 
+
+Player piid 1239 pid -1 active codec types 
+
+Player piid 3287 pid -1 active codec types 
+
+Player piid 5335 pid -1 active codec types 
+
+Player piid 7383 pid -1 active codec types 
+
+Player piid 9431 pid -1 active codec types 
+
+Player piid 1247 pid -1 active codec types 
+
+Player piid 3295 pid -1 active codec types 
+
+Player piid 5343 pid -1 active codec types 
+
+Player piid 7391 pid -1 active codec types 
+
+Player piid 9439 pid -1 active codec types 
+
+Player piid 1255 pid -1 active codec types 
+
+Player piid 3303 pid -1 active codec types 
+
+Player piid 5351 pid -1 active codec types 
+
+Player piid 7399 pid -1 active codec types 
+
+Player piid 9447 pid -1 active codec types 
+
+Player piid 1263 pid -1 active codec types 
+
+Player piid 3311 pid -1 active codec types 
+
+Player piid 5359 pid -1 active codec types 
+
+Player piid 7407 pid -1 active codec types 
+
+Player piid 9455 pid -1 active codec types 
+
+Player piid 1271 pid -1 active codec types 
+
+Player piid 3319 pid -1 active codec types 
+
+Player piid 5367 pid -1 active codec types 
+
+Player piid 7415 pid -1 active codec types 
+
+Player piid 9463 pid -1 active codec types 
+
+Player piid 1279 pid -1 active codec types 
+
+Player piid 3327 pid -1 active codec types 
+
+Player piid 5375 pid -1 active codec types 
+
+Player piid 7423 pid -1 active codec types 
+
+Player piid 9471 pid -1 active codec types 
+
+Player piid 1287 pid -1 active codec types 
+
+Player piid 3335 pid -1 active codec types 
+
+Player piid 5383 pid -1 active codec types 
+
+Player piid 7431 pid -1 active codec types 
+
+Player piid 9479 pid -1 active codec types 
+
+Player piid 1295 pid -1 active codec types 
+
+Player piid 3343 pid -1 active codec types 
+
+Player piid 5391 pid -1 active codec types 
+
+Player piid 7439 pid -1 active codec types 
+
+Player piid 9487 pid -1 active codec types 
+
+Player piid 1303 pid -1 active codec types 
+
+Player piid 3351 pid -1 active codec types 
+
+Player piid 5399 pid -1 active codec types 
+
+Player piid 7447 pid -1 active codec types 
+
+Player piid 9495 pid -1 active codec types 
+
+Player piid 1311 pid -1 active codec types 
+
+Player piid 3359 pid -1 active codec types 
+
+Player piid 5407 pid -1 active codec types 
+
+Player piid 7455 pid -1 active codec types 
+
+Player piid 9503 pid -1 active codec types 
+
+Player piid 1319 pid -1 active codec types 
+
+Player piid 3367 pid -1 active codec types 
+
+Player piid 5415 pid -1 active codec types 
+
+Player piid 7463 pid -1 active codec types 
+
+Player piid 9511 pid -1 active codec types 
+
+Player piid 1327 pid -1 active codec types 
+
+Player piid 3375 pid -1 active codec types 
+
+Player piid 5423 pid -1 active codec types 
+
+Player piid 7471 pid -1 active codec types 
+
+Player piid 9519 pid -1 active codec types 
+
+Player piid 1335 pid -1 active codec types 
+
+Player piid 3383 pid -1 active codec types 
+
+Player piid 5431 pid -1 active codec types 
+
+Player piid 7479 pid -1 active codec types 
+
+Player piid 9527 pid -1 active codec types 
+
+Player piid 1343 pid -1 active codec types 
+
+Player piid 3391 pid -1 active codec types 
+
+Player piid 5439 pid -1 active codec types 
+
+Player piid 7487 pid -1 active codec types 
+
+Player piid 9535 pid -1 active codec types 
+
+Player piid 1351 pid -1 active codec types 
+
+Player piid 3399 pid -1 active codec types 
+
+Player piid 5447 pid -1 active codec types 
+
+Player piid 7495 pid -1 active codec types 
+
+Player piid 9543 pid -1 active codec types 
+
+Player piid 1359 pid -1 active codec types 
+
+Player piid 3407 pid -1 active codec types 
+
+Player piid 5455 pid -1 active codec types 
+
+Player piid 7503 pid -1 active codec types 
+
+Player piid 9551 pid -1 active codec types 
+
+Player piid 1367 pid -1 active codec types 
+
+Player piid 3415 pid -1 active codec types 
+
+Player piid 5463 pid -1 active codec types 
+
+Player piid 7511 pid -1 active codec types 
+
+Player piid 9559 pid -1 active codec types 
+
+Player piid 1375 pid -1 active codec types 
+
+Player piid 3423 pid -1 active codec types 
+
+Player piid 5471 pid -1 active codec types 
+
+Player piid 7519 pid -1 active codec types 
+
+Player piid 9567 pid -1 active codec types 
+
+Player piid 1383 pid -1 active codec types 
+
+Player piid 3431 pid -1 active codec types 
+
+Player piid 5479 pid -1 active codec types 
+
+Player piid 7527 pid -1 active codec types 
+
+Player piid 9575 pid -1 active codec types 
+
+Player piid 1391 pid -1 active codec types 
+
+Player piid 3439 pid -1 active codec types 
+
+Player piid 5487 pid -1 active codec types 
+
+Player piid 7535 pid -1 active codec types 
+
+Player piid 9583 pid -1 active codec types 
+
+Player piid 1399 pid -1 active codec types 
+
+Player piid 3447 pid -1 active codec types 
+
+Player piid 5495 pid -1 active codec types 
+
+Player piid 7543 pid -1 active codec types 
+
+Player piid 9591 pid -1 active codec types 
+
+Player piid 1407 pid -1 active codec types 
+
+Player piid 3455 pid -1 active codec types 
+
+Player piid 5503 pid -1 active codec types 
+
+Player piid 7551 pid -1 active codec types 
+
+Player piid 9599 pid -1 active codec types 
+
+Player piid 1415 pid -1 active codec types 
+
+Player piid 3463 pid -1 active codec types 
+
+Player piid 5511 pid -1 active codec types 
+
+Player piid 7559 pid -1 active codec types 
+
+Player piid 9607 pid -1 active codec types 
+
+Player piid 1423 pid -1 active codec types 
+
+Player piid 3471 pid -1 active codec types 
+
+Player piid 5519 pid -1 active codec types 
+
+Player piid 7567 pid -1 active codec types 
+
+Player piid 9615 pid -1 active codec types 
+
+Player piid 1431 pid -1 active codec types 
+
+Player piid 3479 pid -1 active codec types 
+
+Player piid 5527 pid -1 active codec types 
+
+Player piid 7575 pid -1 active codec types 
+
+Player piid 9623 pid -1 active codec types 
+
+Player piid 1439 pid -1 active codec types 
+
+Player piid 3487 pid -1 active codec types 
+
+Player piid 5535 pid -1 active codec types 
+
+Player piid 7583 pid -1 active codec types 
+
+Player piid 9631 pid -1 active codec types 
+
+Player piid 1447 pid -1 active codec types 
+
+Player piid 3495 pid -1 active codec types 
+
+Player piid 5543 pid -1 active codec types 
+
+Player piid 7591 pid -1 active codec types 
+
+Player piid 9639 pid -1 active codec types 
+
+Player piid 1455 pid -1 active codec types 
+
+Player piid 3503 pid -1 active codec types 
+
+Player piid 5551 pid -1 active codec types 
+
+Player piid 7599 pid -1 active codec types 
+
+Player piid 9647 pid -1 active codec types 
+
+Player piid 1463 pid -1 active codec types 
+
+Player piid 3511 pid -1 active codec types 
+
+Player piid 5559 pid -1 active codec types 
+
+Player piid 7607 pid -1 active codec types 
+
+Player piid 9655 pid -1 active codec types 
+
+Player piid 1471 pid -1 active codec types 
+
+Player piid 3519 pid -1 active codec types 
+
+Player piid 5567 pid -1 active codec types 
+
+Player piid 7615 pid -1 active codec types 
+
+Player piid 9663 pid -1 active codec types 
+
+Player piid 1479 pid -1 active codec types 
+
+Player piid 3527 pid -1 active codec types 
+
+Player piid 5575 pid -1 active codec types 
+
+Player piid 7623 pid -1 active codec types 
+
+Player piid 9671 pid -1 active codec types 
+
+Player piid 1487 pid -1 active codec types 
+
+Player piid 3535 pid -1 active codec types 
+
+Player piid 5583 pid -1 active codec types 
+
+Player piid 7631 pid -1 active codec types 
+
+Player piid 9679 pid -1 active codec types 
+
+Player piid 1495 pid -1 active codec types 
+
+Player piid 3543 pid -1 active codec types 
+
+Player piid 5591 pid -1 active codec types 
+
+Player piid 7639 pid -1 active codec types 
+
+Player piid 9687 pid -1 active codec types 
+
+Player piid 1503 pid -1 active codec types 
+
+Player piid 3551 pid -1 active codec types 
+
+Player piid 5599 pid -1 active codec types 
+
+Player piid 7647 pid -1 active codec types 
+
+Player piid 9695 pid -1 active codec types 
+
+Player piid 1511 pid -1 active codec types 
+
+Player piid 3559 pid -1 active codec types 
+
+Player piid 5607 pid -1 active codec types 
+
+Player piid 7655 pid -1 active codec types 
+
+Player piid 9703 pid -1 active codec types 
+
+Player piid 1519 pid -1 active codec types 
+
+Player piid 3567 pid -1 active codec types 
+
+Player piid 5615 pid -1 active codec types 
+
+Player piid 7663 pid -1 active codec types 
+
+Player piid 9711 pid -1 active codec types 
+
+Player piid 1527 pid -1 active codec types 
+
+Player piid 3575 pid -1 active codec types 
+
+Player piid 5623 pid -1 active codec types 
+
+Player piid 7671 pid -1 active codec types 
+
+Player piid 9719 pid -1 active codec types 
+
+Player piid 1535 pid -1 active codec types 
+
+Player piid 3583 pid -1 active codec types 
+
+Player piid 5631 pid -1 active codec types 
+
+Player piid 7679 pid -1 active codec types 
+
+Player piid 9727 pid -1 active codec types 
+
+Player piid 1543 pid -1 active codec types 
+
+Player piid 3591 pid -1 active codec types 
+
+Player piid 5639 pid -1 active codec types 
+
+Player piid 7687 pid -1 active codec types 
+
+Player piid 9735 pid -1 active codec types 
+
+Player piid 1551 pid -1 active codec types 
+
+Player piid 3599 pid -1 active codec types 
+
+Player piid 5647 pid -1 active codec types 
+
+Player piid 7695 pid -1 active codec types 
+
+Player piid 9743 pid -1 active codec types 
+
+Player piid 1559 pid -1 active codec types 
+
+Player piid 3607 pid -1 active codec types 
+
+Player piid 5655 pid -1 active codec types 
+
+Player piid 7703 pid -1 active codec types 
+
+Player piid 9751 pid -1 active codec types 
+
+Player piid 1567 pid -1 active codec types 
+
+Player piid 3615 pid -1 active codec types 
+
+Player piid 5663 pid -1 active codec types 
+
+Player piid 7711 pid -1 active codec types 
+
+Player piid 9759 pid -1 active codec types 
+
+Player piid 1575 pid -1 active codec types 
+
+Player piid 3623 pid -1 active codec types 
+
+Player piid 5671 pid -1 active codec types 
+
+Player piid 7719 pid -1 active codec types 
+
+Player piid 9767 pid -1 active codec types 
+
+Player piid 1583 pid -1 active codec types 
+
+Player piid 3631 pid -1 active codec types 
+
+Player piid 5679 pid -1 active codec types 
+
+Player piid 7727 pid -1 active codec types 
+
+Player piid 9775 pid -1 active codec types 
+
+Player piid 1591 pid -1 active codec types 
+
+Player piid 3639 pid -1 active codec types 
+
+Player piid 5687 pid -1 active codec types 
+
+Player piid 7735 pid -1 active codec types 
+
+Player piid 9783 pid -1 active codec types 
+
+Player piid 1599 pid -1 active codec types 
+
+Player piid 3647 pid -1 active codec types 
+
+Player piid 5695 pid -1 active codec types 
+
+Player piid 7743 pid -1 active codec types 
+
+Player piid 9791 pid -1 active codec types 
+
+Player piid 1607 pid -1 active codec types 
+
+Player piid 3655 pid -1 active codec types 
+
+Player piid 5703 pid -1 active codec types 
+
+Player piid 7751 pid -1 active codec types 
+
+Player piid 9799 pid -1 active codec types 
+
+Player piid 1615 pid -1 active codec types 
+
+Player piid 3663 pid -1 active codec types 
+
+Player piid 5711 pid -1 active codec types 
+
+Player piid 7759 pid -1 active codec types 
+
+Player piid 9807 pid -1 active codec types 
+
+Player piid 1623 pid -1 active codec types 
+
+Player piid 3671 pid -1 active codec types 
+
+Player piid 5719 pid -1 active codec types 
+
+Player piid 7767 pid -1 active codec types 
+
+Player piid 9815 pid -1 active codec types 
+
+Player piid 1631 pid -1 active codec types 
+
+Player piid 3679 pid -1 active codec types 
+
+Player piid 5727 pid -1 active codec types 
+
+Player piid 7775 pid -1 active codec types 
+
+Player piid 9823 pid -1 active codec types 
+
+Player piid 1639 pid -1 active codec types 
+
+Player piid 3687 pid -1 active codec types 
+
+Player piid 5735 pid -1 active codec types 
+
+Player piid 7783 pid -1 active codec types 
+
+Player piid 9831 pid -1 active codec types 
+
+Player piid 1647 pid -1 active codec types 
+
+Player piid 3695 pid -1 active codec types 
+
+Player piid 5743 pid -1 active codec types 
+
+Player piid 7791 pid -1 active codec types 
+
+Player piid 9839 pid -1 active codec types 
+
+Player piid 1655 pid -1 active codec types 
+
+Player piid 3703 pid -1 active codec types 
+
+Player piid 5751 pid -1 active codec types 
+
+Player piid 7799 pid -1 active codec types 
+
+Player piid 9847 pid -1 active codec types 
+
+Player piid 1663 pid -1 active codec types 
+
+Player piid 3711 pid -1 active codec types 
+
+Player piid 5759 pid -1 active codec types 
+
+Player piid 7807 pid -1 active codec types 
+
+Player piid 9855 pid -1 active codec types 
+
+Player piid 1671 pid -1 active codec types 
+
+Player piid 3719 pid -1 active codec types 
+
+Player piid 5767 pid -1 active codec types 
+
+Player piid 7815 pid -1 active codec types 
+
+Player piid 9863 pid -1 active codec types 
+
+Player piid 1679 pid -1 active codec types 
+
+Player piid 3727 pid -1 active codec types 
+
+Player piid 5775 pid -1 active codec types 
+
+Player piid 7823 pid -1 active codec types 
+
+Player piid 9871 pid -1 active codec types 
+
+Player piid 1687 pid -1 active codec types 
+
+Player piid 3735 pid -1 active codec types 
+
+Player piid 5783 pid -1 active codec types 
+
+Player piid 7831 pid -1 active codec types 
+
+Player piid 9879 pid -1 active codec types 
+
+Player piid 1695 pid -1 active codec types 
+
+Player piid 3743 pid -1 active codec types 
+
+Player piid 5791 pid -1 active codec types 
+
+Player piid 7839 pid -1 active codec types 
+
+Player piid 9887 pid -1 active codec types 
+
+Player piid 1703 pid -1 active codec types 
+
+Player piid 3751 pid -1 active codec types 
+
+Player piid 5799 pid -1 active codec types 
+
+Player piid 7847 pid -1 active codec types 
+
+Player piid 9895 pid -1 active codec types 
+
+Player piid 1711 pid -1 active codec types 
+
+Player piid 3759 pid -1 active codec types 
+
+Player piid 5807 pid -1 active codec types 
+
+Player piid 7855 pid -1 active codec types 
+
+Player piid 9903 pid -1 active codec types 
+
+Player piid 1719 pid -1 active codec types 
+
+Player piid 3767 pid -1 active codec types 
+
+Player piid 5815 pid -1 active codec types 
+
+Player piid 7863 pid -1 active codec types 
+
+Player piid 9911 pid -1 active codec types 
+
+Player piid 1727 pid -1 active codec types 
+
+Player piid 3775 pid -1 active codec types 
+
+Player piid 5823 pid -1 active codec types 
+
+Player piid 7871 pid -1 active codec types 
+
+Player piid 9919 pid -1 active codec types 
+
+Player piid 1735 pid -1 active codec types 
+
+Player piid 3783 pid -1 active codec types 
+
+Player piid 5831 pid -1 active codec types 
+
+Player piid 7879 pid -1 active codec types 
+
+Player piid 9927 pid -1 active codec types 
+
+Player piid 1743 pid -1 active codec types 
+
+Player piid 3791 pid -1 active codec types 
+
+Player piid 5839 pid -1 active codec types 
+
+Player piid 7887 pid -1 active codec types 
+
+Player piid 9935 pid -1 active codec types 
+
+Player piid 1751 pid -1 active codec types 
+
+Player piid 3799 pid -1 active codec types 
+
+Player piid 5847 pid -1 active codec types 
+
+Player piid 7895 pid -1 active codec types 
+
+Player piid 9943 pid -1 active codec types 
+
+Player piid 1759 pid -1 active codec types 
+
+Player piid 3807 pid -1 active codec types 
+
+Player piid 5855 pid -1 active codec types 
+
+Player piid 7903 pid -1 active codec types 
+
+Player piid 9951 pid -1 active codec types 
+
+Player piid 1767 pid -1 active codec types 
+
+Player piid 3815 pid -1 active codec types 
+
+Player piid 5863 pid -1 active codec types 
+
+Player piid 7911 pid -1 active codec types 
+
+Player piid 9959 pid -1 active codec types 
+
+Player piid 1775 pid -1 active codec types 
+
+Player piid 3823 pid -1 active codec types 
+
+Player piid 5871 pid -1 active codec types 
+
+Player piid 7919 pid -1 active codec types 
+
+Player piid 9967 pid -1 active codec types 
+
+Player piid 1783 pid -1 active codec types 
+
+Player piid 3831 pid -1 active codec types 
+
+Player piid 5879 pid -1 active codec types 
+
+Player piid 7927 pid -1 active codec types 
+
+Player piid 9975 pid -1 active codec types 
+
+Player piid 1791 pid -1 active codec types 
+
+Player piid 3839 pid -1 active codec types 
+
+Player piid 5887 pid -1 active codec types 
+
+Player piid 7935 pid -1 active codec types 
+
+Player piid 9983 pid -1 active codec types 
+
+Player piid 1799 pid -1 active codec types 
+
+Player piid 3847 pid -1 active codec types 
+
+Player piid 5895 pid -1 active codec types 
+
+Player piid 7943 pid -1 active codec types 
+
+Player piid 9991 pid -1 active codec types 
+
+Player piid 1807 pid -1 active codec types 
+
+Player piid 3855 pid -1 active codec types 
+
+Player piid 5903 pid -1 active codec types 
+
+Player piid 7951 pid -1 active codec types 
+
+Player piid 9999 pid -1 active codec types 
+
+Player piid 1815 pid -1 active codec types 
+
+Player piid 3863 pid -1 active codec types 
+
+Player piid 5911 pid -1 active codec types 
+
+Player piid 7959 pid -1 active codec types 
+
+Player piid 10007 pid -1 active codec types 
+
+Player piid 1823 pid -1 active codec types 
+
+Player piid 3871 pid -1 active codec types 
+
+Player piid 5919 pid -1 active codec types 
+
+Player piid 7967 pid -1 active codec types 
+
+Player piid 10015 pid -1 active codec types 
+
+Player piid 1831 pid -1 active codec types 
+
+Player piid 3879 pid -1 active codec types 
+
+Player piid 5927 pid -1 active codec types 
+
+Player piid 7975 pid -1 active codec types 
+
+Player piid 10023 pid -1 active codec types 
+
+Player piid 1839 pid -1 active codec types 
+
+Player piid 3887 pid -1 active codec types 
+
+Player piid 5935 pid -1 active codec types 
+
+Player piid 7983 pid -1 active codec types 
+
+Player piid 10031 pid -1 active codec types 
+
+Player piid 1847 pid -1 active codec types 
+
+Player piid 3895 pid -1 active codec types 
+
+Player piid 5943 pid -1 active codec types 
+
+Player piid 7991 pid -1 active codec types 
+
+Player piid 10039 pid -1 active codec types 
+
+Player piid 1855 pid -1 active codec types 
+
+Player piid 3903 pid -1 active codec types 
+
+Player piid 5951 pid -1 active codec types 
+
+Player piid 7999 pid -1 active codec types 
+
+Player piid 10047 pid -1 active codec types 
+
+Player piid 1863 pid -1 active codec types 
+
+Player piid 3911 pid -1 active codec types 
+
+Player piid 5959 pid -1 active codec types 
+
+Player piid 8007 pid -1 active codec types 
+
+Player piid 10055 pid -1 active codec types 
+
+Player piid 1871 pid -1 active codec types 
+
+Player piid 3919 pid -1 active codec types 
+
+Player piid 5967 pid -1 active codec types 
+
+Player piid 8015 pid -1 active codec types 
+
+Player piid 10063 pid -1 active codec types 
+
+Player piid 1879 pid -1 active codec types 
+
+Player piid 3927 pid -1 active codec types 
+
+Player piid 5975 pid -1 active codec types 
+
+Player piid 8023 pid -1 active codec types 
+
+Player piid 10071 pid -1 active codec types 
+
+Player piid 1887 pid -1 active codec types 
+
+Player piid 3935 pid -1 active codec types 
+
+Player piid 5983 pid -1 active codec types 
+
+Player piid 8031 pid -1 active codec types 
+
+Player piid 10079 pid -1 active codec types 
+
+Player piid 1895 pid -1 active codec types 
+
+Player piid 3943 pid -1 active codec types 
+
+Player piid 5991 pid -1 active codec types 
+
+Player piid 8039 pid -1 active codec types 
+
+Player piid 10087 pid -1 active codec types 
+
+Player piid 1903 pid -1 active codec types 
+
+Player piid 3951 pid -1 active codec types 
+
+Player piid 5999 pid -1 active codec types 
+
+Player piid 8047 pid -1 active codec types 
+
+Player piid 10095 pid -1 active codec types 
+
+Player piid 1911 pid -1 active codec types 
+
+Player piid 3959 pid -1 active codec types 
+
+Player piid 6007 pid -1 active codec types 
+
+Player piid 8055 pid -1 active codec types 
+
+Player piid 10103 pid -1 active codec types 
+
+Player piid 1919 pid -1 active codec types 
+
+Player piid 3967 pid -1 active codec types 
+
+Player piid 6015 pid -1 active codec types 
+
+Player piid 8063 pid -1 active codec types 
+
+Player piid 10111 pid -1 active codec types 
+
+Player piid 1927 pid -1 active codec types 
+
+Player piid 3975 pid -1 active codec types 
+
+Player piid 6023 pid -1 active codec types 
+
+Player piid 8071 pid -1 active codec types 
+
+Player piid 10119 pid -1 active codec types 
+
+Player piid 1935 pid -1 active codec types 
+
+Player piid 3983 pid -1 active codec types 
+
+Player piid 6031 pid -1 active codec types 
+
+Player piid 8079 pid -1 active codec types 
+
+Player piid 10127 pid -1 active codec types 
+
+Player piid 1943 pid -1 active codec types 
+
+Player piid 3991 pid -1 active codec types 
+
+Player piid 6039 pid -1 active codec types 
+
+Player piid 8087 pid -1 active codec types 
+
+Player piid 10135 pid -1 active codec types 
+
+Player piid 1951 pid -1 active codec types 
+
+Player piid 3999 pid -1 active codec types 
+
+Player piid 6047 pid -1 active codec types 
+
+Player piid 8095 pid -1 active codec types 
+
+Player piid 10143 pid -1 active codec types 
+
+Player piid 1959 pid -1 active codec types 
+
+Player piid 4007 pid -1 active codec types 
+
+Player piid 6055 pid -1 active codec types 
+
+Player piid 8103 pid -1 active codec types 
+
+Player piid 10151 pid -1 active codec types 
+
+Player piid 1967 pid -1 active codec types 
+
+Player piid 4015 pid -1 active codec types 
+
+Player piid 6063 pid -1 active codec types 
+
+Player piid 8111 pid -1 active codec types 
+
+Player piid 10159 pid -1 active codec types 
+
+Player piid 1975 pid -1 active codec types 
+
+Player piid 4023 pid -1 active codec types 
+
+Player piid 6071 pid -1 active codec types 
+
+Player piid 8119 pid -1 active codec types 
+
+Player piid 10167 pid -1 active codec types 
+
+Player piid 1983 pid -1 active codec types 
+
+Player piid 4031 pid -1 active codec types 
+
+Player piid 6079 pid -1 active codec types 
+
+Player piid 8127 pid -1 active codec types 
+
+Player piid 10175 pid -1 active codec types 
+
+Player piid 1991 pid -1 active codec types 
+
+Player piid 4039 pid -1 active codec types 
+
+Player piid 6087 pid -1 active codec types 
+
+Player piid 8135 pid -1 active codec types 
+
+Player piid 10183 pid -1 active codec types 
+
+Player piid 1999 pid -1 active codec types 
+
+Player piid 4047 pid -1 active codec types 
+
+Player piid 6095 pid -1 active codec types 
+
+Player piid 8143 pid -1 active codec types 
+
+Player piid 10191 pid -1 active codec types 
+
+Player piid 2007 pid -1 active codec types 
+
+Player piid 4055 pid -1 active codec types 
+
+Player piid 6103 pid -1 active codec types 
+
+Player piid 8151 pid -1 active codec types 
+
+Player piid 10199 pid -1 active codec types 
+
+Player piid 2015 pid -1 active codec types 
+
+Player piid 4063 pid -1 active codec types 
+
+Player piid 6111 pid -1 active codec types 
+
+Player piid 8159 pid -1 active codec types 
+
+Player piid 10207 pid -1 active codec types 
+
+Player piid 2023 pid -1 active codec types 
+
+Player piid 4071 pid -1 active codec types 
+
+Player piid 6119 pid -1 active codec types 
+
+Player piid 8167 pid -1 active codec types 
+
+Player piid 10215 pid -1 active codec types 
+
+Player piid 2031 pid -1 active codec types 
+
+Player piid 4079 pid -1 active codec types 
+
+Player piid 6127 pid -1 active codec types 
+
+Player piid 8175 pid -1 active codec types 
+
+Player piid 10223 pid -1 active codec types 
+
+Player piid 2039 pid -1 active codec types 
+
+Player piid 4087 pid -1 active codec types 
+
+Player piid 6135 pid -1 active codec types 
+
+Player piid 8183 pid -1 active codec types 
+
+Player piid 10231 pid -1 active codec types 
+
+Player piid 2047 pid -1 active codec types 
+
+Player piid 4095 pid -1 active codec types 
+
+Player piid 6143 pid -1 active codec types 
+
+Player piid 8191 pid -1 active codec types 
+
+Player piid 10239 pid -1 active codec types 
+
+
+Loudness updates
+12-20 02:34:34:173 Loudness client with pid 6966 died
+12-20 02:34:46:255 Loudness client with pid 7469 died
+
+
+# Misc state
+  mUseVolumeGroupAliases=false
+  mVolumeController=VolumeController(android.os.BinderProxy@a13a6a2,mVisible=false)
+  sIndependentA11yVolume=false
+  mCameraSoundForced=false
+  mHasVibrator=true
+  mVolumePolicy=VolumePolicy[volumeDownToEnterSilent=false,volumeUpToExitSilent=false,doNotDisturbWhenSilent=false,vibrateToSilentDebounce=400]
+  mAvrcpAbsVolSupported=false
+  mBtScoOnByApp=false
+  mIsSingleVolume=false
+  mUseFixedVolume=false
+  mNotifAliasRing=false
+  mFixedVolumeDevices=0x800,0x200000
+  mFullVolumeDevices=0x40000,0x40001,0x80000
+  mMainType=0x0
+  mBluetoothName=null
+  mExtVolumeController=null
+  mHdmiAudioSystemClient=null
+  mHdmiPlaybackClient=null
+  mHdmiTvClient=null
+  mHdmiSystemAudioSupported=false
+  mHdmiCecVolumeControlEnabled=false
+  mIsCallScreeningModeSupported=false
+  mic mute FromSwitch=false FromRestrictions=false FromApi=false from system=false
+  mMasterMute=false
+  supportsBluetoothVariableLatency=false
+  isBluetoothVariableLatencyEnabled=true
+
+## Tracked uids
+  No accessibility service Uids.
+  Assistant service UIDs:
+  - 10163
+
+# Audio Policies
+Audio policies:
+android.media.audiopolicy.AudioPolicyConfig:
+0 AudioMix, reg:32:ap:0
+ Uid Device Affinities:
+ UserId Device Affinities:
+ Proxy:
+   is focus policy= false
+   media projection= null
+
+## Dynamic policy events
+12-20 01:29:05:993 registerAudioPolicy for android.media.audiopolicy.AudioPolicy$1@bd15f44 u/pid:1000/641 with config:reg:32:ap:0 for virtual deviceId: 0 isFocusPolicy:false isTestFocusPolicy:false
+
+
+# SoundEffects
+  Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.SoundEffectsHelper$SfxHandler) {a6f7f33} @ 7622441
+    Looper (AS.SfxWorker, tid 145) {eace2f0}
+      (MessageQueue is using DeliQueue implementation)
+      (Total messages: 0, polling=true, quitting=false)
+  Default attenuation (dB): -6
+Sound Effects Loading
+12-20 01:29:06:293 effects loading started
+12-20 01:29:06:389 effect Effect_Tick.ogg loaded
+12-20 01:29:06:392 effect KeypressStandard.ogg loaded
+12-20 01:29:06:429 effect KeypressDelete.ogg loaded
+12-20 01:29:06:437 effect KeypressSpacebar.ogg loaded
+12-20 01:29:06:474 effect KeypressReturn.ogg loaded
+12-20 01:29:06:485 effect KeypressInvalid.ogg loaded
+12-20 01:29:06:485 effects loading completed
+
+
+# Spatial audio
+mHasSpatializerEffect:false (effect present)
+isSpatializerEnabled:false (routing dependent)
+SpatializerHelper:
+	mState:1
+	mSpatLevel:0
+	mCapableSpatLevel:0
+	spatialized speaker masks: none
+	mIsHeadTrackingSupported:false
+	supported head tracking modes:
+	mDesiredHeadTrackingMode:HEAD_TRACKING_MODE_RELATIVE_WORLD
+	mActualHeadTrackingMode:HEAD_TRACKING_MODE_UNSUPPORTED
+	headtracker available:false
+	supports binaural:false / transaural:false
+	mSpatOutput:0
+	has FEATURE_AUDIO_SPATIAL_HEADTRACKING_LOW_LATENCY:false
+	mBinauralEnabledDefault:true
+	mTransauralEnabledDefault:true
+
+## Spatial audio events
+12-20 01:29:05:773 init effectExpected=false
+12-20 01:29:05:773 init(): setting state to STATE_NOT_SUPPORTED due to effect not expected
+12-20 01:29:05:773 setFeatureEnabled(false) was featureEnabled:false
+
+
+# Flags
+	android.media.audio.assistant_volume_control:true
+	android.media.audio.autoPublicVolumeApiHardening:true
+	android.media.audio.dapInjectionStarveManagement:true
+	android.media.audio.featureSpatialAudioHeadtrackingLowLatency:true
+	android.media.audio.focusFreezeTestApi:true
+	com.android.media.audio.disablePrescaleAbsoluteVolume:true
+	android.media.audio.ringtoneUserUriCheck:false
+	android.media.audio.roForegroundAudioControl:true
+	android.media.audio.scoManagedByAudio:true
+	com.android.media.audio.absVolumeStreamAlwaysMax:true
+	com.android.media.audio.audioStreamBtScoCleanup:true
+	com.android.media.audio.equalScoHaVcIndexRange:true
+	com.android.media.audio.equalScoLeaVcIndexRange:true
+	com.android.media.audio.ringMyCar:true
+	com.android.media.audio.streamAssistantNotAliasedToMusic:true
+	android.media.audio.manageAssistantAudioPermission:true
+	android.media.audio.Flags.concurrentAudioRecordBypassPermission:true
+	com.android.media.audio.optimizeBtDeviceSwitch:true
+	android.media.audio.unifyAbsoluteVolumeManagement:true
+	android.media.audio.Flags.registerVolumeCallbackApiHardening:true
+	android.media.audiopolicy.Flags.multi_zone_audio:false
+	com.android.media.audio.Flags.stereoSpatializationBinauralTransaural:true
+	android.media.audio.Flags.bleHearingAidDevice:true
+	android.media.audio.Flags.blePeripheralDevices:true
+
+# Native state caching
+Supported System Usages
+	USAGE_CALL_ASSISTANT
+	USAGE_NOTIFICATION_VIBRATION
+	USAGE_RINGTONE_VIBRATION
+- AUDIO PRODUCT STRATEGIES:
+  
+    Name: STRATEGY_MEDIA Id: 0
+    Legacy Stream Type: 3 Volume Group Id: 6
+    -AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_GAME content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+    Legacy Stream Type: 1 Volume Group Id: 11
+    -AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_PHONE Id: 1
+    Legacy Stream Type: 0 Volume Group Id: 13
+    -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_SONIFICATION Id: 2
+    Legacy Stream Type: 2 Volume Group Id: 10
+    -AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+    Legacy Stream Type: 4 Volume Group Id: 2
+    -AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_SONIFICATION_RESPECTFUL Id: 3
+    Legacy Stream Type: 5 Volume Group Id: 7
+    -AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_DTMF Id: 4
+    Legacy Stream Type: 8 Volume Group Id: 4
+    -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ENFORCED_AUDIBLE Id: 5
+    Legacy Stream Type: 7 Volume Group Id: 5
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_TRANSMITTED_THROUGH_SPEAKER Id: 6
+    Legacy Stream Type: 9 Volume Group Id: 12
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_ULTRASOUND flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_SPEAKER_CLEANUP content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_NOTIFICATION_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_RINGTONE_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ACCESSIBILITY Id: 7
+    Legacy Stream Type: 10 Volume Group Id: 1
+    -AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_CALL_ASSISTANT Id: 9
+    Legacy Stream Type: 14 Volume Group Id: 14
+    -AudioAttributes: usage=USAGE_CALL_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ASSISTANT Id: 11
+    Legacy Stream Type: 11 Volume Group Id: 3
+    -AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+
+- AUDIO VOLUME GROUPS:
+  
+    Name: AUDIO_STREAM_ACCESSIBILITY Id: 1
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 10 }
+  
+    Name: AUDIO_STREAM_ALARM Id: 2
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 4 }
+  
+    Name: AUDIO_STREAM_ASSISTANT Id: 3
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 11 }
+  
+    Name: AUDIO_STREAM_DTMF Id: 4
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 8 }
+  
+    Name: AUDIO_STREAM_ENFORCED_AUDIBLE Id: 5
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 7 }
+  
+    Name: AUDIO_STREAM_MUSIC Id: 6
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_GAME content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 3 }
+  
+    Name: AUDIO_STREAM_NOTIFICATION Id: 7
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 5 }
+  
+    Name: AUDIO_STREAM_RING Id: 10
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 2 }
+  
+    Name: AUDIO_STREAM_SYSTEM Id: 11
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 1 }
+  
+    Name: AUDIO_STREAM_TTS Id: 12
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_ULTRASOUND flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_SPEAKER_CLEANUP content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_NOTIFICATION_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_RINGTONE_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 9 }
+  
+    Name: AUDIO_STREAM_VOICE_CALL Id: 13
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 0 }
+  
+    Name: AUDIO_STREAM_CALL_ASSISTANT Id: 14
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_CALL_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 14 }
+
+
+
+
+mUserIdToZoneMap:
+
+AudioSystemAdapter:
+ last cache clear time: 12-20 02:34:46:586
+ mDevicesForAttrCache:
+	AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: false stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ACCESSIBILITY(10)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_RING(2)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ALARM(4)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_NOTIFICATION(5)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_VOICE_CALL(0)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_DTMF(8)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ASSISTANT(11)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]

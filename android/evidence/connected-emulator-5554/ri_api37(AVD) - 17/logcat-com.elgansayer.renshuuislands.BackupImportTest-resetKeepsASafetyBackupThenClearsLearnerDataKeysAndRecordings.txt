@@ -1,0 +1,5 @@
+12-20 06:40:48.827 28392 28406 I TestRunner: started: resetKeepsASafetyBackupThenClearsLearnerDataKeysAndRecordings(com.elgansayer.renshuuislands.BackupImportTest)
+12-20 06:40:49.014 28392 28399 W System  : A resource failed to call close. 
+12-20 06:40:49.014 28392 28399 W System  : A resource failed to call close. 
+12-20 06:40:49.014 28392 28399 W System  : A resource failed to call close. 
+12-20 06:40:49.405 28392 28406 I TestRunner: finished: resetKeepsASafetyBackupThenClearsLearnerDataKeysAndRecordings(com.elgansayer.renshuuislands.BackupImportTest)

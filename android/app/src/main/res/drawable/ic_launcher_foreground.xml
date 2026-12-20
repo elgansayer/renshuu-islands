@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Island mark: sea, island and sun in the N5 palette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFE2C28F" android:pathData="M68,36m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path android:fillColor="#FFADC788" android:pathData="M30,66 C36,50 48,42 56,44 C64,46 72,56 78,66 Z" />
+    <path android:fillColor="#FF7FBDB6" android:pathData="M26,66 L82,66 C78,72 70,74 62,72 C54,76 44,76 36,72 C30,73 27,70 26,66 Z" />
+</vector>

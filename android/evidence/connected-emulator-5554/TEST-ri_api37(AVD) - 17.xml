@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="14" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-20T06:41:59" hostname="localhost">
+  <testsuite name="com.elgansayer.renshuuislands.AiFlowTest" tests="2" failures="0" errors="0" skipped="0" time="7.222" timestamp="2026-12-20T06:41:59" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="labTopicBecomesASavedIsland" classname="com.elgansayer.renshuuislands.AiFlowTest" time="4.662" />
+    <testcase name="coachFeedbackCanBeAddedToTheIsland" classname="com.elgansayer.renshuuislands.AiFlowTest" time="2.560" />
+  </testsuite>
+  <testsuite name="com.elgansayer.renshuuislands.AppUiTest" tests="3" failures="0" errors="0" skipped="0" time="16.668" timestamp="2026-12-20T06:41:59" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="onboardingThenIslandsThenIsland" classname="com.elgansayer.renshuuislands.AppUiTest" time="2.352" />
+    <testcase name="reselectingIslandsTabReturnsToTheMap" classname="com.elgansayer.renshuuislands.AppUiTest" time="1.909" />
+    <testcase name="everyMoreDestinationOpensAndReturns" classname="com.elgansayer.renshuuislands.AppUiTest" time="12.407" />
+  </testsuite>
+  <testsuite name="com.elgansayer.renshuuislands.BackupImportTest" tests="3" failures="0" errors="0" skipped="0" time="1.656" timestamp="2026-12-20T06:41:59" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="previewCommitAndReimportAreIdempotent" classname="com.elgansayer.renshuuislands.BackupImportTest" time="0.761" />
+    <testcase name="resetKeepsASafetyBackupThenClearsLearnerDataKeysAndRecordings" classname="com.elgansayer.renshuuislands.BackupImportTest" time="0.578" />
+    <testcase name="damagedBackupLeavesDataUnchanged" classname="com.elgansayer.renshuuislands.BackupImportTest" time="0.317" />
+  </testsuite>
+  <testsuite name="com.elgansayer.renshuuislands.MigrationTest" tests="2" failures="0" errors="0" skipped="0" time="0.045" timestamp="2026-12-20T06:41:59" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="interruptedUpgradeRollsBackAndCanBeRetried" classname="com.elgansayer.renshuuislands.MigrationTest" time="0.027" />
+    <testcase name="v1ToV2KeepsLearnerData" classname="com.elgansayer.renshuuislands.MigrationTest" time="0.018" />
+  </testsuite>
+  <testsuite name="com.elgansayer.renshuuislands.PlaybackJourneyTest" tests="1" failures="0" errors="0" skipped="0" time="61.084" timestamp="2026-12-20T06:41:59" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="guidedBilingualAcrossIslandsWithScreenOffPauseAndResume" classname="com.elgansayer.renshuuislands.PlaybackJourneyTest" time="61.084" />
+  </testsuite>
+  <testsuite name="com.elgansayer.renshuuislands.ProductFlowTest" tests="2" failures="0" errors="0" skipped="0" time="7.540" timestamp="2026-12-20T06:41:59" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="quickDiagnosticRunsToResultsAndIsSavedInHistory" classname="com.elgansayer.renshuuislands.ProductFlowTest" time="5.065" />
+    <testcase name="builderCreatesAPersonalIslandFromTheScreen" classname="com.elgansayer.renshuuislands.ProductFlowTest" time="2.475" />
+  </testsuite>
+  <testsuite name="com.elgansayer.renshuuislands.RegexCompatTest" tests="1" failures="0" errors="0" skipped="0" time="0.001" timestamp="2026-12-20T06:41:59" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="scriptClassesCompileAndMatchOnThisDevice" classname="com.elgansayer.renshuuislands.RegexCompatTest" time="0.001" />
+  </testsuite>
+</testsuites>

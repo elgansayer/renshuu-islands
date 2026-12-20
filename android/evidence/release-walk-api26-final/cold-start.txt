@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.elgansayer.renshuuislands/.MainActivity }
+Status: ok
+Activity: com.elgansayer.renshuuislands/.MainActivity
+ThisTime: 269
+TotalTime: 269
+WaitTime: 284
+Complete

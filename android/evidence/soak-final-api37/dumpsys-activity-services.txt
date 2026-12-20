@@ -1,0 +1,56 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{4df2754 u0 com.elgansayer.renshuuislands/.playback.PlaybackService c:com.elgansayer.renshuuislands}
+    intent={act=androidx.media3.session.MediaSessionService cmp=com.elgansayer.renshuuislands/.playback.PlaybackService}
+    packageName=com.elgansayer.renshuuislands
+    processName=com.elgansayer.renshuuislands
+    targetSdkVersion=37
+    baseDir=/data/app/~~ic30WL1YATS8NNR8e78zLg==/com.elgansayer.renshuuislands-bvtSbbNpeVL1coRacNUpZg==/base.apk
+    dataDir=/data/user/0/com.elgansayer.renshuuislands
+    app=ProcessRecord{30d96d5 30359:com.elgansayer.renshuuislands/u0a248}
+    useNewWiuLogic_forCapabilities()=true
+    useNewWiuLogic_forStart()=true
+    useNewBfslLogic()=true
+    mAllowWiu_noBinding=PROC_STATE_TOP
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_TOP
+    getFgsAllowWiu_new=PROC_STATE_TOP
+    getFgsAllowWiu_forStart=PROC_STATE_TOP
+    getFgsAllowWiu_forCapabilities=PROC_STATE_TOP
+    allowUiJobScheduling=true
+    recentCallingPackage=com.elgansayer.renshuuislands
+    recentCallingUid=10248
+    mAllowStart_noBinding=PROC_STATE_TOP
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_TOP
+    getFgsAllowStart_new=PROC_STATE_TOP
+    getFgsAllowStart=PROC_STATE_TOP
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: com.android.systemui; callingUid: 10199; uidState: PER ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { act=android.media.browse.MediaBrowserService xflg=0x4 cmp=com.elgansayer.renshuuislands/.playback.PlaybackService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<null>; allowWiu:10; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:1; bindFromPackage:null; isBindService:true]
+    isForeground=true foregroundId=1001 types=0x00000002 foregroundNoti=Notification(channel=default_channel_id shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=transport groupKey=media3_group_key actions=5 vis=PUBLIC)
+    createTime=-1h0m30s71ms startingBgTimeout=--
+    lastActivity=-1s30ms restartTime=-1h0m30s70ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1353
+ startCommandResult=1
+    Bindings:
+    * IntentBindRecord{d914301}:
+      intent={act=android.media.browse.MediaBrowserService xflg=0x4 cmp=com.elgansayer.renshuuislands/.playback.PlaybackService}
+      binder=android.os.BinderProxy@d0a05a6
+      requested=true received=true hasBound=false doRebind=false
+    * IntentBindRecord{f612be7 CREATE}:
+      intent={act=androidx.media3.session.MediaSessionService xflg=0x4 cmp=com.elgansayer.renshuuislands/.playback.PlaybackService}
+      binder=android.os.BinderProxy@36a4394
+      requested=true received=true hasBound=false doRebind=false
+      * Client AppBindRecord{d4e0e3d ProcessRecord{30d96d5 30359:com.elgansayer.renshuuislands/u0a248}}
+        Per-process Connections:
+          ConnectionRecord{644ff7c u0 CR CAPS com.elgansayer.renshuuislands/.playback.PlaybackService:@4d3466f flags=0x1001}
+    All Connections:
+      ConnectionRecord{644ff7c u0 CR CAPS com.elgansayer.renshuuislands/.playback.PlaybackService:@4d3466f flags=0x1001}
+
+  Connection bindings to services:
+  * ConnectionRecord{644ff7c u0 CR CAPS com.elgansayer.renshuuislands/.playback.PlaybackService:@4d3466f flags=0x1001}
+    binding=AppBindRecord{d4e0e3d com.elgansayer.renshuuislands/.playback.PlaybackService:com.elgansayer.renshuuislands}
+    conn=android.os.BinderProxy@4d3466f flags=0x1001
+    ongoingCalls=false

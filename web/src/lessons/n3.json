@@ -1,0 +1,806 @@
+[
+  {
+    "id": "n3-rail",
+    "name": "The train we just missed",
+    "kana": "のりおくれた でんしゃ",
+    "goal": "Work out which train will arrive first, even if it leaves later.",
+    "prompt": "Tell a friend which train you missed, then suggest another route and explain why it works.",
+    "lines": [
+      [
+        "今の、海まで行く急行だったの？",
+        "Was that the express to the coast?",
+        "いまの、|that one just now~うみまで|to the coast~いく|that goes~きゅうこうだったの|was it the express?",
+        "いまの uses の in place of the train both speakers just saw."
+      ],
+      [
+        "うん、たった今出たばかりだよ。",
+        "Yes, it’s only just left.",
+        "うん、|yes~たったいま|just now~でたばかりだよ|it has just left",
+        "A past verb followed by ばかり puts the event in the speaker’s very recent past."
+      ],
+      [
+        "じゃあ、向こうの各駅停車に乗ろうか。",
+        "Shall we take the local over there, then?",
+        "じゃあ、|in that case~むこうの|over there~かくえきていしゃに|the local train~のろうか|shall we take it?",
+        "The volitional form のろう with か invites a joint decision."
+      ],
+      [
+        "でも、途中で次の急行に追い越されるよ。",
+        "But the next express will overtake it on the way.",
+        "でも、|but~とちゅうで|on the way~つぎのきゅうこうに|by the next express~おいこされるよ|it will be overtaken",
+        "The passive おいこされる keeps our train in focus. に identifies the train that passes it."
+      ],
+      [
+        "それなら、ここで待ったほうが早いね。",
+        "In that case, waiting here will get us there sooner.",
+        "それなら、|if that’s the case~ここで|here~まったほうが|the option of waiting~はやいね|is quicker, then",
+        "A past form before ほうが can compare future options. Nobody has waited yet."
+      ],
+      [
+        "待ってる間に、お昼でも買ってこよう。",
+        "Let’s go and get some lunch while we wait.",
+        "まってるあいだに、|while we wait~おひるでも|lunch or something~かってこよう|let’s go buy it and come back",
+        "まってる shortens まっている. あいだに fits a smaller action into a longer one."
+      ]
+    ],
+    "checks": [
+      [
+        "先に出る普通列車は、次の駅で特急に追い越されます。どちらも空港に止まります。",
+        "さきに でる ふつうれっしゃは、つぎの えきで とっきゅうに おいこされます。どちらも くうこうに とまります。",
+        "The local leaves first, but the limited express passes it at the next station. Both stop at the airport.",
+        "Which train takes the lead after the next station?",
+        "The limited express",
+        "The local",
+        "Neither, they travel together",
+        "The local is the subject of the passive verb. The limited express is doing the overtaking."
+      ],
+      [
+        "バスはたった今出たばかりだよ。次のを待つより、歩いたほうが早いよ。",
+        "バスは たったいま でたばかりだよ。つぎのを まつより、あるいたほうが はやいよ。",
+        "The bus has only just left. Walking is quicker than waiting for the next one.",
+        "What does the speaker recommend doing now?",
+        "Going on foot",
+        "Waiting for a later bus",
+        "Running after the bus",
+        "より introduces the less attractive option. The speaker favours the action before ほうが."
+      ]
+    ]
+  },
+  {
+    "id": "n3-bakery",
+    "name": "The last loaf",
+    "kana": "さいごの パン",
+    "goal": "Follow a change of plan when something sells out.",
+    "prompt": "Describe something you meant to buy, what went wrong and what you did instead.",
+    "lines": [
+      [
+        "帰りに、あの坂の上のパン屋に寄ったんだ。",
+        "On my way home, I stopped at that bakery at the top of the hill.",
+        "かえりに、|on my way home~あのさかのうえの|at the top of that hill~パンやに|at the bakery~よったんだ|I stopped by",
+        "よる here means to drop in on the way somewhere. んだ opens a story."
+      ],
+      [
+        "食パンを買うつもりだったんだけどね。",
+        "I’d meant to buy a loaf of sandwich bread.",
+        "しょくパンを|sandwich bread~かうつもり|intending to buy~だったんだけどね|that was the plan, but…",
+        "A past つもりだった describes an earlier intention. The trailing けど signals a twist."
+      ],
+      [
+        "目の前で、最後の一斤が売れちゃって。",
+        "The last loaf sold right in front of me.",
+        "めのまえで、|right before my eyes~さいごのいっきんが|the last loaf~うれちゃって|ended up selling",
+        "うれちゃって is casual for うれてしまって and conveys disappointment."
+      ],
+      [
+        "仕方がないから、代わりにくるみパンを二つ買ったよ。",
+        "So I had to settle for two walnut rolls instead.",
+        "しかたがないから、|since there was no choice~かわりに|instead~くるみパンを|walnut rolls~ふたつ|two~かったよ|I bought",
+        "かわりに introduces the substitute. The unavailable item is understood from the story."
+      ],
+      [
+        "ところが、これが思った以上においしくてね。",
+        "To my surprise, they tasted even better than I’d expected.",
+        "ところが、|as it turned out~これが|these ones~おもったいじょうに|more than I expected~おいしくてね|they tasted so good",
+        "ところが introduces a surprising turn, and いじょうに compares reality with an expectation."
+      ],
+      [
+        "今度は、最初からこっちにするつもり。",
+        "Next time, I’m planning to choose these right from the start.",
+        "こんどは、|next time~さいしょから|from the outset~こっちにする|choose these~つもり|I plan to",
+        "With a choice of products, にする means to settle on one. Casual speech can end with つもり."
+      ]
+    ],
+    "checks": [
+      [
+        "いちごのケーキにするつもりだったけど、売り切れでね。代わりに買ったプリンが大当たりだったよ。",
+        "いちごの ケーキに するつもりだったけど、うりきれでね。かわりに かった プリンが おおあたりだったよ。",
+        "I’d planned to get strawberry cake, but it was sold out. The custard pudding I bought instead was a real hit.",
+        "How did the speaker feel about the final choice?",
+        "Delighted with the surprise",
+        "Disappointed with the pudding",
+        "Relieved to get the cake",
+        "おおあたり describes a choice that turned out really well. It refers to the pudding."
+      ],
+      [
+        "いつもは残るお弁当が、今日は昼前に全部売れちゃった。明日は少し多めに作ろう。",
+        "いつもは のこる おべんとうが、きょうは ひるまえに ぜんぶ うれちゃった。あしたは すこし おおめに つくろう。",
+        "We usually have lunch boxes left over, but today they all sold before noon. Let’s make a few more tomorrow.",
+        "Why change tomorrow’s quantity?",
+        "Today’s supply ran out unusually early",
+        "Too many boxes were left today",
+        "Shoppers asked for bigger portions",
+        "いつもは describes the usual leftovers. きょうは introduces the unusual sell-out that prompts the change."
+      ]
+    ]
+  },
+  {
+    "id": "n3-hike",
+    "name": "Before the fog rolls in",
+    "kana": "きりが でる まえに",
+    "goal": "Distinguish a forecast from what the hikers actually decide.",
+    "prompt": "Give a hiking partner a weather update, then say what will make you change the route.",
+    "lines": [
+      [
+        "予報によると、午後から霧が出るらしいよ。",
+        "According to the forecast, it looks like it’ll turn foggy this afternoon.",
+        "よほうによると、|according to the forecast~ごごから|from the afternoon~きりがでる|fog will form~らしいよ|apparently",
+        "によると names the source. らしい presents the report with some distance."
+      ],
+      [
+        "じゃあ、晴れているうちに展望台まで行こう。",
+        "Let’s get to the lookout while it’s still clear, then.",
+        "じゃあ、|then~はれているうちに|while the weather is clear~てんぼうだいまで|as far as the lookout~いこう|let’s go",
+        "うちに suggests the favourable condition might end."
+      ],
+      [
+        "そこから先は、道がかなり狭くなるんだ。",
+        "Beyond that point, the path gets quite narrow.",
+        "そこからさきは、|beyond there~みちが|the path~かなり|quite considerably~せまくなるんだ|gets narrow",
+        "さき is the stretch ahead. An adjective ending in い changes to く before なる."
+      ],
+      [
+        "雲が下りてくるようなら、そこで引き返そう。",
+        "If it looks like the clouds are coming down, let’s turn back there.",
+        "くもが|the clouds~おりてくるようなら、|if they seem to be coming down~そこで|there~ひきかえそう|let’s turn back",
+        "ようなら makes the decision depend on signs the hikers can observe."
+      ],
+      [
+        "あれ、もう下の村が見えなくなってきたよ。",
+        "Oh, the village below is already starting to disappear from view.",
+        "あれ、|oh~もう|already~したのむらが|the village below~みえなくなってきたよ|has begun to disappear from view",
+        "なくなる marks loss of visibility. てきた brings that change up to the present."
+      ],
+      [
+        "山頂はまた今度にして、今日はここまでにしよう。",
+        "Let’s save the summit for another day and stop here today.",
+        "さんちょうは|as for the summit~またこんどにして、|save it for next time~きょうは|today~ここまでにしよう|let’s make this our limit",
+        "ここまでにする sets an endpoint. The earlier forecast has turned into a concrete decision."
+      ]
+    ],
+    "checks": [
+      [
+        "川の水が増えてくるようなら、橋を渡らずに戻ろう。ほら、さっき見えた石がもう水の中だ。",
+        "かわの みずが ふえてくるようなら、はしを わたらずに もどろう。ほら、さっき みえた いしが もう みずの なかだ。",
+        "If the river starts rising, let’s head back without crossing the bridge. Look, the rocks we saw earlier are underwater already.",
+        "What does the second observation suggest they should do?",
+        "Return before crossing",
+        "Cross to the far side",
+        "Wait on the bridge",
+        "The submerged rocks suggest the water is rising, which triggers the plan to turn back."
+      ],
+      [
+        "夕方から雨になるらしい。写真は着いたらすぐ撮って、雨が降ってきたら中でお茶にしよう。",
+        "ゆうがたから あめに なるらしい。しゃしんは ついたら すぐ とって、あめが ふってきたら なかで おちゃに しよう。",
+        "Apparently it will rain from early evening. Let’s take photos as soon as we arrive and have tea indoors if it starts raining.",
+        "Which part of the plan depends on the weather changing?",
+        "Having tea indoors",
+        "Taking photos on arrival",
+        "Arriving in the evening",
+        "The first たら refers to arrival. The second makes going inside for tea conditional on rain."
+      ]
+    ]
+  },
+  {
+    "id": "n3-friends",
+    "name": "A surprise for Emi",
+    "kana": "えみへの サプライズ",
+    "goal": "Keep track of who promised to do what and when.",
+    "prompt": "Plan a surprise with a friend. Explain who will bring what and by when everything should be ready.",
+    "lines": [
+      [
+        "今夜、えみには何時に来るように言ったの？",
+        "What time did you tell Emi to come tonight?",
+        "こんや、|tonight~えみには|to Emi~なんじに|at what time~くるように|to come~いったの|did you say?",
+        "A verb before ようにいう reports an instruction. えみ is the person who received it."
+      ],
+      [
+        "七時に店の前で待っててって伝えたよ。",
+        "I told her to wait outside the restaurant at seven.",
+        "しちじに|at seven~みせのまえで|in front of the restaurant~まっててって|to wait there~つたえたよ|I told her",
+        "まってて shortens まっていて. The final って quotes that request."
+      ],
+      [
+        "ほかのみんなは、六時半に集まることになってるよ。",
+        "Everyone else is meant to meet at half past six.",
+        "ほかのみんなは、|everyone else~ろくじはんに|at half past six~あつまる|gather~ことになってるよ|that’s the arrangement",
+        "ことになってる is a conversational way to report an arrangement already made."
+      ],
+      [
+        "あれ、ケーキは誰が取りに行くんだっけ？",
+        "Hang on, who was going to collect the cake again?",
+        "あれ、|hang on~ケーキは|as for the cake~だれが|who~とりにいくんだっけ|was going to collect it again?",
+        "っけ asks for a reminder about something the speaker once knew."
+      ],
+      [
+        "ケンが仕事の帰りに寄ってくれるはずだよ。",
+        "Ken should be stopping by the shop for us on his way home from work.",
+        "ケンが|Ken~しごとのかえりに|on his way home from work~よってくれる|will stop by for us~はずだよ|I expect",
+        "はず expresses a reasoned expectation. くれる highlights a favour for the group."
+      ],
+      [
+        "じゃあ、えみが着くまでに、飾り付けを済ませておこう。",
+        "Right, let’s get the decorations done before Emi arrives.",
+        "じゃあ、|right~えみがつくまでに、|by the time Emi arrives~かざりつけを|the decorating~すませておこう|let’s get it finished in advance",
+        "までに gives a deadline. すませておく means to finish a task in preparation."
+      ]
+    ],
+    "checks": [
+      [
+        "主役には八時に来るように言ってあるよ。手伝ってくれる人は、その三十分前に来てね。",
+        "しゅやくには はちじに くるように いってあるよ。てつだってくれる ひとは、その さんじゅっぷんまえに きてね。",
+        "I’ve told the guest of honour to come at eight. Helpers, please come thirty minutes before that.",
+        "When should a helper arrive?",
+        "At half past seven",
+        "At eight",
+        "At half past eight",
+        "その points back to eight. The helpers are due thirty minutes earlier."
+      ],
+      [
+        "花は姉が買ってくれるはずだから、私はカードを書くね。悪いけど、封筒だけお願いできる？",
+        "はなは あねが かってくれる はずだから、わたしは カードを かくね。わるいけど、ふうとうだけ おねがいできる？",
+        "My older sister should be buying the flowers, so I’ll write the card. Sorry, could you take care of just the envelope?",
+        "What is the listener being asked to provide?",
+        "An envelope",
+        "Some flowers",
+        "A written card",
+        "The sister and the speaker already have jobs. だけ limits the listener’s task to one item."
+      ]
+    ]
+  },
+  {
+    "id": "n3-garden",
+    "name": "Tomatoes next door",
+    "kana": "となりの トマト",
+    "goal": "Trace how a small habit turns neighbours into friends.",
+    "prompt": "Tell someone about a place you moved to. Link an encounter to something that gradually changed.",
+    "lines": [
+      [
+        "引っ越してきたばかりの頃は、隣の人の顔も知らなかった。",
+        "When I’d just moved in, I didn’t even know what my neighbour looked like.",
+        "ひっこしてきた|moved here~ばかりのころは、|when I had only just done so~となりのひとの|my neighbour’s~かおも|even their face~しらなかった|I didn’t know",
+        "ばかりのころ points to a period just after a change. も emphasises how little the speaker knew."
+      ],
+      [
+        "ある朝、ベランダでトマトに水をやっていたら、声をかけられた。",
+        "One morning, as I was watering the tomatoes on the balcony, someone spoke to me.",
+        "あるあさ、|one morning~ベランダで|on the balcony~トマトに|to the tomatoes~みずをやっていたら、|as I was watering them~こえをかけられた|someone spoke to me",
+        "ていたら sets an ongoing scene for an unexpected event. The passive puts us in the listener’s place."
+      ],
+      [
+        "どうやら、隣でも同じ種類を育てているらしい。",
+        "Apparently my neighbour is growing the very same variety.",
+        "どうやら、|apparently~となりでも|next door too~おなじしゅるいを|the same variety~そだてているらしい|they seem to be growing",
+        "どうやら and らしい often work together when the speaker pieces together evidence."
+      ],
+      [
+        "それ以来、顔を合わせるたびに、野菜の話をするようになった。",
+        "Ever since, we’ve got into the habit of talking about vegetables whenever we see each other.",
+        "それいらい、|ever since~かおをあわせるたびに、|every time we see each other~やさいのはなしを|a chat about vegetables~するようになった|we’ve started having",
+        "たびに links two recurring events. ようになった describes the new habit that emerged."
+      ],
+      [
+        "夏が近づくにつれて、話す時間も長くなった。",
+        "As summer drew closer, our chats got longer too.",
+        "なつが|summer~ちかづくにつれて、|as it drew nearer~はなすじかんも|our time talking too~ながくなった|grew longer",
+        "につれて connects two changes that develop together over time."
+      ],
+      [
+        "今では、お互いの留守中に水やりを頼める仲だ。",
+        "Now we’re close enough to ask each other to water the plants while we’re away.",
+        "いまでは、|by now~おたがいの|each other’s~るすちゅうに|during an absence~みずやりを|watering the plants~たのめる|can ask for~なかだ|that’s how close we are",
+        "たのめる is the potential form of たのむ. The whole phrase before なか describes the relationship."
+      ]
+    ],
+    "checks": [
+      [
+        "朝、犬の散歩で会うたびに挨拶をしていたら、今では旅行の間、犬を預け合う仲になった。",
+        "あさ、いぬの さんぽで あうたびに あいさつを していたら、いまでは りょこうの あいだ、いぬを あずけあう なかに なった。",
+        "We said hello every time we met on our morning dog walks. Now we look after each other’s dogs during trips.",
+        "What best shows that the relationship has grown?",
+        "They trust each other with their pets",
+        "They travel everywhere together",
+        "They have stopped greeting each other",
+        "あずけあう expresses mutual trust in caring for the dogs. Each takes a turn."
+      ],
+      [
+        "畑に通ううちに、近所の人に名前を覚えてもらった。最近は道で会っても、向こうから声をかけてくれる。",
+        "はたけに かよううちに、きんじょの ひとに なまえを おぼえてもらった。さいきんは みちで あっても、むこうから こえを かけてくれる。",
+        "As I kept going to the vegetable patch, the neighbours learnt my name. These days they even greet me first in the street.",
+        "Who now tends to start a conversation in the street?",
+        "People from the neighbourhood",
+        "The gardener telling the story",
+        "Visitors asking for directions",
+        "むこうから means the initiative comes from the other side. Here that means the neighbours."
+      ]
+    ]
+  },
+  {
+    "id": "n3-work",
+    "name": "A deadline moves",
+    "kana": "しめきりの へんこう",
+    "goal": "Work out a revised deadline and negotiate a smaller first delivery.",
+    "prompt": "Tell a colleague why a deadline is difficult. Offer an interim result and say when the rest will be ready.",
+    "lines": [
+      [
+        "明日の打ち合わせ、午前中に変わったそうですね。",
+        "I hear tomorrow’s meeting has been moved to the morning.",
+        "あしたのうちあわせ、|tomorrow’s meeting~ごぜんちゅうに|to the morning~かわったそうですね|I hear it has changed",
+        "A complete past form before そうです reports information heard from someone else."
+      ],
+      [
+        "ええ、先方の都合で、十時からになりました。",
+        "Yes, it’ll start at ten to fit the client’s schedule.",
+        "ええ、|yes~せんぽうのつごうで、|to suit the other party~じゅうじからになりました|it has changed to a ten o’clock start",
+        "せんぽう refers politely to the other party. で gives the reason for the change."
+      ],
+      [
+        "資料を九時までに送ってもらえませんか。",
+        "Could you send the materials by nine?",
+        "しりょうを|the materials~くじまでに|by nine~おくってもらえませんか|could you send them for me?",
+        "てもらえませんか frames a request as asking whether a favour is possible."
+      ],
+      [
+        "全部となると、ちょっと間に合いそうにありません。",
+        "If you mean all of it, I doubt I can get it ready in time.",
+        "ぜんぶとなると、|if it comes to all of it~ちょっと|I’m afraid~まにあいそうにありません|it looks unlikely I’ll make it in time",
+        "A verb stem before そうにありません predicts an unlikely outcome. ちょっと softens the refusal."
+      ],
+      [
+        "では、数字をまとめた表だけでも助かります。",
+        "In that case, even just the table summarising the figures would help.",
+        "では、|in that case~すうじを|the figures~まとめた|that brings together~ひょうだけでも|even just the table~たすかります|would help",
+        "だけでも sets a useful minimum. The clause before ひょう explains which table."
+      ],
+      [
+        "分かりました、表を先に送って、残りは昼までに仕上げます。",
+        "Understood. I’ll send the table first and finish the rest by noon.",
+        "わかりました、|understood~ひょうをさきにおくって、|I’ll send the table first~のこりは|as for the rest~ひるまでに|by noon~しあげます|I’ll finish it",
+        "のこりは sets the remaining work apart and gives it a separate deadline."
+      ]
+    ],
+    "checks": [
+      [
+        "会議は三時ですが、資料を印刷するので、二時半までに送ってください。写真は後でも構いません。",
+        "かいぎは さんじですが、しりょうを いんさつするので、にじはんまでに おくってください。しゃしんは あとでも かまいません。",
+        "The meeting is at three, but we need to print the materials, so please send them by half past two. The photos can come later.",
+        "What needs to arrive by half past two?",
+        "The materials apart from the photos",
+        "Only the photos",
+        "Everything including the photos",
+        "The printing deadline applies to the materials. あとでもかまいません makes an exception for the photographs."
+      ],
+      [
+        "今日中に全部直すのは難しそうです。最初のページだけでよければ、昼休みが終わるまでにできます。",
+        "きょうじゅうに ぜんぶ なおすのは むずかしそうです。さいしょの ページだけで よければ、ひるやすみが おわるまでに できます。",
+        "It looks difficult to fix everything today. If just the first page will do, I can manage that by the end of lunch.",
+        "What can the speaker commit to?",
+        "Fixing one page by the end of lunch",
+        "Fixing all pages before lunch",
+        "Finishing the entire document today",
+        "だけでよければ narrows the offer to a single page. The first sentence casts doubt on finishing everything."
+      ]
+    ]
+  },
+  {
+    "id": "n3-gym",
+    "name": "The gym around the corner",
+    "kana": "ちかくの ジム",
+    "goal": "Pick out the real reason behind an apparently surprising choice.",
+    "prompt": "Compare two places you could go regularly. Admit one drawback of your choice and explain what matters more.",
+    "lines": [
+      [
+        "駅前のジム、もうやめちゃったの？",
+        "Have you already given up the gym by the station?",
+        "えきまえのジム、|the gym by the station~もう|already~やめちゃったの|have you given it up?",
+        "ちゃった replaces てしまった. With もう, the question conveys surprise at how soon it happened."
+      ],
+      [
+        "うん、気に入らなかったわけじゃないんだけどね。",
+        "Yeah, though it’s not that I disliked it.",
+        "うん、|yeah~きにいらなかった|I didn’t like it~わけじゃないんだけどね|that’s not the reason, though",
+        "わけじゃない rejects the obvious explanation and leaves room for the real one."
+      ],
+      [
+        "仕事が終わる頃には、いつも混んでいてさ。",
+        "It was always packed by the time I finished work.",
+        "しごとが|work~おわるころには、|by the time it ended~いつも|always~こんでいてさ|it was packed, you see",
+        "ころには places us around a usual time. Ending in てさ keeps the explanation open."
+      ],
+      [
+        "運動するより、順番を待ってる時間のほうが長いくらいだった。",
+        "I practically spent longer waiting my turn than exercising.",
+        "うんどうするより、|than exercising~じゅんばんを|my turn~まってるじかんのほうが|the time spent waiting~ながいくらいだった|was almost longer",
+        "くらい gives a vivid sense of degree. The comparison helps the listener picture the crowd."
+      ],
+      [
+        "今のジムは、狭いわりに器具がそろってるよ。",
+        "My new place is well equipped for somewhere so small.",
+        "いまのジムは、|my current gym~せまいわりに|considering how small it is~きぐが|the equipment~そろってるよ|is all there",
+        "わりに signals a result that goes against an expectation based on size."
+      ],
+      [
+        "何より、家から歩いて通えるのがいいんだ。",
+        "Best of all, I can walk there from home.",
+        "なにより、|above all~いえから|from home~あるいて|on foot~かよえるのが|being able to go regularly~いいんだ|is what I like",
+        "なにより ranks this reason above the others. の turns being able to walk there into the subject."
+      ]
+    ],
+    "checks": [
+      [
+        "新しい教室は安いわけじゃない。でも、残業で休んでも別の日に参加できるのがありがたい。",
+        "あたらしい きょうしつは やすいわけじゃない。でも、ざんぎょうで やすんでも べつの ひに さんかできるのが ありがたい。",
+        "The new class isn’t particularly cheap. But I really appreciate being able to attend another day if overtime makes me miss it.",
+        "Which feature makes the class worthwhile?",
+        "Flexible attendance",
+        "Lower fees",
+        "Shorter working hours",
+        "The speaker rules out price and praises the chance to make up a missed class."
+      ],
+      [
+        "前のプールも悪くなかったよ。ただ、行って帰るだけで一時間かかってね。今はその分、長く泳げるんだ。",
+        "まえの プールも わるくなかったよ。ただ、いって かえるだけで いちじかん かかってね。いまは そのぶん、ながく およげるんだ。",
+        "The old pool was fine too. It just took an hour to get there and back. Now I can spend that saved time swimming longer.",
+        "What probably changed after switching pools?",
+        "The round trip got shorter",
+        "The pool opened an hour later",
+        "The old pool became unusable",
+        "そのぶん refers back to the time spent travelling. Some of that time is now available for swimming."
+      ]
+    ]
+  },
+  {
+    "id": "n3-wallet",
+    "name": "Where did I leave it?",
+    "kana": "さいふの ゆくえ",
+    "goal": "Compare a memory with new evidence and revise a conclusion.",
+    "prompt": "Explain where you thought you left something, what detail changed your mind and where you found it.",
+    "lines": [
+      [
+        "財布がないことに気づいたのは、駅の改札の前だった。",
+        "It was in front of the station ticket gates that I noticed my wallet was missing.",
+        "さいふがないことに|that my wallet was missing~きづいたのは、|where I noticed~えきのかいさつの|the station ticket gates~まえだった|it was in front of",
+        "The clause ending in のは sets up the detail in focus. Here it is the place of discovery."
+      ],
+      [
+        "確か、喫茶店でお金を払ったときにはあったはずだ。",
+        "I’m fairly sure I had it when I paid at the café.",
+        "たしか、|if I remember correctly~きっさてんで|at the café~おかねをはらったときには|when I paid~あったはずだ|I must have had it",
+        "たしか introduces a recollection. A past verb plus はずだ expresses what the speaker believes must have happened."
+      ],
+      [
+        "席に置いたまま出てきたのかもしれない。",
+        "Maybe I walked out leaving it on my seat.",
+        "せきに|on my seat~おいたまま|leaving it there~でてきた|I came out~のかもしれない|it might be that",
+        "たまま shows a state continuing through a later action. かもしれない marks this as one possibility."
+      ],
+      [
+        "ところが、店に電話してみると、意外な返事が返ってきた。",
+        "But when I rang the café, I got an unexpected reply.",
+        "ところが、|however~みせにでんわしてみると、|when I tried calling the café~いがいなへんじが|an unexpected reply~かえってきた|came back",
+        "てみると introduces what someone discovers by trying something."
+      ],
+      [
+        "お客様、今日はスマホでお支払いになりましたよ。",
+        "You paid with your phone today.",
+        "おきゃくさま、|dear customer~きょうは|today~スマホで|using your phone~おしはらいになりましたよ|you paid",
+        "お followed by a verb stem and になる is a respectful way to describe a customer’s action."
+      ],
+      [
+        "結局、財布は朝からずっと家の机の上にあった。",
+        "In the end, my wallet had been on my desk at home all morning.",
+        "けっきょく、|in the end~さいふは|my wallet~あさからずっと|ever since the morning~いえのつくえのうえに|on my desk at home~あった|was there",
+        "けっきょく introduces the eventual answer. ずっと shows that the wallet never moved."
+      ]
+    ],
+    "checks": [
+      [
+        "鍵は会社に忘れたはずだと思ったが、帰りに自分で自転車の鍵を開けたことを思い出した。",
+        "かぎは かいしゃに わすれたはずだと おもったが、かえりに じぶんで じてんしゃの かぎを あけたことを おもいだした。",
+        "I thought I must have left the key at work, but I remembered unlocking my bike myself on the way home.",
+        "What does the memory suggest about the bike key?",
+        "The speaker had it when leaving on the bike",
+        "It was inside the office the whole time",
+        "Someone else unlocked the bike",
+        "Unlocking the bike personally contradicts the first explanation."
+      ],
+      [
+        "傘立てに私の傘はなかった。代わりに、色も形もよく似た傘が一本だけ残っていた。",
+        "かさたてに わたしの かさは なかった。かわりに、いろも かたちも よく にた かさが いっぽんだけ のこっていた。",
+        "My umbrella was missing from the stand. Instead there was just one umbrella left that was very similar in colour and shape.",
+        "Which explanation does the remaining umbrella suggest?",
+        "Someone may have taken the wrong one",
+        "The speaker definitely left theirs at home",
+        "The stand had been completely emptied",
+        "The similar umbrella makes a mix-up plausible, although the speaker cannot be certain."
+      ]
+    ]
+  },
+  {
+    "id": "n3-library",
+    "name": "A library notice",
+    "kana": "としょかんの おしらせ",
+    "goal": "Apply a temporary rule and identify the exception that affects you.",
+    "prompt": "Explain a closure to a friend who has borrowed two different items. Tell them what to return and what to keep for now.",
+    "lines": [
+      [
+        "館内の工事のため、来週の月曜日から金曜日まで休館します。",
+        "The library will close from Monday to Friday next week for building work.",
+        "かんないのこうじのため、|due to work inside the building~らいしゅうの|next week’s~げつようびから|from Monday~きんようびまで|to Friday~きゅうかんします|we will be closed",
+        "A noun followed by のため often gives the reason in a formal notice. Both endpoint days are included."
+      ],
+      [
+        "休館中も、入り口の横にある返却箱はご利用いただけます。",
+        "While we’re closed, you can still use the returns box beside the entrance.",
+        "きゅうかんちゅうも、|even during the closure~いりぐちのよこにある|located beside the entrance~へんきゃくばこは|the returns box~ごりよういただけます|you may use",
+        "ちゅうも extends permission into the closure. ごりよういただけます politely tells visitors what is available."
+      ],
+      [
+        "ただし、図鑑などの大きな本は箱に入りません。",
+        "However, large books such as illustrated reference books won’t fit in the box.",
+        "ただし、|however~ずかんなどの|such as illustrated reference books~おおきなほんは|large books~はこにはいりません|won’t fit in the box",
+        "ただし limits the preceding rule. など makes the reference books one example of a wider group."
+      ],
+      [
+        "無理に入れずに、土曜日以降に窓口までお持ちください。",
+        "Please bring them to the desk on Saturday or later, without forcing them into the box.",
+        "むりにいれずに、|without forcing them in~どようびいこうに|on Saturday or later~まどぐちまで|to the desk~おもちください|please bring them",
+        "ずに expresses doing one thing without doing another. いこう includes the named day."
+      ],
+      [
+        "休館中に返却日を迎える本は、期限を一週間延長します。",
+        "Books due during the closure will have their due dates extended by one week.",
+        "きゅうかんちゅうに|during the closure~へんきゃくびをむかえる|reach their due date~ほんは、|as for books that~きげんを|the deadline~いっしゅうかん|one week~えんちょうします|we will extend",
+        "Everything before ほん specifies which books qualify for the extension."
+      ],
+      [
+        "延長の手続きは必要ありません。",
+        "You don’t need to apply for the extension.",
+        "えんちょうの|for the extension~てつづきは|formalities~ひつようありません|are unnecessary",
+        "ひつようありません means no action is required. The paperwork is taken care of automatically."
+      ]
+    ],
+    "checks": [
+      [
+        "工事中も本の受け取りはできます。ただし、予約した方に限ります。当日は予約番号をお知らせください。",
+        "こうじちゅうも ほんの うけとりは できます。ただし、よやくした かたに かぎります。とうじつは よやくばんごうを おしらせください。",
+        "Book collection is available during the work, but only to those who have reserved. Please give us your reservation number on the day.",
+        "Who can collect a book during the work?",
+        "Someone with a reservation and its number",
+        "Anyone who can name the book",
+        "Anyone returning another item",
+        "かたにかぎります limits eligibility to people who booked. They must give the number when collecting."
+      ],
+      [
+        "今月中に期限が切れるカードは、自動的に一か月延長されます。来月以降に切れる方は、通常どおり手続きをお願いします。",
+        "こんげつちゅうに きげんが きれる カードは、じどうてきに いっかげつ えんちょうされます。らいげついこうに きれる かたは、つうじょうどおり てつづきを おねがいします。",
+        "Cards expiring this month are automatically extended by a month. If yours expires next month or later, please renew as usual.",
+        "Your card expires next month. What applies to you?",
+        "The usual renewal process",
+        "An automatic one-month extension",
+        "An extension limited to this month",
+        "らいげついこう includes next month itself. Only cards expiring this month get the automatic extension."
+      ]
+    ]
+  },
+  {
+    "id": "n3-festival",
+    "name": "News from the riverbank",
+    "kana": "かわぞいの まつり",
+    "goal": "Follow a live update and separate confirmed changes from possible ones.",
+    "prompt": "Give a short festival update with one confirmed change, one activity that stays put and one decision still to come.",
+    "lines": [
+      [
+        "こちらは、夕方から夏祭りが開かれる川沿いの公園です。",
+        "I’m at the riverside park where the summer festival gets under way this evening.",
+        "こちらは、|here we are at~ゆうがたから|from early evening~なつまつりがひらかれる|where the summer festival will be held~かわぞいのこうえんです|the riverside park",
+        "ひらかれる is passive. The entire clause before かわぞいのこうえん identifies the location of the report."
+      ],
+      [
+        "先ほどから風が強くなり、屋台の準備が一時止まっています。",
+        "The wind has picked up in the past few minutes, and work to set up the stalls is temporarily on hold.",
+        "さきほどから|since a short while ago~かぜがつよくなり、|the wind has grown strong~やたいのじゅんびが|preparations for the stalls~いちじ|temporarily~とまっています|are on hold",
+        "なり links events in a report. とまっています describes the resulting standstill."
+      ],
+      [
+        "実行委員会によりますと、太鼓の演奏は予定どおり行うそうです。",
+        "According to the organising committee, the drumming will go ahead as scheduled.",
+        "じっこういいんかい|organising committee~によりますと、|according to~たいこのえんそうは|the drum performance~よていどおり|as planned~おこなうそうです|will reportedly go ahead",
+        "によりますと is a formal way to name a source. どおり confirms the plan still holds."
+      ],
+      [
+        "一方、踊りの会場は近くの体育館に変更されました。",
+        "The dance venue, meanwhile, has been moved to a nearby sports hall.",
+        "いっぽう、|meanwhile~おどりのかいじょうは|the dance venue~ちかくのたいいくかんに|to a nearby sports hall~へんこうされました|has been changed",
+        "いっぽう shifts attention to a contrasting case. The past form confirms this change is settled."
+      ],
+      [
+        "花火については、このまま風が収まらなければ、中止になる可能性があります。",
+        "As for the fireworks, they may be cancelled if the wind doesn’t ease.",
+        "はなびについては、|as for the fireworks~このまま|with things as they are~かぜがおさまらなければ、|if the wind doesn’t ease~ちゅうしになる|be cancelled~かのうせいがあります|there is a possibility",
+        "かのうせいがあります leaves the outcome open. The condition ends in なければ."
+      ],
+      [
+        "最終的な判断は、午後五時に公式サイトで発表されます。",
+        "The final decision will be announced on the official website at five this afternoon.",
+        "さいしゅうてきな|final~はんだんは、|the decision~ごごごじに|at five this afternoon~こうしきサイトで|on the official website~はっぴょうされます|will be announced",
+        "The passive はっぴょうされます puts the decision first and leaves the announcer unnamed."
+      ]
+    ],
+    "checks": [
+      [
+        "行列は予定どおり駅前を出発しますが、雨のため、終点が公園から市役所に変わりました。",
+        "ぎょうれつは よていどおり えきまえを しゅっぱつしますが、あめのため、しゅうてんが こうえんから しやくしょに かわりました。",
+        "The parade will set off from the station as planned, but because of rain the finish has moved from the park to city hall.",
+        "Where should you wait to see the end of the parade?",
+        "At city hall",
+        "In the park",
+        "Outside the station",
+        "The start is unchanged. から identifies the old finish and に the new one."
+      ],
+      [
+        "午後の試合は中止が決まりました。夜の試合を行うかどうかは、四時の天気を見て決めるそうです。",
+        "ごごの しあいは ちゅうしが きまりました。よるの しあいを おこなうかどうかは、よじの てんきを みて きめるそうです。",
+        "The afternoon match has been cancelled. Apparently they’ll decide whether to play the evening match after checking the weather at four.",
+        "Which plan remains open?",
+        "Whether the evening match will go ahead",
+        "Whether the afternoon match will go ahead",
+        "Whether the evening match will start at four",
+        "かどうか marks the question still awaiting a decision. Four is the weather check."
+      ]
+    ]
+  },
+  {
+    "id": "n3-market",
+    "name": "A second life for fruit",
+    "kana": "くだものの いきさき",
+    "goal": "Connect the problem, solution and unexpected result in a local news story.",
+    "prompt": "Describe something that often goes to waste. Propose a different use and predict who else might benefit.",
+    "lines": [
+      [
+        "この町では、形が悪いという理由だけで、多くのりんごが捨てられていました。",
+        "In this town, many apples used to be thrown away simply because of their shape.",
+        "このまちでは、|in this town~かたちがわるい|the shape is poor~というりゆうだけで、|for the sole reason that~おおくのりんごが|many apples~すてられていました|used to be discarded",
+        "というりゆうだけで singles out one reason. The past continuous passive suggests an established practice."
+      ],
+      [
+        "味は店に並ぶものとほとんど変わらないのに、もったいないですよね。",
+        "What a waste, considering they taste almost the same as the ones on shop shelves.",
+        "あじは|as for the taste~みせにならぶものと|compared with the ones in shops~ほとんどかわらないのに、|even though there’s almost no difference~もったいないですよね|what a waste, isn’t it?",
+        "もの stands for the apples. のに draws attention to the gap between their quality and their fate."
+      ],
+      [
+        "そこで、地元の高校生が、農家と一緒にジャムを作り始めました。",
+        "So local high school students started making jam with the growers.",
+        "そこで、|so, in response~じもとのこうこうせいが、|local high school students~のうかといっしょに|together with growers~ジャムをつくりはじめました|started making jam",
+        "そこで introduces a response to a problem. A verb stem followed by はじめる marks the start of the activity."
+      ],
+      [
+        "去年の秋、試しに百個売り出したところ、わずか二時間で売り切れました。",
+        "Last autumn they put a hundred jars on sale as a trial and sold out in just two hours.",
+        "きょねんのあき、|last autumn~ためしに|as a trial~ひゃっこ|one hundred jars~うりだしたところ、|when they put them on sale~わずかにじかんで|in just two hours~うりきれました|they sold out",
+        "A past verb before ところ introduces an observed result. わずか stresses how short the time was."
+      ],
+      [
+        "評判が広がり、今では町の外からも注文が入るようになったそうです。",
+        "Word spread, and apparently orders have now started coming from outside the town too.",
+        "ひょうばんがひろがり、|word spread~いまでは|by now~まちのそとからも|even from outside town~ちゅうもんがはいる|orders come in~ようになったそうです|this has reportedly started happening",
+        "ようになった describes a change over time. そうです attributes that change to a source."
+      ],
+      [
+        "今年は、りんごに加えて、傷のついた桃も使う予定です。",
+        "This year they plan to use bruised peaches as well as apples.",
+        "ことしは、|this year~りんごにくわえて、|in addition to apples~きずのついたももも|bruised peaches too~つかうよていです|they plan to use",
+        "にくわえて adds a new item while keeping the original one. よてい distinguishes a plan from an achieved result."
+      ]
+    ],
+    "checks": [
+      [
+        "売れ残ったパンを使ってお菓子を作ったところ、パンよりも人気が出ました。今ではお菓子のためにパンを焼く日もあります。",
+        "うれのこった パンを つかって おかしを つくったところ、パンよりも にんきが でました。いまでは おかしの ために パンを やく ひも あります。",
+        "When they made sweets from unsold bread, the sweets proved more popular than the bread. Some days they now bake bread specially for the sweets.",
+        "What is surprising about the outcome?",
+        "A use for leftovers now needs fresh supplies",
+        "The bakery has stopped making bread",
+        "The sweets were less popular than expected",
+        "The bakery started by using excess bread. Demand now sometimes exceeds those leftovers."
+      ],
+      [
+        "小さすぎて出荷できない魚を、地元の店がスープにしました。好評だったため、来月からは学校の給食にも出す予定です。",
+        "ちいさすぎて しゅっかできない さかなを、じもとの みせが スープに しました。こうひょうだったため、らいげつからは がっこうの きゅうしょくにも だす よていです。",
+        "A local restaurant made soup from fish too small to ship. Because it was so well received, there are plans to serve it in school lunches from next month.",
+        "Which result has already happened?",
+        "The restaurant’s soup received a good response",
+        "Schools have begun serving the soup",
+        "The small fish can now be shipped",
+        "こうひょうだった reports the response in the past. The school lunches are still a plan."
+      ]
+    ]
+  },
+  {
+    "id": "n3-opinion",
+    "name": "The empty bus",
+    "kana": "からっぽの バス",
+    "goal": "Identify a writer’s position even when they acknowledge the other side.",
+    "prompt": "Give your view on a local service. Acknowledge a fair objection, then propose a compromise and explain who it would help.",
+    "lines": [
+      [
+        "駅と山のふもとを結ぶバスを減らすという話が出ている。",
+        "There’s talk of cutting the number of buses between the station and the foot of the mountain.",
+        "えきとやまのふもとを|the station and the foot of the mountain~むすぶバスを|the bus linking them~へらすという|about cutting the number~はなしがでている|there is talk",
+        "というはなしがでている reports a proposal under discussion. It leaves the decision open."
+      ],
+      [
+        "確かに、平日の昼間は乗客がほとんどいない。",
+        "It’s true there are hardly any passengers during the day on weekdays.",
+        "たしかに、|admittedly~へいじつのひるまは|during weekday daytime~じょうきゃくが|passengers~ほとんどいない|are hardly present",
+        "たしかに concedes a point. With a negative verb, ほとんど means hardly any."
+      ],
+      [
+        "だからといって、どの時間帯も同じように減らしていいのだろうか。",
+        "But does that really mean it’s all right to make the same cuts at every time of day?",
+        "だからといって、|even so~どのじかんたいも|every time slot~おなじように|in the same way~へらしていい|is it all right to cut~のだろうか|I wonder whether",
+        "だからといって challenges a conclusion drawn from the previous fact. The question signals the writer’s doubt."
+      ],
+      [
+        "朝の便がなくなると、車を持たない人は病院に通えなくなる。",
+        "If the morning service disappears, people without cars will no longer be able to get to hospital regularly.",
+        "あさのびんがなくなると、|if the morning service goes~くるまをもたないひとは|people without a car~びょういんに|to hospital~かよえなくなる|will lose the ability to travel regularly",
+        "The conditional と presents a likely consequence. かよえなくなる combines potential, negative and change."
+      ],
+      [
+        "一方で、昼間なら、もっと小さなバスでも十分だと思う。",
+        "On the other hand, I think a much smaller bus would be enough in the daytime.",
+        "いっぽうで、|on the other hand~ひるまなら、|for daytime services~もっとちいさなバスでも|even a much smaller bus~じゅうぶんだとおもう|I think would be enough",
+        "なら limits the proposal to daytime services. でも suggests that even a smaller option would suffice."
+      ],
+      [
+        "本数を減らす前に、利用者の声を聞いてみてはどうだろう。",
+        "Before cutting the number of services, why not ask the people who use them?",
+        "ほんすうをへらすまえに、|before reducing service frequency~りようしゃのこえを|the views of users~きいてみては|try asking~どうだろう|how about it?",
+        "てみてはどうだろう is a soft proposal. こえ refers to opinions here."
+      ]
+    ],
+    "checks": [
+      [
+        "確かに夜の図書館は利用者が少ない。だからといって、毎日早く閉めると仕事帰りに寄れなくなる。週に二日だけでも今の時間を残してほしい。",
+        "たしかに よるの としょかんは りようしゃが すくない。だからといって、まいにち はやく しめると しごとがえりに よれなくなる。しゅうに ふつかだけでも いまの じかんを のこしてほしい。",
+        "Admittedly, few people use the library in the evening. But if it closes early every day, it’ll be impossible to visit after work. I’d like the present hours kept at least two days a week.",
+        "Which policy would meet the writer’s minimum request?",
+        "Keep two late evenings each week",
+        "Close early every evening",
+        "Open two mornings a week instead",
+        "The writer acknowledges low use but asks to preserve some evening access. だけでも signals a minimum."
+      ],
+      [
+        "会議の数を減らせば、仕事が早く進むとは限らない。短い相談で解決することもある。まず、毎回全員が出る必要があるか考えてみてはどうか。",
+        "かいぎの かずを へらせば、しごとが はやく すすむとは かぎらない。みじかい そうだんで かいけつする こともある。まず、まいかい ぜんいんが でる ひつようが あるか かんがえてみては どうか。",
+        "Fewer meetings don’t necessarily mean work goes faster. A quick discussion can solve things. Why not first consider whether everyone needs to attend every time?",
+        "What does the writer want to review first?",
+        "Who needs to attend each meeting",
+        "How to cancel every short meeting",
+        "How to require everyone to attend",
+        "とはかぎらない questions an assumption about frequency. The final suggestion focuses on attendance."
+      ]
+    ]
+  }
+]

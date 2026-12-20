@@ -1,0 +1,12 @@
+12-20 06:40:49.406 28392 28406 I TestRunner: started: damagedBackupLeavesDataUnchanged(com.elgansayer.renshuuislands.BackupImportTest)
+12-20 06:40:49.433 28392 28399 W System  : A resource failed to call close. 
+12-20 06:40:49.439   641  1007 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-20 06:40:49.605 28392 28399 W System  : A resource failed to call SQLiteConnectionPool.close. 
+12-20 06:40:49.605 28392 28399 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.elgansayer.renshuuislands/no_backup/content/content.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-20 06:40:49.605 28392 28399 W System  : A resource failed to call SQLiteConnection.close. 
+12-20 06:40:49.605 28392 28399 W System  : A resource failed to call close. 
+12-20 06:40:49.605 28392 28399 W System  : A resource failed to call close. 
+12-20 06:40:49.605 28392 28399 W System  : A resource failed to call SQLiteConnectionPool.close. 
+12-20 06:40:49.605 28392 28399 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.elgansayer.renshuuislands/no_backup/content/content.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-20 06:40:49.605 28392 28399 W System  : A resource failed to call SQLiteConnection.close. 
+12-20 06:40:49.728 28392 28406 I TestRunner: finished: damagedBackupLeavesDataUnchanged(com.elgansayer.renshuuislands.BackupImportTest)

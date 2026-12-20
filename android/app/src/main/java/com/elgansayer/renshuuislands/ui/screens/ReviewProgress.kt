@@ -1,0 +1,215 @@
+package com.elgansayer.renshuuislands.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.elgansayer.renshuuislands.core.progress.Progress
+import com.elgansayer.renshuuislands.core.walk.Lang
+import com.elgansayer.renshuuislands.ui.AppModel
+import com.elgansayer.renshuuislands.ui.Choices
+import com.elgansayer.renshuuislands.ui.Heading
+import com.elgansayer.renshuuislands.ui.Kicker
+import com.elgansayer.renshuuislands.ui.Meter
+import com.elgansayer.renshuuislands.ui.PrimaryButton
+import com.elgansayer.renshuuislands.ui.QuietButton
+import com.elgansayer.renshuuislands.ui.RiCard
+import com.elgansayer.renshuuislands.ui.SecondaryButton
+import com.elgansayer.renshuuislands.ui.line
+import com.elgansayer.renshuuislands.ui.theme.Ri
+import com.elgansayer.renshuuislands.ui.withSetting
+
+@Composable
+fun ReviewScreen(model: AppModel, openIsland: (String) -> Unit) {
+    val ready by model.ready.collectAsStateWithLifecycle()
+    val s by model.learner.collectAsStateWithLifecycle()
+    val content = ready?.content ?: return
+    val t = Ri.c
+    val day = model.today()
+    val due = remember(s.progress, day) {
+        val ids = s.progress.records.keys.filter { Progress.due(s.progress, it, day) }
+        Progress.rank(s.progress, ids, day).mapNotNull { content.line(s, it) }
+    }
+    var reviewing by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Kicker("Review")
+            Heading(if (due.isEmpty()) "No reviews due" else if (due.size == 1) "1 sentence is due" else "${due.size} sentences are due", style = MaterialTheme.typography.headlineMedium)
+            Text("Reviews come back after a day, then a week when you get them right. Listening alone never marks a line as known.", color = t.muted)
+            if (reviewing && due.isNotEmpty()) {
+                // Practice questions (blank, builder) need word tokens: load full lines, as the island screen does.
+                val round = remember(due) { due.take(5).map { l -> if (l.tokens.isEmpty()) content.fullSentence(l.id) ?: l else l } }
+                PracticePanel(model, s, round, due + content.courseIslands.take(20).flatMap { content.builtinLines(it.id) })
+                SecondaryButton("Finish review", { reviewing = false })
+            } else if (due.isNotEmpty()) {
+                PrimaryButton(if (due.size == 1) "Review 1 due sentence" else "Review ${minOf(5, due.size)} of ${due.size}", { reviewing = true })
+                due.take(30).forEach { l ->
+                    RiCard(padding = 14.dp, onClick = { openIsland(l.islandId) }) {
+                        Text(l.kana, color = t.text)
+                        Text(l.english, color = t.muted, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+            val favs = s.favorites.mapNotNull { content.line(s, it) }
+            Spacer(Modifier.height(8.dp))
+            Heading("Favourites")
+            if (favs.isEmpty()) Text("Tap the star on any line to keep it here.", color = t.muted)
+            favs.forEach { l ->
+                RiCard(padding = 14.dp) {
+                    Text(l.kana, color = t.text)
+                    Text(l.english, color = t.muted, style = MaterialTheme.typography.bodySmall)
+                    Row {
+                        QuietButton("Japanese", { model.preview.line(l, Lang.JA) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+                        QuietButton("Open island", { openIsland(l.islandId) })
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ProgressScreen(model: AppModel, onOpen: (route: String) -> Unit = {}) {
+    val ready by model.ready.collectAsStateWithLifecycle()
+    val s by model.learner.collectAsStateWithLifecycle()
+    val content = ready?.content ?: return
+    val t = Ri.c
+    val day = model.today()
+    val goal = s.settingNumber("dailyGoal").toInt()
+    val ids = remember(content) { content.contentIds.coreSentenceIds }
+    val o = remember(s.progress, s.activity, day, goal) { Progress.overview(s.progress, s.activity, ids + s.sentences.map { it.id }, day, goal) }
+    val levels = remember(s.passes, s.progress) {
+        listOf("N5", "N4", "N3", "N2").map { lv ->
+            val lines = content.courseIslands.filter { it.level == lv }.flatMap { content.builtinLines(it.id) }
+            val heard = lines.count { (s.passes[it.id] ?: 0) > 0 || (s.progress.records[it.id]?.listens ?: 0) > 0 }
+            Triple(lv, heard, lines.size)
+        }
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Kicker("Progress")
+            Heading("${o.today} / ${o.goal} sentences today", style = MaterialTheme.typography.headlineMedium)
+            Meter(o.today.toFloat() / o.goal, label = "${o.today} of ${o.goal} sentences today")
+            Text(
+                if (o.today >= o.goal) "Your small goal is complete. You can stop here or enjoy some more."
+                else "Island study, listening, practice and story check-ins count. Repeated sentences count once towards this goal.",
+                color = t.muted,
+            )
+            Text("Daily goal", style = MaterialTheme.typography.titleSmall, color = t.text)
+            Choices(listOf(2 to "2", 5 to "5", 10 to "10"), goal, { g -> model.update { it.withSetting("dailyGoal", g) } })
+            Text("No streak is lost when you take a day off. The player never stops because you reached a goal.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+
+            RiCard {
+                Text("Last 7 days", style = MaterialTheme.typography.titleSmall, color = t.text)
+                Spacer(Modifier.height(6.dp))
+                val max = (o.last7.maxOfOrNull { it.second } ?: 1).coerceAtLeast(1)
+                o.last7.forEach { (d, n) ->
+                    Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = "$d, $n sentences" }, verticalAlignment = Alignment.CenterVertically) {
+                        Text(d.takeLast(5), Modifier.widthIn(min = 56.dp), color = t.muted, style = MaterialTheme.typography.bodySmall)
+                        Meter(n.toFloat() / max, Modifier.weight(1f).padding(horizontal = 8.dp))
+                        Text("$n", color = t.text, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Stat("${o.known}", "known lines")
+                Stat("${o.checkedKnown}", "known from checks")
+                Stat("${o.parked}", "set aside")
+                Stat("${o.listens}", "listens")
+                Stat(if (o.attempts > 0) "${Math.round(o.correct * 100.0 / o.attempts)}%" else "–", "check accuracy")
+                Stat("${o.activeDays}", "active days")
+            }
+            com.elgansayer.renshuuislands.ui.course.CourseSummary(model) { onOpen("course") }
+            FeatureSummaries(model, s, day, onOpen)
+            Heading("Course coverage")
+            Text("Levels are practice bands for this course, not exam grades.", style = MaterialTheme.typography.bodySmall, color = t.muted)
+            levels.forEach { (lv, heard, total) ->
+                Column {
+                    Row { Text(lv, Modifier.weight(1f), color = t.text); Text("$heard / $total heard", color = t.muted) }
+                    Meter(heard.toFloat() / total.coerceAtLeast(1), label = "$lv: $heard of $total lines heard")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Stat(value: String, label: String) {
+    val t = Ri.c
+    RiCard(Modifier.widthIn(min = 140.dp, max = 200.dp), padding = 14.dp) {
+        Text(value, style = MaterialTheme.typography.headlineSmall, color = t.text)
+        Text(label, style = MaterialTheme.typography.bodySmall, color = t.muted)
+    }
+}
+
+
+/**
+ * app.js progress view: `kanji.summary()`, `exam.summary()` and `dictionary.summary()` cards, each
+ * with its way in.
+ */
+@Composable
+private fun FeatureSummaries(model: AppModel, s: com.elgansayer.renshuuislands.core.backup.UserState, day: String, onOpen: (String) -> Unit) {
+    val t = Ri.c
+    val ready by model.ready.collectAsStateWithLifecycle()
+    val content = ready?.content ?: return
+    val words = com.elgansayer.renshuuislands.ui.words.rememberWordsData(model)
+    val kanji = remember(s.kanji, day) { com.elgansayer.renshuuislands.core.words.KanjiBank.from(s.kanji).summary(day) }
+    val centre = remember(content) { com.elgansayer.renshuuislands.core.exams.ExamCentre(com.elgansayer.renshuuislands.core.exams.PaperBank.of(content.papers)) }
+    val exams = remember(s.exams, day) { centre.load(s.exams, model.graph.clock.nowMs(), day) }
+    RiCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Heading("Kanji", Modifier.weight(1f))
+            QuietButton("Study kanji", { onOpen("kanji") })
+        }
+        Text("${kanji.unlocked} unlocked · ${kanji.marked} marked by you · ${kanji.retained} checked on separate days · ${kanji.due} due", color = t.muted)
+    }
+    RiCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Heading("Exam history", Modifier.weight(1f))
+            QuietButton("Exam centre", { onOpen("exams") })
+        }
+        exams.active?.let { Text("${com.elgansayer.renshuuislands.core.exams.ExamCentre.label(it)} · In progress", color = t.muted) }
+        if (exams.history.isEmpty()) Text("Try a short diagnostic to find your weakest skill.", color = t.muted)
+        exams.history.take(4).forEach { h ->
+            val sc = centre.score(h)
+            Text(com.elgansayer.renshuuislands.core.exams.ExamCentre.label(h), color = t.text, style = MaterialTheme.typography.titleSmall)
+            Text("${h.date} · ${sc.yes} / ${h.ids.size} correct", color = t.muted, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    if (words != null) {
+        val bank = remember(s.dictionary) { com.elgansayer.renshuuislands.core.words.WordBank.from(s.dictionary) }
+        val v = remember(words, bank) { words.vocab.summary(bank) }
+        RiCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Heading("Vocabulary", Modifier.weight(1f))
+                QuietButton("Study words", { onOpen("dictionary") })
+            }
+            Text("${"%,d".format(v.entries)} entries · ${v.setAside} set aside", color = t.muted)
+            v.checked.forEach { (skill, n) -> Text("${skill.title} · $n checked on separate days", color = t.muted) }
+        }
+    }
+}

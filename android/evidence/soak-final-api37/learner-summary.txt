@@ -1,0 +1,7 @@
+Learner database pulled with run-as after the 60-minute screen-off soak (06:47:03 to 07:47:35 UTC) and the media-key check that followed it, on the final debug build (fresh install, synthetic data only).
+Counts below are for heard rows inside the soak window only.
+Lines credited as heard (completed Japanese speech): 226
+Islands reached: 16: n5-bag, n5-cat, n5-hello, n5-plus-also, n5-plus-correct, n5-plus-day, n5-plus-landmarks, n5-plus-locate, n5-plus-lost, n5-plus-map, n5-plus-meet, n5-plus-meetup, n5-plus-origins, n5-plus-point, n5-plus-price, n5-plus-question
+Heard rows: 451, first to last: 60.2 minutes
+Including the media-key check: 454 rows, 228 lines.
+Bookmark after the media-key check: walk.id=n5-plus-day-3 order=guided gap=2000 answer=5000

@@ -1,0 +1,16 @@
+PASS islands
+PASS Player
+PASS Review
+PASS Progress
+PASS Course journey
+PASS Vocabulary
+PASS Kanji journey
+PASS Exam centre
+PASS New personal island
+PASS Coach (optional AI)
+PASS Lab (optional AI)
+PASS Voices
+PASS Online voices (optional)
+PASS Settings
+PASS Backup & restore
+crash lines: 0

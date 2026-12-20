@@ -1,0 +1,7 @@
+12-20 06:40:50.798 23035 23052 I TestRunner: started: damagedBackupLeavesDataUnchanged(com.elgansayer.renshuuislands.BackupImportTest)
+12-20 06:40:50.803 23035 23052 W CursorWindow: Window is full: requested allocation 5858 bytes, free space 5452 bytes, window size 2097152 bytes
+12-20 06:40:50.870 23035 23044 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.elgansayer.renshuuislands/no_backup/content/content.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-20 06:40:50.870 23035 23044 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.elgansayer.renshuuislands/no_backup/content/content.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-20 06:40:50.872 23035 23052 W CursorWindow: Window is full: requested allocation 103 bytes, free space 33 bytes, window size 2097152 bytes
+12-20 06:40:50.907 23035 23052 W CursorWindow: Window is full: requested allocation 138 bytes, free space 130 bytes, window size 2097152 bytes
+12-20 06:40:51.015 23035 23052 I TestRunner: finished: damagedBackupLeavesDataUnchanged(com.elgansayer.renshuuislands.BackupImportTest)

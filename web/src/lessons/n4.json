@@ -1,0 +1,806 @@
+[
+  {
+    "id": "n4-rail",
+    "name": "Take the right train",
+    "kana": "でんしゃの のりかえ",
+    "goal": "Follow transfer advice and work out which train to catch.",
+    "prompt": "Give a friend directions to your nearest station. Add one thing they can skip.",
+    "lines": [
+      [
+        "すみません、鎌倉まで行きたいんですが。",
+        "Excuse me, I'd like to get to Kamakura.",
+        "すみません、|excuse me~かまくらまで|as far as Kamakura~いきたいんですが|I'd like to go",
+        "Trailing off with んですが invites the other person to help."
+      ],
+      [
+        "この電車に乗ってから、横浜で乗り換えてください。",
+        "Take this train, then change at Yokohama.",
+        "この でんしゃに|on this train~のってから、|after getting on~よこはまで|at Yokohama~のりかえてください|please change trains",
+        "The first action in てから happens before the next one."
+      ],
+      [
+        "切符をもう一枚買わなければなりませんか。",
+        "Do I have to buy another ticket?",
+        "きっぷを|a ticket~もう いちまい|one more~かわなければ なりませんか|do I have to buy",
+        "For an obligation, change かわない to かわなければ なりません."
+      ],
+      [
+        "いいえ、買わなくてもいいですよ。",
+        "No, you don't need to.",
+        "いいえ、|no~かわなくても|even without buying~いいですよ|it's fine",
+        "The ending なくてもいい removes an obligation."
+      ],
+      [
+        "あのう、次の電車も横浜に止まりますか。",
+        "Um, does the next train also stop at Yokohama?",
+        "あのう、|um~つぎの でんしゃも|the next train too~よこはまに|at Yokohama~とまりますか|does it stop",
+        "The particle も asks whether the same is true of another train."
+      ],
+      [
+        "はい、でも、この電車に乗ったほうがいいですよ。",
+        "Yes, but you'd be better off taking this one.",
+        "はい、でも、|yes, but~この でんしゃに|this train here~のったほうが|taking it~いいですよ|would be better",
+        "A past form with ほうがいい gives advice about what to do next."
+      ]
+    ],
+    "checks": [
+      [
+        "京都まで行くなら、大阪で降りなくてもいいですよ。",
+        "きょうとまで いくなら、おおさかで おりなくても いいですよ。",
+        "If you're going to Kyoto, there's no need to get off in Osaka.",
+        "What can a Kyoto passenger do?",
+        "Stay on at Osaka",
+        "Change at Osaka only",
+        "Buy a ticket in Osaka",
+        "The negative with なくてもいい makes getting off optional."
+      ],
+      [
+        "急行はこの駅に止まりませんから、普通電車に乗ったほうがいいです。",
+        "きゅうこうは この えきに とまりませんから、ふつうでんしゃに のったほうが いいです。",
+        "The express doesn't stop at this station, so you'd better take a local.",
+        "What does the speaker recommend?",
+        "Taking a local train",
+        "Waiting for the express",
+        "Walking to another station",
+        "The train named just before のったほうがいい is the recommendation."
+      ]
+    ]
+  },
+  {
+    "id": "n4-lunch",
+    "name": "A first taste",
+    "kana": "はじめての あじ",
+    "goal": "Order something new and negotiate a smaller portion.",
+    "prompt": "Recommend a dish, say how it tastes and ask for one change to the order.",
+    "lines": [
+      [
+        "このお店でカレーを食べたことがありますか。",
+        "Have you ever had curry here?",
+        "この おみせで|at this restaurant~カレーを|curry~たべた ことが ありますか|have you ever eaten",
+        "A past verb before ことがある asks about experience."
+      ],
+      [
+        "いいえ、でも、今日は食べてみたいです。",
+        "No, but I'd like to try it today.",
+        "いいえ、でも、|no, but~きょうは|today~たべてみたいです|I'd like to try eating it",
+        "Replace the final る of てみる with たい to say you’d like to try something."
+      ],
+      [
+        "写真を見ると、かなり辛そうですね。",
+        "Looking at the photo, it looks quite spicy.",
+        "しゃしんを|the photo~みると、|looking at it~かなり|quite~からそうですね|it looks spicy",
+        "Drop the final い from からい before adding そう for appearances."
+      ],
+      [
+        "卵を入れると、少し甘くなりますよ。",
+        "Add an egg and it gets a little sweeter.",
+        "たまごを|an egg~いれると、|when you add~すこし|a little~あまく なりますよ|it gets sweeter",
+        "An adjective ending in い changes to く before なる."
+      ],
+      [
+        "じゃあ、卵のカレーを一つお願いします。",
+        "Then I'll have one egg curry, please.",
+        "じゃあ、|in that case~たまごの カレーを|egg curry~ひとつ|one~おねがいします|please",
+        "Use じゃあ to introduce a choice based on what you just heard."
+      ],
+      [
+        "ご飯は少なめにしていただけますか。",
+        "Could I have a little less rice?",
+        "ごはんは|as for the rice~すくなめに|on the small side~していただけますか|could you make it",
+        "The ending め softens a quantity, and ていただけますか makes a polite request."
+      ]
+    ],
+    "checks": [
+      [
+        "このケーキは甘そうですが、食べてみると、少し酸っぱいですよ。",
+        "この ケーキは あまそうですが、たべてみると、すこし すっぱいですよ。",
+        "This cake looks sweet, but when you try it, it's a little sour.",
+        "How does the cake actually taste?",
+        "A little sour",
+        "Very sweet",
+        "Quite spicy",
+        "The appearance before が gives way to the actual taste after たべてみると."
+      ],
+      [
+        "うどんを二つお願いします。一つはねぎを少なめにしてください。",
+        "うどんを ふたつ おねがいします。ひとつは ねぎを すくなめに してください。",
+        "Two bowls of udon, please. Go easy on the spring onions in one.",
+        "What should the kitchen change?",
+        "Put less spring onion in one bowl",
+        "Leave spring onion out of both bowls",
+        "Serve one smaller bowl of noodles",
+        "The topic ひとつは limits the request to one bowl. すくなめ means a smaller amount."
+      ]
+    ]
+  },
+  {
+    "id": "n4-gym",
+    "name": "After work at the gym",
+    "kana": "しごとの あとの ジム",
+    "goal": "Describe a routine and what you can do now.",
+    "prompt": "Name a new skill you have picked up. Say how you practise and what has changed.",
+    "lines": [
+      [
+        "会社の近くに新しいジムができました。",
+        "A new gym has opened near work.",
+        "かいしゃの ちかくに|near the office~あたらしい ジムが|a new gym~できました|opened",
+        "With a place or building, できる can mean to open or be built."
+      ],
+      [
+        "夜十一時まで泳げるので、仕事の後でも間に合います。",
+        "You can swim until eleven at night, so I can still make it after work.",
+        "よる じゅういちじまで|until eleven at night~およげるので、|because you can swim~しごとの あとでも|even after work~まにあいます|I can make it in time",
+        "The potential form of およぐ is およげる."
+      ],
+      [
+        "週に三回ぐらい通っています。",
+        "I go there about three times a week.",
+        "しゅうに|per week~さんかいぐらい|about three times~かよっています|I go regularly",
+        "The time unit with に tells you how often something happens."
+      ],
+      [
+        "泳いだり、音楽を聞きながら走ったりします。",
+        "I do things like swim or run while listening to music.",
+        "およいだり、|things like swimming~おんがくを|music~ききながら|while listening to~はしったり します|and running",
+        "Use たり twice to give examples. ながら links two simultaneous actions."
+      ],
+      [
+        "初めは五分しか走れませんでした。",
+        "At first I could only run for five minutes.",
+        "はじめは|at first~ごふんしか|only five minutes~はしれませんでした|couldn't run more",
+        "The limit marked by しか needs a negative ending."
+      ],
+      [
+        "今は三十分続けて走れるようになりました。",
+        "Now I can run for thirty minutes straight.",
+        "いまは|now~さんじゅっぷん|thirty minutes~つづけて|without a break~はしれるように なりました|I've become able to run",
+        "Pair a potential verb with ようになった to describe a new ability."
+      ]
+    ],
+    "checks": [
+      [
+        "前は二十五メートルしか泳げませんでしたが、今は百メートル泳げます。",
+        "まえは にじゅうごメートルしか およげませんでしたが、いまは ひゃくメートル およげます。",
+        "I used to be able to swim only 25 metres, but now I can swim 100.",
+        "What was the swimmer's previous limit?",
+        "25 metres",
+        "75 metres",
+        "100 metres",
+        "The earlier limit comes after まえは and before しか."
+      ],
+      [
+        "毎朝、ラジオを聞きながら、駅まで歩くようになりました。",
+        "まいあさ、ラジオを ききながら、えきまで あるくように なりました。",
+        "I've started walking to the station every morning while listening to the radio.",
+        "What is the speaker's new habit?",
+        "Walking to the station with the radio on",
+        "Waiting at the station for a radio show",
+        "Walking home after listening to the radio",
+        "The action before ながら happens during the walk. ようになりました signals a change."
+      ]
+    ]
+  },
+  {
+    "id": "n4-date",
+    "name": "A date by the river",
+    "kana": "かわべで デート",
+    "goal": "Make a plan together and agree on a rainy-day alternative.",
+    "prompt": "Invite someone out, give a time you can make and suggest a back-up if it rains.",
+    "lines": [
+      [
+        "土曜日、一緒に川の近くを散歩しませんか。",
+        "Shall we go for a walk by the river on Saturday?",
+        "どようび、|on Saturday~いっしょに|together~かわの ちかくを|near the river~さんぽしませんか|shall we take a walk",
+        "With a verb of movement, を can mark the route you follow."
+      ],
+      [
+        "いいですね、午後なら空いています。",
+        "That sounds nice. I'm free in the afternoon.",
+        "いいですね、|sounds nice~ごごなら|if it's the afternoon~あいています|I'm free",
+        "The speaker uses なら to narrow the invitation to a convenient time."
+      ],
+      [
+        "三時に駅の東口で会いましょう。",
+        "Let's meet at the east exit of the station at three.",
+        "さんじに|at three~えきの ひがしぐちで|at the east exit of the station~あいましょう|let's meet",
+        "The ending ましょう proposes an action you will do together."
+      ],
+      [
+        "もし雨が降ったら、どうしますか。",
+        "What shall we do if it rains?",
+        "もし|if~あめが ふったら、|it rains~どうしますか|what shall we do",
+        "Add ら to the plain past form. Here ふった becomes ふったら for a possible future event."
+      ],
+      [
+        "その時は、駅の中のカフェに入りましょう。",
+        "In that case, let's go to the café inside the station.",
+        "その ときは、|in that case~えきの なかの|inside the station~カフェに|to the café~はいりましょう|let's go in",
+        "そのときは refers back to the situation just mentioned."
+      ],
+      [
+        "じゃあ、店の名前を後で送っておきますね。",
+        "OK, I'll send you the name of the café later so you have it.",
+        "じゃあ、|OK then~みせの なまえを|the name of the café~あとで|later~おくっておきますね|I'll send it in advance",
+        "Use ておく for an action taken in preparation."
+      ]
+    ],
+    "checks": [
+      [
+        "日曜日なら会えますが、四時までに家に帰らないといけません。",
+        "にちようびなら あえますが、よじまでに いえに かえらないと いけません。",
+        "I can meet on Sunday, but I have to be home by four.",
+        "Which plan fits the speaker's schedule?",
+        "Sunday lunch with a return home at three",
+        "Sunday dinner at six",
+        "A walk starting at four on Sunday",
+        "The phrase よじまでに gives a deadline for arriving home."
+      ],
+      [
+        "天気がよかったら公園で食べましょう。お弁当は私が作っておきます。",
+        "てんきが よかったら こうえんで たべましょう。おべんとうは わたしが つくっておきます。",
+        "If the weather's nice, let's eat in the park. I'll make the packed lunches ahead of time.",
+        "What will the speaker prepare?",
+        "Packed lunches",
+        "A restaurant booking",
+        "A map of the park",
+        "わたしが identifies who takes responsibility. つくっておきます promises advance preparation."
+      ]
+    ]
+  },
+  {
+    "id": "n4-neighbours",
+    "name": "Help next door",
+    "kana": "おとなりさん",
+    "goal": "Follow who helps whom after a move.",
+    "prompt": "Say what someone did for you when you were new somewhere. Offer to help them in return.",
+    "lines": [
+      [
+        "先週、この町に引っ越してきたばかりです。",
+        "I only moved to this town last week.",
+        "せんしゅう、|last week~この まちに|to this town~ひっこしてきた ばかりです|I've only just moved here",
+        "A past verb with ばかり presents an event as recent from the speaker's point of view."
+      ],
+      [
+        "まだ、ごみの出し方がよく分かりません。",
+        "I'm still unsure how to put the rubbish out.",
+        "まだ、|still~ごみの だしかたが|how to put the rubbish out~よく わかりません|I'm unsure",
+        "Add かた to the verb stem だし to mean how to put something out."
+      ],
+      [
+        "お隣の方が紙を一枚くれました。",
+        "My neighbour gave me a sheet of paper.",
+        "おとなりの かたが|my neighbour~かみを いちまい|one sheet of paper~くれました|gave me",
+        "With くれる, the giver is the subject and the gift comes towards the speaker."
+      ],
+      [
+        "ごみを出す日が書いてあります。",
+        "The rubbish collection days are written on it.",
+        "ごみを だす|put the rubbish out~ひが|the days when~かいてあります|are written down",
+        "The clause before ひ describes the days. てある focuses on a prepared result."
+      ],
+      [
+        "地図もかいてもらいました。",
+        "I also had them draw me a map.",
+        "ちずも|a map too~かいて|draw~もらいました|I had someone do it for me",
+        "With てもらう, the subject receives help from someone else."
+      ],
+      [
+        "今度は私がお隣の犬を散歩に連れていきます。",
+        "Next time it'll be my turn to take the neighbour's dog for a walk.",
+        "こんどは|next time~わたしが|I will~おとなりの いぬを|the neighbour's dog~さんぽに|for a walk~つれていきます|take along",
+        "The emphasis on わたしが marks the change in who helps."
+      ]
+    ],
+    "checks": [
+      [
+        "兄に机を運んでもらいました。私は椅子を運びました。",
+        "あにに つくえを はこんでもらいました。わたしは いすを はこびました。",
+        "I had my older brother carry the desk. I carried the chairs.",
+        "Who carried the desk?",
+        "The speaker's older brother",
+        "The speaker",
+        "The neighbour",
+        "With てもらいました, the person marked by に did the favour."
+      ],
+      [
+        "田中さんがごみを出す場所を教えてくれたので、一人で行けました。",
+        "たなかさんが ごみを だす ばしょを おしえてくれたので、ひとりで いけました。",
+        "Tanaka told me where to take the rubbish, so I was able to go alone.",
+        "What did Tanaka do?",
+        "Explained where to go",
+        "Went with the speaker",
+        "Took out the rubbish alone",
+        "The favour ends with おしえてくれた. The speaker then went alone."
+      ]
+    ]
+  },
+  {
+    "id": "n4-rooms",
+    "name": "Two flats, one choice",
+    "kana": "へやえらび",
+    "goal": "Compare places and explain a choice with two reasons.",
+    "prompt": "Compare two places you have lived in. Pick one and explain the trade-off.",
+    "lines": [
+      [
+        "今日は二つの部屋を見に行きました。",
+        "Today I went to view two flats.",
+        "きょうは|today~ふたつの へやを|two flats~みに いきました|went to see",
+        "The verb stem with に before いく shows the purpose of a trip."
+      ],
+      [
+        "駅に近い部屋は便利ですが、家賃が高すぎます。",
+        "The flat near the station is convenient, but the rent is too high.",
+        "えきに ちかい へやは|the flat near the station~べんりですが、|is convenient, but~やちんが|the rent~たかすぎます|is too high",
+        "Drop the final い from たかい before adding すぎる for excess."
+      ],
+      [
+        "もう一つの部屋は駅から歩いて十五分です。",
+        "The other place is a fifteen-minute walk from the station.",
+        "もう ひとつの へやは|the other flat~えきから|from the station~あるいて|on foot~じゅうごふんです|it's fifteen minutes",
+        "あるいて before a duration gives the journey time on foot."
+      ],
+      [
+        "でも、駅前の部屋よりずっと広いです。",
+        "But it's much bigger than the one by the station.",
+        "でも、|but~えきまえの へやより|than the flat by the station~ずっと|much~ひろいです|is bigger",
+        "The noun before より is the point of comparison."
+      ],
+      [
+        "台所も使いやすいし、夜も静かだそうです。",
+        "The kitchen is easy to use, and I hear it's quiet at night too.",
+        "だいどころも|the kitchen too~つかいやすいし、|is easy to use, and~よるも|at night too~しずかだそうです|I hear it's quiet",
+        "Use し to add reasons. しずかだそうです reports what someone said."
+      ],
+      [
+        "毎日家で働くので、広いほうにしました。",
+        "I work from home every day, so I chose the bigger one.",
+        "まいにち|every day~いえで はたらくので、|because I work at home~ひろい ほうに|the bigger one~しました|chose",
+        "When choosing between two options, ほう can stand in for a repeated noun."
+      ]
+    ],
+    "checks": [
+      [
+        "北の部屋は南の部屋ほど明るくありませんが、家賃は同じです。",
+        "きたの へやは みなみの へやほど あかるく ありませんが、やちんは おなじです。",
+        "The north room isn't as bright as the south room, but the rent is the same.",
+        "Which statement is true?",
+        "The south room is brighter for the same rent",
+        "The north room is brighter but costs more",
+        "The two rooms get the same light",
+        "With ほど and a negative, the first room falls short of the second."
+      ],
+      [
+        "駅前のホテルは高すぎるし、部屋も狭いので、川のそばのホテルにしました。",
+        "えきまえの ホテルは たかすぎるし、へやも せまいので、かわの そばの ホテルに しました。",
+        "The hotel by the station is too expensive and the rooms are cramped, so I chose the one by the river.",
+        "Why did the speaker reject the first hotel?",
+        "The price and the small rooms",
+        "Noise from the river",
+        "A long walk to the station",
+        "The two drawbacks come before ので. The choice follows it."
+      ]
+    ]
+  },
+  {
+    "id": "n4-work",
+    "name": "The missing attachment",
+    "kana": "メールの わすれもの",
+    "goal": "Handle a work request, check a deadline and correct a mistake.",
+    "prompt": "Ask a colleague to check something by a deadline. Then explain a small mistake and how you will fix it.",
+    "lines": [
+      [
+        "明日の会議の資料、もうできましたか。",
+        "Are the materials for tomorrow's meeting ready yet?",
+        "あしたの かいぎの|for tomorrow's meeting~しりょう、|the materials~もう できましたか|are they ready yet",
+        "The topic marker は often drops out in spoken questions."
+      ],
+      [
+        "もう少しです、今、最後のページを直しているところです。",
+        "Nearly. I'm just fixing the last page now.",
+        "もう すこしです、|nearly~いま、|now~さいごの ページを|the last page~なおしている ところです|I'm in the middle of fixing",
+        "An ongoing verb with ところです points to the exact stage reached."
+      ],
+      [
+        "数字が合っているかどうか、見てもらえますか。",
+        "Could you check whether the numbers are right?",
+        "すうじが|the numbers~あっているか どうか、|whether they're correct~みてもらえますか|could you check",
+        "Use かどうか to put a yes-or-no question inside a request."
+      ],
+      [
+        "いいですよ、三時までに送ってください。",
+        "Sure, send them by three, please.",
+        "いいですよ、|sure~さんじまでに|by three~おくってください|please send",
+        "までに sets a deadline for finishing an action."
+      ],
+      [
+        "すみません、ファイルを付けるのを忘れてしまいました。",
+        "Sorry, I forgot to attach the file.",
+        "すみません、|sorry~ファイルを つけるのを|attaching the file~わすれてしまいました|I forgot, unfortunately",
+        "The の turns attaching into the thing forgotten. てしまう adds regret here."
+      ],
+      [
+        "今度はファイルを付けて、もう一度送ります。",
+        "This time I'll attach the file and send it again.",
+        "こんどは|this time~ファイルを つけて、|attach the file and~もう いちど|once more~おくります|send it",
+        "こんどは contrasts this attempt with the one that went wrong."
+      ]
+    ],
+    "checks": [
+      [
+        "会議は二時からですが、資料は一時半までに机に置いてください。",
+        "かいぎは にじからですが、しりょうは いちじはんまでに つくえに おいてください。",
+        "The meeting starts at two, but please put the materials on the desk by half past one.",
+        "What is the latest time the materials may be put on the desk?",
+        "Half past one",
+        "Two o’clock",
+        "After the meeting",
+        "The meeting starts at にじ. The separate deadline ends in までに."
+      ],
+      [
+        "メールは今、書いているところです。部長に見てもらってから送ります。",
+        "メールは いま、かいている ところです。ぶちょうに みてもらってから おくります。",
+        "I'm writing the email now. I'll send it after the department head has read it.",
+        "What must happen before the email is sent?",
+        "The department head must read it",
+        "The department head must send a reply",
+        "The meeting must end",
+        "The action ending in てから happens before sending."
+      ]
+    ]
+  },
+  {
+    "id": "n4-inn",
+    "name": "At the inn",
+    "kana": "りょかんの うけつけ",
+    "goal": "Recognise polite offers and confirm what a guest can do.",
+    "prompt": "Ask to leave your luggage and confirm when you can return for it. Try a more formal version.",
+    "lines": [
+      [
+        "予約した森と申します。",
+        "My name is Mori. I made a reservation.",
+        "よやくした|who booked~もりと|Mori~もうします|my name is",
+        "もうします is a humble way to give your name."
+      ],
+      [
+        "森様ですね、お待ちしておりました。",
+        "Mori, is it? We've been expecting you.",
+        "もりさまですね、|Mori, is it?~おまちして|waiting for you~おりました|we have been",
+        "The staff use おります in place of います when speaking politely about themselves."
+      ],
+      [
+        "まだ部屋には入れませんよね。",
+        "It's still too early to go up to the room, isn't it?",
+        "まだ|still~へやには|into the room~はいれませんよね|we can't go in yet, right",
+        "よね asks the listener to confirm an expectation."
+      ],
+      [
+        "三時まで、こちらでお荷物をお預かりします。",
+        "We'll look after your luggage here until three.",
+        "さんじまで、|until three~こちらで|here~おにもつを|your luggage~おあずかりします|we'll look after it",
+        "The polite お plus verb stem and します describes a service for the guest."
+      ],
+      [
+        "では、近くのお寺を見てきます。",
+        "In that case, I'll go and see the temple nearby.",
+        "では、|in that case~ちかくの おてらを|the nearby temple~みてきます|I'll go and see it and come back",
+        "てくる can mean doing something elsewhere and returning."
+      ],
+      [
+        "お帰りになったら、こちらにお名前をお書きください。",
+        "When you return, please write your name here.",
+        "おかえりに なったら、|when you return~こちらに|here~おなまえを|your name~おかきください|please write",
+        "The staff use おかえりになる for the guest's action, then おかきください for a polite request."
+      ]
+    ],
+    "checks": [
+      [
+        "お食事の前に、こちらでお部屋の鍵をお渡しします。",
+        "おしょくじの まえに、こちらで おへやの かぎを おわたしします。",
+        "We'll give you your room key here before the meal.",
+        "What will the staff do?",
+        "Give the guest a key before the meal",
+        "Collect the key after the meal",
+        "Show the guest the dining room",
+        "おわたしします describes what the staff will hand over. まえに sets the order."
+      ],
+      [
+        "お風呂は十時までです。タオルはお部屋からお持ちください。",
+        "おふろは じゅうじまでです。タオルは おへやから おもちください。",
+        "The baths are open until ten. Please bring a towel from your room.",
+        "What should the guest bring to the baths?",
+        "A towel from the room",
+        "A room key",
+        "A towel from reception",
+        "おもちください is a polite request to bring something. から gives its starting point."
+      ]
+    ]
+  },
+  {
+    "id": "n4-hike",
+    "name": "A change on the trail",
+    "kana": "やまの てんき",
+    "goal": "Use signs and uncertain weather to decide whether to turn back.",
+    "prompt": "Describe two changes in the weather. Tell a walking partner what you would do if it got worse.",
+    "lines": [
+      [
+        "朝は晴れていたのに、急に暗くなってきたね。",
+        "It was sunny this morning, but it's suddenly getting dark.",
+        "あさは|this morning~はれていたのに、|even though it was sunny~きゅうに|suddenly~くらく なってきたね|it's getting dark",
+        "The speaker uses のに because the change is unexpected."
+      ],
+      [
+        "山の上のほうに黒い雲が見えるよ。",
+        "I can see dark clouds higher up the mountain.",
+        "やまの うえの ほうに|higher up the mountain~くろい くもが|dark clouds~みえるよ|are visible",
+        "みえる describes what is visible without a deliberate effort to look."
+      ],
+      [
+        "もうすぐ雨が降るかもしれない。",
+        "It might rain soon.",
+        "もうすぐ|soon~あめが|rain~ふるかもしれない|might fall",
+        "A plain verb with かもしれない marks a possibility."
+      ],
+      [
+        "この道は濡れると、歩きにくくなるよ。",
+        "This path gets hard to walk on when it's wet.",
+        "この みちは|this path~ぬれると、|when it gets wet~あるきにくく なるよ|gets hard to walk on",
+        "Attach にくい to a verb stem for difficulty. Change its ending to く before なる."
+      ],
+      [
+        "じゃあ、雨が降る前に引き返そうか。",
+        "Shall we turn back before it starts to rain, then?",
+        "じゃあ、|in that case~あめが ふる まえに|before it rains~ひきかえそうか|shall we turn back",
+        "A volitional form with か makes a casual suggestion."
+      ],
+      [
+        "うん、駅に着いたら、温かいものを飲もう。",
+        "Yes, let's get something hot to drink when we reach the station.",
+        "うん、|yes~えきに ついたら、|when we reach the station~あたたかい ものを|something warm~のもう|let's drink",
+        "The condition ついたら marks the moment after arrival."
+      ]
+    ],
+    "checks": [
+      [
+        "風が強くなってきたから、橋を渡らないで、ここで少し待とう。",
+        "かぜが つよく なってきたから、はしを わたらないで、ここで すこし まとう。",
+        "The wind's picking up, so let's wait here a bit instead of crossing the bridge.",
+        "What do the walkers plan to do next?",
+        "Wait on this side of the bridge",
+        "Cross the bridge quickly",
+        "Wait on the far side",
+        "わたらないで rules out crossing for now. ここで locates the wait."
+      ],
+      [
+        "山の上は霧で前が見えないかもしれないから、今日は湖までにしよう。",
+        "やまの うえは きりで まえが みえないかもしれないから、きょうは みずうみまでに しよう。",
+        "We may not be able to see ahead in the fog higher up, so let's go only as far as the lake today.",
+        "Where will the walkers stop?",
+        "At the lake",
+        "At the summit",
+        "Where the fog starts",
+        "The place before までにしよう is the limit they have agreed on."
+      ]
+    ]
+  },
+  {
+    "id": "n4-gig",
+    "name": "The concert rumour",
+    "kana": "ライブの うわさ",
+    "goal": "Separate a rumour from a confirmed change of plan.",
+    "prompt": "Repeat a rumour about an event, then explain what you found out and what you will do.",
+    "lines": [
+      [
+        "今夜のライブ、なくなったって聞いたけど、本当？",
+        "I heard tonight's gig was cancelled. Is that true?",
+        "こんやの ライブ、|tonight's gig~なくなったって|that it was cancelled~きいたけど、|I heard, but~ほんとう|is it true",
+        "って is a casual way to quote what you heard."
+      ],
+      [
+        "ううん、場所が変わっただけらしいよ。",
+        "No, apparently only the venue has changed.",
+        "ううん、|no~ばしょが|the venue~かわっただけらしいよ|apparently only changed",
+        "だけ limits the change. らしい signals information from elsewhere."
+      ],
+      [
+        "さっき、店の人に電話で聞いてみたんだ。",
+        "I rang the people at the venue a moment ago to ask.",
+        "さっき、|a moment ago~みせの ひとに|the people at the venue~でんわで|by phone~きいてみたんだ|I tried asking",
+        "The ending んだ introduces an explanation for the previous statement."
+      ],
+      [
+        "駅の向こうのホールでやるそうだよ。",
+        "They say it'll be at the hall on the other side of the station.",
+        "えきの むこうの|on the other side of the station~ホールで|at the hall~やるそうだよ|they say it'll be held",
+        "After a complete plain verb, そうだ reports what someone said."
+      ],
+      [
+        "もう店の前まで来ちゃったよ。",
+        "But I've already come all the way to the venue!",
+        "もう|already~みせの まえまで|all the way to the front of the venue~きちゃったよ|I've ended up coming",
+        "The spoken form きちゃった contracts きてしまった and conveys frustration here."
+      ],
+      [
+        "じゃあ、そこを動かないで、迎えに行くから。",
+        "Stay right there, then. I'll come and get you.",
+        "じゃあ、|in that case~そこを うごかないで、|don't move from there~むかえに いくから|I'll come and get you",
+        "The reason comes last in this casual reassurance with から."
+      ]
+    ],
+    "checks": [
+      [
+        "試合は中止だって聞いたけど、今、先生に聞いたら、明日やるそうだよ。",
+        "しあいは ちゅうしだって きいたけど、いま、せんせいに きいたら、あした やるそうだよ。",
+        "I heard the match was cancelled, but I just asked the teacher, who says they're playing tomorrow.",
+        "What is the latest information?",
+        "The match will be played tomorrow",
+        "The match is cancelled",
+        "The teacher will decide tomorrow",
+        "The speaker contrasts the earlier report with what the teacher just said."
+      ],
+      [
+        "あの店は閉まったんじゃなくて、駅の近くに移っただけだって。",
+        "あの みせは しまったんじゃなくて、えきの ちかくに うつっただけだって。",
+        "They say the shop hasn't closed down. It just moved near the station.",
+        "What happened to the shop?",
+        "It moved",
+        "It closed permanently",
+        "It opened a second branch",
+        "んじゃなくて rejects the first explanation, and だけ limits what actually changed."
+      ]
+    ]
+  },
+  {
+    "id": "n4-camera",
+    "name": "The borrowed camera",
+    "kana": "かりた カメラ",
+    "goal": "Piece together a loss, who was affected and how it was resolved.",
+    "prompt": "Tell a friend where you last left something important and how you got it back.",
+    "lines": [
+      [
+        "旅行の最後の日に、友達から借りたカメラをなくしてしまいました。",
+        "On the last day of my trip, I lost a camera I'd borrowed from a friend.",
+        "りょこうの さいごの ひに、|on the last day of the trip~ともだちから かりた|borrowed from a friend~カメラを|a camera~なくしてしまいました|I lost it, unfortunately",
+        "The clause before カメラ identifies whose camera it was. から marks the lender here."
+      ],
+      [
+        "駅のベンチに置いたまま、電車に乗ったんです。",
+        "I got on the train and left it on a bench at the station.",
+        "えきの ベンチに|on a bench at the station~おいたまま、|leaving it there~でんしゃに のったんです|I got on the train",
+        "The past form before まま describes a state that continued."
+      ],
+      [
+        "次の駅に着くまで、気がつきませんでした。",
+        "I didn't notice until I reached the next station.",
+        "つぎの えきに|at the next station~つくまで、|until arriving~きが つきませんでした|I didn't notice",
+        "A negative main clause with まで shows how long something failed to happen."
+      ],
+      [
+        "誰かに持っていかれたかもしれないと思いました。",
+        "I thought someone might have taken it.",
+        "だれかに|by someone~もっていかれた|it was taken away~かもしれないと|that it might have been~おもいました|I thought",
+        "The passive もっていかれた shows the event from the affected person's perspective."
+      ],
+      [
+        "駅員さんに電話で調べてもらいました。",
+        "I got a member of station staff to check by phone.",
+        "えきいんさんに|a member of station staff~でんわで|by phone~しらべてもらいました|I got them to check",
+        "ていただく is a more formal alternative to てもらう when someone helps you."
+      ],
+      [
+        "親切な人が駅に届けてくれていました。",
+        "Someone kind had handed it in at the station.",
+        "しんせつな ひとが|someone kind~えきに|at the station~とどけてくれていました|had handed it in for me",
+        "The past ていました shows that the helpful action had already happened."
+      ]
+    ],
+    "checks": [
+      [
+        "窓を開けたまま出かけたので、雨が入って、机の上の本が濡れました。",
+        "まどを あけたまま でかけたので、あめが はいって、つくえの うえの ほんが ぬれました。",
+        "I went out leaving the window open, so rain came in and the book on the desk got wet.",
+        "Why did the book get wet?",
+        "The window was left open",
+        "The book was left outside",
+        "Someone spilled a drink",
+        "あけたまま means the window stayed open when the speaker left."
+      ],
+      [
+        "弟に傘を持っていかれたので、私は母に傘を借りました。",
+        "おとうとに かさを もっていかれたので、わたしは ははに かさを かりました。",
+        "My younger brother took my umbrella, so I borrowed one from my mother.",
+        "Who supplied the replacement umbrella?",
+        "The speaker's mother",
+        "The younger brother",
+        "The speaker's friend",
+        "The first に marks who took the umbrella. The second marks who lent one."
+      ]
+    ]
+  },
+  {
+    "id": "n4-festival",
+    "name": "The summer festival",
+    "kana": "なつまつりの よる",
+    "goal": "Explain an assigned role, a challenge and a decision for next time.",
+    "prompt": "Tell a short story about helping at an event. Explain your role, one problem, how you coped and what you will do next time.",
+    "lines": [
+      [
+        "今年は町のお祭りで、案内をすることになりました。",
+        "This year I ended up giving directions at our local festival.",
+        "ことしは|this year~まちの おまつりで、|at the local festival~あんないを する ことに なりました|it was arranged that I'd give directions",
+        "ことになった presents a role as something arranged by others or by circumstances."
+      ],
+      [
+        "初めは、うまく説明できるかどうか心配でした。",
+        "At first I was worried about whether I could explain things well.",
+        "はじめは、|at first~うまく|well~せつめいできるか どうか|whether I could explain~しんぱいでした|I was worried",
+        "The embedded question ending in かどうか names what the speaker worried about."
+      ],
+      [
+        "そこで、始まる前に地図を何度も見ておきました。",
+        "So I studied the map several times before it started.",
+        "そこで、|so, in response~はじまる まえに|before it started~ちずを|the map~なんども|many times~みておきました|I looked at in advance",
+        "そこで introduces the step taken in response to a problem."
+      ],
+      [
+        "道を聞かれるたびに、地図を見せながら答えました。",
+        "Every time someone asked for directions, I answered while showing them the map.",
+        "みちを きかれる たびに、|each time I was asked the way~ちずを みせながら|while showing the map~こたえました|I answered",
+        "The passive きかれる puts the guide in focus. たびに adds the sense of every time."
+      ],
+      [
+        "夜になるころには、地図を見なくても答えられるようになりました。",
+        "By nightfall I could answer without even looking at the map.",
+        "よるに なる ころには、|by nightfall~ちずを みなくても|even without looking at the map~こたえられるように なりました|I'd become able to answer",
+        "The potential form plus ようになった shows how practice changed the speaker's ability."
+      ],
+      [
+        "来年も自分から手伝うことにしました。",
+        "I decided to volunteer again next year.",
+        "らいねんも|next year too~じぶんから|on my own initiative~てつだう ことに しました|I decided to help",
+        "ことにした shows a personal decision, in contrast to the assignment at the start."
+      ]
+    ],
+    "checks": [
+      [
+        "友達が来られなくなったので、私が一人で店を開けることになりました。",
+        "ともだちが こられなく なったので、わたしが ひとりで みせを あける ことに なりました。",
+        "My friend can no longer come, so it has fallen to me to open the shop on my own.",
+        "What has changed for the speaker?",
+        "They now have to open up alone",
+        "They decided to close the shop",
+        "They no longer need to come",
+        "The friend's change in plans led to the arrangement expressed by ことになりました."
+      ],
+      [
+        "去年は名前を聞かれるたびに緊張しましたが、今年は自分から話しかけることにしました。",
+        "きょねんは なまえを きかれる たびに きんちょうしましたが、ことしは じぶんから はなしかける ことに しました。",
+        "Last year I got nervous each time someone asked my name, but this year I've decided to start conversations myself.",
+        "What has the speaker decided to do this year?",
+        "Speak first",
+        "Wait until someone asks their name",
+        "Avoid introducing themselves",
+        "The new decision follows ことしは. じぶんから means taking the initiative."
+      ]
+    ]
+  }
+]

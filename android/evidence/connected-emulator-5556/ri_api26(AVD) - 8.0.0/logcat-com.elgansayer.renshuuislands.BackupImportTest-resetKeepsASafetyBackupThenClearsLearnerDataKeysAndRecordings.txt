@@ -1,0 +1,12 @@
+12-20 06:40:50.343 23035 23052 I TestRunner: started: resetKeepsASafetyBackupThenClearsLearnerDataKeysAndRecordings(com.elgansayer.renshuuislands.BackupImportTest)
+12-20 06:40:50.349 23035 23052 W CursorWindow: Window is full: requested allocation 5858 bytes, free space 5452 bytes, window size 2097152 bytes
+12-20 06:40:50.450 23035 23052 W CursorWindow: Window is full: requested allocation 103 bytes, free space 33 bytes, window size 2097152 bytes
+12-20 06:40:50.484 23035 23052 W CursorWindow: Window is full: requested allocation 138 bytes, free space 130 bytes, window size 2097152 bytes
+12-20 06:40:50.529 23035 23052 W CursorWindow: Window is full: requested allocation 5858 bytes, free space 5452 bytes, window size 2097152 bytes
+12-20 06:40:50.600 23035 23052 W CursorWindow: Window is full: requested allocation 103 bytes, free space 33 bytes, window size 2097152 bytes
+12-20 06:40:50.639 23035 23052 W CursorWindow: Window is full: requested allocation 138 bytes, free space 130 bytes, window size 2097152 bytes
+12-20 06:40:50.754 23035 23040 I zygote64: Do partial code cache collection, code=3MB, data=2MB
+12-20 06:40:50.755 23035 23040 I zygote64: After code cache collection, code=3MB, data=2MB
+12-20 06:40:50.755 23035 23040 I zygote64: Increasing code cache capacity to 8MB
+12-20 06:40:50.755 23035 23040 I zygote64: Compiler allocated 5MB to compile com.elgansayer.renshuuislands.core.backup.WebNormaliser$Result com.elgansayer.renshuuislands.core.backup.WebNormaliser.normalise(kotlinx.serialization.json.JsonObject, com.elgansayer.renshuuislands.core.backup.ContentIds)
+12-20 06:40:50.797 23035 23052 I TestRunner: finished: resetKeepsASafetyBackupThenClearsLearnerDataKeysAndRecordings(com.elgansayer.renshuuislands.BackupImportTest)

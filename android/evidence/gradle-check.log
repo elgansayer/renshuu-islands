@@ -1,0 +1,144 @@
+> Task :contentgen:clean
+> Task :contentgen:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :contentgen:processResources NO-SOURCE
+> Task :core:clean
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :app:clean
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:javaPreCompileDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:mergeDebugUnitTestManifest
+> Task :app:processDebugUnitTestManifest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:extractProguardFiles
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:processDebugManifestForPackage
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+
+> Task :core:compileKotlin
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/main/kotlin/com/elgansayer/renshuuislands/core/course/Journey.kt:236:68 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/main/kotlin/com/elgansayer/renshuuislands/core/course/Journey.kt:472:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :contentgen:compileKotlin
+> Task :contentgen:compileJava NO-SOURCE
+> Task :contentgen:classes UP-TO-DATE
+> Task :contentgen:jar
+
+> Task :core:compileTestKotlin
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/exams/ExamCentreTest.kt:60:58 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExamRun'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/exams/ExamCentreTest.kt:68:40 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExamRun'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/exams/ExamCentreTest.kt:71:45 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExamRun'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/exams/ExamCentreTest.kt:83:46 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExamRun'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/exams/ExamCentreTest.kt:130:37 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExamRun'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/exams/ExamCentreTest.kt:134:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExamRun'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/exams/ExamCentreTest.kt:137:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExamRun'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/support/Fakes.kt:20:54 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/support/Fakes.kt:64:45 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/words/KanjiTest.kt:29:78 Unnecessary non-null assertion (!!) on a non-null receiver of type 'KanjiQuestion'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/words/KanjiTest.kt:33:54 Unnecessary non-null assertion (!!) on a non-null receiver of type 'KanjiQuestion'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/words/KanjiTest.kt:33:79 Unnecessary non-null assertion (!!) on a non-null receiver of type 'KanjiQuestion'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/words/KanjiTest.kt:39:89 Unnecessary non-null assertion (!!) on a non-null receiver of type 'KanjiQuestion'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/words/KanjiTest.kt:98:73 Unnecessary non-null assertion (!!) on a non-null receiver of type 'KanjiQuestion'.
+w: file:///home/elgan/dev/Renshuu-Islands/android/core/src/test/kotlin/com/elgansayer/renshuuislands/core/words/KanjiTest.kt:100:86 Unnecessary non-null assertion (!!) on a non-null receiver of type 'KanjiQuestion'.
+
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+
+> Task :app:generateContentDb
+content ok: {islands=620, lines=9300, questions=1240, later=1240, context=96, legacyIslands=10, legacyLines=80, papers=20, items=1770, words=5602, characters=1488, extraWords=63}
+wrote /home/elgan/dev/Renshuu-Islands/android/app/build/generated/contentAssets/content/content.db (20496384 bytes)
+
+> Task :app:mergeDebugAssets
+> Task :app:kspDebugKotlin
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:mergeLibDexDebug
+> Task :app:compressDebugAssets
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/RenshuuApp.kt:61:41 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/playback/PlaybackService.kt:177:56 'constructor(p0: MediaSession): MediaSession.ConnectionResult.AcceptedResultBuilder' is deprecated. Deprecated in Java.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/tts/ClipCache.kt:62:103 Return in function with expression body and without explicit return type. Use block body '{...}' or add an explicit return type. This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KTLC-288.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/tts/providers/ProvidersScreen.kt:303:36 'constructor(mask: Char = ...): PasswordVisualTransformation' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to BasicSecureTextField and other SecureTextField composables for password inputs.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/ai/AiConnection.kt:163:36 'constructor(mask: Char = ...): PasswordVisualTransformation' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to BasicSecureTextField and other SecureTextField composables for password inputs.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/ai/LabScreen.kt:95:36 'constructor(mask: Char = ...): PasswordVisualTransformation' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to BasicSecureTextField and other SecureTextField composables for password inputs.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/words/DictionaryScreen.kt:99:57 Java type mismatch: inferred type is 'KFunction1<MutableCollection<out String!>, ArrayList<String!>>', but '(List<String>) -> ArrayList<String!>' was expected.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/words/DictionaryScreen.kt:99:108 Java type mismatch: inferred type is 'KFunction1<MutableCollection<out String!>, ArrayList<String!>>', but '(List<String>) -> ArrayList<String!>' was expected.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/words/DictionaryScreen.kt:100:29 Java type mismatch: inferred type is 'KFunction1<MutableCollection<out String!>, ArrayList<String!>>', but '(List<String>) -> ArrayList<String!>' was expected.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/words/DictionaryScreen.kt:101:33 Java type mismatch: inferred type is 'KFunction1<MutableCollection<out String!>, ArrayList<String!>>', but '(List<String>) -> ArrayList<String!>' was expected.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/words/KanjiScreen.kt:101:48 Java type mismatch: inferred type is 'KFunction1<MutableCollection<out String!>, ArrayList<String!>>', but '(List<String>) -> ArrayList<String!>' was expected.
+w: file:///home/elgan/dev/Renshuu-Islands/android/app/src/main/java/com/elgansayer/renshuuislands/ui/words/KanjiScreen.kt:101:104 Java type mismatch: inferred type is 'KFunction1<MutableCollection<out String!>, ArrayList<String!>>', but '(List<String>) -> ArrayList<String!>' was expected.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugLintReportModel
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:mergeDebugJavaResource
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:dexBuilderDebug
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:generateDebugUnitTestConfig
+> Task :app:mergeProjectDexDebug
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:testDebugUnitTest
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :core:test
+> Task :core:testDebugUnitTest
+> Task :app:lintAnalyzeDebug
+> Task :app:lintReportDebug
+> Task :app:lintDebug
+
+[Incubating] Problems report is available at: file:///home/elgan/dev/Renshuu-Islands/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 34s
+70 actionable tasks: 70 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

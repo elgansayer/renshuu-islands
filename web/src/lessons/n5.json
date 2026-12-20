@@ -1,0 +1,806 @@
+[
+  {
+    "id": "n5-hello",
+    "name": "Meeting your neighbours",
+    "kana": "はじめまして",
+    "goal": "Introduce yourself and ask about someone’s work.",
+    "prompt": "Give your name and your job. Ask a new neighbour whether they do the same work.",
+    "lines": [
+      [
+        "初めまして、ミナです。",
+        "Nice to meet you. I’m Mina.",
+        "はじめまして|nice to meet you~ミナ|Mina~です|I am",
+        "A name and です are enough when the listener knows you are introducing yourself."
+      ],
+      [
+        "私はケンです。",
+        "I’m Ken.",
+        "わたし|I~は|as for~ケン|Ken~です|am",
+        "The topic marker は sounds like わ. Here it shifts the focus to Ken."
+      ],
+      [
+        "ケンさんは学生ですか。",
+        "Ken, are you a student?",
+        "ケンさん|Ken~は|as for~がくせい|student~ですか|are you",
+        "Add か to ask a polite question. Use さん after someone else’s name."
+      ],
+      [
+        "いいえ、学生じゃありません。",
+        "No, I’m not a student.",
+        "いいえ|no~がくせい|student~じゃありません|am not",
+        "After a noun, じゃありません makes a polite negative."
+      ],
+      [
+        "私は英語の教師です。",
+        "I’m an English teacher.",
+        "わたし|I~は|as for~えいご|English~の|of~きょうし|teacher~です|am",
+        "Use きょうし for your own job. せんせい is often used respectfully for other teachers."
+      ],
+      [
+        "私も教師です。",
+        "I’m a teacher too.",
+        "わたし|I~も|also~きょうし|teacher~です|am",
+        "Use も in place of は to say that something is true of you too."
+      ]
+    ],
+    "checks": [
+      [
+        "リナさんは日本語の先生です。",
+        "リナさん は にほんご の せんせい です",
+        "Rina is a Japanese language teacher.",
+        "What does Rina teach?",
+        "Japanese",
+        "English",
+        "The speaker doesn’t say.",
+        "The subject before の is にほんご, the Japanese language."
+      ],
+      [
+        "山田さんも学生じゃありません。",
+        "やまださん も がくせい じゃありません",
+        "Yamada isn’t a student either.",
+        "What do we learn about Yamada?",
+        "Yamada is not a student.",
+        "Yamada is also a student.",
+        "Yamada teaches English.",
+        "The ending じゃありません makes the statement negative. With a negative, も means “either”."
+      ]
+    ]
+  },
+  {
+    "id": "n5-bag",
+    "name": "Whose bag is this?",
+    "kana": "だれの かばん",
+    "goal": "Identify objects and ask who they belong to.",
+    "prompt": "Imagine finding two lost items. Ask about one, then describe which one belongs to you.",
+    "lines": [
+      [
+        "これは誰のかばんですか。",
+        "Whose bag is this?",
+        "これ|this~は|as for~だれ|who~の|belonging to~かばん|bag~ですか|is it",
+        "Combine だれ with の to ask who owns something."
+      ],
+      [
+        "それは私のです。",
+        "That one’s mine.",
+        "それ|that one~は|as for~わたし|me~の|belonging to~です|is",
+        "Use それ for something near the listener. The repeated noun can drop out after の."
+      ],
+      [
+        "この本もミナさんのですか。",
+        "Is this book yours too, Mina?",
+        "この|this~ほん|book~も|too~ミナさん|Mina~の|belonging to~ですか|is it",
+        "この comes directly before a noun. これ stands on its own."
+      ],
+      [
+        "いいえ、その本は弟のです。",
+        "No, that book is my younger brother’s.",
+        "いいえ|no~その|that~ほん|book~は|as for~おとうと|my younger brother~の|belonging to~です|is",
+        "その points to the book near the person asking."
+      ],
+      [
+        "ミナさんの本はどれですか。",
+        "Which book is yours, Mina?",
+        "ミナさん|Mina~の|belonging to~ほん|book~は|as for~どれ|which one~ですか|is it",
+        "Use どれ when choosing among several things already in view."
+      ],
+      [
+        "あの青い本です。",
+        "It’s that blue book over there.",
+        "あの|that over there~あおい|blue~ほん|book~です|it is",
+        "あの points away from both speakers. The adjective あおい comes before the noun."
+      ]
+    ],
+    "checks": [
+      [
+        "その傘は姉のです。",
+        "その かさ は あね の です",
+        "That umbrella is my older sister’s.",
+        "Who owns the umbrella?",
+        "The speaker’s older sister",
+        "The listener",
+        "The speaker’s younger brother",
+        "その points to the umbrella. あね の tells you who owns it."
+      ],
+      [
+        "私のかばんはあの赤いかばんです。",
+        "わたし の かばん は あの あかい かばん です",
+        "My bag is that red bag over there.",
+        "Which bag should you point to?",
+        "The red one away from both of you",
+        "The blue one beside the speaker",
+        "The red one beside the listener",
+        "あの places it away from both people and あかい tells you the colour."
+      ]
+    ]
+  },
+  {
+    "id": "n5-cat",
+    "name": "Looking for the cat",
+    "kana": "ねこは どこ",
+    "goal": "Locate people, animals and objects around a room.",
+    "prompt": "Describe where a person or pet is, then say what object is next to them.",
+    "lines": [
+      [
+        "猫はどこにいますか。",
+        "Where’s the cat?",
+        "ねこ|cat~は|as for~どこ|where~に|at~いますか|is it",
+        "Use います for a person or an animal. に marks where they are."
+      ],
+      [
+        "台所にいますよ。",
+        "It’s in the kitchen.",
+        "だいどころ|kitchen~に|in~います|it is~よ|just so you know",
+        "The final よ offers information the listener may need."
+      ],
+      [
+        "台所にはいませんよ。",
+        "It isn’t in the kitchen.",
+        "だいどころ|kitchen~に|in~は|as for~いません|it isn’t~よ|I’m telling you",
+        "Adding は after に singles out the kitchen. いません is the negative of います."
+      ],
+      [
+        "窓のそばに箱がありますね。",
+        "There’s a box by the window, isn’t there?",
+        "まど|window~の|of~そば|nearby~に|at~はこ|box~が|marks what is there~ありますね|there is, right",
+        "Use あります for an object. が introduces the box for the first time."
+      ],
+      [
+        "箱の中に何がいますか。",
+        "What’s in the box?",
+        "はこ|box~の|of~なか|inside~に|in~なに|what~が|marks the subject~いますか|is there",
+        "はこ の なか means inside the box. いますか suggests something alive."
+      ],
+      [
+        "あ、ここに猫がいます！",
+        "Oh, the cat’s here!",
+        "あ|oh~ここ|here~に|at~ねこ|cat~が|marks what is here~います|there is",
+        "ここ means here, close to the speaker. The discovery follows the location."
+      ]
+    ],
+    "checks": [
+      [
+        "椅子の下に犬がいます。",
+        "いす の した に いぬ が います",
+        "There’s a dog under the chair.",
+        "Where is the dog?",
+        "Under the chair",
+        "On the chair",
+        "Inside a box",
+        "した is below. The object before の gives you the reference point."
+      ],
+      [
+        "机の上に本があります。",
+        "つくえ の うえ に ほん が あります",
+        "There’s a book on the desk.",
+        "What’s on the desk?",
+        "A book",
+        "A cat",
+        "A box",
+        "ほん is the object marked by が. うえ gives its position."
+      ]
+    ]
+  },
+  {
+    "id": "n5-fruit",
+    "name": "At the fruit stall",
+    "kana": "くだものや",
+    "goal": "Check prices and buy the right number of items.",
+    "prompt": "Ask the price of a fruit you like. Order two of those and one other item.",
+    "lines": [
+      [
+        "このりんごはいくらですか。",
+        "How much are these apples?",
+        "この|these~りんご|apples~は|as for~いくら|how much~ですか|are they",
+        "いくら asks the price. The same noun can refer to one apple or several."
+      ],
+      [
+        "一つ百円です。",
+        "They’re 100 yen each.",
+        "ひとつ|one item~ひゃく|a hundred~えん|yen~です|it is",
+        "A quantity before the price tells you how many items the price covers."
+      ],
+      [
+        "あの大きいりんごはいくらですか。",
+        "How much are those big apples over there?",
+        "あの|those over there~おおきい|big~りんご|apples~は|as for~いくら|how much~ですか|are they",
+        "Keep the final い on おおきい when it describes a noun."
+      ],
+      [
+        "二つで三百円です。",
+        "They’re 300 yen for two.",
+        "ふたつ|two items~で|for the set~さんびゃく|three hundred~えん|yen~です|it is",
+        "で gives the price for the whole set. Listen for びゃく in さんびゃく."
+      ],
+      [
+        "じゃあ、大きいのを二つください。",
+        "Then I’ll have two big ones, please.",
+        "じゃあ|in that case~おおきい|big~の|ones~を|object marker~ふたつ|two items~ください|please give me",
+        "After an adjective, の can stand in for an item already mentioned. Put the quantity after を."
+      ],
+      [
+        "みかんも三つお願いします。",
+        "Three mandarins too, please.",
+        "みかん|mandarins~も|also~みっつ|three items~おねがいします|please",
+        "も adds another purchase. Leave a small beat for the little っ in みっつ."
+      ]
+    ],
+    "checks": [
+      [
+        "このみかんは三つで二百円です。",
+        "この みかん は みっつ で にひゃく えん です",
+        "These mandarins are 200 yen for three.",
+        "What does 200 yen buy?",
+        "Three mandarins",
+        "Two mandarins",
+        "One mandarin",
+        "The quantity before で is みっつ, a set of three."
+      ],
+      [
+        "小さいのを四つください。",
+        "ちいさい の を よっつ ください",
+        "I’ll have four small ones, please.",
+        "What does the customer want?",
+        "Four small ones",
+        "Four big ones",
+        "Three small ones",
+        "ちいさい describes the size and よっつ gives the quantity."
+      ]
+    ]
+  },
+  {
+    "id": "n5-clock",
+    "name": "When does the pool open?",
+    "kana": "プールの じかん",
+    "goal": "Understand opening times and pick a time to visit.",
+    "prompt": "Give the opening hours of a place you like and say when you usually go.",
+    "lines": [
+      [
+        "今日は何曜日ですか。",
+        "What day of the week is it today?",
+        "きょう|today~は|as for~なんようび|which day of the week~ですか|is it",
+        "なんようび asks for the weekday. The first part sounds like なん."
+      ],
+      [
+        "今日は土曜日ですよ。",
+        "It’s Saturday today.",
+        "きょう|today~は|as for~どようび|Saturday~です|it is~よ|just so you know",
+        "The ending ようび appears in all seven weekday names."
+      ],
+      [
+        "プールは何時からですか。",
+        "What time does the pool open?",
+        "プール|pool~は|as for~なんじ|what time~から|from~ですか|is it",
+        "Put から after なんじ to ask for the starting time."
+      ],
+      [
+        "午前九時から午後六時までです。",
+        "It’s open from 9 am to 6 pm.",
+        "ごぜん|am~くじ|nine o’clock~から|from~ごご|pm~ろくじ|six o’clock~まで|until~です|it is",
+        "The start comes before から and the end before まで. Nine o’clock is くじ."
+      ],
+      [
+        "いつも何時に泳ぎますか。",
+        "What time do you usually swim?",
+        "いつも|usually~なんじ|what time~に|at~およぎますか|do you swim",
+        "Use に after a specific time to say when an action happens."
+      ],
+      [
+        "十時半に泳ぎます。",
+        "I swim at half past ten.",
+        "じゅうじ|ten o’clock~はん|half past~に|at~およぎます|I swim",
+        "はん adds half an hour. The polite verb ending ます can describe a habit."
+      ]
+    ],
+    "checks": [
+      [
+        "図書館は午前十時から午後四時までです。",
+        "としょかん は ごぜん じゅうじ から ごご よじ まで です",
+        "The library is open from 10 am until 4 pm.",
+        "When does the library close?",
+        "4 pm",
+        "10 am",
+        "4 am",
+        "The closing time comes just before まで. ごご よじ means 4 pm."
+      ],
+      [
+        "日曜日は七時半に起きます。",
+        "にちようび は しちじ はん に おきます",
+        "On Sundays I get up at half past seven.",
+        "What time does the speaker get up on Sunday?",
+        "7.30",
+        "7.00",
+        "8.30",
+        "しちじ means seven o’clock and はん adds thirty minutes."
+      ]
+    ]
+  },
+  {
+    "id": "n5-rail",
+    "name": "A day in Kamakura",
+    "kana": "かまくらへ",
+    "goal": "Follow a journey from the station to the sea.",
+    "prompt": "Say where you’re going with a friend. Give your means of transport and the last part of your route.",
+    "lines": [
+      [
+        "明日はどこへ行きますか。",
+        "Where are you going tomorrow?",
+        "あした|tomorrow~は|as for~どこ|where~へ|towards~いきますか|are you going",
+        "The direction marker へ is pronounced え. あした makes this a future plan."
+      ],
+      [
+        "友達と鎌倉へ行きます。",
+        "I’m going to Kamakura with a friend.",
+        "ともだち|friend~と|with~かまくら|Kamakura~へ|to~いきます|I’m going",
+        "Place と after the person coming with you."
+      ],
+      [
+        "東京駅から電車で行きます。",
+        "I’ll go by train from Tokyo Station.",
+        "とうきょうえき|Tokyo Station~から|from~でんしゃ|train~で|by~いきます|I’ll go",
+        "から also marks a starting place. After a vehicle, で means by."
+      ],
+      [
+        "どの駅で降りますか。",
+        "Which station will you get off at?",
+        "どの|which~えき|station~で|at~おりますか|will you get off",
+        "Here で marks where an action happens. どの goes before the noun you are asking about."
+      ],
+      [
+        "鎌倉駅で降ります。",
+        "I’ll get off at Kamakura Station.",
+        "かまくらえき|Kamakura Station~で|at~おります|I’ll get off",
+        "A station name followed by で tells you where the person gets off."
+      ],
+      [
+        "そこから海まで歩きます。",
+        "From there I’ll walk to the sea.",
+        "そこ|there~から|from~うみ|sea~まで|as far as~あるきます|I’ll walk",
+        "そこ points back to the station. まで gives the end of the walk."
+      ]
+    ],
+    "checks": [
+      [
+        "京都駅からバスでお寺へ行きます。",
+        "きょうとえき から バス で おてら へ いきます",
+        "I’ll go from Kyoto Station to the temple by bus.",
+        "How will the speaker reach the temple?",
+        "By bus",
+        "By train",
+        "On foot",
+        "The word before で is バス. The station is only the starting point."
+      ],
+      [
+        "駅から公園まで妹と歩きます。",
+        "えき から こうえん まで いもうと と あるきます",
+        "I’ll walk from the station to the park with my younger sister.",
+        "Where will the walk end?",
+        "At the park",
+        "At the station",
+        "At a temple",
+        "こうえん comes before まで. いもうと と tells you who comes along."
+      ]
+    ]
+  },
+  {
+    "id": "n5-lunch",
+    "name": "Lunch for two",
+    "kana": "ふたりの おひる",
+    "goal": "Ask about tastes and order food and drinks.",
+    "prompt": "Say what you like, name one thing you don’t eat and order a drink with your food.",
+    "lines": [
+      [
+        "お昼は何を食べますか。",
+        "What will you have for lunch?",
+        "おひる|lunch~は|as for~なに|what~を|object marker~たべますか|will you eat",
+        "The object marker を sounds like お. It follows the thing you eat."
+      ],
+      [
+        "魚が好きですか。",
+        "Do you like fish?",
+        "さかな|fish~が|marks what you like~すき|fond of~ですか|are you",
+        "The thing you like usually takes が with すき."
+      ],
+      [
+        "はい、でも生の魚は食べません。",
+        "Yes, but I don’t eat raw fish.",
+        "はい|yes~でも|but~なま|raw~の|links to the noun~さかな|fish~は|as for~たべません|I don’t eat",
+        "Contrastive は singles out raw fish as an exception. The ending ません makes the verb negative."
+      ],
+      [
+        "じゃあ、焼き魚はどうですか。",
+        "How about grilled fish, then?",
+        "じゃあ|in that case~やきざかな|grilled fish~は|as for~どう|how~ですか|would that be",
+        "Use a noun followed by は どうですか to suggest an option."
+      ],
+      [
+        "いいですね、それをお願いします。",
+        "That sounds good. I’ll have that, please.",
+        "いいですね|sounds good~それ|that~を|object marker~おねがいします|I’ll have it, please",
+        "Use それ to accept an option the other speaker just mentioned."
+      ],
+      [
+        "冷たいお茶もください。",
+        "Some cold tea too, please.",
+        "つめたい|cold~おちゃ|tea~も|too~ください|please give me",
+        "つめたい describes something cold to the touch, including a drink. も adds it to the order."
+      ]
+    ],
+    "checks": [
+      [
+        "肉は好きですが、今日は魚を食べます。",
+        "にく は すき です が、きょう は さかな を たべます",
+        "I like meat, but today I’ll eat fish.",
+        "What will the speaker eat today?",
+        "Fish",
+        "Meat",
+        "Both meat and fish",
+        "After です, が can mean “but”. Listen for today’s choice in the second part."
+      ],
+      [
+        "コーヒーは飲みませんから、温かいお茶をください。",
+        "コーヒー は のみません から、あたたかい おちゃ を ください",
+        "I don’t drink coffee, so I’ll have hot tea, please.",
+        "Which drink should you bring?",
+        "Hot tea",
+        "Cold tea",
+        "Coffee",
+        "のみません rules out coffee. あたたかい describes the tea."
+      ]
+    ]
+  },
+  {
+    "id": "n5-work",
+    "name": "Yesterday at work",
+    "kana": "きのうの しごと",
+    "goal": "Tell someone what happened at work and what you didn’t do.",
+    "prompt": "Describe two things you did yesterday, then say what you didn’t have time to do.",
+    "lines": [
+      [
+        "昨日は会社に行きましたか。",
+        "Did you go to the office yesterday?",
+        "きのう|yesterday~は|as for~かいしゃ|office~に|to~いきましたか|did you go",
+        "Change ます to ました for a completed action. Add か to ask about it."
+      ],
+      [
+        "いいえ、家で仕事をしました。",
+        "No, I worked at home.",
+        "いいえ|no~いえ|home~で|at~しごと|work~を|object marker~しました|I did",
+        "Combine a noun such as しごと with を しました to say what you did."
+      ],
+      [
+        "朝は何をしましたか。",
+        "What did you do in the morning?",
+        "あさ|morning~は|as for~なに|what~を|object marker~しましたか|did you do",
+        "Putting は after あさ narrows the question to one part of the day."
+      ],
+      [
+        "お客さんに電話をかけました。",
+        "I rang a client.",
+        "おきゃくさん|client~に|to~でんわ|phone call~を|object marker~かけました|I made",
+        "Use に after the person you called. Learn でんわ を かけます as one expression."
+      ],
+      [
+        "午後も電話をかけましたか。",
+        "Did you make calls in the afternoon too?",
+        "ごご|afternoon~も|too~でんわ|phone call~を|object marker~かけましたか|did you make",
+        "も asks whether the same action happened in another part of the day."
+      ],
+      [
+        "午後は誰にも電話をかけませんでした。",
+        "I didn’t ring anyone in the afternoon.",
+        "ごご|afternoon~は|as for~だれにも|to anyone~でんわ|phone call~を|object marker~かけませんでした|didn’t make",
+        "だれ に も with a negative means nobody. ませんでした is the polite past negative."
+      ]
+    ],
+    "checks": [
+      [
+        "昨日は会社で仕事をしましたが、会議はありませんでした。",
+        "きのう は かいしゃ で しごと を しました が、かいぎ は ありませんでした",
+        "I worked at the office yesterday, but there wasn’t a meeting.",
+        "What happened yesterday?",
+        "The speaker worked at the office without a meeting.",
+        "The speaker worked at home.",
+        "There was a meeting at the office.",
+        "ありませんでした tells you there was no meeting. The work still happened."
+      ],
+      [
+        "朝は母に電話をかけて、午後は弟にメールを送りました。",
+        "あさ は はは に でんわ を かけて、 ごご は おとうと に メール を おくりました",
+        "I phoned my mother in the morning and emailed my younger brother in the afternoon.",
+        "Who received the email?",
+        "The speaker’s younger brother",
+        "The speaker’s mother",
+        "A client",
+        "The person before に changes. おとうと is the recipient of the afternoon email."
+      ]
+    ]
+  },
+  {
+    "id": "n5-trip",
+    "name": "How was your trip?",
+    "kana": "りょこうの はなし",
+    "goal": "Describe a past trip using different kinds of adjectives.",
+    "prompt": "Tell a friend about somewhere you stayed. Describe one good thing and one thing you didn’t like.",
+    "lines": [
+      [
+        "京都旅行はどうでしたか。",
+        "How was your trip to Kyoto?",
+        "きょうと|Kyoto~りょこう|trip~は|as for~どう|how~でしたか|was it",
+        "Use どうでしたか to ask someone to describe a past experience."
+      ],
+      [
+        "とても楽しかったです。",
+        "It was great fun.",
+        "とても|very~たのしかった|was fun~です|polite ending",
+        "For an い adjective, replace the final い with かった to describe the past."
+      ],
+      [
+        "天気もよかったですか。",
+        "Was the weather good too?",
+        "てんき|weather~も|too~よかった|was good~ですか|polite question",
+        "The past of いい is irregular. Listen for よかった."
+      ],
+      [
+        "いいえ、あまりよくなかったです。",
+        "No, it wasn’t very good.",
+        "いいえ|no~あまり|not very, with a negative~よくなかった|wasn’t good~です|polite ending",
+        "あまり with a negative softens the criticism. The past negative of いい is よくなかった."
+      ],
+      [
+        "でも、ホテルはきれいでした。",
+        "But the hotel was lovely.",
+        "でも|but~ホテル|hotel~は|as for~きれい|lovely~でした|was",
+        "Although きれい ends in い, it is a な adjective. Use でした to put it in the past."
+      ],
+      [
+        "部屋も静かでした。",
+        "The room was quiet too.",
+        "へや|room~も|too~しずか|quiet~でした|was",
+        "Use しずか でした at the end of a sentence and しずかな before a noun."
+      ]
+    ],
+    "checks": [
+      [
+        "旅館は古かったですが、部屋はきれいでした。",
+        "りょかん は ふるかった です が、へや は きれい でした",
+        "The inn was old, but the room was lovely.",
+        "What did the speaker like?",
+        "The room looked lovely.",
+        "The inn was new.",
+        "The room was quiet.",
+        "ふるかった describes the inn and きれい でした describes the room."
+      ],
+      [
+        "海はきれいでしたが、水はあまり温かくなかったです。",
+        "うみ は きれい でした が、みず は あまり あたたかくなかった です",
+        "The sea was beautiful, but the water wasn’t very warm.",
+        "What was the problem?",
+        "The water was a bit cold.",
+        "The sea looked dirty.",
+        "The water was too hot.",
+        "あまり with あたたかくなかった means the water fell short of being warm."
+      ]
+    ]
+  },
+  {
+    "id": "n5-choice",
+    "name": "Choosing a place to live",
+    "kana": "まちを えらぶ",
+    "goal": "Compare two places and explain what matters most.",
+    "prompt": "Compare two places you know. Say which you prefer and name the feature you like most.",
+    "lines": [
+      [
+        "駅の近くと川の近くと、どちらがいいですか。",
+        "Which is better, near the station or near the river?",
+        "えきのちかく|near the station~と|and~かわのちかく|near the river~と|and~どちら|which of the two~が|subject marker~いいですか|is better",
+        "List the alternatives with と and ask どちら when there are two choices."
+      ],
+      [
+        "川の近くのほうが静かです。",
+        "It’s quieter near the river.",
+        "かわ|river~の|of~ちかく|vicinity~のほう|the alternative~が|subject marker~しずか|quiet~です|is",
+        "のほう が highlights one side of a comparison. The other option is already clear."
+      ],
+      [
+        "でも、駅の近くはもっと便利です。",
+        "But it’s more convenient near the station.",
+        "でも|but~えき|station~の|of~ちかく|vicinity~は|as for~もっと|more~べんりです|is convenient",
+        "Place もっと before an adjective to mean more or even more."
+      ],
+      [
+        "駅の近くは川の近くより高いですか。",
+        "Is it more expensive near the station than near the river?",
+        "えきのちかく|near the station~は|as for~かわのちかく|near the river~より|than~たかい|expensive~ですか|is it",
+        "より follows the reference point. The question is about prices near the station."
+      ],
+      [
+        "はい、この町で一番高いです。",
+        "Yes, it’s the most expensive area in town.",
+        "はい|yes~この|this~まち|town~で|within~いちばん|most~たかい|expensive~です|it is",
+        "で sets the range for the comparison. いちばん means the most."
+      ],
+      [
+        "じゃあ、川の近くに住みたいです。",
+        "In that case, I’d like to live near the river.",
+        "じゃあ|in that case~かわ|river~の|of~ちかく|vicinity~に|in~すみたい|want to live~です|polite ending",
+        "Replace ます in すみます with たい to say what you want to do."
+      ]
+    ],
+    "checks": [
+      [
+        "この店は駅の店より安いです。",
+        "この みせ は えき の みせ より やすい です",
+        "This shop is cheaper than the shop at the station.",
+        "Which shop costs less?",
+        "This shop",
+        "The station shop",
+        "They cost the same.",
+        "より marks the station shop as the reference point. やすい applies to this shop."
+      ],
+      [
+        "この町で一番静かな公園に行きたいです。",
+        "この まち で いちばん しずかな こうえん に いきたい です",
+        "I want to go to the quietest park in this town.",
+        "What matters when choosing the park?",
+        "How quiet it is",
+        "How close it is",
+        "How big it is",
+        "いちばん しずかな describes the park. The な links the adjective to the noun."
+      ]
+    ]
+  },
+  {
+    "id": "n5-library",
+    "name": "At the library desk",
+    "kana": "としょかんで",
+    "goal": "Ask permission, understand a rule and follow instructions.",
+    "prompt": "Ask to borrow something, then explain where you can use it and when you’ll return it.",
+    "lines": [
+      [
+        "この本を借りてもいいですか。",
+        "May I borrow this book?",
+        "この|this~ほん|book~を|object marker~かりても|if I borrow~いいですか|is that OK",
+        "A verb in the て form followed by も いいですか asks permission."
+      ],
+      [
+        "はい、ここに名前を書いてください。",
+        "Yes, please write your name here.",
+        "はい|yes~ここ|here~に|in~なまえ|name~を|object marker~かいて|write~ください|please",
+        "かきます becomes かいて before ください. に indicates where the writing should go."
+      ],
+      [
+        "辞書も借りたいです。",
+        "I’d like to borrow a dictionary too.",
+        "じしょ|dictionary~も|too~かりたい|want to borrow~です|polite ending",
+        "かりたい states a wish. Compare it with the permission question かりても いいですか."
+      ],
+      [
+        "すみません、辞書は持って帰ってはいけません。",
+        "Sorry, you mustn’t take dictionaries home.",
+        "すみません|sorry~じしょ|dictionaries~は|as for~もって|carrying~かえって|go home~は|topic marker~いけません|mustn’t",
+        "もって かえります means take home. The ending て は いけません expresses a rule against it."
+      ],
+      [
+        "ここで使ってもいいですか。",
+        "May I use it here?",
+        "ここ|here~で|at~つかっても|if I use it~いいですか|is that OK",
+        "つかいます becomes つかって. The small っ matters when you say it."
+      ],
+      [
+        "ええ、あの机で使ってください。",
+        "Yes, please use it at that desk over there.",
+        "ええ|yes~あの|that over there~つくえ|desk~で|at~つかって|use~ください|please",
+        "Compare つかって ください with つかっても いいですか. The verb stays the same but the ending changes the purpose."
+      ]
+    ],
+    "checks": [
+      [
+        "写真は外で撮ってください。",
+        "しゃしん は そと で とって ください",
+        "Please take photos outside.",
+        "Where does the staff member want you to take photos?",
+        "Outside",
+        "At the desk",
+        "By the window",
+        "そと で gives the place. とって ください asks the listener to take them there."
+      ],
+      [
+        "ここで飲んでもいいですが、食べてはいけません。",
+        "ここ で のんでも いい です が、たべて は いけません",
+        "You may drink here, but you mustn’t eat.",
+        "Which action is allowed?",
+        "Drinking",
+        "Eating",
+        "Both eating and drinking",
+        "も いい allows the first action and て は いけません rules out the second."
+      ]
+    ]
+  },
+  {
+    "id": "n5-hike",
+    "name": "A walk up Mount Takao",
+    "kana": "たかおさんへ",
+    "goal": "Make a plan, give a reason and put the day’s events in order.",
+    "prompt": "Invite someone on a hike. Give a reason for an early start and describe two things you’ll do in order.",
+    "lines": [
+      [
+        "日曜日に一緒に高尾山に登りませんか。",
+        "Would you like to climb Mount Takao together on Sunday?",
+        "にちようび|Sunday~に|on~いっしょに|together~たかおさん|Mount Takao~に|up~のぼりませんか|would you like to climb",
+        "The negative question ませんか makes a gentle invitation."
+      ],
+      [
+        "いいですね、何時に出ますか。",
+        "Sounds good. What time shall we leave?",
+        "いいですね|sounds good~なんじ|what time~に|at~でますか|shall we leave",
+        "でます can mean leave or depart. The plan tells you who is leaving."
+      ],
+      [
+        "午後は暑いですから、朝早く出ましょう。",
+        "It’ll be hot in the afternoon, so let’s leave early in the morning.",
+        "ごご|afternoon~は|as for~あついです|it’s hot~から|because~あさ|morning~はやく|early~でましょう|let’s leave",
+        "から after a statement gives a reason. The suggestion ends in ましょう."
+      ],
+      [
+        "駅でお弁当を買って、山に登りましょう。",
+        "Let’s buy packed lunches at the station and climb the mountain.",
+        "えき|station~で|at~おべんとう|packed lunches~を|object marker~かって|buy and~やまに|up the mountain~のぼりましょう|let’s climb",
+        "The て form connects two actions. The final ましょう makes both part of the suggestion."
+      ],
+      [
+        "山の上で写真を撮りたいです。",
+        "I’d like to take photos at the top.",
+        "やま|mountain~の|of~うえ|top~で|at~しゃしん|photos~を|object marker~とりたいです|I want to take",
+        "しゃしん を とります is the expression for taking photos. Change とります to とりたい to express a wish."
+      ],
+      [
+        "写真を撮ってから、お弁当を食べましょう。",
+        "Let’s take photos first and then eat our lunches.",
+        "しゃしん|photos~を|object marker~とってから|after taking~おべんとう|packed lunches~を|object marker~たべましょう|let’s eat",
+        "After a verb in the て form, から stresses that the first action comes before the next one."
+      ]
+    ],
+    "checks": [
+      [
+        "明日は雨ですから、土曜日に山に行きませんか。",
+        "あした は あめ です から、どようび に やま に いきませんか",
+        "It’ll rain tomorrow, so would you like to go to the mountains on Saturday?",
+        "Why suggest Saturday?",
+        "Rain is expected tomorrow.",
+        "It’ll be hot on Saturday.",
+        "The speaker has work tomorrow.",
+        "あめ です から gives the reason for suggesting another day."
+      ],
+      [
+        "川のそばで昼ご飯を食べてから、駅まで歩きましょう。",
+        "かわ の そば で ひるごはん を たべてから、えき まで あるきましょう",
+        "Let’s have lunch by the river and then walk to the station.",
+        "What is the suggested order?",
+        "Eat by the river, then walk to the station.",
+        "Walk to the station, then eat there.",
+        "Walk to the river after lunch.",
+        "たべてから puts lunch first. The walk ends at the station."
+      ]
+    ]
+  }
+]

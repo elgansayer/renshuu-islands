@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Renshuu Islands</string>
+    <string name="playback_channel">Lesson playback</string>
+    <string name="cmd_replay_line">Replay line</string>
+    <string name="cmd_next_island">Next island</string>
+</resources>

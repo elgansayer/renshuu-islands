@@ -1,0 +1,18 @@
+# 2026-12-20T12:09:39Z clean clone rebuild
+# The repository contents (391 files, as selected by the .gitignore files) were committed to a
+# scratch Git repository outside the checkout and cloned into an empty directory, /tmp/ri-clone.
+# No local.properties in the clone.
+# cd /tmp/ri-clone && sha256sum -c --quiet SHA256SUMS
+SHA256SUMS OK (66 files)
+# cd android && env -i HOME PATH ANDROID_HOME ./gradlew testDebugUnitTest assembleDebug --no-build-cache --no-daemon
+BUILD SUCCESSFUL in 1m 17s
+58 actionable tasks: 58 executed
+# debug APK SHA-256: clone, then working tree
+ed15377e03c019788ba298c029f491ce8a3e6e7516bada31625cf234c24ad6c8  /tmp/ri-clone/android/app/build/outputs/apk/debug/app-debug.apk
+ed15377e03c019788ba298c029f491ce8a3e6e7516bada31625cf234c24ad6c8  .../Renshuu-Islands/android/app/build/outputs/apk/debug/app-debug.apk
+# cd /tmp/ri-clone && ANDROID_HOME=... ./install.sh   (emulator-5554, ri_api37)
+Performing Streamed Install
+Success
+Installed and opened Renshuu Islands on emulator-5554.
+# dumpsys activity: topResumedActivity=ActivityRecord{... com.elgansayer.renshuuislands/.MainActivity t70}
+# dumpsys package: versionName=1.0.0, lastUpdateTime=2026-12-20 12:11:25

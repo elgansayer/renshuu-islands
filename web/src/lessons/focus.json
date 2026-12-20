@@ -1,0 +1,290 @@
+{
+  "n5-hello": [
+    "A polite introduction",
+    "Put your topic before は and your name or job before です. If the listener already knows who you mean, you can start with the name or job.",
+    1,
+    "Introduce yourself with わたし は, then say your job without repeating わたし."
+  ],
+  "n5-bag": [
+    "Whose is it?",
+    "Think of の as a link from the owner to the object. Start with だれの to ask about the owner, then swap in a name to answer.",
+    0,
+    "Change the bag to a book and answer with a friend’s name."
+  ],
+  "n5-cat": [
+    "Finding a pet",
+    "Ask どこに when the place is missing. To answer, replace どこ with a place and drop the question ending か.",
+    0,
+    "Ask where a dog is, then say it’s by the window."
+  ],
+  "n5-fruit": [
+    "Ordering by size",
+    "Once the fruit is clear, おおきいの means “the big one” or “the big ones”. Keep を after the whole phrase and count the items before ください.",
+    4,
+    "Order three small ones. Keep じゃあ if you’ve just made up your mind."
+  ],
+  "n5-clock": [
+    "Reading a timetable",
+    "Treat から and まで as two slots for a time range. Swap either time for なんじ to ask about just that end of the day.",
+    3,
+    "Give your usual working hours, then ask when the pool closes."
+  ],
+  "n5-rail": [
+    "From here to there",
+    "The same から and まで that frame opening hours can frame a journey. End with the verb that tells us how you travel.",
+    5,
+    "Replace the sea with a place you walk to from your station."
+  ],
+  "n5-lunch": [
+    "A taste or an action?",
+    "Think of すきです as “is a favourite”. Say what you like with が, then switch to を when you say what you actually eat.",
+    1,
+    "Ask if a friend likes meat, then say you’ll eat fish today."
+  ],
+  "n5-work": [
+    "A question about yesterday",
+    "To ask what happened, change なにをしますか to なにをしましたか. Keep the past ending when you replace なに with the activity in your reply.",
+    2,
+    "Ask about the afternoon instead, then say you worked at home."
+  ],
+  "n5-trip": [
+    "Two ways to describe the past",
+    "With たのしい, the adjective changes to たのしかった. With きれい or しずか, let でした carry the past tense instead.",
+    4,
+    "Describe a hotel you remember as quiet, then say the trip was fun."
+  ],
+  "n5-choice": [
+    "Comparing two places",
+    "Say the place you’re judging first, then put the other place before より. The adjective can stay exactly the same as in a simple description.",
+    3,
+    "Compare two places near you. Ask whether the first is quieter than the second by replacing たかい with しずか."
+  ],
+  "n5-library": [
+    "Who will do it?",
+    "The verb changes to a linking form ending in て or で. Follow that form with ください to ask someone to act or もいいですか to ask permission yourself.",
+    4,
+    "Ask to use a dictionary here, then play the librarian and ask the visitor to use it at that desk."
+  ],
+  "n5-hike": [
+    "One plan in two steps",
+    "A verb ending in て can lead straight into another action. Put ましょう on the last verb to suggest doing both things together.",
+    3,
+    "Suggest buying tea at the station and walking to the sea."
+  ],
+  "n4-rail": [
+    "Do I have to?",
+    "To say someone can skip a step, take a negative verb such as かわない and replace the last い with くてもいい. The action is still an option.",
+    3,
+    "Tell a friend they don’t need to buy lunch at the station."
+  ],
+  "n4-lunch": [
+    "Trying something new",
+    "Use たことがあります to look back at something you’ve experienced. To look ahead to trying an action, follow its て form with みたいです.",
+    1,
+    "Pick a food you’ve never tried. Say you’d like to try eating it tomorrow."
+  ],
+  "n4-gym": [
+    "A change in ability",
+    "Start with what you can do now, such as はしれる. Adding ようになりました invites the listener to compare that ability with an earlier limit.",
+    5,
+    "Choose a realistic time and describe how long you can now swim without stopping."
+  ],
+  "n4-date": [
+    "A plan for bad weather",
+    "Build an if question from a short past form like ふった plus ら. The event can still be ahead of you, and もし makes the uncertainty explicit.",
+    3,
+    "Ask what you’ll do if it snows instead, then suggest a café."
+  ],
+  "n4-neighbours": [
+    "Receiving a favour",
+    "In a sentence with てもらいました, start from the viewpoint of the person helped. You can name the helper with に before saying what they did.",
+    4,
+    "Name a friend who drew you a map and say where it led."
+  ],
+  "n4-rooms": [
+    "When more is too much",
+    "すぎる says a quality goes beyond a useful limit. For an い adjective like たかい, use たかすぎる, and for a な adjective like しずか, use しずかすぎる.",
+    1,
+    "Describe a flat that’s convenient but too small for you. Start from せまい."
+  ],
+  "n4-work": [
+    "Asking someone to check",
+    "Take a yes or no question, drop the polite question ending and use a plain verb before かどうか. The whole clause now names the thing to check.",
+    2,
+    "Ask a colleague to check whether a name is correct instead of the figures."
+  ],
+  "n4-inn": [
+    "Going out and coming back",
+    "At a place you intend to return to, use てきます to describe a quick errand. The listener can expect you back even if you leave the return time unsaid.",
+    4,
+    "Tell the receptionist you’ll go buy tea and come back."
+  ],
+  "n4-hike": [
+    "A change you can sense",
+    "Use くなる to show a change in an い adjective, then てきた to bring it up to the present. くらくなってきた lets your listener picture the sky getting darker.",
+    0,
+    "Imagine the morning was warm. Tell your hiking partner it’s starting to get cold."
+  ],
+  "n4-gig": [
+    "Passing on a report",
+    "Compare あめがふりそうだ, a guess from the sky, with あめがふるそうだ, a report you heard. To relay news, keep the whole plain verb before そうだ.",
+    3,
+    "Tell a friend you heard the gig will take place outside."
+  ],
+  "n4-camera": [
+    "Something left behind",
+    "Put a completed action before まま to show that its result still held when the next action happened. This makes it easy to explain an oversight.",
+    1,
+    "Say you got on the bus with your umbrella still on the bench."
+  ],
+  "n4-festival": [
+    "An assignment or a choice?",
+    "Put a dictionary form before ことになりました to present a plan as settled. Change なりました to しました to take ownership of the decision.",
+    5,
+    "Say you personally chose to help this year. Then retell it as a role someone assigned you."
+  ],
+  "n3-rail": [
+    "A chance while you wait",
+    "あいだ describes a whole stretch of time. Add に to fit a particular errand or event somewhere inside that stretch.",
+    5,
+    "Suggest buying tickets while you wait for a friend."
+  ],
+  "n3-bakery": [
+    "A plan that fell through",
+    "In かうつもりだった, keep the intended action in its dictionary form. The past ending belongs to the plan, so you can still explain why the purchase never happened.",
+    1,
+    "Say you meant to buy a birthday cake, then explain what you came home with."
+  ],
+  "n3-hike": [
+    "Before the chance passes",
+    "Choose うちに when you want to make use of a temporary condition. A negative form like ふらないうちに means there’s still time before the rain starts.",
+    1,
+    "Suggest getting back to the station while it’s still light."
+  ],
+  "n3-friends": [
+    "Asking for a reminder",
+    "End a casual question in っけ when you’re trying to recall a shared detail. With a verb, んだっけ gives the listener a cue to help you remember.",
+    3,
+    "Keep the cake but ask what time you’re meant to collect it."
+  ],
+  "n3-garden": [
+    "Two changes unfolding together",
+    "Put a dictionary form before につれて, then describe what gradually changes alongside it. The second part often tells the listener what to notice about the first change.",
+    4,
+    "Describe how your conversations got longer as your Japanese improved."
+  ],
+  "n3-work": [
+    "Pushing back politely",
+    "With となると, single out the condition that makes a request harder. Follow it with a cautious prediction to leave room for a smaller request.",
+    3,
+    "Explain why finishing today looks difficult if the client needs every page."
+  ],
+  "n3-gym": [
+    "Going against expectations",
+    "After an い adjective, add わりに directly. The quality sets a standard, then the second half explains how reality surprises you for better or worse.",
+    4,
+    "Describe a gym or café that’s surprisingly good for the price."
+  ],
+  "n3-wallet": [
+    "Saving the key detail for last",
+    "Use a plain clause plus のは to set up the event. Finish with a place or time and だった to make that detail the point of the story.",
+    0,
+    "Tell us where you first noticed your phone was missing. Save the place until the end."
+  ],
+  "n3-library": [
+    "Giving a formal alternative",
+    "For many verbs, replace the final ない with ずに to say what to avoid before giving an alternative. Watch for the irregular change from しない to せずに.",
+    3,
+    "Ask a visitor to bring a book to the desk without putting it in the box."
+  ],
+  "n3-festival": [
+    "Reporting an open possibility",
+    "Use a plain verb before かのうせいがあります to describe a possible outcome in a report. Give the condition first so listeners can tell what would trigger it.",
+    4,
+    "Report that an outdoor concert may be cancelled if the rain continues."
+  ],
+  "n3-market": [
+    "What a trial revealed",
+    "After a specific action, たところ introduces what you found out. Listeners expect a concrete result, while たところです at the end would mean you just finished.",
+    3,
+    "Say you tried selling a different product and give the time it took to sell out."
+  ],
+  "n3-opinion": [
+    "Challenging a conclusion",
+    "Use たしかに to grant someone a point, then だからといって to question the conclusion they draw. A closing だろうか can invite the listener to reconsider it too.",
+    2,
+    "Accept that evening buses are quiet, then question whether every route should be cut."
+  ],
+  "n2-rail": [
+    "Announcing a linked change",
+    "Use a noun plus にともない when announcing what changes along with an event. Listen past this opening to catch the practical consequence for passengers.",
+    0,
+    "Announce a later first train because of maintenance. Replace くりあがります with くりさがります."
+  ],
+  "n2-rental": [
+    "A consequence you can’t ignore",
+    "Place a plain clause before いじょう when treating it as a fact that carries responsibility. What follows often explains what you feel obliged to consider or do.",
+    4,
+    "Assume you may leave after three months. Explain which charge you need to check."
+  ],
+  "n2-trail": [
+    "What the decision depends on",
+    "Use a noun plus しだいだ to name the deciding factor. With かどうかは at the front, you can leave both outcomes open until that factor is known.",
+    5,
+    "Make tomorrow’s weather the deciding factor for whether the walk goes ahead."
+  ],
+  "n2-work": [
+    "A necessary first step",
+    "Put a negative verb before ことには and explain what remains impossible. This marks a prerequisite while leaving open whether other steps are needed too.",
+    3,
+    "Tell your team you can’t approve the launch until you’ve checked the test results."
+  ],
+  "n2-water": [
+    "Voicing a concern",
+    "Take the stem before ます and add かねない to warn of a risk. To attribute the warning to a group in a news report, follow it with とのこえ.",
+    3,
+    "Report a shopkeeper’s concern that a new policy could affect sales of food."
+  ],
+  "n2-library": [
+    "An intention meets an obstacle",
+    "Use the volitional form, such as しよう, with にも to show willingness. Then explain the obstacle that would get in the way even if the person tried.",
+    3,
+    "Describe someone who wants to study at the library but can’t find a seat."
+  ],
+  "n2-feed": [
+    "The other side of a benefit",
+    "Use はんめん to weigh two sides of one situation. Keep な after a な adjective, as in べんりなはんめん, or attach はんめん directly to an い adjective.",
+    2,
+    "Describe a recommendation app you use. Keep its convenience but change the drawback."
+  ],
+  "n2-survey": [
+    "Drawing a cautious conclusion",
+    "Put the claim you hesitate to endorse before とはいいきれない. This leaves the claim possible while making clear the evidence falls short.",
+    5,
+    "Explain why responses from existing members alone can’t establish what every local resident wants."
+  ],
+  "n2-vacancy": [
+    "A trend still taking shape",
+    "Attach つつある to a verb stem for a measured account of gradual change. The wording suits a public report while the outcome is still developing.",
+    2,
+    "Describe visitors returning as more shops reopen in a town you know."
+  ],
+  "n2-subtitles": [
+    "Imagining the consequences",
+    "Use a volitional verb followed by ものなら to imagine someone going ahead with an action. The second clause spells out why the speaker thinks that would cause trouble.",
+    2,
+    "Imagine explaining every joke in a subtitle. Predict what a viewer would miss."
+  ],
+  "n2-market": [
+    "A mistaken first impression",
+    "Put your initial guess before とおもいきや and delay the real situation until the second half. The listener gets to share the moment you revised your view.",
+    1,
+    "Say you expected a quiet weekday market, then reveal the queue you actually found."
+  ],
+  "n2-detour": [
+    "The path you didn’t take",
+    "Use a past clause with としたら to imagine history unfolding differently. Finish with だろう to signal that you’re estimating what would have followed.",
+    3,
+    "Imagine you took your usual route. Name a place you might never have discovered."
+  ]
+}

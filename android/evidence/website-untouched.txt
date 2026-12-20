@@ -1,0 +1,78 @@
+# 2026-12-20T08:09:09Z sha256sum -c SHA256SUMS (repo root)
+./Renshuu-Islands-Android-Prompt.md: OK
+./START-HERE.md: OK
+./data/book.json: OK
+./data/characters.json: OK
+./data/counts.json: OK
+./data/extra_words.json: OK
+./data/legacy.json: OK
+./data/papers.json: OK
+./data/player-cases.json: OK
+./data/words.json: OK
+./extract.mjs: OK
+./web/.gitignore: OK
+./web/.openai/hosting.json: OK
+./web/build.mjs: OK
+./web/curriculum.mjs: OK
+./web/dist/index.html: OK
+./web/docs/course-and-assessment.md: OK
+./web/docs/learning-research.md: OK
+./web/docs/release-checklist.md: OK
+./web/src/academy.css: OK
+./web/src/app.js: OK
+./web/src/art.js: OK
+./web/src/atlas.js: OK
+./web/src/background.js: OK
+./web/src/builder.css: OK
+./web/src/builder.js: OK
+./web/src/characters.js: OK
+./web/src/curriculum/contrasts.mjs: OK
+./web/src/curriculum/contrasts2.mjs: OK
+./web/src/curriculum/contrasts3.mjs: OK
+./web/src/curriculum/extra2.mjs: OK
+./web/src/curriculum/extra3.mjs: OK
+./web/src/curriculum/extra4.mjs: OK
+./web/src/curriculum/extra5.mjs: OK
+./web/src/curriculum/legacy.mjs: OK
+./web/src/curriculum/more2.mjs: OK
+./web/src/curriculum/more3.mjs: OK
+./web/src/curriculum/more4.mjs: OK
+./web/src/curriculum/papers.mjs: OK
+./web/src/curriculum/vocab2.mjs: OK
+./web/src/curriculum/vocab3.mjs: OK
+./web/src/curriculum/vocab4.mjs: OK
+./web/src/curriculum/vocab5.mjs: OK
+./web/src/data.js: OK
+./web/src/dictionary.js: OK
+./web/src/engine.js: OK
+./web/src/exam.js: OK
+./web/src/journey.css: OK
+./web/src/journey.js: OK
+./web/src/kanji.css: OK
+./web/src/kanji.js: OK
+./web/src/lessons/exams.json: OK
+./web/src/lessons/focus.json: OK
+./web/src/lessons/kana.json: OK
+./web/src/lessons/n2.json: OK
+./web/src/lessons/n3.json: OK
+./web/src/lessons/n4.json: OK
+./web/src/lessons/n5.json: OK
+./web/src/page.html: OK
+./web/src/progress.js: OK
+./web/src/style.css: OK
+./web/src/walk.js: OK
+./web/tests/app.test.mjs: OK
+./web/tests/background.test.mjs: OK
+./web/tests/engine.test.mjs: OK
+./web/tests/progress.test.mjs: OK
+# build of a copy in a temp dir, compared with web/dist/index.html
+IDENTICAL 10065981 bytes
+# node --test in the copy
+ℹ tests 113
+ℹ suites 0
+ℹ pass 113
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27285.280057

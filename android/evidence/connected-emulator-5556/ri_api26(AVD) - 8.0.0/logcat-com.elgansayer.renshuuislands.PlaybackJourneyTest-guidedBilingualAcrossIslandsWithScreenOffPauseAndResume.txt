@@ -1,0 +1,874 @@
+12-20 06:40:51.128 23035 23052 I TestRunner: started: guidedBilingualAcrossIslandsWithScreenOffPauseAndResume(com.elgansayer.renshuuislands.PlaybackJourneyTest)
+12-20 06:40:51.129 23035 23052 I UiDevice: Creating a new instance, old instance exists: false
+12-20 06:40:51.133 23035 23052 D UiDevice: Setting accessibility service flags: 65618
+12-20 06:40:51.138 23035 23035 I MediaController: Init 2751e5e [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26]
+12-20 06:40:51.139 23035 23035 I ExoPlayerImpl: Init a05a855 [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26]
+12-20 06:40:51.141 23035 23035 I MediaSessionImpl: Init 73b435b [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26]
+12-20 06:40:51.165 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:40:51.172  4100  4100 I TTS     : Creating Google TTS service, version 3.12.9
+12-20 06:40:51.172 23035 23035 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-20 06:40:51.172  4100  4100 I TTS     : Loading library tts_android
+12-20 06:40:51.172 23035 23035 I MediaController: Init 18250c5 [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26]
+12-20 06:40:51.173  4100  4100 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.173  4100 23134 I TTS     : Initializing en-us-x-sfg-lstm-embedded from apk
+12-20 06:40:51.176 23035 23035 I TextToSpeech: Connected to ComponentInfo{com.google.android.tts/com.google.android.tts.service.GoogleTTSService}
+12-20 06:40:51.178  4100  4114 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.178  4100  4114 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.178  4100  4114 I TTS     : For default lang en-us is name en-US-language (en-us-x-sfg-server)
+12-20 06:40:51.178 23035 23082 I TextToSpeech: Set up connection to ComponentInfo{com.google.android.tts/com.google.android.tts.service.GoogleTTSService}
+12-20 06:40:51.182  4100  4114 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.183 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:51.207  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.219 23035 23035 W ResourceType: No package identifier when getting value for resource number 0x00000000
+12-20 06:40:51.237 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:40:51.242 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:51.250  1664  5051 I MediaFocusControl:  AudioFocus  requestAudioFocus() from uid/pid 10091/23035 clientId=android.media.AudioManager@d39bdcaandroidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda0@da58b3b req=1 flags=0x3
+12-20 06:40:51.250  1664  5051 D MediaSessionService: Media button session is changed to com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands (userId=0)
+12-20 06:40:51.278  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:51.310  1772  1772 W com.android.systemui: type=1400 audit(0.0:270): avc: granted { getattr } for comm=496E666C6174657254687265616420 path="/" dev="rootfs" ino=2 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:rootfs:s0 tclass=dir
+12-20 06:40:51.607  4100 23134 I TTS     : Done initializing en-us-x-sfg-lstm-embedded
+12-20 06:40:51.607  4100 23223 W zygote  : Long monitor contention with owner AsyncTask #41 (23134) at boolean com.google.speech.tts.engine.AbstractTtsController.jniInit(long, java.lang.String, java.lang.String)(PG:-2) waiters=0 in boolean abp.a(abk, aez) for 400ms
+12-20 06:40:51.607  4100 23223 I TTS     : Initializing ja-jp-x-htm-hmm-embedded from disk
+12-20 06:40:51.657  4100 23223 E native  : memory_file_resource_impl.h:139 Attempt to seek beyond buffer end (by 3 bytes)!
+12-20 06:40:51.713  4100 23223 I TTS     : Done initializing ja-jp-x-htm-hmm-embedded
+12-20 06:40:51.713  4100 23223 I TTS     : Synthesis request for locale jpn-JPN and name ja-JP-language
+12-20 06:40:51.713  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.714  4100 23223 I TTS     : TTS dispatch: ja-jp-x-htm-hmm-embedded
+12-20 06:40:51.714  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:40:51.777 23035 23035 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-20 06:40:51.779 23035 23035 I TextToSpeech: Connected to ComponentInfo{com.google.android.tts/com.google.android.tts.service.GoogleTTSService}
+12-20 06:40:51.783  4100  4216 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.783  4100  4216 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.783  4100  4216 I TTS     : For default lang en-us is name en-US-language (en-us-x-sfg-server)
+12-20 06:40:51.783 23035 23135 I TextToSpeech: Set up connection to ComponentInfo{com.google.android.tts/com.google.android.tts.service.GoogleTTSService}
+12-20 06:40:51.784  4100  4216 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.807  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:51.820  4100 23223 I TTS     : Initializing en-gb-x-fis-lstm-embedded from disk
+12-20 06:40:51.838 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:40:51.858 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:51.890 23035 23044 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.elgansayer.renshuuislands/no_backup/content/content.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-20 06:40:52.117  4100 23223 I TTS     : Done initializing en-gb-x-fis-lstm-embedded
+12-20 06:40:52.117  4100 23223 I TTS     : Synthesis request for locale eng-GBR and name en-GB-language
+12-20 06:40:52.117  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:52.117  4100 23223 I TTS     : TTS dispatch: en-gb-x-fis-lstm-embedded
+12-20 06:40:52.117  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:40:52.173  4100 23223 I TTS     : Synthesis request for locale jpn-JPN and name ja-JP-language
+12-20 06:40:52.174  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:52.174  4100 23223 I TTS     : TTS dispatch: ja-jp-x-htm-hmm-embedded
+12-20 06:40:52.174  4100 23223 I TTS     : This voice was already loaded by a synthesizer not most recently used.
+12-20 06:40:52.174  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:40:52.216  4100 23223 I TTS     : Synthesis request for locale eng-GBR and name en-GB-language
+12-20 06:40:52.216  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:52.217  4100 23223 I TTS     : TTS dispatch: en-gb-x-fis-lstm-embedded
+12-20 06:40:52.217  4100 23223 I TTS     : This voice was already loaded by a synthesizer not most recently used.
+12-20 06:40:52.217  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:40:52.335  1664  1678 E memtrack: Couldn't load memtrack module
+12-20 06:40:52.336  1664  1678 W android.os.Debug: failed to get memory consumption info: -1
+12-20 06:40:53.030 23035 23220 D AudioTrack: stop() called with 34117 frames delivered
+12-20 06:40:53.493 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:40:53.497 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:54.611  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:40:54.611  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:40:54.612  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:40:54.612  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:40:54.613  2391 21962 I MicroRecognitionRunner: Starting detection.
+12-20 06:40:54.613  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@2254fd6
+12-20 06:40:54.614  1509 23249 I AudioFlinger: AudioFlinger's thread 0xe1692c40 tid=23249 ready to run
+12-20 06:40:54.615  1509  3670 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:40:54.615  1509  3670 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:40:54.615  1509  3670 D MemoryDealer:    
+12-20 06:40:54.615  1509  3670 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:40:54.615  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:40:54.616  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:40:54.616  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:40:54.616  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@2254fd6
+12-20 06:40:54.616  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:40:54.618  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@2254fd6
+12-20 06:40:54.618  2391 21962 I MicroRecognitionRunner: Detection finished
+12-20 06:40:54.618  2391 21962 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:40:54.619  2391 21962 W ErrorProcessor: 	... 9 more
+12-20 06:40:54.619  2391 21962 I AudioController: internalShutdown
+12-20 06:40:54.619  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:40:54.619  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:40:54.619  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:40:54.619  2391 20901 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:40:55.033 23035 23220 D AudioTrack: stop() called with 88200 frames delivered
+12-20 06:40:55.598 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:40:55.602 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:57.343 23035 23220 D AudioTrack: stop() called with 47630 frames delivered
+12-20 06:40:57.869 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:40:57.881 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:57.886  4100 23223 I TTS     : Synthesis request for locale jpn-JPN and name ja-JP-language
+12-20 06:40:57.886  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:40:57.886  4100 23223 I TTS     : TTS dispatch: ja-jp-x-htm-hmm-embedded
+12-20 06:40:57.886  4100 23223 I TTS     : This voice was already loaded by a synthesizer not most recently used.
+12-20 06:40:57.886  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:40:58.927  1432  1432 I boot-pipe: done populating /dev/random
+12-20 06:40:59.620  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:40:59.620  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:40:59.620  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:40:59.621  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:40:59.621  2391 21968 I MicroRecognitionRunner: Starting detection.
+12-20 06:40:59.621  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@43909e5
+12-20 06:40:59.622  1509 23260 I AudioFlinger: AudioFlinger's thread 0xe1692300 tid=23260 ready to run
+12-20 06:40:59.623  1509  4506 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:40:59.623  1509  4506 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:40:59.623  1509  4506 D MemoryDealer:    
+12-20 06:40:59.623  1509  4506 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:40:59.623  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:40:59.624  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:40:59.624  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:40:59.624  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@43909e5
+12-20 06:40:59.625  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@43909e5
+12-20 06:40:59.625  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:40:59.626  2391 21968 I MicroRecognitionRunner: Detection finished
+12-20 06:40:59.626  2391 21968 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:40:59.626  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:40:59.627  2391 21968 W ErrorProcessor: 	... 9 more
+12-20 06:40:59.627  2391 21968 I AudioController: internalShutdown
+12-20 06:40:59.627  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:40:59.627  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:40:59.628  2391 20901 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:40:59.885  1664  1678 E memtrack: Couldn't load memtrack module
+12-20 06:40:59.885  1664  1678 W android.os.Debug: failed to get memory consumption info: -1
+12-20 06:41:02.481  1417  1591 W audio_hw_generic: Not supplying enough data to HAL, expected position 41593064 , only wrote 40793040
+12-20 06:41:04.630  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:41:04.630  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:41:04.631  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:41:04.631  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:04.632  2391 21962 I MicroRecognitionRunner: Starting detection.
+12-20 06:41:04.632  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@50ed8e3
+12-20 06:41:04.633  1509 23264 I AudioFlinger: AudioFlinger's thread 0xe16923c0 tid=23264 ready to run
+12-20 06:41:04.634  1509  4506 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:41:04.634  1509  4506 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:41:04.634  1509  4506 D MemoryDealer:    
+12-20 06:41:04.634  1509  4506 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:41:04.634  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:41:04.635  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:41:04.635  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:41:04.635  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@50ed8e3
+12-20 06:41:04.635  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:04.636  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@50ed8e3
+12-20 06:41:04.637  2391 21962 I MicroRecognitionRunner: Detection finished
+12-20 06:41:04.637  2391 21962 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:41:04.637  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:41:04.637  2391 21962 W ErrorProcessor: 	... 9 more
+12-20 06:41:04.637  2391 21962 I AudioController: internalShutdown
+12-20 06:41:04.638  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:41:04.638  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:41:04.638  2391 20901 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:41:08.337  1664  1678 E memtrack: Couldn't load memtrack module
+12-20 06:41:08.337  1664  1678 W android.os.Debug: failed to get memory consumption info: -1
+12-20 06:41:09.642  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:41:09.642  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:41:09.643  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:41:09.643  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:09.644  2391 20901 I MicroRecognitionRunner: Starting detection.
+12-20 06:41:09.644  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@f43e2d1
+12-20 06:41:09.645  1509 23270 I AudioFlinger: AudioFlinger's thread 0xe1621780 tid=23270 ready to run
+12-20 06:41:09.646  1509  4676 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:41:09.646  1509  4676 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:41:09.646  1509  4676 D MemoryDealer:    
+12-20 06:41:09.646  1509  4676 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:41:09.646  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:41:09.647  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:41:09.647  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:41:09.647  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@f43e2d1
+12-20 06:41:09.647  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:09.659  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@f43e2d1
+12-20 06:41:09.659  2391 20901 I MicroRecognitionRunner: Detection finished
+12-20 06:41:09.659  2391 20901 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:41:09.659  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:41:09.659  2391 20901 W ErrorProcessor: 	... 9 more
+12-20 06:41:09.659  2391 20901 I AudioController: internalShutdown
+12-20 06:41:09.660  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:41:09.660  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:41:09.660  2391 21968 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:41:10.337  1664  1678 E memtrack: Couldn't load memtrack module
+12-20 06:41:10.337  1664  1678 W android.os.Debug: failed to get memory consumption info: -1
+12-20 06:41:10.346  1664  1678 E memtrack: Couldn't load memtrack module
+12-20 06:41:10.346  1664  1678 W android.os.Debug: failed to get memory consumption info: -1
+12-20 06:41:11.337  1664  1678 E memtrack: Couldn't load memtrack module
+12-20 06:41:11.337  1664  1678 W android.os.Debug: failed to get memory consumption info: -1
+12-20 06:41:14.666  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:41:14.666  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:41:14.666  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:41:14.667  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:14.667  2391 20901 I MicroRecognitionRunner: Starting detection.
+12-20 06:41:14.668  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@753972f
+12-20 06:41:14.669  1509 23275 I AudioFlinger: AudioFlinger's thread 0xe1621f40 tid=23275 ready to run
+12-20 06:41:14.669  1509  6825 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:41:14.669  1509  6825 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:41:14.669  1509  6825 D MemoryDealer:    
+12-20 06:41:14.669  1509  6825 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:41:14.670  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:41:14.670  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:41:14.670  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:41:14.670  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@753972f
+12-20 06:41:14.671  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:14.672  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@753972f
+12-20 06:41:14.673  2391 20901 I MicroRecognitionRunner: Detection finished
+12-20 06:41:14.673  2391 20901 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:41:14.673  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:41:14.673  2391 20901 W ErrorProcessor: 	... 9 more
+12-20 06:41:14.673  2391 20901 I AudioController: internalShutdown
+12-20 06:41:14.674  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:41:14.674  2391 21968 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:41:14.674  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:41:19.561  2391 20924 W GmsLocationProvider: Error removing location updates: 16
+12-20 06:41:19.561  2391 22620 W GmsLocationProvider: Error removing location updates: 16
+12-20 06:41:19.571  1664  1920 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@41789a1)
+12-20 06:41:19.572  1664  1678 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@41789a1)
+12-20 06:41:19.680  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:41:19.680  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:41:19.680  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:41:19.681  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:19.682  2391 20901 I MicroRecognitionRunner: Starting detection.
+12-20 06:41:19.682  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@83da17d
+12-20 06:41:19.683  1509 23281 I AudioFlinger: AudioFlinger's thread 0xe1621100 tid=23281 ready to run
+12-20 06:41:19.684  1509  4676 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:41:19.684  1509  4676 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:41:19.684  1509  4676 D MemoryDealer:    
+12-20 06:41:19.684  1509  4676 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:41:19.684  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:41:19.685  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:41:19.685  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:41:19.685  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@83da17d
+12-20 06:41:19.685  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:19.686  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@83da17d
+12-20 06:41:19.687  2391 20901 I MicroRecognitionRunner: Detection finished
+12-20 06:41:19.687  2391 20901 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:41:19.687  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:41:19.687  2391 20901 W ErrorProcessor: 	... 9 more
+12-20 06:41:19.687  2391 20901 I AudioController: internalShutdown
+12-20 06:41:19.687  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:41:19.687  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:41:19.688  2391 20924 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:41:24.568  1664  1678 E memtrack: Couldn't load memtrack module
+12-20 06:41:24.568  1664  1678 W android.os.Debug: failed to get memory consumption info: -1
+12-20 06:41:24.688  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:41:24.688  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:41:24.689  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:41:24.689  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:24.690  2391 20924 I MicroRecognitionRunner: Starting detection.
+12-20 06:41:24.690  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@7cdc93b
+12-20 06:41:24.691  1509 23287 I AudioFlinger: AudioFlinger's thread 0xe16214c0 tid=23287 ready to run
+12-20 06:41:24.692  1509  5162 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:41:24.692  1509  5162 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:41:24.692  1509  5162 D MemoryDealer:    
+12-20 06:41:24.692  1509  5162 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:41:24.692  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:41:24.693  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:41:24.693  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:41:24.693  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@7cdc93b
+12-20 06:41:24.694  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:24.699  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@7cdc93b
+12-20 06:41:24.700  2391 20924 I MicroRecognitionRunner: Detection finished
+12-20 06:41:24.700  2391 20924 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:41:24.701  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:41:24.701  2391 20924 W ErrorProcessor: 	... 9 more
+12-20 06:41:24.701  2391 20924 I AudioController: internalShutdown
+12-20 06:41:24.701  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:41:24.701  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:41:24.702  2391 20901 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:41:29.416 23035 23220 W AudioTrackAudioOutput: Spurious audio timestamp (system clock mismatch): 68796, 5353002736, 5382891995, 1497000, 90846
+12-20 06:41:29.416  1417  4170 W audio_hw_generic: Not supplying enough data to HAL, expected position 40793044 , only wrote 40793040
+12-20 06:41:29.445  1424  1456 D hwcomposer: hw_composer sent 65 syncs in 62s
+12-20 06:41:29.704  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:41:29.704  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:41:29.704  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:41:29.705  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:29.705  2391 22620 I MicroRecognitionRunner: Starting detection.
+12-20 06:41:29.705  2391 23183 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@552d1e9
+12-20 06:41:29.706  1509 23295 I AudioFlinger: AudioFlinger's thread 0xe16216c0 tid=23295 ready to run
+12-20 06:41:29.707  1509  5162 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:41:29.707  1509  5162 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:41:29.707  1509  5162 D MemoryDealer:    
+12-20 06:41:29.707  1509  5162 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:41:29.707  2391 23183 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:41:29.707  2391 23183 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:41:29.707  2391 23183 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:41:29.707  2391 23183 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@552d1e9
+12-20 06:41:29.708  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:29.711  2391 23183 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@552d1e9
+12-20 06:41:29.711  2391 22620 I MicroRecognitionRunner: Detection finished
+12-20 06:41:29.711  2391 22620 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:41:29.712  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:41:29.712  2391 22620 W ErrorProcessor: 	... 9 more
+12-20 06:41:29.712  2391 22620 I AudioController: internalShutdown
+12-20 06:41:29.712  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:41:29.712  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:41:29.713  2391 20901 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:41:32.492 23035 23220 D AudioTrack: stop() called with 220500 frames delivered
+12-20 06:41:32.960 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:41:32.964 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:33.037 23035 23052 D UiDevice: Turning off screen.
+12-20 06:41:33.045  1423  1423 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-20 06:41:33.057  2284  2464 D EGL_emulation: eglMakeCurrent: 0x71961b3fd020: ver 3 1 (tinfo 0x7196190e03c0)
+12-20 06:41:33.059  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.060  1664  1688 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-20 06:41:33.060  1664  1688 E EGL_emulation: tid 1688: eglQueryContext(1873): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-20 06:41:33.061  1423  1423 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-20 06:41:33.071  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.074  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.076  1423  1423 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-20 06:41:33.088  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.089  1423  1423 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-20 06:41:33.103  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.146  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.162  2391 22135 I PBSessionCacheImpl: Deleted sessionId[155416441968] from persistence.
+12-20 06:41:33.163  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.170  2391  2391 W SearchService: Abort, client detached.
+12-20 06:41:33.174  2391 23183 E ContentStoreEUAS: Failed to commit the deferred actions
+12-20 06:41:33.182  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.188  2055 23301 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:33.188  2055 23301 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:33.192  2055 23206 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-20 06:41:33.193  2055  2055 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-20 06:41:33.193  2055  2055 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-20 06:41:33.194  2055 23206 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-20 06:41:33.204  2055 23302 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:33.204  2055 23300 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:33.205  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.217  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-20 06:41:33.228  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.562  1664  1688 I chatty  : uid=1000(system) PowerManagerSer identical 16 lines
+12-20 06:41:33.580  1664  1688 D EGL_emulation: eglMakeCurrent: 0x7196191f1000: ver 3 1 (tinfo 0x7196191ff6c0)
+12-20 06:41:33.581  1664  1688 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-20 06:41:33.583  1436  1436 D SurfaceFlinger: Set power mode=0, type=0 flinger=0x7578f065e000
+12-20 06:41:33.584  1664  1726 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-20 06:41:33.973 23035 23220 D AudioTrack: stop() called with 34117 frames delivered
+12-20 06:41:34.617 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:41:34.621 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:34.639  4100 23223 I TTS     : Synthesis request for locale eng-GBR and name en-GB-language
+12-20 06:41:34.639  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:41:34.639  4100 23223 I TTS     : TTS dispatch: en-gb-x-fis-lstm-embedded
+12-20 06:41:34.639  4100 23223 I TTS     : This voice was already loaded by a synthesizer not most recently used.
+12-20 06:41:34.639  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:41:36.189 23035 23220 D AudioTrack: stop() called with 88200 frames delivered
+12-20 06:41:36.799 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:41:36.802 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:38.172  2391 20901 I EventLogSendingHelper: Sending log events.
+12-20 06:41:38.199  2055  2055 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-20 06:41:38.312 23035 23220 D AudioTrack: stop() called with 41311 frames delivered
+12-20 06:41:38.848 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:41:38.855 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:40.387 23035 23220 D AudioTrack: stop() called with 88200 frames delivered
+12-20 06:41:41.022 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:41:41.026 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:42.528 23035 23220 D AudioTrack: stop() called with 39380 frames delivered
+12-20 06:41:42.989 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:41:42.993 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:43.006  4100 23223 I TTS     : Synthesis request for locale jpn-JPN and name ja-JP-language
+12-20 06:41:43.006  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:41:43.007  4100 23223 I TTS     : TTS dispatch: ja-jp-x-htm-hmm-embedded
+12-20 06:41:43.007  4100 23223 I TTS     : This voice was already loaded by a synthesizer not most recently used.
+12-20 06:41:43.007  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:41:46.537  1664  1682 E BluetoothAdapter: Bluetooth binder is null
+12-20 06:41:47.571 23035 23220 D AudioTrack: stop() called with 220500 frames delivered
+12-20 06:41:48.168 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:41:48.171 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:49.661 23035 23220 D AudioTrack: stop() called with 41311 frames delivered
+12-20 06:41:50.229 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:41:50.233 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:50.251  4100 23223 I TTS     : Synthesis request for locale eng-GBR and name en-GB-language
+12-20 06:41:50.251  4100 23223 I TTS     : Couldn't read preferred locale from settings.
+12-20 06:41:50.251  4100 23223 I TTS     : TTS dispatch: en-gb-x-fis-lstm-embedded
+12-20 06:41:50.251  4100 23223 I TTS     : This voice was already loaded by a synthesizer not most recently used.
+12-20 06:41:50.251  4100 23223 I TTS     : 22050, 2, 1
+12-20 06:41:51.828 23035 23220 D AudioTrack: stop() called with 88200 frames delivered
+12-20 06:41:52.422 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:41:52.427 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:52.478 23035 23052 I PlaybackJourneyTest: crossed into n5-plus-meet line 1 with screen off
+12-20 06:41:52.478 23035 23052 D UiDevice: Turning on screen.
+12-20 06:41:52.490  1436  1436 D SurfaceFlinger: Set power mode=2, type=0 flinger=0x7578f065e000
+12-20 06:41:52.492  1664  1726 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-20 06:41:52.497  1664  1726 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-20 06:41:52.503  2284  2464 D EGL_emulation: eglMakeCurrent: 0x71961b3fd020: ver 3 1 (tinfo 0x7196190e03c0)
+12-20 06:41:52.510  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:41:52.524  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:41:52.533  2391  2391 W SessionLifecycleManager: Handover failed. Creating new session controller.
+12-20 06:41:52.534  2391  2391 I OptInState: There is a new client and it does not support opt-in. Dropping request.
+12-20 06:41:52.542  2391 20924 W LocationOracle: No location history returned by ContextManager
+12-20 06:41:52.544  2391  2391 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-20 06:41:52.544  2391  2391 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-20 06:41:52.544  2391  2391 I AudioController: Using mInputStreamFactoryBuilder
+12-20 06:41:52.547  2391 20901 I MicroRecognitionRunner: Starting detection.
+12-20 06:41:52.547  2391 22135 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@8c90ef6
+12-20 06:41:52.548  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:52.549  1509 23347 I AudioFlinger: AudioFlinger's thread 0xe1692800 tid=23347 ready to run
+12-20 06:41:52.550  1509  4912 E AudioFlinger: not enough memory for AudioTrack size=131296
+12-20 06:41:52.550  1509  4912 D MemoryDealer:   AudioTrack (0xe70fc310, size=4194304)
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     0: 0xe70fc320 | 0x00000000 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     1: 0xe70fc340 | 0x000200E0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     2: 0xe7190010 | 0x000401C0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     3: 0xe7190200 | 0x000602A0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     4: 0xe7190390 | 0x00080380 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     5: 0xe7190560 | 0x000A0460 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     6: 0xe71906b0 | 0x000C0540 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     7: 0xe7190890 | 0x000E0620 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     8: 0xe7190a10 | 0x00100700 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:     9: 0xe7190be0 | 0x001207E0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    10: 0xe70fc760 | 0x001408C0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    11: 0xe5873120 | 0x001609A0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    12: 0xe58731f0 | 0x00180A80 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    13: 0xe58731c0 | 0x001A0B60 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    14: 0xe70fcdc0 | 0x001C0C40 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    15: 0xe7190ef0 | 0x001E0D20 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    16: 0xe70fc8d0 | 0x00200E00 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    17: 0xe531a6b0 | 0x00220EE0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    18: 0xe531a300 | 0x00240FC0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    19: 0xe58733d0 | 0x002610A0 | 0x000200E0 | A 
+12-20 06:41:52.550  1509  4912 D MemoryDealer:    
+12-20 06:41:52.550  1509  4912 E AudioFlinger: createRecordTrack_l() initCheck failed -12; no control block?
+12-20 06:41:52.552  2391 22135 E AudioRecord: AudioFlinger could not create record track, status: -12
+12-20 06:41:52.554  2391 22135 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
+12-20 06:41:52.554  2391 22135 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
+12-20 06:41:52.555  2391 22135 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@8c90ef6
+12-20 06:41:52.560  2391  2391 I MicroDetectionWorker: onReady
+12-20 06:41:52.560  2391 20901 W SpeechLevelGenerator: Really low audio levels detected. The audio input may have issues.
+12-20 06:41:52.564  2391 22135 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@8c90ef6
+12-20 06:41:52.565  2391 20901 I MicroRecognitionRunner: Detection finished
+12-20 06:41:52.565  2391 20901 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-20 06:41:52.565  2391  2724 I MicroRecognitionRunner: Stopping hotword detection.
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-20 06:41:52.565  2391 20901 W ErrorProcessor: 	... 9 more
+12-20 06:41:52.565  2391 20901 I AudioController: internalShutdown
+12-20 06:41:52.566  2391  2391 I MicroDetector: Keeping mic open: false
+12-20 06:41:52.566  2391  2391 I MicroDetectionWorker: #onError(false)
+12-20 06:41:52.566  2391 20924 I DeviceStateChecker: DeviceStateChecker cancelled
+12-20 06:41:52.571  2391  2405 I zygote  : Background concurrent copying GC freed 7544(512KB) AllocSpace objects, 1(68KB) LOS objects, 49% free, 5MB/10MB, paused 5.429ms total 23.620ms
+12-20 06:41:52.572  1664  2191 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@48749e8)
+12-20 06:41:52.573  1664  1678 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@48749e8)
+12-20 06:41:52.580  2055 23343 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.593  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-20 06:41:52.594  2391 21968 E PlaceStateUpdater: Received no places
+12-20 06:41:52.595  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-20 06:41:52.597  2055 23343 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.597  2055 23349 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-20 06:41:52.597  2055 23343 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.605  2391 20924 E PlaceStateUpdater: Received no places
+12-20 06:41:52.605  2055 23341 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-20 06:41:52.611  2055 23343 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.611  2055 23343 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.611  2055 23351 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.613  2055 23348 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.613  2055 23341 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-20 06:41:52.613  2055 23341 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-20 06:41:52.613  2055 23341 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-20 06:41:52.613  2055 23341 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.613  2055 23341 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:52.619  2055 23349 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-20 06:41:52.619  2055 23349 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-20 06:41:52.625  2055  2055 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-20 06:41:52.625  2055  2055 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-20 06:41:52.628  2055 23351 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 06:41:52.628  2055 23351 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-20 06:41:52.628  2055 23351 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.631  2055 23349 I Places  : Converted 0 out of 1 WiFi scans
+12-20 06:41:52.633  2055 23348 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.633  2055 23349 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-20 06:41:52.633  2055 23343 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.633  2055 23350 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.637  2055  2055 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-20 06:41:52.637  2055  2055 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-20 06:41:52.637  2055  2055 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-20 06:41:52.637  2055  2055 W Places  : BLE failure while scanning - code 5
+12-20 06:41:52.640  2055 23349 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-20 06:41:52.643  2055 23348 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.644  2055 23343 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.644  2055 23351 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 06:41:52.645  2055 23351 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-20 06:41:52.645  2055 23351 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.648  2391 21962 E PlaceStateUpdater: Received no places
+12-20 06:41:52.700  2055 23349 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-20 06:41:52.700  2055 23349 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.700  2055 23349 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:52.700  2055 23349 W LogUtils: 
+12-20 06:41:52.700  2055 23349 W LogUtils: [CONTEXT service_id=253 ]
+12-20 06:41:52.701  2055 23349 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-20 06:41:52.701  2055 23341 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.702  2055 23341 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.702  2055 23349 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-20 06:41:52.702  2055 23349 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:41:52.702  2055 23349 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:41:52.702  2055 23349 W LogUtils: 
+12-20 06:41:52.702  2055 23349 W LogUtils: [CONTEXT service_id=253 ]
+12-20 06:41:52.703  2055 23341 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:41:52.992 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:41:52.997 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:53.027 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:41:53.045 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:53.059 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:41:53.068 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:53.077 23035 23220 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+12-20 06:41:53.095 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:53.122 23035 23035 I MediaController: Release 2751e5e [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:41:53.137 23035 23220 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:41:53.142 23035 23220 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:41:53.194  1772  1772 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-20 06:41:53.194  1772  1772 I chatty  : uid=10028(u0_a28) com.android.systemui identical 2 lines
+12-20 06:41:53.194  1772  1772 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-20 06:41:54.145 23035 23035 I MediaController: Init 674680b [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26]
+12-20 06:41:54.147 23035 23035 I MediaController: Release 674680b [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:41:54.150 23035 23052 D UiDevice: Turning on screen.
+12-20 06:41:54.150 23035 23052 I TestRunner: finished: guidedBilingualAcrossIslandsWithScreenOffPauseAndResume(com.elgansayer.renshuuislands.PlaybackJourneyTest)

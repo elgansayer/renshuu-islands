@@ -1,0 +1,101 @@
+12-20 06:40:49.653 23035 23052 I TestRunner: started: previewCommitAndReimportAreIdempotent(com.elgansayer.renshuuislands.BackupImportTest)
+12-20 06:40:49.654  2055  2055 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-20 06:40:49.655  2055 22998 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.659 23035 23035 I MediaSessionImpl: Release d7ccb53 [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26] [media3.common, media3.exoplayer, media3.decoder, media3.session]
+12-20 06:40:49.661  2055 22998 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.662  2055 23206 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-20 06:40:49.662  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.662 23035 23035 I MediaController: Release e06fb12 [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26] [media3.common, media3.exoplayer, media3.decoder, media3.session]
+12-20 06:40:49.665  2055 22998 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.666  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.667 23035 23052 W CursorWindow: Window is full: requested allocation 5858 bytes, free space 5452 bytes, window size 2097152 bytes
+12-20 06:40:49.676  2055 23206 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-20 06:40:49.676  2055 23206 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-20 06:40:49.677 23035 23035 I ExoPlayerImpl: Release 855418d [AndroidXMedia3/1.11.1] [generic_x86_64, Android SDK built for x86_64, unknown, 26] [media3.common, media3.exoplayer, media3.decoder, media3.session]
+12-20 06:40:49.682 23035 23184 D AudioTrack: Client defaulted notificationFrames to 7350 for frameCount 22050
+12-20 06:40:49.683  2055  2055 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-20 06:40:49.683  2055  2055 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-20 06:40:49.694  2055 22999 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.696  2055  2055 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-20 06:40:49.696  2055  2055 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-20 06:40:49.697  2055  2055 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-20 06:40:49.697  2055  2055 W Places  : BLE failure while scanning - code 5
+12-20 06:40:49.697  2055 22998 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.698  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.703  2055 23206 I Places  : Converted 1 out of 1 WiFi scans
+12-20 06:40:49.703  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.704  2055 23081 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.707  2055 23206 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-20 06:40:49.707  2055 23118 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.709  2055 23081 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.715  2055 23116 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.718  2055 23206 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-20 06:40:49.725  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.725  2055 22999 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-20 06:40:49.725  2055 22999 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-20 06:40:49.725  2055 22999 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-20 06:40:49.725  2055 22999 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.725  2055 22999 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:40:49.725  2055 23081 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.726  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.727  2055 23212 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.739  2391 21962 E PlaceStateUpdater: Received no places
+12-20 06:40:49.746  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.748  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.748  2055 23215 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 06:40:49.749  2055 23215 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-20 06:40:49.749  2055 23215 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.759  2055 23215 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 06:40:49.759  2055 23215 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-20 06:40:49.759  2055 23215 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.763  1772  1993 D EGL_emulation: eglMakeCurrent: 0x71961da3cd20: ver 3 1 (tinfo 0x71961da0d940)
+12-20 06:40:49.780 23035 23052 W CursorWindow: Window is full: requested allocation 103 bytes, free space 33 bytes, window size 2097152 bytes
+12-20 06:40:49.821  2055 23206 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-20 06:40:49.821  2055 23206 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.821  2055 23206 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:40:49.821  2055 23206 W LogUtils: 
+12-20 06:40:49.821  2055 23206 W LogUtils: [CONTEXT service_id=253 ]
+12-20 06:40:49.822  2055 23215 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.825  2055 23206 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-20 06:40:49.825  2055 23206 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-20 06:40:49.825  2055 23206 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-20 06:40:49.825  2055 23206 W LogUtils: 
+12-20 06:40:49.825  2055 23206 W LogUtils: [CONTEXT service_id=253 ]
+12-20 06:40:49.825  2055 23206 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-20 06:40:49.826  2055 22999 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.826  2055 23116 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-20 06:40:49.837 23035 23052 W CursorWindow: Window is full: requested allocation 138 bytes, free space 130 bytes, window size 2097152 bytes
+12-20 06:40:49.901 23035 23052 W CursorWindow: Window is full: requested allocation 5858 bytes, free space 5452 bytes, window size 2097152 bytes
+12-20 06:40:49.977 23035 23052 W CursorWindow: Window is full: requested allocation 103 bytes, free space 33 bytes, window size 2097152 bytes
+12-20 06:40:50.055 23035 23052 W CursorWindow: Window is full: requested allocation 138 bytes, free space 130 bytes, window size 2097152 bytes
+12-20 06:40:50.063  2284  2464 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-20 06:40:50.342 23035 23052 I TestRunner: finished: previewCommitAndReimportAreIdempotent(com.elgansayer.renshuuislands.BackupImportTest)

@@ -1,0 +1,18 @@
+[07:47:35] device: sdk_gphone64_x86_64 / Android 17
+[07:47:37] display: mWakefulness=Asleep
+[07:47:43] after play: 3	The exam is on Monday., Say it in Japanese
+[07:47:43] PASS play starts playback with the display off
+[07:47:59] after pause: 2	On Monday there is an exam., Say it in Japanese
+[07:47:59] PASS pause stops playback
+[07:48:29] 30 s later: 2	On Monday there is an exam., Say it in Japanese
+[07:48:29] PASS still paused on the same sentence after 30 s (no auto-resume)
+[07:48:30] after play: 3	On Monday there is an exam., Say it in Japanese
+[07:48:30] PASS play resumes the same sentence
+[07:48:31] after next: 3	試験はいつですか。, Listen
+[07:48:31] PASS next moves to another sentence and keeps playing
+[07:48:32] after previous (within 3 s): 3	月曜日に試験があります。, Listen
+[07:48:32] PASS previous within 3 s goes back a sentence and keeps playing
+[07:48:33] after next: 3	試験はいつですか。, Listen
+[07:48:38] after previous (after 4 s): 3	試験はいつですか。, Listen
+[07:48:38] PASS previous after 3 s restarts the same sentence
+[07:48:39] done: 0 failure(s)

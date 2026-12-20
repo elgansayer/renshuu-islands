@@ -1,0 +1,1017 @@
+POWER MANAGER (dumpsys power)
+
+Power Manager State:
+  Settings power_manager_constants:
+    no_cached_wake_locks=true
+  mDirty=0x0
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+  mIsPowered=false
+  mPlugType=0
+  mBatteryLevel=100
+  mDreamsBatteryLevelDrain=0
+  mDockState=0
+  mStayOn=false
+  mProximityPositive=false
+  mBootCompleted=true
+  mSystemReady=true
+  mEnhancedDischargeTimeElapsed=0
+  mLastEnhancedDischargeTimeUpdatedElapsed=0
+  mEnhancedDischargePredictionIsPersonalized=false
+  mUseAutoSuspend=true
+  mHalAutoSuspendModeEnabled=false
+  mHalInteractiveModeEnabled=true
+  mWakeLockSummary=0x1
+  mNotifyLongScheduled=+35s642ms
+  mNotifyLongDispatched=-23s357ms
+  mNotifyLongNextCheck=+35s642ms
+  mRequestWaitForNegativeProximity=false
+  mInterceptedPowerKeyForProximity=false
+  mSandmanScheduled=false
+  mBatteryLevelLow=false
+  mLightDeviceIdleMode=false
+  mDeviceIdleMode=false
+  mDeviceIdleWhitelist=[2000, 10108, 10109, 10114, 10161, 10204, 10208, 10213, 10217, 10233]
+  mDeviceIdleTempWhitelist=[]
+  mLowPowerStandbyActive=false
+  mLastWakeTime=7620404 (2050 ms ago)
+  mLastSleepTime=4015244 (3607210 ms ago)
+  mLastSleepReason=sleep_button
+  mLastGlobalWakeTimeRealtime=7620405 (2049 ms ago)
+  mLastGlobalSleepTimeRealtime=4015245 (3607209 ms ago)
+  mLastInteractivePowerHintTime=7620404 (2050 ms ago)
+  mLastScreenBrightnessBoostTime=0 (7622454 ms ago)
+  mScreenBrightnessBoostInProgress=false
+  mHoldingWakeLockSuspendBlocker=true
+  mHoldingDisplaySuspendBlocker=true
+  mLastFlipTime=0
+  mIsFaceDown=false
+
+Settings and Configuration:
+  mDecoupleHalAutoSuspendModeFromDisplayConfig=false
+  mDecoupleHalInteractiveModeFromDisplayConfig=false
+  mWakeUpWhenPluggedOrUnpluggedConfig=false
+  mWakeUpWhenPluggedOrUnpluggedInTheaterModeConfig=false
+  mTheaterModeEnabled=false
+  mKeepDreamingWhenUnplugging=false
+  mGlobalForceDisableWakelocks=false
+  mGroupsToForceDisableWakelocks={}
+  mSuspendWhenScreenOffDueToProximityConfig=false
+  mDreamsSupportedConfig=true
+  mDreamsEnabledByDefaultConfig=true
+  mDreamsActivatedOnSleepByDefaultConfig=false
+  mDreamsActivatedOnDockByDefaultConfig=true
+  mDreamsActivatedWhilePosturedByDefaultConfig=false
+  mDreamsActivatedOnlyWhileWirelessChargingConfig=false
+  mDreamsEnabledOnBatteryConfig=false
+  mDreamsBatteryLevelMinimumWhenPoweredConfig=-1
+  mDreamsBatteryLevelMinimumWhenNotPoweredConfig=15
+  mDreamsBatteryLevelDrainCutoffConfig=5
+  mDreamsEnabledSetting=true
+  mDreamsActivateOnSleepSetting=false
+  mDreamsActivateOnDockSetting=true
+  mDreamsActivateWhilePosturedSetting=false
+  mDreamsOnlyOnWirelessChargingSetting=false
+  mDozeAfterScreenOff=true
+  mBrightWhenDozingConfig=false
+  mAttentiveWarningDurationConfig=30000
+  mStayOnWhilePluggedInSetting=1
+  mUserActivityTimeoutOverrideFromWindowManager=-1
+  mUserInactiveOverrideFromWindowManager=false
+  mDozeScreenStateOverrideFromDreamManager=0
+  mDrawWakeLockOverrideFromSidekick=false
+  mDozeScreenBrightnessOverrideFromDreamManager=NaN
+  mUseNormalBrightnessForDoze=false
+  mScreenBrightnessMinimum=0.035433073
+  mScreenBrightnessMaximum=1.0
+  mScreenBrightnessDefault=0.39763778
+  mDoubleTapWakeEnabled=false
+  mForegroundProfile=0
+  mUserId=0
+  mWakeUpDelegate=null
+
+Attentive timeout: -1 ms
+Sleep timeout: -1 ms
+Screen off timeout: 2147483647 ms
+Screen dim duration: 7000 ms
+
+UID states (changing=false changed=false):
+  UID 1000:   ACTIVE  count=1 state=0
+  UID 1001:   ACTIVE  count=0 state=0
+  UID 1002:   ACTIVE  count=0 state=0
+  UID 1041: INACTIVE  count=2 state=20
+  UID 1068:   ACTIVE  count=0 state=0
+  UID 1073:   ACTIVE  count=0 state=0
+  UID 2000: INACTIVE  count=0 state=19
+  UID u0a106:   ACTIVE  count=0 state=5
+  UID u0a108: INACTIVE  count=0 state=19
+  UID u0a109: INACTIVE  count=0 state=19
+  UID u0a112: INACTIVE  count=0 state=19
+  UID u0a113: INACTIVE  count=0 state=19
+  UID u0a114: INACTIVE  count=0 state=19
+  UID u0a115: INACTIVE  count=0 state=19
+  UID u0a117: INACTIVE  count=0 state=19
+  UID u0a120: INACTIVE  count=0 state=19
+  UID u0a132: INACTIVE  count=0 state=19
+  UID u0a142: INACTIVE  count=0 state=19
+  UID u0a144: INACTIVE  count=0 state=19
+  UID u0a146: INACTIVE  count=0 state=19
+  UID u0a147: INACTIVE  count=0 state=19
+  UID u0a148: INACTIVE  count=0 state=19
+  UID u0a149:   ACTIVE  count=0 state=5
+  UID u0a151: INACTIVE  count=0 state=19
+  UID u0a152: INACTIVE  count=0 state=19
+  UID u0a153: INACTIVE  count=0 state=19
+  UID u0a156: INACTIVE  count=0 state=19
+  UID u0a157: INACTIVE  count=0 state=19
+  UID u0a160: INACTIVE  count=0 state=19
+  UID u0a162: INACTIVE  count=0 state=19
+  UID u0a163:   ACTIVE  count=0 state=5
+  UID u0a164: INACTIVE  count=0 state=19
+  UID u0a165: INACTIVE  count=0 state=19
+  UID u0a167: INACTIVE  count=0 state=19
+  UID u0a168: INACTIVE  count=0 state=19
+  UID u0a171:   ACTIVE  count=0 state=5
+  UID u0a172:   ACTIVE  count=0 state=7
+  UID u0a176: INACTIVE  count=0 state=19
+  UID u0a191: INACTIVE  count=0 state=19
+  UID u0a194: INACTIVE  count=0 state=19
+  UID u0a196:   ACTIVE  count=0 state=5
+  UID u0a199:   ACTIVE  count=0 state=0
+  UID u0a202: INACTIVE  count=0 state=19
+  UID u0a208:   ACTIVE  count=0 state=5
+  UID u0a213: INACTIVE  count=0 state=19
+  UID u0a218: INACTIVE  count=0 state=19
+  UID u0a221: INACTIVE  count=0 state=19
+  UID u0a223: INACTIVE  count=0 state=19
+  UID u0a224:   ACTIVE  count=0 state=0
+  UID u0a225:   ACTIVE  count=0 state=5
+  UID u0a229: INACTIVE  count=0 state=19
+  UID u0a230: INACTIVE  count=0 state=19
+  UID u0a233: INACTIVE  count=0 state=19
+  UID u0a237:   ACTIVE  count=1 state=2
+
+Looper state:
+  Looper (PowerManagerService, tid 52) {c5f30e6}
+    (MessageQueue is using DeliQueue implementation)
+    Message 0: { when=+24d20h31m14s597ms what=1 target=android.os.Handler async=true heapIndex=1 }
+    Message 1: { when=+35s642ms what=4 target=android.os.Handler async=true heapIndex=0 }
+    (Total messages: 2, polling=true, quitting=false)
+
+Wake Locks: size=4
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-717ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-1h0m15s681ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-2s949ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'deviceidle_maint' ACQ=-2s170ms (uid=1000 isFrozen=false isAttributedUidCached=false pid=641 powerGroupId=0)
+
+Suspend Blockers: size=5
+  PowerManagerService.Booting: ref count=0 []
+  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-20 02:35:10.334)]
+  PowerManagerService.Display: ref count=1 [holding display: (12-20 03:35:23.975)]
+  PowerManagerService.Broadcasts: ref count=0 []
+  PowerManagerService.WirelessChargerDetector: ref count=0 []
+
+Display Power: com.android.server.power.PowerManagerService$1@e88a27d
+
+ScreenTimeoutConstants: 
+  mAttentiveTimeoutConfig=-1
+  mAttentiveTimeoutSetting=-1
+  mMinimumScreenOffTimeoutConfig=10000
+  mMaximumScreenDimDurationConfig=7000
+  mMaximumScreenDimRatioConfig=0.20000005
+  mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false)
+  mScreenOffTimeoutSetting=2147483647
+  mSleepTimeoutSetting=-1
+
+Battery saving stats:
+  Battery Saver is currently: OFF
+    Times full enabled: 0
+    Times adaptive enabled: 0
+  
+  Drain stats:
+                     Battery saver OFF                          ON
+  NonDoze NonIntr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+             Intr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+  Deep    NonIntr:     59m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+             Intr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+  Light   NonIntr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+             Intr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+
+Battery saver policy (*NOTE* they only apply when battery saver is ON):
+  Settings: battery_saver_constants
+    value: 
+  Settings: (overlay)
+    value: 
+  DeviceConfig: battery_saver
+    location_mode: 
+  mAccessibilityEnabled=false
+  mAutomotiveProjectionActive=false
+  mPolicyLevel=0
+  
+  Policy 'default full'
+    advertise_is_enabled=true
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=true
+    defer_keyvalue_backup=true
+    enable_firewall=true
+    enable_datasaver=false
+    disable_launch_boost=true
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=0.5
+    location_mode=3
+    force_all_apps_standby=true
+    force_background_check=true
+    disable_optional_sensors=true
+    disable_aod=true
+    soundtrigger_mode=1
+    enable_quick_doze=true
+    enable_night_mode=true
+  
+  Policy 'current full'
+    advertise_is_enabled=true
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=true
+    defer_keyvalue_backup=true
+    enable_firewall=true
+    enable_datasaver=false
+    disable_launch_boost=true
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=0.5
+    location_mode=3
+    force_all_apps_standby=true
+    force_background_check=true
+    disable_optional_sensors=true
+    disable_aod=true
+    soundtrigger_mode=1
+    enable_quick_doze=true
+    enable_night_mode=true
+  
+  Policy 'default adaptive'
+    advertise_is_enabled=false
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=false
+    defer_keyvalue_backup=false
+    enable_firewall=false
+    enable_datasaver=false
+    disable_launch_boost=false
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=1.0
+    location_mode=0
+    force_all_apps_standby=false
+    force_background_check=false
+    disable_optional_sensors=false
+    disable_aod=false
+    soundtrigger_mode=0
+    enable_quick_doze=false
+    enable_night_mode=false
+  
+  Policy 'current adaptive'
+    advertise_is_enabled=false
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=false
+    defer_keyvalue_backup=false
+    enable_firewall=false
+    enable_datasaver=false
+    disable_launch_boost=false
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=1.0
+    location_mode=0
+    force_all_apps_standby=false
+    force_background_check=false
+    disable_optional_sensors=false
+    disable_aod=false
+    soundtrigger_mode=0
+    enable_quick_doze=false
+    enable_night_mode=false
+  
+  Policy 'effective'
+    advertise_is_enabled=false
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=false
+    defer_keyvalue_backup=false
+    enable_firewall=false
+    enable_datasaver=false
+    disable_launch_boost=false
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=1.0
+    location_mode=0
+    force_all_apps_standby=false
+    force_background_check=false
+    disable_optional_sensors=false
+    disable_aod=false
+    soundtrigger_mode=0
+    enable_quick_doze=false
+    enable_night_mode=false
+
+Battery saver state machine:
+  Enabled=false
+    full=false
+    adaptive=false
+  mState=1
+  mLastChangedIntReason=0
+  mLastChangedStrReason=null
+  mBootCompleted=true
+  mSettingsLoaded=true
+  mBatteryStatusSet=true
+  mIsPowered=false
+  mBatteryLevel=100
+  mIsBatteryLevelLow=false
+  mSettingAutomaticBatterySaver=0
+  mSettingBatterySaverEnabled=false
+  mSettingBatterySaverEnabledSticky=false
+  mSettingBatterySaverStickyAutoDisableEnabled=true
+  mSettingBatterySaverStickyAutoDisableThreshold=90
+  mSettingBatterySaverTriggerThreshold=0
+  mBatterySaverStickyBehaviourDisabled=false
+  mBatterySaverTurnedOffNotificationEnabled=true
+  mDynamicPowerSavingsDefaultDisableThreshold=80
+  mDynamicPowerSavingsDisableThreshold=80
+  mDynamicPowerSavingsEnableBatterySaver=false
+  mLastAdaptiveBatterySaverChangedExternallyElapsed=0
+AttentionDetector:
+ mIsSettingEnabled=false
+ mMaxExtensionMillis=900000
+ mPreDimCheckDurationMillis=2000
+ mEffectivePostDimTimeout=0
+ mLastUserActivityTime(excludingAttention)=7620404
+ mAttentionServiceSupported=false
+ mRequested=false
+
+Profile power states: size=0
+Power Group User Activity:
+groupId: 0
+userActivitySummary=0x1
+mWakeLockSummary=0x1
+lastUserActivityTime=7620404 (2051 ms ago)
+lastUserActivityTimeNoChangeLights=0 (7622455 ms ago)
+mLastWakeReason=6
+mLastSleepReason=6
+mDimDuration=-1
+mWakefulness=1
+mIsDefaultGroupAdjacent=false
+mSupportsSandman=true
+mDreamManagerAttemptedDozing=false
+mScreenOffTimeout=-1
+
+Wireless Charger Detector State:
+  mGravitySensor={Sensor name="Gravity Sensor", vendor="AOSP", version=3, type=9, maxRange=19.6133, resolution=2.480159E-4, power=12.7, minDelay=10000}
+  mPoweredWirelessly=false
+  mAtRest=false
+  mRestX=0.0, mRestY=0.0, mRestZ=0.0
+  mDetectionInProgress=false
+  mDetectionStartTime=0 (never)
+  mMustUpdateRestPosition=false
+  mTotalSamples=0
+  mMovingSamples=0
+  mFirstSampleX=0.0, mFirstSampleY=0.0, mFirstSampleZ=0.0
+  mLastSampleX=0.0, mLastSampleY=0.0, mLastSampleZ=0.0
+Notifier:
+Partial Wakelock Log:
+Wake Lock Log
+  12-20 01:29:06.857 - 10194 (com.google.android.googlesdksetup) - ACQ *launch* (partial)
+  12-20 01:29:09.045 - 1000 (System) - ACQ UwbServiceCore:mUwbWakeLock (partial)
+  12-20 01:29:11.201 - 10208 (com.google.android.gms) - ACQ *launch* (partial)
+  12-20 01:30:52.122 - 10157 (com.android.vending) - ACQ *alarm* (partial)
+  12-20 01:31:52.557 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator (partial)
+  12-20 01:31:52.564 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-20 01:29:19.887 - 10208 (com.google.android.gms) - ACQ IntentOp:.c.a.AppDoctorConfigChangedIntentOperation (partial)
+  12-20 01:31:46.829 - 10208 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-20 01:31:46.777 - 10208 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
+  12-20 01:31:46.788 - 10208 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
+  12-20 01:37:21.655 - 10151 (com.google.android.dialer) - ACQ *alarm* (partial)
+  12-20 01:30:33.502 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.c.ConfigService (partial)
+  12-20 01:36:46.678 - 1000 (System) - ACQ *location*:GnssLocationProvider (partial)
+  12-20 01:44:56.430 - 10157 (com.android.vending) - ACQ *alarm* (partial)
+  12-20 02:05:56.374 - 10148 (com.google.android.as.oss) - ACQ *alarm* (partial)
+  12-20 02:14:27.753 - 10162 (com.google.android.settings.intelligence) - ACQ Icing (partial)
+  12-20 02:15:15.241 - 10171 (com.google.android.tts) - ACQ *launch* (partial)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 03:11:44.698 - 10237 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:27:12.814 - 10208 (com.google.android.gms) - ACQ GmsAlarm:NetworkLocationActivityDetection (partial)
+  12-20 03:29:12.935 - 1041 - ACQ AudioMix (partial)
+  12-20 03:29:12.949 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:13.151 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:14.266 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:14.468 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:15.943 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:16.336 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:16.349 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:16.551 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:17.550 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:17.753 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:19.344 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:22.637 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:22.648 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:22.850 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:23.976 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:24.180 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:25.646 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:26.063 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:26.076 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:26.278 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:28.284 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:28.487 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:29.068 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:30.376 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:30.390 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:30.592 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:32.410 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:32.611 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:33.384 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:37.485 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:37.498 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:37.700 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:39.710 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:39.911 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:40.490 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:41.791 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:41.806 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:42.007 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:44.729 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:44.792 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:44.930 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:46.800 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:46.813 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:47.015 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:49.467 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:49.670 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:49.808 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:54.551 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:54.565 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:54.768 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:57.483 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:57.559 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:29:57.685 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:29:59.570 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:29:59.595 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:29:59.798 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:01.632 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:01.835 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:02.571 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:03.724 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:03.737 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:03.940 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:05.072 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:05.274 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:06.731 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:10.166 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:10.179 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:10.381 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:12.218 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:12.421 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:13.167 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:14.287 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:14.301 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:14.502 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:16.860 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:17.062 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:17.290 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:18.949 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:18.962 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:19.163 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:20.693 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:20.895 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:21.955 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:25.782 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:25.795 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:25.998 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:28.356 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:28.557 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:28.784 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:30.433 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:30.450 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:30.652 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:32.004 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:32.206 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:33.439 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:34.094 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:34.107 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:34.308 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:36.001 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:36.203 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:37.095 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:41.086 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:41.100 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:41.303 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:42.667 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:42.869 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:44.097 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:44.739 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:44.755 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:44.956 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:47.743 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:47.849 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:47.864 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:48.065 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:49.969 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:50.170 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:50.853 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:52.049 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:52.063 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:52.265 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:30:55.052 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:30:57.147 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:30:57.161 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:30:57.364 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:00.150 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:00.250 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:00.265 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:00.467 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:02.366 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:02.567 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:03.260 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:05.363 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:05.380 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:05.583 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:07.459 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:07.662 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:08.365 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:09.850 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:09.867 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:10.069 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:12.856 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:14.921 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:14.944 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:15.146 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:17.924 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:17.944 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:17.961 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:18.164 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:20.047 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:20.249 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:20.953 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:23.127 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:23.141 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:23.344 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:25.224 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:25.426 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:26.131 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:27.958 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:27.971 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:28.173 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:30.961 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:33.052 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:33.064 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:33.267 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:36.056 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:36.146 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:36.162 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:36.364 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:38.247 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:38.449 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:39.153 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:40.764 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:40.780 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:40.982 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:42.857 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:43.060 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:43.774 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:45.112 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:45.126 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:45.327 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:48.118 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:50.219 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:50.232 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:50.433 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:52.743 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:52.945 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:53.227 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:54.820 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:54.833 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:55.035 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:57.815 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:31:57.823 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:31:58.016 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:31:59.897 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:31:59.911 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:00.114 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:01.885 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:02.087 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:02.902 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:06.945 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:06.958 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:07.160 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:09.944 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:09.950 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:10.146 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:12.030 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:12.043 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:12.245 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:15.033 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:15.162 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:15.176 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:15.377 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:17.271 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:17.474 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:18.167 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:19.725 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:19.737 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:19.939 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:22.730 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:24.816 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:24.829 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:25.031 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:27.819 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:27.951 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:27.966 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:28.168 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:30.062 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:30.264 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:30.955 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:33.075 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:33.097 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:33.300 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:35.173 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:35.375 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:36.081 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:37.677 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:37.690 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:37.892 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:40.682 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:42.769 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:42.782 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:42.985 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:45.772 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:45.794 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:45.809 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:46.010 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:47.907 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:48.108 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:48.802 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:50.696 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:50.712 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:50.914 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:52.806 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:53.008 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:53.702 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:32:55.077 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:32:55.089 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:32:55.291 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:32:58.080 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:00.169 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:00.183 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:00.384 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:02.969 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:03.171 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:03.175 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:05.053 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:05.066 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:05.268 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:07.864 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:08.060 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:08.066 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:09.928 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:09.944 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:10.146 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:12.543 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:12.745 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:12.938 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:17.634 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:17.646 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:17.849 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:20.447 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:20.641 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:20.648 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:22.528 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:22.541 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:22.744 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:25.147 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:25.348 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:25.532 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:27.232 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:27.245 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:27.446 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:29.857 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:30.059 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:30.243 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:34.942 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:34.956 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:35.158 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:37.553 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:37.756 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:37.950 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:39.632 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:39.646 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:39.848 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:42.635 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:42.819 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:42.836 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:43.039 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:44.934 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:45.136 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:45.819 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:47.007 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:47.032 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:47.233 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:50.010 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:51.542 - 10208 (com.google.android.gms) - ACQ GmsAlarm:NetworkLocationActivityDetection (partial)
+  12-20 03:33:51.542 - 10208 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-20 03:33:51.542 - 10208 (com.google.android.gms) - REL GmsAlarm:NetworkLocationActivityDetection
+  12-20 03:33:51.542 - 10208 (com.google.android.gms) - ACQ CollectionLib-SigCollector (partial)
+  12-20 03:33:51.543 - 10208 (com.google.android.gms) - REL CallbackRunner
+  12-20 03:33:52.064 - 10208 (com.google.android.gms) - REL CollectionLib-SigCollector
+  12-20 03:33:52.064 - 10208 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-20 03:33:52.064 - 10208 (com.google.android.gms) - ACQ PendingIntentClient (partial)
+  12-20 03:33:52.065 - 10208 (com.google.android.gms) - REL PendingIntentClient
+  12-20 03:33:52.066 - 10208 (com.google.android.gms) - ACQ PendingIntentClient (partial)
+  12-20 03:33:52.066 - 10208 (com.google.android.gms) - REL PendingIntentClient
+  12-20 03:33:52.066 - 10208 (com.google.android.gms) - ACQ PendingIntentClient (partial)
+  12-20 03:33:52.067 - 10208 (com.google.android.gms) - REL PendingIntentClient
+  12-20 03:33:52.067 - 10208 (com.google.android.gms) - ACQ PendingIntentClient (partial)
+  12-20 03:33:52.067 - 10208 (com.google.android.gms) - REL PendingIntentClient
+  12-20 03:33:52.067 - 10208 (com.google.android.gms) - ACQ PendingIntentClient (partial)
+  12-20 03:33:52.068 - 10208 (com.google.android.gms) - ACQ GCoreFlp (partial)
+  12-20 03:33:52.068 - 10208 (com.google.android.gms) - REL PendingIntentClient
+  12-20 03:33:52.068 - 10208 (com.google.android.gms) - REL GCoreFlp
+  12-20 03:33:52.068 - 10208 (com.google.android.gms) - REL CallbackRunner
+  12-20 03:33:52.105 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
+  12-20 03:33:52.117 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:52.319 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:55.109 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:33:55.303 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:33:55.319 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:55.521 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:57.429 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:33:57.631 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:33:58.313 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:00.516 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:00.530 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:00.733 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:02.630 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:02.833 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:03.525 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:04.999 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:05.012 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:05.214 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:08.003 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:10.103 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:10.115 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:10.316 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:13.106 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:13.208 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:13.228 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:13.431 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:15.329 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:15.531 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:16.213 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:17.769 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:17.785 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:17.986 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:19.890 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:20.091 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:20.774 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:21.751 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:21.766 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:21.968 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:24.754 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:26.853 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:26.866 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:27.069 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:29.325 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:29.530 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:29.855 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:31.406 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:31.419 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:31.622 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:34.410 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:34.465 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:34.480 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:34.682 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:36.579 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:36.782 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:37.474 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:38.738 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:38.752 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:38.954 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:41.742 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:43.832 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:43.846 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:44.047 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:46.835 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:46.866 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:46.884 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:47.087 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:48.986 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:49.187 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:49.867 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:51.959 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:51.974 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:52.176 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:54.047 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:54.250 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:54.966 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:34:56.572 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:34:56.588 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:34:56.790 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:34:59.574 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:35:01.664 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:35:01.676 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:01.879 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:04.666 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:35:04.685 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:35:04.700 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:04.903 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:06.807 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:07.009 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:07.693 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:35:09.318 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:35:09.332 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:09.533 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:11.408 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:11.610 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:12.324 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:35:13.351 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:35:13.364 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:13.567 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:16.354 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:35:18.444 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:35:18.458 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:18.660 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:20.979 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:21.182 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:21.452 - 1041 (com.elgansayer.renshuuislands) - REL AudioMix
+  12-20 03:35:23.073 - 1041 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:35:23.087 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:23.288 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  12-20 03:35:23.852 - 1000 (System) - ACQ *alarm* (partial)
+  12-20 03:35:23.852 - 1000 (System) - ACQ deviceidle_maint (partial)
+  12-20 03:35:23.853 - 1000 (System) - REL *alarm*
+  12-20 03:35:23.857 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.857 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.857 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.858 - 10208 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-20 03:35:23.858 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.858 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.858 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.858 - 10208 (com.google.android.gms) - REL CallbackRunner
+  12-20 03:35:23.858 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.858 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.858 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService (partial)
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - ACQ *job*r/#DataMaintainer#@androidx.work.systemjobscheduler@com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - ACQ *job*r/#DataMaintainer#@androidx.work.systemjobscheduler@com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.859 - 10149 (com.google.android.as) - REL *job*r/#DataMaintainer#@androidx.work.systemjobscheduler@com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.859 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#superpacks_gc_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.860 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#superpacks_gc_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.861 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#superpacks_gc_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.861 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#directory_auto_cleaner_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.861 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#directory_auto_cleaner_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.861 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#directory_auto_cleaner_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.861 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#expression_data_prune_periodic_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.861 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#expression_data_prune_periodic_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.861 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#expression_data_prune_periodic_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.863 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-20 03:35:23.865 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.865 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#emoji_kitchen_data_cleanup_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.866 - 10172 (com.google.android.inputmethod.latin) - ACQ *job*r/#emoji_kitchen_data_cleanup_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-20 03:35:23.866 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#emoji_kitchen_data_cleanup_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.866 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.867 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.867 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.868 - 10149 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService
+  12-20 03:35:23.871 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.875 - 10208 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-20 03:35:23.876 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.880 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.883 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.887 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.t.s.s.TrustedTimeMaintenanceTaskService (partial)
+  12-20 03:35:23.893 - 10106 (com.android.calllogbackup,...) - ACQ *job*r/com.android.providers.contacts/.picker.ContactsPickerJobService (partial)
+  12-20 03:35:23.893 - 10106 (com.android.calllogbackup,...) - ACQ *job*r/com.android.providers.contacts/.picker.ContactsPickerJobService (partial)
+  12-20 03:35:23.893 - 10106 (com.android.calllogbackup,...) - REL *job*r/com.android.providers.contacts/.picker.ContactsPickerJobService
+  12-20 03:35:23.905 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#directory_auto_cleaner_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.910 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#emoji_kitchen_data_cleanup_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.914 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.l.GcmTaskService (partial)
+  12-20 03:35:23.920 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#expression_data_prune_periodic_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.922 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.922 - 10208 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.t.s.s.TrustedTimeMaintenanceTaskService
+  12-20 03:35:23.924 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.927 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.929 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.930 - 10106 (com.android.calllogbackup,...) - REL *job*r/com.android.providers.contacts/.picker.ContactsPickerJobService
+  12-20 03:35:23.934 - 10172 (com.google.android.inputmethod.latin) - REL *job*r/#superpacks_gc_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.940 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.l.GcmTaskService (partial)
+  12-20 03:35:23.944 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.954 - 10208 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.l.GcmTaskService
+  12-20 03:35:23.954 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.956 - 10149 (com.google.android.as) - REL *job*r/#DataMaintainer#@androidx.work.systemjobscheduler@com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService
+  12-20 03:35:23.961 - 10208 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.l.GcmTaskService
+  12-20 03:35:23.961 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.961 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.965 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/c.g.a.c.s.ContextManagerLogsUploadBoundService (partial)
+  12-20 03:35:23.967 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.967 - 10208 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-20 03:35:23.969 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.970 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.970 - 10208 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/c.g.a.c.s.ContextManagerLogsUploadBoundService
+  12-20 03:35:23.970 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.971 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.971 - 10208 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-20 03:35:23.978 - 10208 (com.google.android.gms) - REL CMWakeLock
+  12-20 03:35:23.987 - 10208 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-20 03:35:23.990 - 1000 (System) - ACQ *alarm* (partial)
+  12-20 03:35:24.000 - 10208 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-20 03:35:24.008 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-20 03:35:24.008 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-20 03:35:24.008 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-20 03:35:24.014 - 1000 (System) - ACQ NetworkStats (partial)
+  12-20 03:35:24.026 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-20 03:35:24.028 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-20 03:35:24.028 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-20 03:35:24.028 - 10208 (com.google.android.gms) - REL CallbackRunner
+  12-20 03:35:24.044 - 1000 (System) - REL NetworkStats
+  12-20 03:35:24.053 - 10208 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-20 03:35:24.053 - 10208 (com.google.android.gms) - REL *alarm*
+  12-20 03:35:24.054 - 10208 (com.google.android.gms) - ACQ IntentOp:c.g.a.g/.c.GmsIntentOperationService (partial)
+  12-20 03:35:24.055 - 10208 (com.google.android.gms) - ACQ IntentOp:c.g.a.g/.c.PersistentIntentOperationService (partial)
+  12-20 03:35:24.057 - 10208 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-20 03:35:24.059 - 10208 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-20 03:35:24.060 - 10208 (com.google.android.gms) - REL CallbackRunner
+  12-20 03:35:24.066 - 10208 (com.google.android.gms) - ACQ IntentOp:.e.m.MultiDeviceSwitchIntentOperation (partial)
+  12-20 03:35:24.069 - 10208 (com.google.android.gms) - REL IntentOp:c.g.a.g/.c.PersistentIntentOperationService
+  12-20 03:35:24.071 - 10208 (com.google.android.gms) - REL IntentOp:.e.m.MultiDeviceSwitchIntentOperation
+  12-20 03:35:24.078 - 10208 (com.google.android.gms) - ACQ IntentOp:.p.p.UserPresentIntentOperation (partial)
+  12-20 03:35:24.087 - 10208 (com.google.android.gms) - REL IntentOp:.p.p.UserPresentIntentOperation
+  12-20 03:35:24.099 - 10208 (com.google.android.gms) - REL IntentOp:c.g.a.g/.c.GmsIntentOperationService
+  12-20 03:35:25.280 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+  12-20 03:35:25.482 - 10237 (com.elgansayer.renshuuislands) - REL NotificationManagerService:post:com.elgansayer.renshuuislands
+  -
+  Events: 573, Time-Resets: 187
+  Buffer, Bytes used: 3064
+  Tag Database: size(128), entries: 128, Bytes used: 19612
+
+Full Wakelock Log:
+Wake Lock Log
+  -
+  Events: 0, Time-Resets: 0
+  Buffer, Bytes used: 0
+  Tag Database: size(16), entries: 0, Bytes used: 128
+
+
+Wakefulness Session Observer:
+default timeout: 2147483647
+override timeout: -1
+  Wakefulness Session Power Group powerGroupId: 0
+    current wakefulness: 1
+    current user activity event: 0
+    current user activity duration: 3602192
+    previous user activity event: 2
+    previous user activity duration: 3623787
+    is in override timeout: false
+    mIsInteractive: true
+    current screen policy: 3
+    current screen policy duration: 2053
+    previous screen policy: 0
+    past screen policy duration: 3605161
+
+FaceDownDetector:
+  mFaceDown=false
+  mActive=true
+  mLastFlipTime=0
+  mSensorMaxLatencyMicros=2000000
+  mUserInteractionBackoffMillis=60000
+  mPreviousResultTime=0
+  mPreviousResultType=1
+  mMillisSaved=0
+  mZAccelerationThreshold=-9.5
+  mAccelerationThreshold=0.2
+  mTimeThreshold=PT1S
+  mEnabledOverride=true
+AmbientDisplaySuppressionController:
+ ambientDisplaySuppressed=false
+ mSuppressionTokens={}
+ mSuppressions={}
+
+Low Power Standby Controller:
+  mIsActive=false
+  mIsEnabled=false
+  mSupportedConfig=false
+  mEnabledByDefaultConfig=false
+  mStandbyTimeoutConfig=0
+  mEnableCustomPolicy=false
+  Allowed UIDs=[]
+  
+  UID allowed reasons:
+
+ScreenTimeoutOverridePolicy:
+  mScreenTimeoutOverrideConfig=-1
+  mLastAutoReleaseReason=-1
+PowerManagerFlags:
+ enable_early_screen_timeout_detector:                 true (def:true)
+ per_display_wake_by_touch:                            true (def:true)
+ lock_on_unplug:                                       true (def:true)
+ disable_frozen_process_wakelocks:                     true (def:true)
+ partial_sleep_wakelocks:                              true (def:true)
+ separate_timeouts_flicker:                            true (def:true)
+ wait_for_user_boot_complete:                          false (def:false)

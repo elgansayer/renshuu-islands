@@ -1,0 +1,118 @@
+12-20 06:40:48.065 28392 28406 I TestRunner: started: previewCommitAndReimportAreIdempotent(com.elgansayer.renshuuislands.BackupImportTest)
+12-20 06:40:48.065   641  1081 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/45 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18744496, actions=21173, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-20 06:40:48.066   475   583 I RanchuHwc: logCompositionFallbackIfChanged: layer 350 CompositionType fallback from 2 to 1
+12-20 06:40:48.066   475   583 I RanchuHwc: logCompositionFallbackIfChanged: layer 351 CompositionType fallback from 2 to 1
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066 28392 28392 I MediaSessionImpl: Release 568a9b3 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:48.066   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.066   641  1081 D MediaSessionService: destroySessionLocked: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/45 (userId=0)
+12-20 06:40:48.066   641  1051 D MediaSessionService: setFgsIfNoSessionIsLinkedToNotification: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/45 (userId=0)
+12-20 06:40:48.067 28392 28392 I MediaController: Release c39e61b [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:48.067   641  2491 W MediaSessionRecord: Ignoring call to destroyed session
+12-20 06:40:48.069  1282  1282 I PlayerSettingsManager: activePlayerChanged - New player is null, removed active player
+12-20 06:40:48.069  1282  1282 I PlayerSettingsManager: getPlayerRepeatMode - no active player
+12-20 06:40:48.069  1282  1282 I PlayerSettingsManager: getPlayerShuffleMode - no active player
+12-20 06:40:48.069  1282  1282 I PlayerSettingsManager: updateRemoteDevice: repeat (STATE_REPEAT_OFF -> STATE_REPEAT_OFF), shuffle (STATE_SHUFFLE_OFF -> STATE_SHUFFLE_OFF)
+12-20 06:40:48.070 28392 28392 I ExoPlayerImpl: Release ee4eb22 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:48.070  1393  1393 D RecentsView: onTaskRemoved: 55, not handling task stack changes
+12-20 06:40:48.070  1393  1393 D RecentsView: onTaskRemoved: 55, not handling task stack changes
+12-20 06:40:48.072  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:48.073   505  7581 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 06:40:48.073   505  7581 D AudioFlinger: Client defaulted notificationFrames to 11025 for frameCount 22050
+12-20 06:40:48.073   505  7581 I AF::AfPlaybackCommon: AfPlaybackCommon: creating track with enforcement level 2 reason NONE shouldHarden 1
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.083   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.084   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.084   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.084   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.084   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.089  1393  1424 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=10 windowingMode=1 user=0 lastActiveTime=2811672] null, [id=55 windowingMode=1 user=0 lastActiveTime=18744304] null, [id=56 windowingMode=1 user=0 lastActiveTime=18744411] null]
+12-20 06:40:48.090  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.099   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.116   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.133   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.149   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.166   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.183   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.184   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.184   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.184   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.184   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.289   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.289   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.385   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.385   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.399  1393  1393 D WorkspaceRevealAnim: onAnimationEnd: workspace alpha = 1.0
+12-20 06:40:48.402 28470 28470 D VRI[InstrumentationActivityInvoker$EmptyActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-20 06:40:48.408   641  1084 I Surface : Creating surface for consumer unnamed-641-59 with slotExpansion=1 for 64 slots
+12-20 06:40:48.408   641  1084 I Surface : Creating surface for consumer ImageReader-864x1920f1m1-641-43 with slotExpansion=1 for 64 slots
+12-20 06:40:48.408   641  1084 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-20 06:40:48.428 28470 28470 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-20 06:40:48.429 28470 28470 D ViewRootImpl: Skipping stats log for color mode
+12-20 06:40:48.435  1393  1393 D RecentsView: onTaskRemoved: 56, not handling task stack changes
+12-20 06:40:48.435  1393  1393 D RecentsView: onTaskRemoved: 56, not handling task stack changes
+12-20 06:40:48.436  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:48.439   641  1084 E ConsumerBase: [ImageReader-864x1920f1m1-641-43] abandonLocked: ConsumerBase is abandoned!
+12-20 06:40:48.485   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.485   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.562   641  1084 I Surface : Creating surface for consumer unnamed-641-60 with slotExpansion=1 for 64 slots
+12-20 06:40:48.562   641  1084 I Surface : Creating surface for consumer ImageReader-864x1920f1m1-641-44 with slotExpansion=1 for 64 slots
+12-20 06:40:48.562   641  1084 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-20 06:40:48.573   641  1084 E ConsumerBase: [ImageReader-864x1920f1m1-641-44] abandonLocked: ConsumerBase is abandoned!
+12-20 06:40:48.585   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.585   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:48.826 28392 28406 I TestRunner: finished: previewCommitAndReimportAreIdempotent(com.elgansayer.renshuuislands.BackupImportTest)

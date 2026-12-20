@@ -1,0 +1,117 @@
+[2026-12-20T02:34:55Z] device: sdk_gphone64_x86_64 / Android 17 (SDK 37)
+[2026-12-20T02:34:55Z] installing app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
+[2026-12-20T02:34:55Z] app version: versionName=1.0.0
+[2026-12-20T02:34:55Z] turning wifi and mobile data off
+[2026-12-20T02:34:55Z] opening the player
+Starting: Intent { cmp=com.elgansayer.renshuuislands/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.elgansayer.renshuuislands/.MainActivity
+TotalTime: 965
+WaitTime: 967
+Complete
+[2026-12-20T02:35:03Z] finished onboarding
+[2026-12-20T02:35:19Z] session after Play: active=true | state=PlaybackState {state=PLAYING(3), position=6326, buffered position=6326, speed=1.0, updated=4013095, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null} | metadata: size=10, description=Nice to meet you. I’m Mina., Say it in Japanese, null
+[2026-12-20T02:35:19Z] display off (KEYCODE_SLEEP)
+[2026-12-20T02:35:24Z] forcing doze: Now forced in to deep idle mode
+[2026-12-20T02:35:24Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=12007, buffered position=12007, speed=1.0, updated=4018776, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null} | metadata: size=10, description=初めまして、ミナです。, Answer, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-25ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-13s596ms (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-2s182ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'NotificationManagerService:post:com.elgansayer.renshuuislands' ACQ=-33ms (uid=1000 isFrozen=false isAttributedUidCached=false pid=641 ws=WorkSource{10237 com.elgansayer.renshuuislands} powerGroupId=0)
+  12-20 02:14:28.425 - 1041 (com.google.android.apps.wellbeing) - ACQ AudioMix (partial)
+  12-20 02:14:28.425 - 1041 (com.google.android.apps.wellbeing) - ACQ AudioMix (partial)
+[2026-12-20T02:40:24Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=6716, buffered position=6716, speed=1.0, updated=4318908, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=I am a doctor., Say it in Japanese, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-3s288ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-5m13s680ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  12-20 02:34:46.006 - 1041 - ACQ AudioMix (partial)
+  12-20 02:34:48.873 - 1041 (com.google.android.gms) - REL AudioMix
+  12-20 02:34:55.191 - 10237 (com.elgansayer.renshuuislands) - ACQ *launch* (partial)
+  12-20 02:34:55.789 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
+[2026-12-20T02:45:24Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=246, buffered position=246, speed=1.0, updated=4619031, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=この人は木村さんですか。, Listen, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s724ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-10m13s763ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s760ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 02:39:14.084 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+[2026-12-20T02:50:24Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=2640, buffered position=2640, speed=1.0, updated=4919792, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=私は看護師ではありません。, English next, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-786ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-15m13s838ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 02:43:12.335 - 1041 - ACQ AudioMix (partial)
+  12-20 02:43:12.350 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+[2026-12-20T02:55:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=11298, buffered position=11298, speed=1.0, updated=5219359, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=これは日本の地図です。, Answer, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s302ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-20m13s917ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s342ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 02:48:24.649 - 1041 - ACQ AudioMix (partial)
+[2026-12-20T03:00:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=3822, buffered position=3822, speed=1.0, updated=5519617, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=It’s that blue book over there., Meaning, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s124ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-25m14s4ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s171ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 02:53:49.624 - 1041 - ACQ AudioMix (partial)
+[2026-12-20T03:05:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=536, buffered position=536, speed=1.0, updated=5819485, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=これは木村さんのかばんです。, Listen, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s900ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-30m14s96ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s927ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 02:58:54.069 - 1041 - ACQ AudioMix (partial)
+[2026-12-20T03:10:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=5564, buffered position=5564, speed=1.0, updated=6119590, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=Is that a pen?, Say it in Japanese, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s835ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-35m14s188ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 03:03:57.781 - 1041 - ACQ AudioMix (partial)
+  12-20 03:04:00.789 - 1041 - REL AudioMix
+[2026-12-20T03:15:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=11235, buffered position=11235, speed=1.0, updated=6420296, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=図書館はあそこです。, Answer, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-733ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-40m14s273ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-760ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 03:08:50.470 - 10237 (com.elgansayer.renshuuislands) - ACQ NotificationManagerService:post:com.elgansayer.renshuuislands (partial)
+[2026-12-20T03:20:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=13060, buffered position=13060, speed=1.0, updated=6719800, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=いいえ、駅の近くにはありません。, Answer, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s457ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-45m14s356ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s492ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 03:11:44.698 - 10237 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+[2026-12-20T03:25:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=7099, buffered position=7099, speed=1.0, updated=7019890, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=Where is your mother?, Say it in Japanese, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-2s626ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-50m14s432ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 03:11:44.698 - 10237 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:18:33.060 - 1041 - ACQ AudioMix (partial)
+[2026-12-20T03:30:25Z] screen=mWakefulness=Asleep idle=IDLE | active=true | state=PlaybackState {state=PLAYING(3), position=9258, buffered position=9258, speed=1.0, updated=7319985, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=Who's next to the dog?, Say it in Japanese, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-4s138ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-55m14s508ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 03:11:44.698 - 10237 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+  12-20 03:23:51.371 - 1041 - ACQ AudioMix (partial)
+[2026-12-20T03:35:24Z] screen=mWakefulness=Asleep idle=IDLE_MAINTENANCE | active=true | state=PlaybackState {state=PLAYING(3), position=559, buffered position=559, speed=1.0, updated=7620073, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=試験は月曜日です。, Listen, null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-837ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10237), (1041)}} powerGroupId=-1)
+  PARTIAL_WAKE_LOCK                 'ExoPlayer:WakeLockManager' ACQ=-1h0m13s603ms LONG (uid=10237 isFrozen=false isAttributedUidCached=false pid=7789 powerGroupId=0)
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-871ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+  12-20 02:35:10.334 - 1000 (System) - ACQ AudioMix (partial)
+  12-20 02:35:10.341 - 10237 (com.elgansayer.renshuuislands) - ACQ ExoPlayer:WakeLockManager (partial)
+  12-20 03:11:44.698 - 10237 (com.elgansayer.renshuuislands) - ACQ AudioMix (partial)
+[2026-12-20T03:35:24Z] waking the display and capturing dumpsys
+[2026-12-20T03:35:27Z] first sample: active=true | state=PlaybackState {state=PLAYING(3), position=12007, buffered position=12007, speed=1.0, updated=4018776, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null} | metadata: size=10, description=初めまして、ミナです。, Answer, null
+[2026-12-20T03:35:27Z] last sample:  active=true | state=PlaybackState {state=PLAYING(3), position=559, buffered position=559, speed=1.0, updated=7620073, actions=21171, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null} | metadata: size=10, description=試験は月曜日です。, Listen, null
+[2026-12-20T03:35:27Z] PASS playing at every sample
+[2026-12-20T03:35:27Z] PASS metadata advanced during the run
+[2026-12-20T03:35:27Z] PASS foreground service running at the end
+[2026-12-20T03:35:27Z] evidence in evidence/soak-emulator-api37
+[2026-12-20T03:35:27Z] restoring device settings

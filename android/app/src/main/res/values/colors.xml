@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Web reference tokens (style.css:1-2). -->
+    <color name="ri_night">#FF10191E</color>
+    <color name="ri_paper">#FFF2F4ED</color>
+</resources>

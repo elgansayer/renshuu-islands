@@ -1,0 +1,96 @@
+/* The large, isolated glyph and the word have separate reading controls. */
+ruby{ruby-align:center;ruby-position:over}
+rt{color:var(--accent);font-size:clamp(15px,.55em,32px);letter-spacing:.02em;line-height:1.15}
+.kanji{padding-bottom:40px}
+#kanji-next[hidden]{display:none}
+.k-example,.k-row,#kanji-grid{scroll-margin-top:80px}
+.task-card.k-target{outline:2px solid var(--accent);outline-offset:2px;scroll-margin-top:85px}
+.word-chip:has(ruby){height:auto;padding-block:8px;line-height:1.5}
+.kanji .route-top{margin:0 0 18px}
+.kanji h1,.kanji h2,.kanji p,.kanji span{overflow-wrap:anywhere}
+.kanji h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.25}
+.kanji h2{font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.4}
+.kanji p{font-size:1rem;margin:9px 0}
+.kanji .section-kicker{font-size:.875rem;line-height:1.6}
+.kanji .btn,.k-pref .btn{min-height:46px;white-space:normal;line-height:1.35}
+.k-feature,.k-focus,.k-row,.k-meta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.k-feature{background:radial-gradient(ellipse at 14% 30%,#5d956838,transparent 68%),var(--panel);padding:clamp(18px,3.2vw,32px);margin:18px 0}
+.k-feature>div:last-child,.k-row>div:first-child,.k-focus>div:first-child{min-width:0;flex:1 1 220px}
+.k-feature .section-kicker{color:var(--accent);margin-bottom:6px}
+.k-feature p,.k-meta{color:var(--muted)}
+.k-feature .route-actions{margin:16px 0 0}
+.kanji .k-glyph,.kanji .k-word,.kanji .k-yomi,.k-choices span,.k-prompt{font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif}
+.k-glyph{display:grid;place-items:center;width:1.35em;height:1.35em;border-radius:.2em;line-height:1.15;font-size:clamp(88px,13vw,128px);font-weight:500;background:var(--panel-deep);border:1px solid var(--border);color:var(--accent)}
+.k-browse{padding:clamp(16px,3.2vw,29px);margin:16px 0}
+.kanji .atlas-controls{padding:0;gap:12px;margin:16px 0 19px}
+.kanji .atlas-controls label{flex:1 0 120px}
+.kanji .atlas-controls label:first-child{flex:1.4 1 200px}
+.kanji .atlas-controls label:nth-child(2){flex:1.2 0 180px}
+.kanji .atlas-controls input,.kanji .atlas-controls select,.k-pref select{font-size:1rem}
+.k-total,.k-pages{padding:16px 0}
+.k-total{border-top:1px solid var(--border)}
+.k-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k-grid .btn.k-tile{display:flex;justify-content:flex-start;gap:16px;padding:14px;min-width:0;text-align:left;width:100%;font-size:1rem;height:auto}
+.k-tile .k-glyph{font-size:clamp(36px,var(--kana-size),58px);flex-shrink:0}
+.k-tile small{display:block;color:var(--muted);font-size:.92rem;margin-top:5px}
+.k-word,.k-yomi{display:inline-block;vertical-align:middle;color:var(--text);line-height:1.55;max-width:100%;font-size:clamp(27px,calc(.8 * var(--kana-size)),60px);margin-right:16px}
+.k-yomi{color:var(--accent);font-size:clamp(22px,calc(.61 * var(--kana-size)),48px)}
+.k-learn{padding:0 clamp(16px,3.2vw,30px) 20px;margin:16px 0}
+.k-learn .k-feature{margin:0;background:none;padding:24px 0}
+.k-learn .k-glyph{font-size:clamp(105px,calc(3 * var(--kana-size)),205px);color:var(--text)}
+.k-focus,.k-row,.k-example{border-top:1px solid var(--border);padding:19px 0;justify-content:space-between}
+.k-row:last-child,.k-example:last-child{padding-bottom:0}
+.k-row .route-actions{flex:0 1 auto}
+.k-focus p,.k-row p{font-size:1.1rem;margin:4px 0}
+.k-study-buttons{margin:20px 0 12px}
+.k-study-buttons .btn{flex:1 0 140px}
+.k-prompt{font-size:clamp(40px,calc(1.25 * var(--kana-size)),72px);line-height:1.6;margin:20px 0 8px;overflow-wrap:anywhere}
+.k-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.kanji .k-choices .btn{font-size:clamp(1.4rem,calc(.71 * var(--kana-size)),2.7rem);min-width:0;min-height:70px;justify-content:center;line-height:1.45}
+.k-example mark{color:var(--accent-ink);background:var(--accent);border-radius:5px;padding:0 .05em}
+.k-example .exam-jp{font-size:clamp(27px,calc(var(--kana-size) * .81),52px);margin:12px 0;line-height:1.6;overflow-wrap:anywhere}
+.k-example .k-yomi{margin:0;display:block;overflow-wrap:anywhere}
+.k-example .route-actions{margin-top:15px}
+.k-pref{margin:16px 0 4px}
+.k-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.k-modes .btn{padding:9px 6px;font-size:.94rem}
+.k-pref .selected,.journey .k-modes .selected{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.k-intro .k-pref{padding-top:18px;border-top:1px solid var(--border)}
+.k-intro .input-toggle{margin-bottom:12px}
+.kanji .k-grid .btn:hover{border-color:var(--accent)}
+.kanji .answer-note>.btn{margin:10px 8px 0 0}
+.k-meta{justify-content:space-between}
+.k-feature h1{margin:0}
+.k-focus .k-word{font-size:var(--kana-size)}
+.kanji .k-link{font-size:1.13rem}
+@media(max-width:640px){
+  .k-grid{grid-template-columns:1fr}
+  .k-grid .btn.k-tile{padding:10px 14px}
+  .kanji .k-feature{gap:12px;align-items:center}
+  .k-feature>div:last-child{flex-basis:132px}
+  .k-learn .k-feature{flex-direction:column;text-align:center}
+  .k-learn .k-feature>div:last-child{flex:auto}
+  .k-learn .k-feature .route-actions{justify-content:center}
+  .k-feature .route-actions .btn,.k-focus .route-actions .btn,.k-row .route-actions .btn,.k-example .route-actions .btn{flex:1 0 auto}
+  .k-choices{grid-template-columns:1fr;gap:9px}
+  .kanji .k-choices .btn{min-height:58px;padding:10px}
+  .k-meta{gap:5px}
+  .k-focus,.k-row{gap:10px}
+  .k-modes .btn,.journey .k-modes .btn{font-size:.88rem;padding:8px 3px}
+  .k-total{gap:9px}
+  .kanji .atlas-controls label:nth-child(2){flex:1.5 1 195px}
+  .kanji .atlas-controls label:last-child{flex:1 1 100px}
+  .k-row .route-actions{gap:7px}
+  .journey .course-heading .btn{flex:1 1 auto;min-height:45px}
+  .study-choices .btn[data-action="kanji-island"]{flex:1 1 100%}
+  .kanji .card.k-feature{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .kanji .card.k-feature .k-glyph{font-size:clamp(56px,18vw,86px);grid-row:1/3;align-self:center}
+  .kanji .card.k-feature>div:last-child{display:contents}
+  .kanji .card.k-feature :is(p,.route-actions){grid-column:1/-1;margin:0}
+  .kanji .card.k-feature :is(h2,.section-kicker){margin:0}
+  .kanji .card.k-feature .section-kicker{align-self:end}
+  .kanji .card.k-feature h2{align-self:start}
+  .kanji .k-learn .k-glyph{font-size:min(40vw,calc(3 * var(--kana-size)))}
+  .kanji .k-learn .k-focus .k-word{overflow-wrap:anywhere}
+}
+

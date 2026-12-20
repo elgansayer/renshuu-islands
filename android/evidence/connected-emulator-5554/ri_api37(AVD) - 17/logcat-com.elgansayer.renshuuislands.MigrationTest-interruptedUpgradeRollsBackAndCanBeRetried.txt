@@ -1,0 +1,2 @@
+12-20 06:40:49.729 28392 28406 I TestRunner: started: interruptedUpgradeRollsBackAndCanBeRetried(com.elgansayer.renshuuislands.MigrationTest)
+12-20 06:40:49.756 28392 28406 I TestRunner: finished: interruptedUpgradeRollsBackAndCanBeRetried(com.elgansayer.renshuuislands.MigrationTest)

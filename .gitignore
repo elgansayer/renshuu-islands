@@ -1,0 +1,10 @@
+# Agent and editor state
+.claude/
+.idea/
+.vscode/
+
+# Build outputs and caches (android/.gitignore and web/.gitignore cover the rest)
+__pycache__/
+*.apk
+*.aab
+*.zip

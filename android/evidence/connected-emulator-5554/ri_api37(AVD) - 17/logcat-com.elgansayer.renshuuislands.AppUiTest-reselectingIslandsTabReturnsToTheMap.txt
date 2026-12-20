@@ -1,0 +1,396 @@
+12-20 06:40:33.748 28392 28406 I TestRunner: started: reselectingIslandsTabReturnsToTheMap(com.elgansayer.renshuuislands.AppUiTest)
+12-20 06:40:33.748   641  1143 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/43 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18730180, actions=21173, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-20 06:40:33.749 28392 28392 I MediaSessionImpl: Release 66a9d16 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.749   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.750   641  1143 D MediaSessionService: destroySessionLocked: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/43 (userId=0)
+12-20 06:40:33.751   641  1051 D MediaSessionService: setFgsIfNoSessionIsLinkedToNotification: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/43 (userId=0)
+12-20 06:40:33.751  1282  1282 I PlayerSettingsManager: activePlayerChanged - New player is null, removed active player
+12-20 06:40:33.751  1282  1282 I PlayerSettingsManager: getPlayerRepeatMode - no active player
+12-20 06:40:33.751   641  1143 W MediaSessionRecord: Ignoring call to destroyed session
+12-20 06:40:33.752  1282  1282 I PlayerSettingsManager: getPlayerShuffleMode - no active player
+12-20 06:40:33.752  1282  1282 I PlayerSettingsManager: updateRemoteDevice: repeat (STATE_REPEAT_OFF -> STATE_REPEAT_OFF), shuffle (STATE_SHUFFLE_OFF -> STATE_SHUFFLE_OFF)
+12-20 06:40:33.753 28392 28392 I MediaController: Release 192b99e [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:33.760  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:33.760   505   734 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 06:40:33.760   505   734 D AudioFlinger: Client defaulted notificationFrames to 11025 for frameCount 22050
+12-20 06:40:33.760   505   734 I AF::AfPlaybackCommon: AfPlaybackCommon: creating track with enforcement level 2 reason NONE shouldHarden 1
+12-20 06:40:33.762 28392 28392 I ExoPlayerImpl: Release ba0d231 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.766   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.781 28392 28406 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@128a07b]
+12-20 06:40:33.782 28392 28406 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.783   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.788  6220 28534 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-20 06:40:33.791   641  1143 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@9f4e7de9 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-20 06:40:33.797  1104  1183 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-20 06:40:33.799   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.800   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.800   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.800   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.800   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.800   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.800   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.800   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.811  1393  1393 D RecentsView: onTaskDisplayChanged: 53, new displayId = 0
+12-20 06:40:33.811  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:33.811  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:33.811  1393  1393 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+12-20 06:40:33.811   510   638 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x77e5ae0308c0) with descriptor: '(not cached)'
+12-20 06:40:33.811  1393  1393 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+12-20 06:40:33.811  1393  1393 D BaseActivity: Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+12-20 06:40:33.811  1393  1393 W SplitSelectStateCtor: Missing session instanceIds
+12-20 06:40:33.811  1393  1393 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.816   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.817   641  1310 W InputChannel-JNI: Channel already disposed.
+12-20 06:40:33.818 28392 28392 D LifecycleMonitor: Lifecycle status change: com.elgansayer.renshuuislands.MainActivity@1cb5fba in: PRE_ON_CREATE
+12-20 06:40:33.818 28392 28392 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-20 06:40:33.819 28392 28392 D LifecycleMonitor: Lifecycle status change: com.elgansayer.renshuuislands.MainActivity@1cb5fba in: CREATED
+12-20 06:40:33.819 28392 28392 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.elgansayer.renshuuislands.MainActivity@1cb5fba
+12-20 06:40:33.820 28392 28392 I ExoPlayerImpl: Init 22efde0 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37]
+12-20 06:40:33.821  1104  1244 I Surface : Creating surface for consumer unnamed-1104-62 with slotExpansion=1 for 64 slots
+12-20 06:40:33.821  1104  1244 I Surface : Creating surface for consumer VRI[renshuuislands]#61(BLAST Consumer)61 with slotExpansion=1 for 64 slots
+12-20 06:40:33.822 28392 28392 I MediaController: Init a9c8899 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37]
+12-20 06:40:33.825 28392 28392 D LifecycleMonitor: Lifecycle status change: com.elgansayer.renshuuislands.MainActivity@1cb5fba in: STARTED
+12-20 06:40:33.825 28392 28392 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.elgansayer.renshuuislands.MainActivity@1cb5fba
+12-20 06:40:33.826 28392 28392 D LifecycleMonitor: Lifecycle status change: com.elgansayer.renshuuislands.MainActivity@1cb5fba in: RESUMED
+12-20 06:40:33.826 28392 28392 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.elgansayer.renshuuislands.MainActivity@1cb5fba
+12-20 06:40:33.827   641  1310 W InputChannel-JNI: Channel already disposed.
+12-20 06:40:33.829 28392 28392 I ExoPlayerImpl: Init 9ba9a0d [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37]
+12-20 06:40:33.832 28392 28392 I MediaSessionImpl: Init 96d9f10 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37]
+12-20 06:40:33.832 28392 28392 I MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
+12-20 06:40:33.838  1282  1282 I PlayerSettingsManager: activePlayerChanged - New player is null, removed active player
+12-20 06:40:33.838  1282  1282 I PlayerSettingsManager: getPlayerRepeatMode - no active player
+12-20 06:40:33.838  1282  1282 I PlayerSettingsManager: getPlayerShuffleMode - no active player
+12-20 06:40:33.838  1282  1282 I PlayerSettingsManager: updateRemoteDevice: repeat (STATE_REPEAT_OFF -> STATE_REPEAT_OFF), shuffle (STATE_SHUFFLE_OFF -> STATE_SHUFFLE_OFF)
+12-20 06:40:33.840   641  2498 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18730271, actions=128, custom actions=[], active item id=0, error=null}
+12-20 06:40:33.840   641  1051 D MediaSessionService: setFgsIfSessionIsLinkedToNotification: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0)
+12-20 06:40:33.840   641  1143 D MediaSessionService: onSessionActiveStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0) active=true
+12-20 06:40:33.840   641  2498 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18730272, actions=128, custom actions=[], active item id=0, error=null}
+12-20 06:40:33.844 28392 28392 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@8d431a
+12-20 06:40:33.852 28392 28392 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,132,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,164,0,84] 
+12-20 06:40:33.860 28470 28470 D VRI[InstrumentationActivityInvoker$EmptyActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-20 06:40:33.869  1393  1393 D BaseActivity: Launcher flags updated: [state_started] -[state_window_focused]
+12-20 06:40:33.872  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:33.916  1393  1424 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=10 windowingMode=1 user=0 lastActiveTime=2811672] null, [id=52 windowingMode=1 user=0 lastActiveTime=18730008] null, [id=53 windowingMode=1 user=0 lastActiveTime=18730245] null]
+12-20 06:40:33.935  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:33.942   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.942   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:33.979 28392 28392 I Surface : Creating surface for consumer unnamed-28392-3 with slotExpansion=1 for 64 slots
+12-20 06:40:33.979 28392 28392 I Surface : Creating surface for consumer VRI[MainActivity]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+12-20 06:40:34.043   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.043   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.052  1393  1393 D WorkspaceRevealAnim: onAnimationEnd: workspace alpha = 1.0
+12-20 06:40:34.061   641   662 I ActivityTaskManager: Displayed com.elgansayer.renshuuislands/.MainActivity for user 0: +270ms
+12-20 06:40:34.078 28392 28549 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:34.078   641  1235 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18730509, actions=21173, custom actions=[], active item id=0, error=null}
+12-20 06:40:34.078   641  1235 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18730510, actions=21173, custom actions=[], active item id=0, error=null}
+12-20 06:40:34.081   505  7342 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 06:40:34.082   505  7342 D AudioFlinger: Client defaulted notificationFrames to 11025 for frameCount 22050
+12-20 06:40:34.082   505  7342 I AF::AfPlaybackCommon: AfPlaybackCommon: creating track with enforcement level 2 reason NONE shouldHarden 1
+12-20 06:40:34.082 28392 28392 I MediaController: Init 1b0b7f0 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37]
+12-20 06:40:34.083   641  2498 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18730514, actions=21173, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-20 06:40:34.089 28392 28549 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-20 06:40:34.092 28392 28392 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-20 06:40:34.094 28392 28403 I TextToSpeech: Connected to TTS engine
+12-20 06:40:34.095 28470 28470 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-20 06:40:34.096 28470 28470 D ViewRootImpl: Skipping stats log for color mode
+12-20 06:40:34.098   641   772 W InputChannel-JNI: Channel already disposed.
+12-20 06:40:34.098  2977  7026 I GoogleTTSServiceImpl: currentLocale = en-US
+12-20 06:40:34.099  2977  7026 I GoogleTTSServiceImpl: For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-20 06:40:34.099 28392 28443 I TextToSpeech: Setting up the connection to TTS engine...
+12-20 06:40:34.101  2977  7026 I GoogleTTSServiceImpl: currentLocale = ja-JP
+12-20 06:40:34.115  5674  5674 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2259 
+12-20 06:40:34.116  5674  5674 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-20 06:40:34.116  5674  5674 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.elgansayer.renshuuislands, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-20 06:40:34.117  5674  5674 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-20 06:40:34.119  5674  5674 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-20 06:40:34.123  1393  1393 D RecentsView: onTaskRemoved: 52, not handling task stack changes
+12-20 06:40:34.123  1393  1393 D RecentsView: onTaskRemoved: 52, not handling task stack changes
+12-20 06:40:34.127  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:34.143   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.143   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.144  2977  7026 I GoogleTTSServiceImpl: currentLocale = ja-JP
+12-20 06:40:34.145  2977 28437 I LocalSynthesizer: Attempting to load synthesizer for voice: ja-jp-x-mfk-lstm-embedded
+12-20 06:40:34.145  2977 28437 I LocalSynthesizer: Voice ja-jp-x-mfk-lstm-embedded is already supported by loaded synthesizer ja-jp-x-multi.
+12-20 06:40:34.145  2977 28437 I LocalSynthesizer: This voice was already loaded by a synthesizer not most recently used.
+12-20 06:40:34.145  2977 28437 I ComposerWrapperImpl: Skipping initialization, can already run voice ja-jp-x-mfk-lstm-embedded.
+12-20 06:40:34.152   641  2500 D MediaSessionService: onSessionPlaybackStateChanged: record=com.elgansayer.renshuuislands/androidx.media3.session.id.renshuu-islands/44 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=18730584, actions=21173, custom actions=[Action:mName='Replay line, mIcon=2130968636, mExtras=Bundle[mParcelledData.dataSize=140], Action:mName='Next island, mIcon=2130968641, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-20 06:40:34.157   505 14426 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 06:40:34.157 28392 28392 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-20 06:40:34.157 28392 28449 I TextToSpeech: Connected to TTS engine
+12-20 06:40:34.157   505 14426 D AudioFlinger: Client defaulted notificationFrames to 6000 for frameCount 12000
+12-20 06:40:34.158   505 14426 I AF::AfPlaybackCommon: AfPlaybackCommon: creating track with enforcement level 2 reason NONE shouldHarden 1
+12-20 06:40:34.159  2977  7026 I GoogleTTSServiceImpl: currentLocale = en-US
+12-20 06:40:34.160  2977  7026 I GoogleTTSServiceImpl: For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-20 06:40:34.160 28392 28443 I TextToSpeech: Setting up the connection to TTS engine...
+12-20 06:40:34.162  2977  7026 I GoogleTTSServiceImpl: currentLocale = en-GB
+12-20 06:40:34.170  1393  1393 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-20 06:40:34.172  1104  1383 D WallpaperService: onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@c52e53b
+12-20 06:40:34.174   641  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-20 06:40:34.175   641  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-20 06:40:34.175   641  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10165} in 0ms
+12-20 06:40:34.175   641  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-20 06:40:34.175   641  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-20 06:40:34.175   641  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={20165} in 1ms
+12-20 06:40:34.179   641  1084 I Surface : Creating surface for consumer unnamed-641-57 with slotExpansion=1 for 64 slots
+12-20 06:40:34.179   641  1084 I Surface : Creating surface for consumer ImageReader-864x1920f1m1-641-41 with slotExpansion=1 for 64 slots
+12-20 06:40:34.180   641  1084 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-20 06:40:34.188  1393  1393 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-20 06:40:34.195  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.195   641  1084 E ConsumerBase: [ImageReader-864x1920f1m1-641-41] abandonLocked: ConsumerBase is abandoned!
+12-20 06:40:34.196  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.196  2977  7026 I GoogleTTSServiceImpl: currentLocale = en-US
+12-20 06:40:34.197  2977 28437 I LocalSynthesizer: Attempting to load synthesizer for voice: en-us-x-hol-lstm-embedded
+12-20 06:40:34.197  2977 28437 I LocalSynthesizer: Voice en-us-x-hol-lstm-embedded is already supported by loaded synthesizer en-us-x-multi.
+12-20 06:40:34.197  2977 28437 I LocalSynthesizer: This voice was already loaded by a synthesizer not most recently used.
+12-20 06:40:34.197  2977 28437 I ComposerWrapperImpl: Skipping initialization, can already run voice en-us-x-hol-lstm-embedded.
+12-20 06:40:34.198  1393  1393 D BaseActivity: Launcher flags updated: [] -[state_started]
+12-20 06:40:34.198  1393  1393 D BaseDepthController: setSurface:
+12-20 06:40:34.198  1393  1393 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-20 06:40:34.198  1393  1393 D BaseDepthController: 	mBaseSurface: null
+12-20 06:40:34.198  1393  1393 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-20 06:40:34.198  1393  1393 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+12-20 06:40:34.198  1393  1393 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:26)
+12-20 06:40:34.198  1393  1393 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:35)
+12-20 06:40:34.198  1393  1393 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:31)
+12-20 06:40:34.198  1393  1393 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+12-20 06:40:34.198  1393  1393 D KeyboardStateManager: hideKeyboard
+12-20 06:40:34.198  1393  1393 D KeyboardStateManager: isImeShown: false
+12-20 06:40:34.198  1393  1393 D StatsLog: LAUNCHER_ONSTOP
+12-20 06:40:34.198  1393  1393 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-20 06:40:34.199  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.199  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.199  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.200  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.200  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.200  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.200  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.200  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.200  1104  1126 W System  : A resource failed to call release. 
+12-20 06:40:34.244   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.244   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.344   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.344   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463380, totalDuration: 13410344, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463409, totalDuration: 15746432, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463481, totalDuration: 10194183, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463510, totalDuration: 12673061, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463532, totalDuration: 13545132, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463619, totalDuration: 11164244, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463634, totalDuration: 11615982, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_COMPOSER, vsyncId: 2463664, totalDuration: 9035638, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463709, totalDuration: 7502046, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.410  1104  1244 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2463717, totalDuration: 9751873, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-20 06:40:34.424   641  1007 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-20 06:40:34.426   641  1013 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-20 06:40:34.426  6220 19497 I NearbyMediums: Wifi changed new SSID: [REDACTED]
+12-20 06:40:34.426  6220 19497 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+12-20 06:40:34.428  6220  6249 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-20 06:40:34.428  6220  6249 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+12-20 06:40:34.444   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.444   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.544   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.583 28392 28392 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-20 06:40:34.583 28392 28449 I TextToSpeech: Connected to TTS engine
+12-20 06:40:34.584  2977  7026 I GoogleTTSServiceImpl: currentLocale = en-US
+12-20 06:40:34.584  2977  7026 I GoogleTTSServiceImpl: For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-20 06:40:34.584 28392 28443 I TextToSpeech: Setting up the connection to TTS engine...
+12-20 06:40:34.585   641   641 W TextToSpeechManagerPerUserService$TextToSpeechSessionConnection: mayInterruptIfRunning not supported - ignoring
+12-20 06:40:34.585 28392 28392 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-20 06:40:34.585 28392 28449 I TextToSpeech: Disconnected from TTS engine
+12-20 06:40:34.586 28392 28449 I TextToSpeech: Connected to TTS engine
+12-20 06:40:34.586  2977  7026 I GoogleTTSServiceImpl: currentLocale = en-US
+12-20 06:40:34.587  2977  7026 I GoogleTTSServiceImpl: For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-20 06:40:34.587 28392 28443 I TextToSpeech: Setting up the connection to TTS engine...
+12-20 06:40:34.608 28392 28403 I TextToSpeech: Disconnected from TTS engine
+12-20 06:40:34.608   641   641 W TextToSpeechManagerPerUserService$TextToSpeechSessionConnection: mayInterruptIfRunning not supported - ignoring
+12-20 06:40:34.608   641   641 W TextToSpeechManagerPerUserService$TextToSpeechSessionConnection: mayInterruptIfRunning not supported - ignoring
+12-20 06:40:34.608 28392 28449 I TextToSpeech: Disconnected from TTS engine
+12-20 06:40:34.609   641   641 W TextToSpeechManagerPerUserService$TextToSpeechSessionConnection: mayInterruptIfRunning not supported - ignoring
+12-20 06:40:34.609 28392 28449 I TextToSpeech: Disconnected from TTS engine
+12-20 06:40:34.645   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.721   641  2498 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 1390
+12-20 06:40:34.721   641   737 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 1390
+12-20 06:40:34.745   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.845   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:34.906   641   657 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 1390
+12-20 06:40:34.906   641   737 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 1390
+12-20 06:40:34.924 28392 28392 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@556c9d9
+12-20 06:40:34.927  6220 19497 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-20 06:40:34.945   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.051   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.093   505   549 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-20 06:40:35.151   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.171   641   737 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 1390
+12-20 06:40:35.171   641  1310 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 1390
+12-20 06:40:35.202 28392 28392 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@8d431a
+12-20 06:40:35.251   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.353   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.388   505   549 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-20 06:40:35.443   641  2498 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@a1035688 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-20 06:40:35.445  1393  1393 D RecentsView: onTaskDisplayChanged: 54, new displayId = 0
+12-20 06:40:35.447   510   536 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x77e5ae026c00) with descriptor: '(not cached)'
+12-20 06:40:35.448  1104  1183 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-20 06:40:35.450   641   737 W InputChannel-JNI: Channel already disposed.
+12-20 06:40:35.452 28392 28392 D LifecycleMonitor: Lifecycle status change: com.elgansayer.renshuuislands.MainActivity@1cb5fba in: PAUSED
+12-20 06:40:35.452 28392 28392 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.elgansayer.renshuuislands.MainActivity@1cb5fba
+12-20 06:40:35.452  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:35.453  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:35.453  1104  1244 I Surface : Creating surface for consumer unnamed-1104-63 with slotExpansion=1 for 64 slots
+12-20 06:40:35.453  1104  1244 I Surface : Creating surface for consumer VRI[test]#62(BLAST Consumer)62 with slotExpansion=1 for 64 slots
+12-20 06:40:35.457 28470 28484 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-20 06:40:35.458 28470 28484 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-20 06:40:35.461 28470 28484 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-20 06:40:35.466 28470 28484 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-20 06:40:35.477   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.486  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:35.490   641   657 W InputChannel-JNI: Channel already disposed.
+12-20 06:40:35.491  1104  1183 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-20 06:40:35.492   510   638 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x77e5ae035eb0) with descriptor: '(not cached)'
+12-20 06:40:35.499   475   583 I RanchuHwc: logCompositionFallbackIfChanged: layer 340 CompositionType fallback from 3 to 1
+12-20 06:40:35.500   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.500   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.500   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.500   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.500   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.500 28470 28470 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@80b1a2a
+12-20 06:40:35.500 28470 28470 D VRI[InstrumentationActivityInvoker$EmptyActivity]: WindowInsets changed: 1080x2400 statusBars:[0,132,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,164,0,84] 
+12-20 06:40:35.502 28470 28470 I Surface : Creating surface for consumer unnamed-28470-3 with slotExpansion=1 for 64 slots
+12-20 06:40:35.502 28470 28470 I Surface : Creating surface for consumer VRI[InstrumentationActivityInvoker$EmptyActivity]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+12-20 06:40:35.506  1393  1401 W System  : A resource failed to call release. 
+12-20 06:40:35.506  1393  1401 W System  : A resource failed to call release. 
+12-20 06:40:35.506  1393  1401 W System  : A resource failed to call release. 
+12-20 06:40:35.516   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.516   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.516   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.516   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.516   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.556  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:35.557  1393  1424 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=10 windowingMode=1 user=0 lastActiveTime=2811672] null, [id=53 windowingMode=1 user=0 lastActiveTime=18731878] null, [id=54 windowingMode=1 user=0 lastActiveTime=18731924] null]
+12-20 06:40:35.569  1393  1393 D ViewRootImpl: Skipping stats log for color mode
+12-20 06:40:35.569  1393  1393 D BaseActivity: Launcher flags updated: [state_started] +[state_started]
+12-20 06:40:35.570   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.570   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.570   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.570   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.570   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.570   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.570  1393  1393 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[state_resumed|state_user_active]
+12-20 06:40:35.571  1393  1393 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[]
+12-20 06:40:35.571  1393  1393 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_user_active] +[state_deferred_resumed]
+12-20 06:40:35.571  1393  1393 D StatsLog: LAUNCHER_ONRESUME
+12-20 06:40:35.573  1393  1427 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-20 06:40:35.574  1762  1988 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-20 06:40:35.574  1762  1988 I AiAiEcho: EchoTargets: 
+12-20 06:40:35.574  1762  1988 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 06:40:35.574  1762  1988 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-20 06:40:35.574  1762  1988 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-20 06:40:35.574  1762  1988 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-20 06:40:35.583   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.583   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.583   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.583   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.583   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.583   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.584  1393  1393 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+12-20 06:40:35.585  1393  1393 I Surface : Creating surface for consumer unnamed-1393-106 with slotExpansion=1 for 64 slots
+12-20 06:40:35.585  1393  1393 I Surface : Creating surface for consumer VRI[NexusLauncherActivity]#38(BLAST Consumer)38 with slotExpansion=1 for 64 slots
+12-20 06:40:35.585  1393  1393 D BaseDepthController: setSurface:
+12-20 06:40:35.585  1393  1393 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-20 06:40:35.585  1393  1393 D BaseDepthController: 	mBaseSurface: Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#1769)/@0x5868e34
+12-20 06:40:35.585  1393  1393 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#1769)/@0x5868e34 applyImmediately: false
+12-20 06:40:35.585  1393  1393 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{9d6945d V.ED..... .......D 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{e7fb1d2 V.ED..... .......D 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 06:40:35.599  1393  1393 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 06:40:35.600   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.600   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.600   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.600   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.600   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.600   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.600   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.601  1104  1383 D WallpaperService: onVisibilityChanged(true): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@c52e53b
+12-20 06:40:35.606   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.606   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.609 28392 28392 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-20 06:40:35.611  6220  6249 I libbinder.IPCThreadState: oneway function results for code 1 on binder at 0x78726768dfa0 will be dropped but finished with status UNKNOWN_TRANSACTION and reply parcel size 80
+12-20 06:40:35.611  1393  1393 D LauncherStateManager: StateManager.cancelAnimation: animation ongoing: false, partial trace:
+12-20 06:40:35.611  1393  1393 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.setCurrentAnimation(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:59)
+12-20 06:40:35.611  1393  1393 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:712)
+12-20 06:40:35.611  1393  1393 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager$WallpaperOpenLauncherAnimationRunner.onAnimationStart(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:135)
+12-20 06:40:35.612  1393  1393 D LauncherStateManager: StateManager.createAtomicAnimation: fromState: Normal, toState: Normal, partial trace:
+12-20 06:40:35.612  1393  1393 D LauncherStateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.prepareToAnimate(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:19)
+12-20 06:40:35.612  1393  1393 D LauncherStateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.<init>(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:10)
+12-20 06:40:35.612  1393  1393 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:753)
+12-20 06:40:35.612  1393  1393 D AllAppsTransitionController: shouldProtectHeader: false skipScrim: true state: Normal stateManager.getState(): Normal
+12-20 06:40:35.612  1393  1393 D KeyboardInsetsHandler: removePendingImeController: pendingImeController=null
+12-20 06:40:35.612  1393  1393 D b/311077782: LauncherAnimationRunner.setAnimation
+12-20 06:40:35.616  1393  1393 D SsBaseTemplateCard: Passed-in item info is null
+12-20 06:40:35.616  1393  1393 D SsBaseTemplateCard: Passed-in item info is null
+12-20 06:40:35.616  1393  1393 D SsBaseTemplateCard: Passed-in item info is null
+12-20 06:40:35.616  1393  1393 D SsBaseTemplateCard: Passed-in item info is null
+12-20 06:40:35.616  1393  1393 I SsBaseTemplateCard: Secondary card pane is null
+12-20 06:40:35.620 28392 28408 D HWUI    : endAllActiveAnimators on 0x7872476a6e50 (UnprojectedRipple) with handle 0x78726767f390
+12-20 06:40:35.622  1393  1393 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] +[state_window_focused]
+12-20 06:40:35.624  5674  5674 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2259 
+12-20 06:40:35.625  5674  5674 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-20 06:40:35.625  5674  5674 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-20 06:40:35.625  5674  5674 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-20 06:40:35.625  5674  5674 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-20 06:40:35.626   641   772 W InputChannel-JNI: Channel already disposed.
+12-20 06:40:35.627 28392 28392 I MediaController: Release a9c8899 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:35.627 28392 28392 D LifecycleMonitor: Lifecycle status change: com.elgansayer.renshuuislands.MainActivity@1cb5fba in: STOPPED
+12-20 06:40:35.628 28392 28392 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.elgansayer.renshuuislands.MainActivity@1cb5fba
+12-20 06:40:35.633   475   583 I RanchuHwc: logCompositionFallbackIfChanged: layer 343 CompositionType fallback from 2 to 1
+12-20 06:40:35.633   475   583 I RanchuHwc: logCompositionFallbackIfChanged: layer 344 CompositionType fallback from 2 to 1
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.633   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.647 28392 28392 I ExoPlayerImpl: Release 22efde0 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.session, media3.datasource, media3.extractor]
+12-20 06:40:35.648 28392 28392 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-20 06:40:35.648 28392 28392 D LifecycleMonitor: Lifecycle status change: com.elgansayer.renshuuislands.MainActivity@1cb5fba in: DESTROYED
+12-20 06:40:35.648 28392 28392 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.649   510   555 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 06:40:35.650 28392 28406 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@128a07b]
+12-20 06:40:35.651 28392 28392 D ViewRootImpl: Skipping stats log for color mode
+12-20 06:40:35.655  1393  1393 D RecentsView: onTaskRemoved: 53, not handling task stack changes
+12-20 06:40:35.655  1393  1393 D RecentsView: onTaskRemoved: 53, not handling task stack changes
+12-20 06:40:35.656 28392 28406 I TestRunner: finished: reselectingIslandsTabReturnsToTheMap(com.elgansayer.renshuuislands.AppUiTest)

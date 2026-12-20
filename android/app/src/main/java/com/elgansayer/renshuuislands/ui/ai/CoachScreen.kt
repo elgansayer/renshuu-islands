@@ -1,0 +1,178 @@
+package com.elgansayer.renshuuislands.ui.ai
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.elgansayer.renshuuislands.core.ai.RecognizerChoice
+import com.elgansayer.renshuuislands.core.ai.SpeechRules
+import com.elgansayer.renshuuislands.ui.AppModel
+import com.elgansayer.renshuuislands.ui.Choices
+import com.elgansayer.renshuuislands.ui.Heading
+import com.elgansayer.renshuuislands.ui.Kicker
+import com.elgansayer.renshuuislands.ui.PrimaryButton
+import com.elgansayer.renshuuislands.ui.QuietButton
+import com.elgansayer.renshuuislands.ui.SecondaryButton
+import com.elgansayer.renshuuislands.ui.theme.Ri
+
+/**
+ * The kana coach (app.js 603 `coachView`): a one-minute monologue reviewed by the AI, or a relaxed
+ * conversation reviewed at the end. Speech is transcribed by the phone's recogniser (on-device
+ * when possible); the AI receives text only, and only after the learner presses a button.
+ */
+@Composable
+fun CoachScreen(model: AppModel, onBack: () -> Unit) {
+    val session: AiSession = viewModel()
+    val conn = rememberAiConnection(model)
+    val playing by model.preview.playing.collectAsStateWithLifecycle()
+    val capture = rememberSpeechCapture(model, CaptureMode.TRANSCRIBE) { text -> session.spokenText(text); null }
+    val t = Ri.c
+    val chatMode = session.chatMode
+
+    AiPage(onBack) {
+        Kicker("Kana coach")
+        Heading(if (chatMode) "Keep the conversation going." else "A minute in your own words.", style = MaterialTheme.typography.headlineMedium)
+        Choices(listOf(false to "One-minute speak", true to "Conversation"), chatMode, { mode ->
+            capture.cancel()
+            model.preview.stop()
+            session.setMode(mode)
+        })
+        Text(
+            if (chatMode) "Speak a turn, or type in kana. The coach replies after you finish, so you can take your time."
+            else "Talk about your day, your plans, or something you enjoyed. Speak or type, then ask for a few useful corrections.",
+            color = t.muted,
+        )
+
+        GeminiConnection(model, conn)
+        if (capture.probed && (capture.choice == RecognizerChoice.NEEDS_CONSENT || capture.choice == RecognizerChoice.ONLINE)) OnlineSpeechConsent(conn)
+
+        if (chatMode) ChatLog(model, session, playing)
+
+        AiPanel {
+            OutlinedTextField(
+                session.coachText, { session.coachText = it }, Modifier.fillMaxWidth(),
+                label = { Text("Your Japanese in kana") },
+                placeholder = { Text("Type in kana, or use the microphone to capture your words…") },
+                minLines = 3,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(localeList = JA_LOCALE),
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                // The ticking timer is hidden from TalkBack so it is not read every second.
+                if (capture.listening) Text(SpeechRules.timer(capture.seconds), Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleMedium, color = t.accent)
+                SecondaryButton(
+                    if (capture.busy) "Finish speaking" else "Record & transcribe", { capture.toggle() },
+                    icon = if (capture.busy) Icons.Filled.Stop else Icons.Filled.Mic, selected = capture.busy,
+                )
+                if (capture.canDownloadJapanese) SecondaryButton("Get Japanese recognition", { capture.downloadJapanese() })
+            }
+            StatusLine(capture.status ?: if (session.coachText == SpeechRules.SPOKEN_PLACEHOLDER) SpeechRules.READY_FOR_COACH else null)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                PrimaryButton(
+                    when {
+                        session.busy -> "Coach is thinking…"
+                        chatMode -> "Send my turn"
+                        else -> "Get kana feedback"
+                    },
+                    { if (chatMode) session.send(model) else session.review(model) },
+                    icon = Icons.Filled.AutoAwesome,
+                    enabled = !session.busy && !capture.busy,
+                )
+                if (chatMode && session.chat.isNotEmpty()) SecondaryButton("Finish & review", { session.endChat(model) }, enabled = !session.busy && !capture.busy)
+            }
+            StatusLine(session.error, color = t.gold)
+            Muted(
+                (if (chatMode) "AI replies use Gemini. " else "Feedback uses Gemini. ") +
+                    "Microphone access is requested when you record. " + recogniserNote(capture),
+            )
+        }
+
+        Feedback(model, session, playing)
+    }
+}
+
+private fun recogniserNote(capture: SpeechCapture): String = when (capture.choice) {
+    RecognizerChoice.ON_DEVICE -> "Your speech is recognised on this phone; no audio leaves it."
+    RecognizerChoice.ONLINE -> "Your speech is recognised by this phone's online service, which you agreed to."
+    RecognizerChoice.NEEDS_CONSENT -> "Speech recognition here needs an online service; it stays off until you agree."
+    RecognizerChoice.NONE -> if (capture.probed) "This phone has no speech recognition, so type in kana." else ""
+}
+
+@Composable
+private fun ChatLog(model: AppModel, session: AiSession, playing: String?) {
+    val t = Ri.c
+    AiPanel {
+        Heading("Conversation")
+        if (session.chat.isEmpty()) Muted("Try introducing yourself, or asking about the weekend.")
+        session.chat.forEachIndexed { i, m ->
+            val coach = m.role == "assistant"
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }) {
+                    Text(if (coach) "Kana coach" else "You", style = MaterialTheme.typography.labelLarge, color = if (coach) t.accent else t.muted)
+                    JaText(m.kana.ifEmpty { SpeechRules.SPOKEN_TURN }, style = MaterialTheme.typography.bodyLarge)
+                    if (m.english.isNotEmpty()) Muted(m.english)
+                }
+                if (coach) {
+                    val key = "chat/$i"
+                    IconButton({ session.play(model, key, m.ttsText) }, Modifier.semantics { contentDescription = if (playing == key) "Playing coach reply" else "Play coach reply" }) {
+                        Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(22.dp))
+                    }
+                }
+            }
+        }
+        // One polite announcement per reply; the log itself is not a live region, so it is never re-read.
+        val replies = session.chat.count { it.role == "assistant" }
+        StatusLine(if (replies > 0) "The coach replied to turn $replies. The reply plays aloud." else null)
+    }
+}
+
+@Composable
+private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
+    val t = Ri.c
+    AiPanel {
+        Kicker("Words to take with you")
+        Heading("A little clearer each time.")
+        if (session.coachResults.isEmpty()) {
+            Muted("Your coach will suggest useful, natural sentences here. Keep any you want to practise again.")
+            Column(Modifier.semantics(mergeDescendants = true) { }) {
+                Text("Something to talk about", style = MaterialTheme.typography.titleSmall, color = t.text)
+                Text("What does a good weekend look like for you?", color = t.muted)
+            }
+        } else session.coachResults.forEachIndexed { i, r ->
+            if (i > 0) HorizontalDivider(color = t.border)
+            Column(Modifier.semantics(mergeDescendants = true) { }) {
+                JaText(r.kana)
+                Text(r.english, color = t.text, style = MaterialTheme.typography.bodyMedium)
+                if (r.note.isNotEmpty()) Muted(r.note)
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val key = "coach/$i"
+                QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, r.ttsText) }, Modifier.semantics { contentDescription = "Listen to suggestion ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+                SecondaryButton("Add to my island", { session.addCorrection(model, r) }, Modifier.semantics { contentDescription = "Add suggestion ${i + 1} to my island" }, icon = Icons.Filled.Add)
+            }
+        }
+    }
+}

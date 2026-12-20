@@ -1,0 +1,38 @@
+[08:01:13] device: Android SDK built for x86_64 / Android 8.0.0
+[08:01:13] backup: Renshuu-Islands-backup.json bookmark=n4-rail-6 (Yes, but you'd be better off taking this one.) island=Take the right train custom=['Synthetic commute']
+[08:01:32] PASS Backup & restore opens
+[08:01:35] PASS Choose a file opens the system picker
+[08:01:44] preview: Back | BACKUP & RESTORE | Keep your progress safe | Check before importing | Renshuu-Islands-backup.json · website backup | Personal islands | 1 | Personal sentences | 3 | Progress records | 2 | Known lines | 0 | Favourites | 1 | Days of activity | 1 | Finished mock exams | 0 | Kanji records | 0 | Vocabulary entries | 0 | Bookmark: Yes, but you'd be better off taking this one. | Saved 2026-12-20T08:01:12.959Z | Importing replaces the progress on this phone. A safety backup of your current progress is saved first. | Import | Cancel | Meeting your neighbours | Line 1 of 15 | Play | Next line | Islands | Player | Review | Progress | More
+[08:01:44] PASS preview is shown before anything changes
+[08:01:44] PASS preview personal islands = 1
+[08:01:44] PASS preview personal sentences = 3
+[08:01:44] PASS preview progress records = 2
+[08:01:44] PASS preview favourites = 1
+[08:01:44] PASS preview bookmark is the website's sentence
+[08:01:48] PASS Import tapped
+[08:01:52] PASS a safety backup was made before the import
+[08:01:52] PASS the source file is unchanged (SHA-256)
+[08:01:59] PASS Islands shows Continue: Take the right train, line 6
+[08:02:04] PASS My islands lists ['Synthetic commute']
+[08:02:14] PASS island menu offers Export Anki CSV
+[08:02:23] CSV sizes: app 497 bytes, website 497 bytes
+[08:02:23] PASS Anki CSV is byte-identical to the website's export of the same island
+[08:02:34] PASS Resume audio tapped
+[08:02:39] session after resume: state=3 はい、でも、この電車に乗ったほうがいいですよ。, Again
+[08:02:39] PASS playing the bookmarked sentence
+[08:02:41] paused at: はい、でも、この電車に乗ったほうがいいですよ。, Again
+[08:02:41] bookmark when stopped: n4-rail-6
+[08:02:42] PASS app process stopped
+[08:02:46] device clock moved to Mon Dec 21 08:02:45 GMT 2026 with date (adb root)
+[08:02:56] next day card: N4 · Line 6 · Yes, but you'd be better off taking this one.
+[08:02:56] PASS next day: Continue shows the line where playback stopped
+[08:02:56] PASS next day: did not restart at N5
+[08:03:05] next day session: state=3 はい、でも、この電車に乗ったほうがいいですよ。, Again
+[08:03:05] PASS next day: continues the same sentence
+[08:03:06] device clock restored to Sun Dec 20 08:03:05 GMT 2026
+[08:03:06] PASS device clock is back to the real time
+[08:03:19] PASS Website backup opens the save dialog
+[08:03:38] PASS export saved (UTF-8 BOM, website format)
+[08:03:38] website file SHA-256 before import 9ed0c7894ef9, after export 9ed0c7894ef9
+[08:03:38] PASS the website file is still unchanged after the export
+[08:03:38] done: 0 failure(s)

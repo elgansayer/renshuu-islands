@@ -1,0 +1,6 @@
+custom islands: [ 'Synthetic commute' ] sentences: 3
+island CSV Renshuu-Islands-custom-mxvk3u5z-mxgwahy4.csv -> /home/elgan/dev/Renshuu-Islands/android/evidence/web-roundtrip-api37/website-Renshuu-Islands-custom-mxvk3u5z-mxgwahy4.csv
+recall card: [ 'n4-rail-6' ]
+favorites [ 'n4-rail-6' ] | records [ 'n4-rail-6', 'n4-rail-7' ]
+walk.id: n4-rail-6
+exported Renshuu-Islands-backup.json -> /home/elgan/dev/Renshuu-Islands/android/evidence/web-roundtrip-api37/Renshuu-Islands-backup.json
