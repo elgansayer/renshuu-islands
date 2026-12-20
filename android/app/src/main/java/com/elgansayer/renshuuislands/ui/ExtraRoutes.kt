@@ -57,4 +57,5 @@ fun NavGraphBuilder.extraRoutes(model: AppModel, nav: NavHostController) {
         KanjiScreen(model, onBack = back, chars = chars, title = a?.getString("title").orEmpty(), missedLevel = a?.getString("missed")?.takeIf { it.isNotEmpty() })
     }
     composable("providers") { ProvidersScreen(model, onBack = back) }
+    composable("listening") { com.elgansayer.renshuuislands.ui.screens.ListeningScreen(model, onBack = back, openLab = { nav.navigate("lab") }) }
 }

@@ -66,6 +66,12 @@ class SpeechCapture internal constructor(
     internal var onText: (String) -> String? = { null }
     internal var beforeStart: () -> Unit = {}
     internal var requestPermission: () -> Unit = {}
+    /**
+     * Native hands-free turns: when true, transcription ends at the first pause after speech and
+     * [onTurnEnd] receives the turn, instead of listening on until Finish.
+     */
+    internal var singleTurn: Boolean = false
+    internal var onTurnEnd: (String) -> Unit = {}
 
     val choice: RecognizerChoice get() = RecognizerPolicy.choose(availability.onDevice, lacksJapanese, availability.online, onlineConsented)
     val busy: Boolean get() = listening || waiting
@@ -143,6 +149,7 @@ class SpeechCapture internal constructor(
             segments += text
             val joined = SpeechRules.join(segments)
             status = onText(joined) ?: SpeechRules.capturedStatus(joined)
+            if (singleTurn && joined.isNotBlank()) { end(t, null); onTurnEnd(joined); return }
             if (wanted && seconds < SpeechRules.LIMIT_SECONDS) relisten(t) else end(t, null)
         }
 

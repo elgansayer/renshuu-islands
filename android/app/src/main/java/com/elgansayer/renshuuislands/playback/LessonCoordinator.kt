@@ -12,6 +12,7 @@ import com.elgansayer.renshuuislands.core.playback.Checkpoint
 import com.elgansayer.renshuuislands.core.playback.Clock
 import com.elgansayer.renshuuislands.core.playback.EngineListener
 import com.elgansayer.renshuuislands.core.playback.HeardEvent
+import com.elgansayer.renshuuislands.core.playback.EngineStatus
 import com.elgansayer.renshuuislands.core.playback.LessonEngine
 import com.elgansayer.renshuuislands.core.playback.LinePlanner
 import com.elgansayer.renshuuislands.core.playback.SleepTimer
@@ -30,6 +31,7 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -73,7 +75,30 @@ class LessonCoordinator(
             val cp = prefs.checkpoint.first()?.let(::parseCheckpoint)
             load(r.repo.state.value, from = null, play = false, checkpoint = cp)
             onReady()
+            scope.launch { countPlayingTime(r) }
             combine(r.repo.state, native) { s, n -> s to n }.collect { (s, n) -> onLearnerChanged(s, n) }
+        }
+    }
+
+    /**
+     * Native: practice minutes. While the route is playing, elapsed time (gaps included: they are
+     * the learner's turns) is checked every [TIME_POLL_MS] and written to today's activity every
+     * [TIME_FLUSH_S] seconds and when playback stops. Study screens count only while it is not playing.
+     */
+    private suspend fun countPlayingTime(r: Ready) {
+        var last = -1L
+        var pending = 0.0
+        while (true) {
+            delay(TIME_POLL_MS)
+            val now = clock.nowMs()
+            val playing = engine.state.value.status == EngineStatus.PLAYING
+            if (playing && last >= 0) pending += (now - last).coerceIn(0, 2 * TIME_POLL_MS) / 1000.0
+            last = if (playing) now else -1L
+            if (pending >= TIME_FLUSH_S || (!playing && pending > 0)) {
+                val seconds = pending
+                pending = 0.0
+                r.repo.update { s -> WalkActions.addStudyTime(s, r.repo.today(), seconds) }
+            }
         }
     }
 
@@ -103,7 +128,8 @@ class LessonCoordinator(
             val line = route.lines[index]
             val section = route.sectionFor(line)?.let { Section(it.island, it.firstLine) }
             val clips = ClipPlanner.clips(walk, practice, line, section, starting)
-            if (longTime) WalkActions.withSpeakingTime(clips, line) else clips
+            val timed = if (longTime) WalkActions.withSpeakingTime(clips, line) else clips
+            WalkActions.withTalkBreak(timed, index, walk)
         }
     }
 
@@ -242,6 +268,8 @@ class LessonCoordinator(
 
     companion object {
         private const val TAG = "LessonCoordinator"
+        private const val TIME_POLL_MS = 2_000L
+        private const val TIME_FLUSH_S = 30.0
 
         fun checkpointJson(c: Checkpoint, planKey: String): String = buildJsonObject {
             put("v", 1); put("lineId", c.lineId); put("islandId", c.islandId); put("routeIndex", c.routeIndex)

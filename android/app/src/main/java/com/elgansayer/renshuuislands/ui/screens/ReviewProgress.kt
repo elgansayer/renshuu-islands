@@ -42,6 +42,7 @@ import com.elgansayer.renshuuislands.ui.SecondaryButton
 import com.elgansayer.renshuuislands.ui.line
 import com.elgansayer.renshuuislands.ui.theme.Ri
 import com.elgansayer.renshuuislands.ui.withSetting
+import com.elgansayer.renshuuislands.ui.words.plural
 
 @Composable
 fun ReviewScreen(model: AppModel, openIsland: (String) -> Unit) {
@@ -92,6 +93,22 @@ fun ReviewScreen(model: AppModel, openIsland: (String) -> Unit) {
     }
 }
 
+/** Native: the outside-listening log at a glance. */
+@Composable
+private fun ListeningSummary(s: com.elgansayer.renshuuislands.core.backup.UserState, day: String, open: () -> Unit) {
+    val t = Ri.c
+    val trend = remember(s.listening, day) { com.elgansayer.renshuuislands.core.progress.ListeningLog.trend(s.listening, day) }
+    RiCard(onClick = open) {
+        Text("Native listening", style = MaterialTheme.typography.titleSmall, color = t.text)
+        Text(
+            if (s.listening.isEmpty()) "Time a few minutes of real Japanese and note how much you understood."
+            else "${trend.sessionsThisWeek} ${plural(trend.sessionsThisWeek, "session", "sessions")}, ${trend.minutesThisWeek} ${plural(trend.minutesThisWeek, "minute", "minutes")} this week." +
+                (trend.recent?.let { " Lately: " + com.elgansayer.renshuuislands.core.progress.ListeningLog.label(it).lowercase() + "." } ?: ""),
+            color = t.muted,
+        )
+    }
+}
+
 @Composable
 fun ProgressScreen(model: AppModel, onOpen: (route: String) -> Unit = {}) {
     val ready by model.ready.collectAsStateWithLifecycle()
@@ -123,6 +140,23 @@ fun ProgressScreen(model: AppModel, onOpen: (route: String) -> Unit = {}) {
             Choices(listOf(2 to "2", 5 to "5", 10 to "10"), goal, { g -> model.update { it.withSetting("dailyGoal", g) } })
             Text("No streak is lost when you take a day off. The player never stops because you reached a goal.", style = MaterialTheme.typography.bodySmall, color = t.muted)
 
+            // Native: practice time from the player, study screens and logged outside listening.
+            RiCard {
+                val minutesGoal = s.settingString("minutesGoal").toIntOrNull() ?: 0
+                Text("Practice time", style = MaterialTheme.typography.titleSmall, color = t.text)
+                Text(
+                    if (minutesGoal > 0) "${o.minutesToday} of $minutesGoal minutes today" else "${o.minutesToday} ${plural(o.minutesToday, "minute", "minutes")} today",
+                    style = MaterialTheme.typography.titleMedium, color = t.text,
+                )
+                if (minutesGoal > 0) Meter(o.minutesToday.toFloat() / minutesGoal, label = "${o.minutesToday} of $minutesGoal minutes today")
+                Text("Daily time goal", color = t.text)
+                Choices(listOf("0" to "Off", "10" to "10 min", "15" to "15 min", "30" to "30 min", "45" to "45 min", "60" to "60 min"), minutesGoal.toString(), { g -> model.update { it.withSetting("minutesGoal", g) } })
+                Text(
+                    "Counts time while the player plays and while you work on a study screen, plus outside listening you log. 15 to 30 focused minutes every day beats a long session once a week.",
+                    style = MaterialTheme.typography.bodySmall, color = t.muted,
+                )
+            }
+
             RiCard {
                 Text("Last 7 days", style = MaterialTheme.typography.titleSmall, color = t.text)
                 Spacer(Modifier.height(6.dp))
@@ -142,7 +176,13 @@ fun ProgressScreen(model: AppModel, onOpen: (route: String) -> Unit = {}) {
                 Stat("${o.listens}", "listens")
                 Stat(if (o.attempts > 0) "${Math.round(o.correct * 100.0 / o.attempts)}%" else "–", "check accuracy")
                 Stat("${o.activeDays}", "active days")
+                Stat("${o.automatic}", "said at once")
             }
+            Text(
+                "Said at once: in Recall you rated it Easy without a hint and revealed the answer within three seconds, on two separate days.",
+                style = MaterialTheme.typography.bodySmall, color = t.muted,
+            )
+            ListeningSummary(s, day) { onOpen("listening") }
             com.elgansayer.renshuuislands.ui.course.CourseSummary(model) { onOpen("course") }
             FeatureSummaries(model, s, day, onOpen)
             Heading("Course coverage")

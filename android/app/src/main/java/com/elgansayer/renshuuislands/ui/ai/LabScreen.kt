@@ -20,6 +20,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,6 +77,9 @@ fun LabScreen(model: AppModel, onBack: () -> Unit) {
         TranscriptPanel(model, session)
         HowTo()
         TopicPanel(model, session, s)
+        OwnListPanel(model, session, s)
+        QuestionsPanel(model, session, s)
+        StickyWords(model, session, s)
         SoundHooks(model, session, s)
     }
 }
@@ -140,14 +147,109 @@ private fun TopicPanel(model: AppModel, session: AiSession, s: UserState) {
                 SecondaryButton(example, { session.topic = example }, Modifier.semantics { contentDescription = "Use the topic: $example" })
             }
         }
-        Text("Challenge level", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
-        val level = session.topicLevel ?: s.courseLevel.takeIf { it in AiPrompts.LEVELS } ?: "N4"
-        Choices(AiPrompts.LEVEL_CHOICES, level, { session.topicLevel = it })
+        LevelChoice(session, s)
         PrimaryButton(
             if (session.busy) "Building your island…" else "Generate my island", { session.generate(model) },
             icon = Icons.Filled.AutoAwesome, enabled = session.topic.isNotBlank() && !session.busy,
         )
         Muted("Uses your Gemini connection. AI suggestions can make mistakes; review new sentences as you learn.")
+    }
+}
+
+@Composable
+private fun LevelChoice(session: AiSession, s: UserState) {
+    Text("Challenge level", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
+    val level = session.topicLevel ?: s.courseLevel.takeIf { it in AiPrompts.LEVELS } ?: "N4"
+    Choices(AiPrompts.LEVEL_CHOICES, level, { session.topicLevel = it })
+}
+
+/** Native: the learner's own sentences, translated one for one (the core of a personal island). */
+@Composable
+private fun OwnListPanel(model: AppModel, session: AiSession, s: UserState) {
+    val lines = AiPrompts.listLines(session.ownList).size
+    AiPanel {
+        Heading("Translate my own sentences.")
+        Muted("Write the things you want to say about your life, work and plans, one sentence per line, in English. Each line becomes one Japanese sentence to listen to, repeat and say from memory.")
+        OutlinedTextField(
+            session.ownList, { session.ownList = it.take(AiPrompts.LIST_MAX * (AiPrompts.LIST_LINE_MAX + 1)) }, Modifier.fillMaxWidth(),
+            label = { Text("One sentence per line (up to ${AiPrompts.LIST_MAX})") },
+            placeholder = { Text("I work as a nurse in Leeds.\nI usually start at seven.\nOn my days off I go hiking.") },
+            minLines = 5,
+        )
+        Muted(if (lines == 0) "About 20 to 30 sentences a day works well." else "$lines ${if (lines == 1) "line" else "lines"}" + if (lines > AiPrompts.LIST_MAX) " · too many, use up to ${AiPrompts.LIST_MAX}" else "")
+        LevelChoice(session, s)
+        PrimaryButton(
+            if (session.busy) "Translating…" else "Make my island", { session.translateOwnList(model) },
+            icon = Icons.Filled.AutoAwesome, enabled = lines in 1..AiPrompts.LIST_MAX && !session.busy,
+        )
+        Muted("Lists longer than ${AiPrompts.LIST_BATCH} lines are sent in parts. Uses your Gemini connection; check the translations as you learn.")
+    }
+}
+
+/** Native: questions people will ask about a topic, answered in the learner's own words. */
+@Composable
+private fun QuestionsPanel(model: AppModel, session: AiSession, s: UserState) {
+    val t = Ri.c
+    val playing by model.preview.playing.collectAsStateWithLifecycle()
+    AiPanel {
+        Heading("Questions people will ask you.")
+        Muted("Get the questions a Japanese speaker might ask about a topic, answer them in English in your own words, and turn them into a question-and-answer island. Practise it in Recall with Answer the questions.")
+        OutlinedTextField(
+            session.questionTopic, { session.questionTopic = it.take(AiPrompts.TOPIC_MAX) }, Modifier.fillMaxWidth(),
+            label = { Text("Topic") },
+            placeholder = { Text("My job, my hometown, why I am learning Japanese…") },
+            minLines = 1,
+        )
+        LevelChoice(session, s)
+        SecondaryButton(
+            if (session.busy && session.questions.isEmpty()) "Finding questions…" else "Get questions", { session.askQuestions(model) },
+            enabled = session.questionTopic.isNotBlank() && !session.busy,
+        )
+        session.questions.forEachIndexed { i, q ->
+            Column(Modifier.semantics(mergeDescendants = true) { }) {
+                JaText(q.kana, style = MaterialTheme.typography.bodyLarge)
+                Text(q.english, color = t.muted)
+            }
+            val key = "question/$i"
+            QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, q.ttsText) },
+                Modifier.semantics { contentDescription = "Listen to question ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+            OutlinedTextField(
+                session.answers[i].orEmpty(), { session.answers[i] = it.take(AiPrompts.LIST_LINE_MAX) }, Modifier.fillMaxWidth(),
+                label = { Text("Your answer in English") },
+            )
+        }
+        if (session.questions.isNotEmpty()) {
+            val answered = session.questions.indices.count { !session.answers[it].isNullOrBlank() }
+            PrimaryButton(
+                if (session.busy) "Building your island…" else "Make my Q&A island ($answered answered)", { session.buildAnswers(model) },
+                icon = Icons.Filled.AutoAwesome, enabled = answered > 0 && !session.busy,
+            )
+            Muted("Questions you leave blank are skipped.")
+        }
+    }
+}
+
+/** Native: words missed again and again in Vocabulary drills, without a memory hook yet. */
+@Composable
+private fun StickyWords(model: AppModel, session: AiSession, s: UserState) {
+    val data = com.elgansayer.renshuuislands.ui.words.rememberWordsData(model) ?: return
+    val bank = com.elgansayer.renshuuislands.core.words.WordBank.from(s.dictionary)
+    val words = remember(s.dictionary, s.mnemonics) { data.vocab.sticky(bank, s.mnemonics) }
+    if (words.isEmpty()) return
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
+    val word = words.firstOrNull { it.id == chosen } ?: words.first()
+    AiPanel {
+        Kicker("Words that keep slipping")
+        Heading("Give them a hook.")
+        Muted("Missed ${com.elgansayer.renshuuislands.core.words.WordBank.STICKY_MISSES} or more times in Vocabulary drills. A vivid picture linking the sound to the meaning helps them stick.")
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            words.forEach { w -> SecondaryButton(w.k, { chosen = w.id }, selected = w.id == word.id) }
+        }
+        Column(Modifier.semantics(mergeDescendants = true) { }) {
+            JaText(word.k, style = MaterialTheme.typography.headlineSmall)
+            Text(word.meaning + " · missed ${bank.misses(word.id)} times", color = Ri.c.text)
+        }
+        MemoryHookEditor(model, session, word.k, word.meaning)
     }
 }
 
@@ -201,20 +303,7 @@ private fun SoundHooks(model: AppModel, session: AiSession, s: UserState) {
         QuietButton(if (playing == key) "Playing…" else "Listen", {
             model.preview.play(key, listOf(PreviewPlayer.Part(word.tts.ifEmpty { word.kana }, Lang.JA, null)))
         }, Modifier.semantics { contentDescription = "Listen to ${word.kana}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
-        val draft = session.noteDrafts[word.kana] ?: s.mnemonics[word.kana].orEmpty()
-        OutlinedTextField(
-            draft, { session.noteDrafts[word.kana] = it.take(2999) }, Modifier.fillMaxWidth(),
-            label = { Text("Your mnemonic") },
-            placeholder = { Text("A familiar sound, a funny image…") },
-            minLines = 3,
-        )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SecondaryButton("Save note", { session.saveNote(model, word.kana, draft) })
-            PrimaryButton(
-                if (session.busy) "Thinking…" else "Find a sound hook", { session.aiMnemonic(model, word.kana, word.meaning) },
-                icon = Icons.Filled.AutoAwesome, enabled = !session.busy,
-            )
-        }
+        MemoryHookEditor(model, session, word.kana, word.meaning)
         Muted("AI sound hooks need the Gemini AI helper above. They are memory cues, not pronunciation guides.")
     }
 }

@@ -84,6 +84,7 @@ import com.elgansayer.renshuuislands.ui.isParked
 import com.elgansayer.renshuuislands.ui.islandColor
 import com.elgansayer.renshuuislands.ui.islandOf
 import com.elgansayer.renshuuislands.ui.lesson.PatternsTab
+import com.elgansayer.renshuuislands.ui.lesson.RecallTab
 import com.elgansayer.renshuuislands.ui.lesson.StudyTab
 import com.elgansayer.renshuuislands.ui.lesson.rememberLessonRunner
 import com.elgansayer.renshuuislands.ui.lesson.rememberPatternsUi
@@ -328,62 +329,6 @@ private fun LinesTab(
             }
         }
         item { Spacer(Modifier.height(32.dp)) }
-    }
-}
-
-@Composable
-private fun RecallTab(model: AppModel, s: UserState, lines: List<Sentence>, studyDeck: List<Sentence>) {
-    val t = Ri.c
-    // app.js:537 `recallDeck`: the study deck (sentence set, level), shuffled, cut to the session size.
-    val deck = remember { studyDeck }
-    var queue by rememberSaveable { mutableStateOf(LessonRules.recallQueue(deck, s, kotlin.random.Random.Default)) }
-    var at by rememberSaveable { mutableIntStateOf(0) }
-    var reveal by remember { mutableStateOf(false) }
-    var hint by remember { mutableStateOf(false) }
-    var grades by remember { mutableStateOf(listOf<com.elgansayer.renshuuislands.core.session.Study.Grade>()) }
-    if (deck.isEmpty()) { EmptyNote("Start with a few sentences."); return }
-    Column(Modifier.padding(16.dp).widthIn(max = 860.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (at >= queue.size) {
-            Heading("You showed up. That counts.")
-            val e = grades.count { it.name == "EASY" }; val h = grades.count { it.name == "HARD" }; val m = grades.count { it.name == "MISSED" }
-            Text("$e easy · $h hard · $m missed", color = t.muted)
-            PrimaryButton("Practise again", { at = 0; grades = emptyList(); queue = LessonRules.recallQueue(deck, model.learner.value, kotlin.random.Random.Default) })
-            return@Column
-        }
-        val l = lines.firstOrNull { it.id == queue[at] } ?: deck.first { it.id == queue[at] }
-        Kicker("Card ${at + 1} of ${queue.size}")
-        RiCard {
-            Text(l.english, style = MaterialTheme.typography.titleLarge, color = t.text)
-            Spacer(Modifier.height(8.dp))
-            if (reveal) {
-                Text(shown(l, s), fontSize = jaSize(s.settingNumber("fontSize")).sp, lineHeight = (jaSize(s.settingNumber("fontSize")) * 1.5f).sp, color = t.text)
-                if (!s.kanaOnly()) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.accent)
-                if (s.settingBool("romaji")) Text(l.romaji, color = t.muted)
-            } else if (hint) Text((l.tokens.firstOrNull()?.kana ?: "") + "…", color = t.accent)
-            else Text("Say it in Japanese, then reveal the answer.", color = t.faint)
-        }
-        if (!reveal) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SecondaryButton("First-word hint", { hint = true }, enabled = !hint)
-            PrimaryButton("Reveal answer", { reveal = true; if (s.settingBool("autoAudio")) model.preview.line(l, Lang.JA) })
-            QuietButton("Hear English", { model.preview.line(l, Lang.EN) })
-        }
-        // app.js:539 recall tools: the mic check sits beside the hint and reveal, before the answer shows.
-        if (!reveal) com.elgansayer.renshuuislands.ui.ai.SpeakingCheck(model, l.ttsText)
-        else {
-            Text("How did that feel?", color = t.text)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (g in com.elgansayer.renshuuislands.core.session.Study.Grade.entries) {
-                    SecondaryButton(when (g.name) { "MISSED" -> "Missed"; "HARD" -> "Hard"; else -> "Easy" }, {
-                        val usedHint = hint
-                        model.update { st -> com.elgansayer.renshuuislands.core.session.Study.gradeRecall(st, l.id, g, usedHint, model.today()) }
-                        if (g.name == "EASY" && usedHint) model.toast("Saved as supported practice. Try without a hint when you are ready.")
-                        if (g.name == "MISSED") queue = queue.toMutableList().also { it.add(minOf(at + 3, it.size), l.id) }
-                        grades = grades + g; at++; reveal = false; hint = false
-                    })
-                }
-                QuietButton("Listen again", { model.preview.line(l, Lang.JA) })
-            }
-        }
     }
 }
 

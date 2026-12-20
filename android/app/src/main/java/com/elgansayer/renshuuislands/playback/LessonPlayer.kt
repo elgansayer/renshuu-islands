@@ -151,6 +151,7 @@ class LessonPlayer(
         Phase.TRANSLATION -> "Meaning"
         Phase.REPEAT -> "Again"
         Phase.FINISH -> "Answer"
+        Phase.TALK -> "Talk"
     }
 
     private fun artwork(island: Island?): ByteArray? = island?.let {

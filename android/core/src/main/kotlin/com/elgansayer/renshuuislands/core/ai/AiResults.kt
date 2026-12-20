@@ -46,6 +46,34 @@ object AiResults {
         return list.map(::line)
     }
 
+    /** Native: questions about a topic, 1 to 20, as lines without notes. */
+    fun questions(data: JsonElement): List<CoachLine> {
+        val list = field(data, "questions") as? JsonArray
+        if (list == null || list.isEmpty() || list.size > 20) throw AiFailure("The AI returned no usable questions. Please try again.")
+        return list.map { q ->
+            CoachLine(
+                kana = AiText.kanaText(field(q, "kana"), 400),
+                ttsText = AiText.hidden(field(q, "ttsText")),
+                english = AiText.visible(field(q, "english"), 400),
+                note = "",
+            )
+        }
+    }
+
+    /**
+     * Native: one translated batch of the learner's list. The reply must hold one sentence per
+     * line; a question keeps a question mark so "Answer the questions" can pair it.
+     */
+    fun translatedBatch(data: JsonElement?, lines: List<AiPrompts.ListLine>): GeneratedIsland {
+        val island = island(data)
+        if (island.sentences.size != lines.size) throw AiFailure("The AI returned a different number of sentences. Please try again.")
+        val sentences = island.sentences.mapIndexed { i, s ->
+            val english = s.english.removePrefix("[question]").trim().ifEmpty { lines[i].text }
+            s.copy(english = if (lines[i].question && !english.endsWith("?")) "$english?" else english)
+        }
+        return island.copy(sentences = sentences)
+    }
+
     /** engine.js 543: one reply turn. */
     fun chat(data: JsonElement): CoachLine = line(data)
 

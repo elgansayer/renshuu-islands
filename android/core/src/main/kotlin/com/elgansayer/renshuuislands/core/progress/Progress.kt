@@ -20,6 +20,10 @@ data class ProgressRecord(
     val lastSeen: String? = null,
     val nextReview: String? = null,
     val speakingDays: List<String> = emptyList(),
+    /** Native only: milliseconds from the English prompt to the reveal on the last unaided recall. */
+    val recallMs: Long? = null,
+    /** Native only: days with an unaided Easy recall within [Progress.QUICK_MS]. A miss clears them. */
+    val quickDays: List<String> = emptyList(),
 ) {
     val isDefault: Boolean get() = this == DEFAULT
 
@@ -36,6 +40,8 @@ data class ProgressRecord(
         lastSeen?.let { put("lastSeen", it) }
         nextReview?.let { put("nextReview", it) }
         if (speakingDays.isNotEmpty()) put("speakingDays", JsonArray(speakingDays.map(::JsonPrimitive)))
+        recallMs?.let { put("recallMs", it) }
+        if (quickDays.isNotEmpty()) put("quickDays", JsonArray(quickDays.map(::JsonPrimitive)))
     }
 
     companion object { val DEFAULT = ProgressRecord() }
@@ -57,6 +63,10 @@ data class Overview(
     val attempts: Long,
     val correct: Long,
     val listens: Long,
+    /** Lines said at once (unaided Easy recall within three seconds) on two separate days. */
+    val automatic: Int = 0,
+    /** Practice time recorded today, in whole minutes. */
+    val minutesToday: Int = 0,
 )
 
 /** Progress state: records keyed by sentence ID plus preserved web metadata. */
@@ -87,7 +97,7 @@ object Progress {
             else "You marked this as understood. This is your own assessment, not an independently checked result.")
         r.legacyKnown -> Status(true, KnownReason.PREVIOUS, "Known · previous progress",
             "Kept from your previous comprehension score. It has not yet met the new listening-check rule.")
-        r.attempts > 0 || r.listens > 0 || r.lastSeen != null || r.listenDays.isNotEmpty() || r.speakingDays.isNotEmpty() || r.difficulty == "hard" ->
+        r.attempts > 0 || r.listens > 0 || r.lastSeen != null || r.listenDays.isNotEmpty() || r.speakingDays.isNotEmpty() || r.quickDays.isNotEmpty() || r.difficulty == "hard" ->
             Status(false, KnownReason.LEARNING, "Learning",
                 if (r.listenDays.size == 1) "One day of listening success without a kana hint. Check again on another day, or mark it known yourself."
                 else "Practice is recorded. Listening, reading, sentence building, and speaking are different kinds of evidence.")
@@ -116,6 +126,31 @@ object Progress {
         next = next.copy(nextReview = if (correct) Days.add(day, if (status(next).known) 7 else 1) else day)
         return p.copy(records = p.records + (id to next))
     }
+
+    /** The answer time that counts as saying a line at once, without hesitation. */
+    const val QUICK_MS = 3000L
+    private const val MAX_RECALL_MS = 600_000L
+
+    /**
+     * Native addition: the time an unaided recall took. A miss clears the quick days; an Easy
+     * answer within [QUICK_MS] adds today. Hinted answers and unknown times change nothing else.
+     */
+    fun recordRecallTime(p: ProgressState, id: String, missed: Boolean, easy: Boolean, hinted: Boolean, elapsedMs: Long?, day: String): ProgressState {
+        if (!validId(id) || !Days.isDate(day)) return p
+        val r = p.record(id)
+        val next = when {
+            missed -> r.copy(quickDays = emptyList())
+            hinted || elapsedMs == null || elapsedMs < 0 -> return p
+            else -> {
+                val ms = elapsedMs.coerceAtMost(MAX_RECALL_MS)
+                r.copy(recallMs = ms, quickDays = if (easy && ms <= QUICK_MS) addDay(r.quickDays, day) else r.quickDays)
+            }
+        }
+        return if (next == r) p else p.copy(records = p.records + (id to next))
+    }
+
+    /** Said at once on at least two separate days. */
+    fun automatic(r: ProgressRecord): Boolean = r.quickDays.size >= 2
 
     fun recordListen(p: ProgressState, id: String, day: String): ProgressState {
         if (!validId(id) || !Days.isDate(day)) return p
@@ -170,13 +205,14 @@ object Progress {
 
     fun overview(p: ProgressState, activity: Map<String, DayActivity>, validIds: Set<String>, day: String, goal: Int): Overview {
         val ids = validIds
-        var known = 0; var checked = 0; var parked = 0; var attempts = 0L; var correct = 0L; var listens = 0L
+        var known = 0; var checked = 0; var parked = 0; var attempts = 0L; var correct = 0L; var listens = 0L; var automatic = 0
         for (id in ids) {
             val r = p.records[id] ?: continue
             val s = status(r)
             if (s.known) known++
             if (s.reason == KnownReason.CHECKED) checked++
             if (r.parked) parked++
+            if (automatic(r)) automatic++
             attempts += r.attempts; correct += r.correct; listens += r.listens
         }
         val today = activity[day]?.ids?.filter { it in ids }?.toSet()?.size ?: 0
@@ -184,8 +220,9 @@ object Progress {
             val d = Days.add(day, -back)
             d to (activity[d]?.ids?.filter { it in ids }?.toSet()?.size ?: 0)
         } else emptyList()
-        val active = activity.count { (d, a) -> Days.isDate(d) && d <= day && a.total() > 0 }
-        return Overview(today, goal.coerceIn(1, 100), known, checked, parked, ids.size, active, last7, attempts, correct, listens)
+        val active = activity.count { (d, a) -> Days.isDate(d) && d <= day && (a.total() > 0 || a.seconds > 0) }
+        val minutes = ((activity[day]?.seconds ?: 0.0) / 60).toInt()
+        return Overview(today, goal.coerceIn(1, 100), known, checked, parked, ids.size, active, last7, attempts, correct, listens, automatic, minutes)
     }
 }
 
@@ -196,8 +233,13 @@ data class DayActivity(
     val practice: Double = 0.0,
     val input: Double = 0.0,
     val ids: List<String> = emptyList(),
+    /** Native only: seconds of practice (player, study screens, logged outside listening). */
+    val seconds: Double = 0.0,
 ) {
     fun total(): Double = shadow + recall + practice + input
+
+    /** Adds practice time, capped at one day. */
+    fun addSeconds(n: Double): DayActivity = if (n <= 0 || n.isNaN()) this else copy(seconds = minOf(MAX_SECONDS, seconds + n))
     fun touch(kind: String, id: String): DayActivity {
         val next = when (kind) {
             "shadow" -> copy(shadow = shadow + 1)
@@ -207,4 +249,6 @@ data class DayActivity(
         }
         return if (id in ids) next else next.copy(ids = ids + id)
     }
+
+    companion object { const val MAX_SECONDS = 86_400.0 }
 }

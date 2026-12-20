@@ -379,6 +379,20 @@ private fun Question(
                 SecondaryButton("Examples", { setExample(if (example == w.id) null else w.id) }, selected = example == w.id)
             }
             if (example == w.id) Examples(model, data, w, spacing, onOpenIsland)
+            // Native addition: a word that keeps slipping gets a memory-hook suggestion.
+            if (!d.correct && bank.sticky(w.id)) StickyWord(model, w, bank.misses(w.id))
         }
     }
+}
+
+@Composable
+private fun StickyWord(model: AppModel, w: VocabWord, misses: Int) {
+    val session: com.elgansayer.renshuuislands.ui.ai.AiSession = androidx.lifecycle.viewmodel.compose.viewModel()
+    Spacer(Modifier.height(16.dp))
+    HorizontalDivider(color = Ri.c.border)
+    Spacer(Modifier.height(12.dp))
+    Text("This word keeps slipping", style = MaterialTheme.typography.titleMedium, color = Ri.c.text)
+    Body("Missed $misses times. Picture something vivid that sounds like ${w.k} and links it to \"${w.meaning}\".", muted = true)
+    Spacer(Modifier.height(8.dp))
+    com.elgansayer.renshuuislands.ui.ai.MemoryHookEditor(model, session, w.k, w.meaning)
 }

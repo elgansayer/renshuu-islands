@@ -28,6 +28,12 @@ import java.io.File
 
 class RenshuuApp : Application() {
     val graph: AppGraph by lazy { AppGraph(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // Re-arms the optional daily reminder (after a restore, or if Android dropped the alarm).
+        graph.scope.launch { com.elgansayer.renshuuislands.notify.Reminders.scheduleDaily(this@RenshuuApp, graph.prefs.current()) }
+    }
 }
 
 val Context.graph: AppGraph get() = (applicationContext as RenshuuApp).graph

@@ -422,7 +422,7 @@ class LessonEngine(
         val p = planner ?: return
         if (index >= r.lines.size) return
         val clips = p.clips(r, index, starting = index == runStartIndex)
-        val lastSpoken = clips.indices.lastOrNull { clips[it].phase != Phase.TITLE } ?: clips.lastIndex
+        val lastSpoken = clips.indices.lastOrNull { clips[it].phase != Phase.TITLE && clips[it].phase != Phase.TALK } ?: clips.lastIndex
         val from = startClip.coerceIn(0, clips.size)
         for (ci in from until clips.size) {
             val clip = clips[ci]

@@ -120,9 +120,30 @@ class GeminiText(
     suspend fun mnemonic(kana: String, meaning: String, access: AiAccess): String =
         AiResults.mnemonic(ask(AiPrompts.mnemonic(AiPrompts.mnemonicSubject(kana, meaning)), AiPrompts.MNEMONIC_SCHEMA, access))
 
-    /** `RI_AI.coach` (`coach-review`, `end-chat`). */
-    suspend fun coach(transcript: String, access: AiAccess): List<CoachLine> =
-        AiResults.coach(ask(AiPrompts.coach(transcript), AiPrompts.COACH_SCHEMA, access))
+    /** `RI_AI.coach` (`coach-review`, `end-chat`); [most] corrections at most. */
+    suspend fun coach(transcript: String, access: AiAccess, most: Int = 6): List<CoachLine> =
+        AiResults.coach(ask(AiPrompts.coach(transcript, most), AiPrompts.COACH_SCHEMA, access))
+
+    /**
+     * Native: the learner's own list translated line for line, in batches of
+     * [AiPrompts.LIST_BATCH], merged into one island named by the first reply.
+     */
+    suspend fun translateList(lines: List<AiPrompts.ListLine>, studyLevel: String?, access: AiAccess): GeneratedIsland {
+        AiPrompts.checkList(lines)
+        val batches = lines.chunked(AiPrompts.LIST_BATCH)
+        var first: GeneratedIsland? = null
+        val all = ArrayList<GeneratedSentence>()
+        batches.forEachIndexed { i, batch ->
+            val reply = AiResults.translatedBatch(ask(AiPrompts.translateList(batch, studyLevel, i + 1, batches.size), AiPrompts.ISLAND_SCHEMA, access), batch)
+            if (first == null) first = reply
+            all += reply.sentences
+        }
+        return first!!.copy(sentences = all)
+    }
+
+    /** Native: questions a Japanese speaker might ask about [topic]. */
+    suspend fun questions(topic: String, studyLevel: String?, access: AiAccess): List<CoachLine> =
+        AiResults.questions(ask(AiPrompts.questions(topic, studyLevel), AiPrompts.QUESTIONS_SCHEMA, access))
 
     /** `RI_AI.chat` (`send-chat`). */
     suspend fun chat(history: List<ChatTurn>, studyLevel: String?, access: AiAccess): CoachLine =

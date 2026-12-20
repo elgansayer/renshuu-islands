@@ -70,6 +70,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
         GeminiConnection(model, conn)
         if (capture.probed && (capture.choice == RecognizerChoice.NEEDS_CONSENT || capture.choice == RecognizerChoice.ONLINE)) OnlineSpeechConsent(conn)
 
+        if (chatMode) HandsFree(model, session, capture)
         if (chatMode) ChatLog(model, session, playing)
 
         AiPanel {
@@ -111,6 +112,36 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
         }
 
         Feedback(model, session, playing)
+    }
+}
+
+/**
+ * Native hands-free turns: the coach's reply plays, the microphone opens, the turn is sent when
+ * you pause, and so on. The screen stays on while it runs because the microphone stops whenever
+ * the app is hidden.
+ */
+@Composable
+private fun HandsFree(model: AppModel, session: AiSession, capture: SpeechCapture) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    fun listen() { if (session.handsFree) capture.start() }
+    androidx.compose.runtime.SideEffect {
+        capture.singleTurn = session.handsFree
+        capture.onTurnEnd = { if (session.handsFree) session.send(model) { listen() } }
+    }
+    androidx.compose.runtime.DisposableEffect(session.handsFree) {
+        view.keepScreenOn = session.handsFree
+        onDispose { view.keepScreenOn = false }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { session.handsFree = false } }
+    AiPanel {
+        com.elgansayer.renshuuislands.ui.screens.Toggle("Hands-free conversation", session.handsFree) { on ->
+            session.handsFree = on
+            if (on) session.greet(model) { listen() } else { capture.cancel(); model.preview.stop() }
+        }
+        Muted(
+            if (session.handsFree) "Speak when the coach has finished. A pause sends your turn, and the coach replies aloud. The screen stays on; hold the phone as if you were recording a voice message."
+            else "Talk while you walk: the coach replies aloud and listens again after each reply. Finish & review turns your turns into corrected sentences.",
+        )
     }
 }
 
@@ -161,7 +192,11 @@ private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
                 Text("Something to talk about", style = MaterialTheme.typography.titleSmall, color = t.text)
                 Text("What does a good weekend look like for you?", color = t.muted)
             }
-        } else session.coachResults.forEachIndexed { i, r ->
+        } else {
+            if (session.coachResults.size > 1) {
+                SecondaryButton("Add all ${session.coachResults.size} to a new island", { session.addAllCorrections(model) }, icon = Icons.Filled.Add)
+            }
+            session.coachResults.forEachIndexed { i, r ->
             if (i > 0) HorizontalDivider(color = t.border)
             Column(Modifier.semantics(mergeDescendants = true) { }) {
                 JaText(r.kana)
@@ -172,6 +207,7 @@ private fun Feedback(model: AppModel, session: AiSession, playing: String?) {
                 val key = "coach/$i"
                 QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, r.ttsText) }, Modifier.semantics { contentDescription = "Listen to suggestion ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
                 SecondaryButton("Add to my island", { session.addCorrection(model, r) }, Modifier.semantics { contentDescription = "Add suggestion ${i + 1} to my island" }, icon = Icons.Filled.Add)
+            }
             }
         }
     }

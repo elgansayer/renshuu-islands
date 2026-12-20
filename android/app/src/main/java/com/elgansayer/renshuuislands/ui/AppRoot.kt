@@ -1,5 +1,11 @@
 package com.elgansayer.renshuuislands.ui
 
+import android.os.SystemClock
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -86,7 +92,7 @@ private val TABS = listOf(
 )
 
 @Composable
-fun AppRoot(model: AppModel, openPlayer: Int) {
+fun AppRoot(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>? = null) {
     val learner by model.learner.collectAsStateWithLifecycle()
     val native by model.native.collectAsStateWithLifecycle()
     val nativeReady by model.graph.nativeReady.collectAsStateWithLifecycle()
@@ -105,18 +111,19 @@ fun AppRoot(model: AppModel, openPlayer: Int) {
                     }
                 }
                 !native.onboardingDone -> VoicesScreen(model, onboarding = true, onBack = {})
-                else -> Shell(model, openPlayer)
+                else -> Shell(model, openPlayer, openRoute)
             }
         }
     }
 }
 
 @Composable
-private fun Shell(model: AppModel, openPlayer: Int) {
+private fun Shell(model: AppModel, openPlayer: Int, openRoute: Pair<String, Int>?) {
     val nav = rememberNavController()
     val snack = remember { SnackbarHostState() }
     LaunchedEffect(Unit) { model.messages.collect { snack.showSnackbar(it) } }
     LaunchedEffect(openPlayer) { if (openPlayer > 0) nav.navigate("player") { launchSingleTop = true } }
+    LaunchedEffect(openRoute) { openRoute?.first?.let { r -> nav.navigate(r) { launchSingleTop = true } } }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "islands"
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -171,10 +178,55 @@ private fun Shell(model: AppModel, openPlayer: Int) {
                 }
             },
         ) { pad ->
-            Box(Modifier.padding(pad)) { Routes(model, nav) { focus = it } }
+            Box(Modifier.padding(pad).trackTouches(model)) { Routes(model, nav) { focus = it } }
+        }
+    }
+    StudyClock(model, route)
+}
+
+/** Routes whose time on screen counts as practice (prefixes of the destination route). */
+private val STUDY_ROUTES = listOf("island/", "course", "coach", "lab", "dictionary", "kanji", "exams", "builder", "review")
+
+/** Remembers the last touch anywhere in the app, without consuming it. */
+private fun Modifier.trackTouches(model: AppModel): Modifier = pointerInput(Unit) {
+    awaitPointerEventScope {
+        while (true) {
+            awaitPointerEvent(PointerEventPass.Initial)
+            model.lastTouchMs = SystemClock.elapsedRealtime()
         }
     }
 }
+
+/**
+ * Native: practice minutes on study screens. Counts while the app is in front, a study screen is
+ * open, the learner touched the screen in the last two minutes or a preview is playing, and the
+ * player is not playing (the player counts its own time).
+ */
+@Composable
+private fun StudyClock(model: AppModel, route: String) {
+    val study = STUDY_ROUTES.any { route.startsWith(it) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(study) {
+        if (!study) return@LaunchedEffect
+        model.lastTouchMs = SystemClock.elapsedRealtime()
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var pending = 0.0
+            try {
+                while (true) {
+                    delay(STUDY_TICK_MS)
+                    val active = SystemClock.elapsedRealtime() - model.lastTouchMs < STUDY_IDLE_MS || model.preview.playing.value != null
+                    if (active && model.player.view.value.status != "PLAYING") pending += STUDY_TICK_MS / 1000.0
+                    if (pending >= 30) { model.addStudyTime(pending); pending = 0.0 }
+                }
+            } finally {
+                if (pending > 0) model.addStudyTime(pending)
+            }
+        }
+    }
+}
+
+private const val STUDY_TICK_MS = 5_000L
+private const val STUDY_IDLE_MS = 120_000L
 
 @Composable
 private fun Routes(model: AppModel, nav: NavHostController, onFocusChange: (Boolean) -> Unit) {
