@@ -1,14 +1,18 @@
 package com.elgansayer.shimasanpo.ui.words
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,13 +20,14 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -33,12 +38,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.words.KanjiBank
@@ -50,14 +57,18 @@ import com.elgansayer.shimasanpo.core.words.WordBank
 import com.elgansayer.shimasanpo.core.words.WordDrill
 import com.elgansayer.shimasanpo.core.words.WordFilter
 import com.elgansayer.shimasanpo.ui.AppModel
+import com.elgansayer.shimasanpo.ui.EmptyState
 import com.elgansayer.shimasanpo.ui.Heading
+import com.elgansayer.shimasanpo.ui.MenuItem
+import com.elgansayer.shimasanpo.ui.OverflowMenu
 import com.elgansayer.shimasanpo.ui.PrimaryButton
+import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
+import com.elgansayer.shimasanpo.ui.Tag
+import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
+import com.elgansayer.shimasanpo.ui.theme.Space
 import kotlin.random.Random
 
 /** The Vocabulary screen (dictionary.js): the word list, its filters and the word drills. */
@@ -157,53 +168,96 @@ private fun DictionaryContent(model: AppModel, data: WordsData, onBack: () -> Un
     ScrollTopOn(list, "page:$page")
     val levels = listOf("all" to "All levels") + data.content.levels.map { it to it }
 
-    LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        item { WordsTopBar("Vocabulary", "Back", onBack) }
-        item {
-            Column(Narrow.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (onOpenCourse != null) androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    com.elgansayer.shimasanpo.ui.SecondaryButton("Island map", { model.preview.stop(); onOpenCourse("map") })
-                    com.elgansayer.shimasanpo.ui.SecondaryButton("Search sentences", { model.preview.stop(); onOpenCourse("words") })
-                }
-                Body("Study up to ten words at a time. Reviews come first. Reading, meaning and listening each have their own schedule. Listening leaves out ambiguous readings.")
-                SecondaryButton("Learn kanji", { model.preview.stop(); ui = ui.copy(kanji = KanjiEntry(emptyList(), "")) })
-                RiCard(padding = 16.dp) {
-                    OutlinedTextField(
-                        ui.query, { ui = ui.copy(query = it, page = 0) }, Modifier.fillMaxWidth(),
-                        label = { Text("Find a word") }, placeholder = { Text("English, kana or kanji") },
-                        leadingIcon = { Icon(Icons.Filled.Search, null) }, singleLine = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Picker("Level", levels, level, { ui = ui.copy(level = it, page = 0) }, Modifier.weight(1f))
-                        Picker("Show", WordFilter.entries.map { it to it.label }, ui.filter, { ui = ui.copy(filter = it, page = 0) }, Modifier.weight(1f))
+    val links = buildList {
+        if (onOpenCourse != null) {
+            add(MenuItem("Island map") { model.preview.stop(); onOpenCourse("map") })
+            add(MenuItem("Search sentences") { model.preview.stop(); onOpenCourse("words") })
+        }
+        add(MenuItem("Learn kanji") { model.preview.stop(); ui = ui.copy(kanji = KanjiEntry(emptyList(), "")) })
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        WordsTopBar("Vocabulary", "Back", onBack, actions = { OverflowMenu(links) })
+        LazyColumn(Modifier.weight(1f), list, contentPadding = PaddingValues(top = Space.sm, bottom = Space.xl), horizontalAlignment = Alignment.CenterHorizontally) {
+            item {
+                Column(Narrow.padding(horizontal = Space.gutter), verticalArrangement = Arrangement.spacedBy(Space.md)) {
+                    RiCard {
+                        OutlinedTextField(
+                            ui.query, { ui = ui.copy(query = it, page = 0) }, Modifier.fillMaxWidth(),
+                            label = { Text("Find a word") }, placeholder = { Text("English, kana or kanji") },
+                            leadingIcon = { Icon(Icons.Filled.Search, null) }, singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        )
+                        Spacer(Modifier.height(Space.md))
+                        Row(horizontalArrangement = Arrangement.spacedBy(Space.md)) {
+                            Picker("Level", levels, level, { ui = ui.copy(level = it, page = 0) }, Modifier.weight(1f))
+                            Picker("Show", WordFilter.entries.map { it to it.label }, ui.filter, { ui = ui.copy(filter = it, page = 0) }, Modifier.weight(1f))
+                        }
                     }
-                }
-                Text("${count(matches.size)} entries", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
-                if (skills.isNotEmpty()) Actions {
-                    for (s in skills) {
-                        val start: () -> Unit = {
+                    Column(Modifier.padding(top = Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                        Text(
+                            "${count(matches.size)} entries", Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.titleLarge, color = Ri.c.textPrimary,
+                        )
+                        Body("Study up to ten words at a time. Reviews come first.", muted = true)
+                        if (skills.isNotEmpty()) DrillButtons(skills) { s ->
                             model.preview.stop()
                             val d = vocab.startDrill(s, matches, bank, ui.filter, model.today(), Random)
                             if (d == null) model.toast(Vocabulary.NONE_DUE) else { ui = ui.copy(drill = d, example = null) }
                         }
-                        if (s == Skill.MEANING) PrimaryButton(s.title, start) else SecondaryButton(s.title, start)
+                        Expandable("How drills are scheduled", initiallyOpen = false) {
+                            Body("Reading, meaning and listening each have their own schedule. Listening leaves out ambiguous readings.")
+                        }
                     }
                 }
             }
+            items(shown, key = { it.id }) { w ->
+                WordRow(model, data, w, bank, today, ui.example == w.id, learner.settingBool("spacing"),
+                    onPark = { model.preview.stop(); model.update { s -> s.copy(dictionary = WordBank.togglePark(s.dictionary, w.id)) } },
+                    onExamples = { model.preview.stop(); ui = ui.copy(example = if (ui.example == w.id) null else w.id) },
+                    learnKanji = learnKanji, onOpenIsland = onOpenIsland,
+                )
+            }
+            if (matches.isEmpty()) item {
+                EmptyState(Icons.Filled.Search, "No matching words", "Try a different level or filter.", Narrow.padding(horizontal = Space.gutter))
+            }
+            item {
+                Column(Narrow.padding(horizontal = Space.gutter)) {
+                    if (shown.isNotEmpty()) HorizontalDivider(color = Ri.c.borderSubtle)
+                    Spacer(Modifier.height(Space.lg))
+                    Pager(page, pages, { model.preview.stop(); ui = ui.copy(page = it) }, select = true)
+                }
+            }
         }
-        items(shown, key = { it.id }) { w ->
-            WordRow(model, data, w, bank, today, ui.example == w.id, learner.settingBool("spacing"),
-                onPark = { model.preview.stop(); model.update { s -> s.copy(dictionary = WordBank.togglePark(s.dictionary, w.id)) } },
-                onExamples = { model.preview.stop(); ui = ui.copy(example = if (ui.example == w.id) null else w.id) },
-                learnKanji = learnKanji, onOpenIsland = onOpenIsland,
-            )
-        }
-        if (matches.isEmpty()) item { Body("No matching words. Try a different level or filter.", Narrow.padding(16.dp)) }
-        item {
-            Column(Narrow.padding(16.dp)) { Pager(page, pages, { model.preview.stop(); ui = ui.copy(page = it) }, select = true) }
-        }
+    }
+}
+
+/**
+ * The ways to start a drill, as one row of equal buttons (Meaning filled, the others tonal). Labels
+ * may wrap onto two lines; at a large font scale the buttons stack so none is squeezed.
+ */
+@Composable
+private fun DrillButtons(skills: List<Skill>, onStart: (Skill) -> Unit) {
+    val stacked = LocalDensity.current.fontScale > 1.3f
+    val button: @Composable (Skill, Modifier) -> Unit = { s, m -> DrillButton(s.title, s == Skill.MEANING, m) { onStart(s) } }
+    if (stacked) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        for (s in skills) button(s, Modifier.fillMaxWidth())
+    } else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+        for (s in skills) button(s, Modifier.weight(1f).fillMaxHeight())
+    }
+}
+
+/** A filled drill button with a tighter side padding than [PrimaryButton], so three fit a phone's width. */
+@Composable
+private fun DrillButton(text: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val t = Ri.c
+    Button(
+        onClick, modifier.heightIn(min = 48.dp), shape = Radius.md,
+        colors = if (primary) ButtonDefaults.buttonColors(containerColor = t.primary, contentColor = t.onPrimary)
+        else ButtonDefaults.buttonColors(containerColor = t.primaryContainer, contentColor = t.onPrimaryContainer),
+        contentPadding = PaddingValues(horizontal = Space.sm, vertical = Space.sm),
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 
@@ -216,21 +270,22 @@ private fun WordRow(
     val evidence = Skill.entries.filter { r?.reviews?.containsKey(it) == true }.joinToString(" / ") { s ->
         s.title + " · " + when { bank.due(w.id, s, today) -> "due"; bank.checked(w.id, s) -> "checked"; else -> "learning" }
     }
-    Column(Narrow.padding(horizontal = 16.dp, vertical = 6.dp)) {
-        RiCard(padding = 16.dp) {
-            Small(w.level + if (evidence.isNotEmpty()) " · $evidence" else "")
-            Row(verticalAlignment = Alignment.Bottom) {
-                Jp(w.jp, style = MaterialTheme.typography.titleLarge, weight = FontWeight.Bold)
-                if (w.jp != w.k) Jp("　" + w.k, style = MaterialTheme.typography.titleMedium, color = Ri.c.textSecondary)
+    Column(Narrow.padding(horizontal = Space.gutter)) {
+        HorizontalDivider(color = Ri.c.borderSubtle)
+        Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+                WordTitle(w.jp, w.k, Modifier.weight(1f))
+                Tag(w.level)
             }
-            Body(w.meaning)
-            Spacer(Modifier.height(10.dp))
+            Text(w.meaning, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
+            if (evidence.isNotEmpty()) Text(evidence, style = MaterialTheme.typography.labelMedium, color = Ri.c.textSecondary)
+            Spacer(Modifier.height(Space.xs))
             Actions {
                 AudioButton("Japanese", { model.say("word:${w.id}:ja", w.k, Lang.JA) })
                 AudioButton("English", { model.say("word:${w.id}:en", w.meaning, Lang.EN) })
-                if (data.kanji.chars(w.jp).isNotEmpty()) SecondaryButton("Learn kanji", { learnKanji(w.jp) })
-                SecondaryButton(if (r?.parked == true) "Bring back" else "I know this", onPark)
                 SecondaryButton("Examples", onExamples, selected = expanded)
+                if (data.kanji.chars(w.jp).isNotEmpty()) QuietButton("Learn kanji", { learnKanji(w.jp) })
+                QuietButton(if (r?.parked == true) "Bring back" else "I know this", onPark)
             }
             if (expanded) Examples(model, data, w, spacing, onOpenIsland)
         }
@@ -241,24 +296,25 @@ private fun WordRow(
 @Composable
 private fun Examples(model: AppModel, data: WordsData, w: VocabWord, spacing: Boolean, onOpenIsland: (String) -> Unit) {
     val ex = remember(w.id) { data.vocab.examples(w) }
-    Spacer(Modifier.height(12.dp))
-    HorizontalDivider(color = Ri.c.borderSubtle)
-    Spacer(Modifier.height(12.dp))
-    if (ex.lines.isEmpty()) {
-        Body("This spelling has no example in the current course. Try the Words & kanji search for related forms.", muted = true)
-        return
-    }
-    Text(if (ex.exact) "Matching lines" else "Related spellings", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
-    for (s in ex.lines) {
-        Spacer(Modifier.height(10.dp))
-        Jp(s.ttsText, style = MaterialTheme.typography.titleMedium)
-        Jp(shownKana(s, spacing), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
-        Body(s.english)
-        Spacer(Modifier.height(6.dp))
-        Actions {
-            AudioButton("Japanese", { model.sayLine(s.id, Lang.JA) })
-            AudioButton("English", { model.sayLine(s.id, Lang.EN) })
-            data.content.island(s.islandId)?.let { u -> SecondaryButton(u.name, { model.preview.stop(); onOpenIsland(u.id) }) }
+    // A nested area, so the examples read as part of this word rather than as the next row.
+    Column(Modifier.fillMaxWidth().padding(top = Space.md).clip(Radius.md).background(Ri.c.surface2).padding(Space.md)) {
+        if (ex.lines.isEmpty()) {
+            Body("This spelling has no example in the current course. Try the Words & kanji search for related forms.", muted = true)
+            return@Column
+        }
+        Text(if (ex.exact) "Matching lines" else "Related spellings", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
+        ex.lines.forEachIndexed { i, s ->
+            if (i > 0) HorizontalDivider(Modifier.padding(top = Space.md), color = Ri.c.borderSubtle)
+            Spacer(Modifier.height(Space.md))
+            Jp(s.ttsText, style = Ri.jp.body)
+            Jp(shownKana(s, spacing), style = Ri.jp.inline, color = Ri.c.textSecondary)
+            Body(s.english)
+            Spacer(Modifier.height(Space.sm))
+            Actions {
+                AudioButton("Japanese", { model.sayLine(s.id, Lang.JA) })
+                AudioButton("English", { model.sayLine(s.id, Lang.EN) })
+                data.content.island(s.islandId)?.let { u -> SecondaryButton(u.name, { model.preview.stop(); onOpenIsland(u.id) }) }
+            }
         }
     }
 }
@@ -277,36 +333,37 @@ private fun DrillView(
     var tries by remember { mutableIntStateOf(0) }
     val list = rememberLazyListState()
     ScrollTopOn(list, "${d.skill}:${d.at}:${d.words.joinToString(",") { it.id }}")
-    LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        item { WordsTopBar("Vocabulary", "Back to word list", close) }
-        item {
-            Column(Narrow.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val unit = d.unit
-                if (unit != null) SecondaryButton("Return to island", { model.preview.stop(); onOpenIsland(unit) })
-                Small("${d.skill.title} · ${minOf(d.at + 1, d.words.size)} / ${d.words.size}")
-                if (d.finished) {
-                    RiCard {
-                        Heading("${d.words.size - d.misses.size} / ${d.words.size} correct", style = MaterialTheme.typography.headlineSmall)
-                        Spacer(Modifier.height(8.dp))
-                        Body("Missed words stay due. Get a word right on a different day to extend its review interval.")
-                        Spacer(Modifier.height(12.dp))
-                        Actions {
-                            if (d.misses.isNotEmpty()) PrimaryButton("Retry missed", {
-                                vocab.retry(d, bank, model.today(), Random)?.let(setDrill); setExample(null)
-                            })
-                            SecondaryButton("Study more", close)
-                        }
-                    }
-                } else {
-                    Question(model, data, d, learner.kanji, learner.course, example, spacing, bank,
-                        hear = { w ->
-                            tries++
-                            model.say("hear:${w.id}#$tries", w.k, Lang.JA) { done ->
-                                val c = current
-                                if (done && c.word?.id == w.id) setDrill(c.copy(heard = true))
+    Column(Modifier.fillMaxSize()) {
+        WordsTopBar("Vocabulary", "Back to word list", close, context = "${d.skill.title} · ${minOf(d.at + 1, d.words.size)} / ${d.words.size}")
+        LazyColumn(Modifier.weight(1f), list, contentPadding = PaddingValues(top = Space.sm, bottom = Space.xl), horizontalAlignment = Alignment.CenterHorizontally) {
+            item {
+                Column(Narrow.padding(horizontal = Space.gutter), verticalArrangement = Arrangement.spacedBy(Space.md)) {
+                    val unit = d.unit
+                    if (unit != null) SecondaryButton("Return to island", { model.preview.stop(); onOpenIsland(unit) })
+                    if (d.finished) {
+                        RiCard {
+                            Heading("${d.words.size - d.misses.size} / ${d.words.size} correct", style = MaterialTheme.typography.headlineSmall)
+                            Spacer(Modifier.height(Space.sm))
+                            Body("Missed words stay due. Get a word right on a different day to extend its review interval.")
+                            Spacer(Modifier.height(Space.md))
+                            Actions {
+                                if (d.misses.isNotEmpty()) PrimaryButton("Retry missed", {
+                                    vocab.retry(d, bank, model.today(), Random)?.let(setDrill); setExample(null)
+                                })
+                                SecondaryButton("Study more", close)
                             }
-                        },
-                        setDrill = setDrill, setExample = setExample, learnKanji = learnKanji, onOpenIsland = onOpenIsland)
+                        }
+                    } else {
+                        Question(model, data, d, learner.kanji, learner.course, example, spacing, bank,
+                            hear = { w ->
+                                tries++
+                                model.say("hear:${w.id}#$tries", w.k, Lang.JA) { done ->
+                                    val c = current
+                                    if (done && c.word?.id == w.id) setDrill(c.copy(heard = true))
+                                }
+                            },
+                            setDrill = setDrill, setExample = setExample, learnKanji = learnKanji, onOpenIsland = onOpenIsland)
+                    }
                 }
             }
         }
@@ -328,10 +385,10 @@ private fun Question(
             when { reading -> "How do you read this?"; audio -> "Which meaning did you hear?"; else -> "What does it mean?" },
             style = MaterialTheme.typography.headlineSmall,
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Space.md))
         if (!(audio || (!d.answered && reading))) {
             SecondaryButton("Listen", { model.say("word:${w.id}:ja", w.k, Lang.JA) })
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Space.md))
         }
         if (audio) {
             AudioButton(if (d.heard) "Replay" else "Listen", { hear(w) }, primary = true)
@@ -344,8 +401,8 @@ private fun Question(
             val pieces = remember(w.id, kanjiJson, preview, spacing) { data.writing.render(w.jp, w.k, KanjiBank.from(kanjiJson), preview, spacing) }
             RubyText(pieces, MaterialTheme.typography.displaySmall)
         }
-        Spacer(Modifier.height(16.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Spacer(Modifier.height(Space.lg))
+        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             d.options.forEachIndexed { i, x ->
                 val mark = when { !d.answered -> Mark.NONE; x == d.answer -> Mark.CORRECT; i == d.choice -> Mark.WRONG; else -> Mark.NONE }
                 OptionButton(x, mark, enabled = d.canAnswer, japanese = reading) {
@@ -359,17 +416,17 @@ private fun Question(
             }
         }
         if (d.answered) {
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(Space.lg))
             HorizontalDivider(color = Ri.c.borderSubtle)
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Space.md))
             Text(
                 if (d.correct) "Correct" else "Review this word",
                 Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.titleLarge, color = if (d.correct) Ri.c.primary else Ri.c.danger,
             )
-            Jp(w.jp + "　" + w.k, style = MaterialTheme.typography.titleMedium)
+            Jp(w.jp + "　" + w.k, style = Ri.jp.body)
             Body(w.meaning + (d.review?.let { " · Next review ${it.due}" } ?: ""))
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(Space.md))
             Actions {
                 PrimaryButton(if (d.at == d.words.size - 1) "Finish" else "Next word", {
                     model.preview.stop(); setExample(null); setDrill(vocab.next(d, Random))
@@ -388,11 +445,11 @@ private fun Question(
 @Composable
 private fun StickyWord(model: AppModel, w: VocabWord, misses: Int) {
     val session: com.elgansayer.shimasanpo.ui.ai.AiSession = androidx.lifecycle.viewmodel.compose.viewModel()
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(Space.lg))
     HorizontalDivider(color = Ri.c.borderSubtle)
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Space.md))
     Text("This word keeps slipping", style = MaterialTheme.typography.titleMedium, color = Ri.c.textPrimary)
     Body("Missed $misses times. Picture something vivid that sounds like ${w.k} and links it to \"${w.meaning}\".", muted = true)
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(Space.sm))
     com.elgansayer.shimasanpo.ui.ai.MemoryHookEditor(model, session, w.k, w.meaning)
 }

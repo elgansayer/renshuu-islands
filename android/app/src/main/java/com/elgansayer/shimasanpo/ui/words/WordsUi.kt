@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -16,18 +17,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -51,8 +51,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.words.JapaneseText
@@ -72,6 +75,7 @@ import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import java.util.Locale
 import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.theme.JA
 import com.elgansayer.shimasanpo.ui.ScreenHeader
 
@@ -130,12 +134,15 @@ internal fun AppModel.sayLine(id: String, lang: Lang) {
 /** A line's kana as shown with the learner's word-spacing setting (`kana(s)`). */
 internal fun shownKana(line: LineRef, spacing: Boolean) = if (spacing) line.kana else line.kana.filterNot(JapaneseText::isSpace)
 
+/** The pinned header of a words screen. [context] is one short factual line; [actions] sit at its end. */
 @Composable
-internal fun WordsTopBar(title: String, backLabel: String, onBack: () -> Unit) = ScreenHeader(title, onBack = onBack, backLabel = backLabel)
+internal fun WordsTopBar(
+    title: String, backLabel: String, onBack: () -> Unit, context: String? = null, actions: @Composable RowScope.() -> Unit = {},
+) = ScreenHeader(title, onBack = onBack, backLabel = backLabel, context = context, actions = actions)
 
 @Composable
 internal fun Loading() {
-    Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(Space.xxxl), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(Modifier.semantics { contentDescription = "Loading" })
     }
 }
@@ -153,6 +160,26 @@ internal val Narrow = Modifier.widthIn(max = 760.dp).fillMaxWidth()
 @Composable
 internal fun Jp(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyLarge, color: Color = Ri.c.textPrimary, weight: FontWeight? = null) {
     Text(text, modifier, style = style.copy(localeList = JA), color = color, fontWeight = weight)
+}
+
+/**
+ * A word in a list: the written form large and clear, then its reading in kana when it differs.
+ * One run of text, so a long word wraps instead of squeezing its reading.
+ */
+@Composable
+internal fun WordTitle(written: String, reading: String, modifier: Modifier = Modifier) {
+    val t = Ri.c
+    val readingSize = Ri.jp.inline.fontSize
+    Text(
+        buildAnnotatedString {
+            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(written) }
+            if (reading != written) {
+                append("　")
+                withStyle(SpanStyle(fontSize = readingSize, color = t.textSecondary)) { append(reading) }
+            }
+        },
+        modifier, style = Ri.jp.body, color = t.textPrimary,
+    )
 }
 
 @Composable
@@ -175,7 +202,7 @@ internal fun AudioButton(label: String, onClick: () -> Unit, primary: Boolean = 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun Actions(content: @Composable () -> Unit) {
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) { content() }
 }
 
 /** A labelled drop-down select (the web `<select>`). */
@@ -197,7 +224,7 @@ internal fun <T> Picker(label: String, options: List<Pair<T, String>>, selected:
         DropdownMenu(open, { open = false }) {
             for ((value, text) in options) {
                 DropdownMenuItem(
-                    text = { Text(text) }, onClick = { open = false; onSelect(value) },
+                    text = { Text(text, style = MaterialTheme.typography.bodyLarge) }, onClick = { open = false; onSelect(value) },
                     leadingIcon = if (value == selected) ({ Icon(Icons.Filled.Check, null) }) else null,
                     modifier = Modifier.semantics { if (value == selected) stateDescription = "Selected" },
                 )
@@ -210,7 +237,7 @@ internal fun <T> Picker(label: String, options: List<Pair<T, String>>, selected:
 @Composable
 internal fun Pager(page: Int, pages: Int, onPage: (Int) -> Unit, select: Boolean = false) {
     if (pages <= 1) return
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
         com.elgansayer.shimasanpo.ui.SecondaryButton("Previous", { onPage(page - 1) }, enabled = page > 0)
         if (select) Picker("Page", (0 until pages).map { it to "${it + 1}" }, page, onPage, Modifier.weight(1f))
         else Text("${page + 1} / $pages", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -220,13 +247,16 @@ internal fun Pager(page: Int, pages: Int, onPage: (Int) -> Unit, select: Boolean
 
 internal enum class Mark { NONE, CORRECT, WRONG }
 
-/** An answer choice; after answering it shows which was right and which was chosen. */
+/**
+ * An answer choice; after answering it shows which was right and which was chosen: a thicker edge in
+ * the status colour, and a tick or a cross as well as the colour.
+ */
 @Composable
 internal fun OptionButton(text: String, mark: Mark, enabled: Boolean, japanese: Boolean, onClick: () -> Unit) {
     val t = Ri.c
     val (edge, fill, ink) = when (mark) {
-        Mark.CORRECT -> Triple(t.primary, t.primaryContainer, t.primary)
-        Mark.WRONG -> Triple(t.danger, t.danger.copy(alpha = 0.08f), t.danger)
+        Mark.CORRECT -> Triple(t.primary, t.primaryContainer, t.onPrimaryContainer)
+        Mark.WRONG -> Triple(t.danger, t.surface2, t.textPrimary)
         Mark.NONE -> Triple(t.borderStrong, t.surface2, if (enabled) t.textPrimary else t.textSecondary)
     }
     Surface(
@@ -241,12 +271,12 @@ internal fun OptionButton(text: String, mark: Mark, enabled: Boolean, japanese: 
             }
         },
     ) {
-        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = Space.lg, vertical = Space.md), verticalAlignment = Alignment.CenterVertically) {
             val style = if (japanese) MaterialTheme.typography.titleMedium.copy(localeList = JA) else MaterialTheme.typography.bodyLarge
             Text(text, Modifier.weight(1f), style = style, color = ink)
             when (mark) {
-                Mark.CORRECT -> Icon(Icons.Filled.Check, null, tint = ink)
-                Mark.WRONG -> Icon(Icons.Filled.Close, null, tint = ink)
+                Mark.CORRECT -> Icon(Icons.Filled.CheckCircle, null, Modifier.padding(start = Space.sm).size(24.dp), tint = t.primary)
+                Mark.WRONG -> Icon(Icons.Filled.Cancel, null, Modifier.padding(start = Space.sm).size(24.dp), tint = t.danger)
                 Mark.NONE -> Unit
             }
         }
@@ -292,7 +322,7 @@ internal fun Expandable(title: String, initiallyOpen: Boolean, content: @Composa
             Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = Ri.c.textSecondary)
         }
         if (open) {
-            Spacer(Modifier.size(8.dp))
+            Spacer(Modifier.size(Space.sm))
             content()
         }
     }
@@ -306,7 +336,7 @@ internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> U
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ri.c.textPrimary)
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Space.md))
         Switch(checked, onCheckedChange = null)
     }
 }

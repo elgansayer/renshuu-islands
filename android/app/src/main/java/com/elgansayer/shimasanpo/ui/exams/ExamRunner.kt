@@ -3,19 +3,30 @@ package com.elgansayer.shimasanpo.ui.exams
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +54,7 @@ import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.theme.Space
 
 /** The break between timed sections: the next clock starts only when the learner is ready. */
 @Composable
@@ -50,7 +62,7 @@ internal fun ExamBreak(ctl: ExamController, r: ExamRun) {
     val c = ctl.centre
     val section = c.currentSection(r)
     RiCard {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             Kicker("${ExamCentre.label(r)} · Break")
             Heading("Next up · ${ExamCentre.sectionTitle(r.level, section)}", style = MaterialTheme.typography.headlineSmall)
             Body("Take a break. Your next timer starts when you’re ready.")
@@ -88,13 +100,15 @@ internal fun ExamRunner(ctl: ExamController, r: ExamRun, now: () -> Long) {
         Spacer(Modifier.weight(1f))
         if (timed) ExamClock { c.remainingSeconds(r, now()) }
     }
-    Text("${r.level} · $title · ${i + 1 - first} / ${range.size}", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-    Meter(answeredInSection.toFloat() / range.size, label = "$answeredInSection of ${range.size} answered in this section")
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        Text("${r.level} · $title · ${i + 1 - first} / ${range.size}", style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
+        Meter(answeredInSection.toFloat() / range.size, label = "$answeredInSection of ${range.size} answered in this section")
+    }
 
     RiCard {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Kicker("${i + 1} · ${q.type}", Modifier.weight(1f))
+        Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+                Text("${i + 1} · ${q.type}", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = t.textSecondary)
                 val flagged = i in r.flag
                 SecondaryButton(
                     if (flagged) "Flagged" else "Flag", { ctl.act(c::flag) },
@@ -123,7 +137,7 @@ internal fun ExamRunner(ctl: ExamController, r: ExamRun, now: () -> Long) {
             if (audio && timed) Body("Listen once. You can change your answer until the end of this section.", muted = true)
 
             val open = c.canAnswer(r)
-            Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 r.order!![i].forEachIndexed { j, k ->
                     // Feedback only after an untimed answer; a timed mock shows just the selection.
                     val mark = when {
@@ -137,9 +151,9 @@ internal fun ExamRunner(ctl: ExamController, r: ExamRun, now: () -> Long) {
             }
 
             if (!timed && a >= 0) Column(
-                Modifier.fillMaxWidth().clip(Radius.md).background(t.surface2).padding(14.dp)
+                Modifier.fillMaxWidth().clip(Radius.md).background(t.surface2).padding(Space.lg)
                     .semantics { liveRegion = LiveRegionMode.Polite },
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(Space.sm),
             ) {
                 if (a == 0) Heading("Correct", style = MaterialTheme.typography.titleMedium)
                 else Text(ja("Answer · ${q.options[0]}"), style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
@@ -149,16 +163,16 @@ internal fun ExamRunner(ctl: ExamController, r: ExamRun, now: () -> Long) {
         }
     }
 
-    // Buttons may wrap their text rather than overflow at large font sizes.
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (i > first) SecondaryButton("Previous", { ctl.act { s -> c.go(s, i - 1) }; ctl.confirm = false }, Modifier.weight(1f, fill = false))
-        Spacer(Modifier.weight(0.01f))
-        if (i < last) PrimaryButton("Next question", { ctl.act { s -> c.go(s, i + 1) }; ctl.confirm = false }, Modifier.weight(1f, fill = false))
-        else PrimaryButton(close, { ctl.stopAudio(); ctl.confirm = true }, Modifier.weight(1f, fill = false))
+    // Two equal halves that keep their places; labels wrap rather than overflow at large font sizes.
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+        if (i > first) SecondaryButton("Previous", { ctl.act { s -> c.go(s, i - 1) }; ctl.confirm = false }, Modifier.weight(1f).fillMaxHeight())
+        else Spacer(Modifier.weight(1f))
+        if (i < last) PrimaryButton("Next question", { ctl.act { s -> c.go(s, i + 1) }; ctl.confirm = false }, Modifier.weight(1f).fillMaxHeight())
+        else PrimaryButton(close, { ctl.stopAudio(); ctl.confirm = true }, Modifier.weight(1f).fillMaxHeight())
     }
 
     if (ctl.confirm) RiCard(highlighted = true, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             Heading("$close?")
             Body("${range.count { r.answers[it] == -1 }} unanswered · ${range.count { it in r.flag }} flagged. Submitted answers are final.")
             Actions {
@@ -187,33 +201,47 @@ private enum class OptionMark { None, Selected, Correct, Wrong }
 
 /**
  * An answer choice. TalkBack hears "Option 2, <text>" and the selection; correctness is announced
- * only once an untimed answer has been given.
+ * only once an untimed answer has been given. Besides colour, the chosen option's number is filled
+ * in, and a tick or a cross marks the right and the wrong answer.
  */
 @Composable
 private fun OptionButton(number: Int, text: String, selected: Boolean, mark: OptionMark, enabled: Boolean, onClick: () -> Unit) {
     val t = Ri.c
     val border = when (mark) { OptionMark.Correct -> t.primary; OptionMark.Wrong -> t.danger; OptionMark.Selected -> t.primary; OptionMark.None -> t.borderStrong }
+    val tinted = mark == OptionMark.Correct || mark == OptionMark.Selected
+    val fill = if (tinted) t.primaryContainer else t.surface2
+    val ink = if (tinted) t.onPrimaryContainer else t.textPrimary
     val state = when (mark) { OptionMark.Correct -> "Correct answer"; OptionMark.Wrong -> "Your answer, incorrect"; else -> null }
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp)
             .clip(Radius.md)
-            .background(if (mark == OptionMark.None) t.surface2 else t.primaryContainer)
+            .background(fill)
             .border(if (mark == OptionMark.None) 1.dp else 2.dp, border, Radius.md)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
             .semantics(mergeDescendants = true) { if (state != null) stateDescription = state }
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = Space.md, vertical = Space.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("$number", Modifier.semantics { contentDescription = "Option $number" }, style = MaterialTheme.typography.titleMedium, color = t.textSecondary)
-        Spacer(Modifier.width(14.dp))
+        // The number sits in a circle that is filled in when this option is the chosen one.
+        Box(
+            Modifier.sizeIn(minWidth = 32.dp, minHeight = 32.dp).clip(CircleShape)
+                .then(if (selected) Modifier.background(t.primary) else Modifier.border(1.dp, t.borderStrong, CircleShape)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "$number", Modifier.semantics { contentDescription = "Option $number" },
+                style = MaterialTheme.typography.titleMedium, color = if (selected) t.onPrimary else ink,
+            )
+        }
+        Spacer(Modifier.width(Space.md))
         Text(
             ja(text), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
-            color = if (enabled || mark != OptionMark.None) t.textPrimary else t.textSecondary,
+            color = if (enabled || mark != OptionMark.None) ink else t.textSecondary,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
         )
         when (mark) {
-            OptionMark.Correct -> Text("✓", Modifier.clearAndSetSemantics { }, color = t.primary, style = MaterialTheme.typography.titleMedium)
-            OptionMark.Wrong -> Text("✗", Modifier.clearAndSetSemantics { }, color = t.danger, style = MaterialTheme.typography.titleMedium)
+            OptionMark.Correct -> Icon(Icons.Filled.CheckCircle, null, Modifier.padding(start = Space.sm).size(24.dp), tint = t.primary)
+            OptionMark.Wrong -> Icon(Icons.Filled.Cancel, null, Modifier.padding(start = Space.sm).size(24.dp), tint = t.danger)
             else -> {}
         }
     }
@@ -232,9 +260,12 @@ private fun ExamClock(remaining: () -> Long) {
         seconds < 60 -> "Time left: less than a minute"
         else -> "Time left: about $minutesLeft minute" + if (minutesLeft == 1L) "" else "s"
     }
-    Text(
-        "${seconds / 60}:${"%02d".format(seconds % 60)}",
+    val ink = if (seconds < 60) Ri.c.danger else Ri.c.textPrimary
+    Row(
         Modifier.clearAndSetSemantics { contentDescription = spoken },
-        style = MaterialTheme.typography.titleLarge, color = if (seconds < 60) Ri.c.danger else Ri.c.primary,
-    )
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs),
+    ) {
+        Icon(Icons.Outlined.Timer, null, Modifier.size(24.dp), tint = ink)
+        Text("${seconds / 60}:${"%02d".format(seconds % 60)}", style = MaterialTheme.typography.headlineSmall, color = ink)
+    }
 }
