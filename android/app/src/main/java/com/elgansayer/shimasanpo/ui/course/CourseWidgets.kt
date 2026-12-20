@@ -194,7 +194,7 @@ internal fun LevelsBar(ctl: CourseController, c: Course) {
             val accent = t.level(l)
             val meta = if (on) t.textPrimary else t.textSecondary
             Column(
-                Modifier.weight(1f).widthIn(min = 140.dp).heightIn(min = 48.dp).fillMaxRowHeight()
+                Modifier.weight(1f).widthIn(min = 140.dp * Ri.fontScale).heightIn(min = 48.dp).fillMaxRowHeight()
                     .clip(Radius.md)
                     .background(if (on) accent.container else t.surface1)
                     .border(if (on) 2.dp else 1.dp, if (on) accent.fg else t.borderStrong, Radius.md)

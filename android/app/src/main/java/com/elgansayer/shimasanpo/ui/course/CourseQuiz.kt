@@ -163,7 +163,7 @@ internal fun LazyListScope.kanaView(ctl: CourseController, c: Course) {
         FlowRow(Wide, horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             row.pairs.forEachIndexed { k, p ->
                 Surface(
-                    onClick = { ctl.act("audio", "kana$k") }, modifier = Modifier.widthIn(min = 140.dp).heightIn(min = 48.dp).weight(1f).fillMaxRowHeight(),
+                    onClick = { ctl.act("audio", "kana$k") }, modifier = Modifier.widthIn(min = 140.dp * Ri.fontScale).heightIn(min = 48.dp).weight(1f).fillMaxRowHeight(),
                     shape = Radius.md, color = Ri.c.surface1, border = BorderStroke(1.dp, Ri.c.borderStrong),
                 ) {
                     Column(Modifier.padding(Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
