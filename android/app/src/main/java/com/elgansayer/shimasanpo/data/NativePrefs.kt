@@ -39,6 +39,8 @@ data class NativeSettings(
     val announcePhases: Boolean = true,
     /** "system", "light" or "dark"; empty until the learner chooses (see ThemeMode.of). */
     val themeMode: String = "",
+    /** App text size in percent, applied on top of Android's font size (one of [TEXT_SCALES]). */
+    val textScale: Int = 100,
     /** Daily practice reminder (a notification) at [reminderMinute] minutes after midnight. */
     val reminderOn: Boolean = false,
     val reminderMinute: Int = ReminderTime.DEFAULT,
@@ -51,11 +53,12 @@ data class NativeSettings(
         put("enEngine", enEngine); put("enVoice", enVoice); put("lockScreenText", lockScreenText)
         put("cacheCapMb", cacheCapMb); put("longSentenceTime", longSentenceTime); put("announcePhases", announcePhases)
         put("reminderOn", reminderOn); put("reminderMinute", reminderMinute); put("listeningMinutes", listeningMinutes)
-        put("themeMode", themeMode)
+        put("themeMode", themeMode); put("textScale", textScale)
     }
 
     companion object {
         val THEME_MODES = setOf("system", "light", "dark")
+        val TEXT_SCALES = listOf(85, 100, 115, 130, 150)
 
         fun fromJson(o: JsonObject?, base: NativeSettings): NativeSettings {
             if (o == null) return base
@@ -72,6 +75,7 @@ data class NativeSettings(
                 reminderMinute = (o["reminderMinute"] as? JsonPrimitive)?.intOrNull?.takeIf(ReminderTime::valid) ?: base.reminderMinute,
                 listeningMinutes = (o["listeningMinutes"] as? JsonPrimitive)?.intOrNull?.takeIf { it in 1..ListeningLog.MAX_MINUTES } ?: base.listeningMinutes,
                 themeMode = s("themeMode")?.takeIf { it in THEME_MODES } ?: base.themeMode,
+                textScale = (o["textScale"] as? JsonPrimitive)?.intOrNull?.takeIf { it in TEXT_SCALES } ?: base.textScale,
             )
         }
     }
@@ -94,6 +98,7 @@ class NativePrefs(private val context: Context) {
         val listeningEndsAt = longPreferencesKey("listening_ends_at")
         val listeningMinutes = intPreferencesKey("listening_minutes")
         val themeMode = stringPreferencesKey("theme_mode")
+        val textScale = intPreferencesKey("text_scale")
     }
 
     private fun read(p: Preferences) = NativeSettings(
@@ -109,6 +114,7 @@ class NativePrefs(private val context: Context) {
         listeningEndsAt = p[K.listeningEndsAt] ?: 0L,
         listeningMinutes = p[K.listeningMinutes] ?: 5,
         themeMode = p[K.themeMode]?.takeIf { it in NativeSettings.THEME_MODES } ?: "",
+        textScale = p[K.textScale]?.takeIf { it in NativeSettings.TEXT_SCALES } ?: 100,
     )
 
     val settings: Flow<NativeSettings> = context.nativeStore.data.map(::read)
@@ -125,6 +131,7 @@ class NativePrefs(private val context: Context) {
             p[K.reminderOn] = n.reminderOn; p[K.reminderMinute] = n.reminderMinute
             p[K.listeningEndsAt] = n.listeningEndsAt; p[K.listeningMinutes] = n.listeningMinutes
             if (n.themeMode in NativeSettings.THEME_MODES) p[K.themeMode] = n.themeMode
+            if (n.textScale in NativeSettings.TEXT_SCALES) p[K.textScale] = n.textScale
         }
     }
 

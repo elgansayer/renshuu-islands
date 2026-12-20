@@ -39,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -59,6 +58,7 @@ import com.elgansayer.shimasanpo.core.words.WordFilter
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.EmptyState
 import com.elgansayer.shimasanpo.ui.Heading
+import com.elgansayer.shimasanpo.ui.LevelTag
 import com.elgansayer.shimasanpo.ui.MenuItem
 import com.elgansayer.shimasanpo.ui.OverflowMenu
 import com.elgansayer.shimasanpo.ui.PrimaryButton
@@ -238,7 +238,7 @@ private fun DictionaryContent(model: AppModel, data: WordsData, onBack: () -> Un
  */
 @Composable
 private fun DrillButtons(skills: List<Skill>, onStart: (Skill) -> Unit) {
-    val stacked = LocalDensity.current.fontScale > 1.3f
+    val stacked = Ri.fontScale > 1.3f
     val button: @Composable (Skill, Modifier) -> Unit = { s, m -> DrillButton(s.title, s == Skill.MEANING, m) { onStart(s) } }
     if (stacked) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         for (s in skills) button(s, Modifier.fillMaxWidth())
@@ -275,7 +275,7 @@ private fun WordRow(
         Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
                 WordTitle(w.jp, w.k, Modifier.weight(1f))
-                Tag(w.level)
+                LevelTag(w.level)
             }
             Text(w.meaning, style = MaterialTheme.typography.bodyMedium, color = Ri.c.textSecondary)
             if (evidence.isNotEmpty()) Text(evidence, style = MaterialTheme.typography.labelMedium, color = Ri.c.textSecondary)

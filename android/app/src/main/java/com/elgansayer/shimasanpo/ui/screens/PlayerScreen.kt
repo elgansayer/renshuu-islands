@@ -190,7 +190,7 @@ fun PlayerScreen(model: AppModel, onBack: () -> Unit, openIsland: (String) -> Un
                 if (reveal && !(v.englishOnly && v.mode == "listen")) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(line!!.display(kanaOnly), textAlign = TextAlign.Center, color = t.textPrimary, style = Ri.jp.hero)
-                        if (!kanaOnly) Text(line.kana, color = t.primary, textAlign = TextAlign.Center, style = Ri.jp.inline)
+                        if (!kanaOnly) Text(line.kana, color = t.reading, textAlign = TextAlign.Center, style = Ri.jp.inline)
                         if (romaji) Text(line.romaji, color = t.textSecondary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                     }
                 } else {

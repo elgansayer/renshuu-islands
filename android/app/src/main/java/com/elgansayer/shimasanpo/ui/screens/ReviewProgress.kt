@@ -1,6 +1,7 @@
 package com.elgansayer.shimasanpo.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import com.elgansayer.shimasanpo.core.content.Sentence
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.Role
@@ -39,6 +40,7 @@ import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Choices
 import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.EmptyState
+import com.elgansayer.shimasanpo.ui.LevelTag
 import com.elgansayer.shimasanpo.ui.Page
 import com.elgansayer.shimasanpo.ui.StatGrid
 import com.elgansayer.shimasanpo.ui.Meter
@@ -240,9 +242,9 @@ fun ProgressScreen(model: AppModel, onOpen: (route: String) -> Unit = {}) {
             RiCard {
                 levels.forEachIndexed { i, (lv, heard, total) ->
                     if (i > 0) Spacer(Modifier.height(Space.md))
-                    Row { Text(lv, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = t.textPrimary); Text("$heard / $total heard", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary) }
+                    Row { Box(Modifier.weight(1f)) { LevelTag(lv) }; Text("$heard / $total heard", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary) }
                     Spacer(Modifier.height(Space.xs))
-                    Meter(heard.toFloat() / total.coerceAtLeast(1), label = "$lv: $heard of $total lines heard")
+                    Meter(heard.toFloat() / total.coerceAtLeast(1), color = t.level(lv).fg, label = "$lv: $heard of $total lines heard")
                 }
             }
         }

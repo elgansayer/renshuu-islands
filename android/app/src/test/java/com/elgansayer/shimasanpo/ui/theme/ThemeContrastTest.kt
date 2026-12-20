@@ -39,6 +39,35 @@ class ThemeContrastTest {
         }
     }
 
+    @Test fun levelColoursReadOnEverySurfaceAndTheirOwnFill() {
+        for ((name, t) in themes) {
+            val accents = listOf("green" to t.green, "blue" to t.blue, "violet" to t.violet, "amber" to t.amber, "pink" to t.pink)
+            for ((a, c) in accents) {
+                for ((s, bg) in t.surfaces()) assertAtLeast(4.5, c.fg, bg, "$name $a on $s")
+                assertAtLeast(4.5, c.fg, c.container, "$name $a on its container")
+                assertAtLeast(4.5, t.textPrimary, c.container, "$name text on $a container")
+            }
+            for ((s, bg) in t.surfaces()) assertAtLeast(6.0, t.reading, bg, "$name reading on $s")
+        }
+    }
+
+    @Test fun eachLevelHasItsOwnColour() {
+        for ((_, t) in themes) {
+            val levels = listOf("N5", "N4", "N3", "N2", "mine").map { t.level(it) }
+            assertEquals(levels.size, levels.toSet().size)
+            assertEquals(t.level("N5"), t.level(" n5 "))
+            assertEquals(t.green, t.level(null))
+        }
+    }
+
+    @Test fun appTextSizeScalesEveryStyle() {
+        val base = typography(DarkTokens)
+        val big = typography(DarkTokens, 1.5f)
+        assertEquals(base.bodyLarge.fontSize.value * 1.5f, big.bodyLarge.fontSize.value, 0.01f)
+        assertEquals(base.labelSmall.fontSize.value * 1.5f, big.labelSmall.fontSize.value, 0.01f)
+        assertEquals(base.titleLarge.lineHeight.value * 1.5f, big.titleLarge.lineHeight.value, 0.01f)
+    }
+
     @Test fun textOnFilledColoursIsReadable() {
         for ((name, t) in themes) {
             assertAtLeast(7.0, t.onPrimary, t.primary, "$name onPrimary on primary")

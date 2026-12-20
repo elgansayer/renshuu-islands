@@ -42,6 +42,7 @@ import com.elgansayer.shimasanpo.data.ContentStore
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Choices
 import com.elgansayer.shimasanpo.ui.EmptyState
+import com.elgansayer.shimasanpo.ui.LevelTag
 import com.elgansayer.shimasanpo.ui.ScreenHeader
 import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.IslandArtwork
@@ -117,7 +118,7 @@ fun IslandsScreen(model: AppModel, openIsland: (String) -> Unit, openPlayer: () 
                 if (tab != "mine") Text(STAGES[tab] ?: "", color = t.textSecondary, style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth(),
-                    label = { Text("Find an island or a sentence") }, singleLine = true,
+                    label = { Text("Find an island or a sentence", maxLines = 1, overflow = TextOverflow.Ellipsis) }, singleLine = true,
                     leadingIcon = { Icon(Icons.Filled.Search, null) },
                 )
                 if (tab == "mine") SecondaryButton("New island", openBuilder, Modifier.fillMaxWidth(), icon = Icons.Filled.Add)
@@ -180,7 +181,7 @@ private fun ContinueCard(model: AppModel, content: ContentStore, s: UserState, o
                 IslandArtwork(islandColor(island.color, island.level), island.level, Modifier.size(72.dp))
                 Spacer(Modifier.width(Space.md))
                 Column(Modifier.weight(1f)) {
-                    Text(if (s.walk.done) "End of playlist" else "Continue where you stopped", style = MaterialTheme.typography.labelLarge, color = t.primary)
+                    Text(if (s.walk.done) "End of playlist" else "Continue", style = MaterialTheme.typography.labelLarge, color = t.primary)
                     Text(island.name, style = MaterialTheme.typography.titleMedium, color = t.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val n = content.linesOf(s, island.id).indexOfFirst { it.id == bookmark.id } + 1
                     Text("${island.level} · Line $n · ${bookmark.english}", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -210,14 +211,14 @@ fun IslandRow(content: ContentStore, s: UserState, island: Island, modifier: Mod
             Spacer(Modifier.width(Space.md))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-                    Tag(if (island.custom) "${island.level} · your island" else island.level, accent = current)
+                    LevelTag(if (island.custom) "mine" else island.level, if (island.custom) "${island.level} · your island" else island.level)
                     island.number?.takeIf { it > 0 }?.let { Text("Island $it", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary) }
                 }
                 Text(island.name, style = MaterialTheme.typography.titleMedium, color = t.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(island.kana, style = MaterialTheme.typography.bodyLarge.copy(localeList = JA), color = t.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(island.kana, style = MaterialTheme.typography.bodyLarge.copy(localeList = JA), color = t.reading, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text("${st.heard} / ${st.total} heard · ${st.known} known", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
                 Spacer(Modifier.height(Space.sm))
-                Meter(if (st.total == 0) 0f else st.heard.toFloat() / st.total, label = "${st.heard} of ${st.total} lines heard")
+                Meter(if (st.total == 0) 0f else st.heard.toFloat() / st.total, color = t.level(if (island.custom) "mine" else island.level).fg, label = "${st.heard} of ${st.total} lines heard")
             }
         }
     }

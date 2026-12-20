@@ -48,9 +48,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.elgansayer.shimasanpo.ui.theme.Accent
 import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.theme.Space
@@ -108,17 +110,32 @@ fun Heading(text: String, modifier: Modifier = Modifier, style: androidx.compose
     Text(text, modifier.semantics { heading() }, style = style, color = Ri.c.textPrimary)
 }
 
+/** A short label. [colors] tints it with a colour family (a JLPT level, for example). */
 @Composable
-fun Tag(text: String, accent: Boolean = false) {
+fun Tag(text: String, accent: Boolean = false, colors: Accent? = null) {
     val t = Ri.c
+    val fill = colors?.container ?: if (accent) t.primaryContainer else t.surface2
+    val ink = colors?.fg ?: if (accent) t.onPrimaryContainer else t.textSecondary
     Box(
         Modifier
             .clip(Radius.sm)
-            .background(if (accent) t.primaryContainer else t.surface2)
-            .then(if (accent) Modifier else Modifier.border(1.dp, t.borderSubtle, Radius.sm))
+            .background(fill)
+            .then(if (accent || colors != null) Modifier else Modifier.border(1.dp, t.borderSubtle, Radius.sm))
             .padding(horizontal = Space.sm, vertical = Space.xs),
     ) {
-        Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = if (accent) t.onPrimaryContainer else t.textSecondary)
+        Text(text.uppercase(), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = ink)
+    }
+}
+
+/** A JLPT level ("N5") or "mine" in its level colour. [label] replaces the text, never the colour. */
+@Composable
+fun LevelTag(level: String, label: String = level) = Tag(label, colors = Ri.c.level(level))
+
+/** An icon on a rounded tile of its colour family: the lead of a link or list row. */
+@Composable
+fun IconTile(icon: ImageVector, colors: Accent, modifier: Modifier = Modifier) {
+    Box(modifier.size(44.dp).clip(Radius.md).background(colors.container), contentAlignment = Alignment.Center) {
+        Icon(icon, null, Modifier.size(24.dp), tint = colors.fg)
     }
 }
 
@@ -228,13 +245,13 @@ fun EmptyNote(text: String) {
 }
 
 @Composable
-fun LinkRow(title: String, subtitle: String?, icon: ImageVector, onClick: () -> Unit) {
+fun LinkRow(title: String, subtitle: String?, icon: ImageVector, colors: Accent? = null, onClick: () -> Unit) {
     val t = Ri.c
     Row(
         Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(role = Role.Button, onClick = onClick).padding(horizontal = Space.gutter, vertical = Space.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = t.primary, modifier = Modifier.size(24.dp))
+        IconTile(icon, colors ?: t.green)
         Spacer(Modifier.width(Space.lg))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall, color = t.textPrimary)

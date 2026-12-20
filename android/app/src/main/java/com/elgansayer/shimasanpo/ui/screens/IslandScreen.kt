@@ -75,6 +75,7 @@ import com.elgansayer.shimasanpo.ui.EmptyNote
 import com.elgansayer.shimasanpo.ui.Heading
 import com.elgansayer.shimasanpo.ui.IslandArtwork
 import com.elgansayer.shimasanpo.ui.Kicker
+import com.elgansayer.shimasanpo.ui.LevelTag
 import com.elgansayer.shimasanpo.ui.PreviewPlayer
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
@@ -215,11 +216,11 @@ fun IslandScreen(
             }
         } else {
             val skipped = island.id in s.retired
-            ScreenHeader(island.name, onBack = onBack, context = "${island.level} · ${lines.size} ${if (lines.size == 1) "line" else "lines"}") {
-                // app.js:604 `focus`: hide the page chrome and keep the practice.
-                IconButton({ focus = true }) { Icon(Icons.Filled.CenterFocusStrong, contentDescription = "Enter focus mode") }
+            ScreenHeader(island.name, onBack = onBack) {
                 OverflowMenu(
                     listOfNotNull(
+                        // app.js:604 `focus`: hide the page chrome and keep the practice.
+                        MenuItem("Focus mode") { focus = true },
                         MenuItem("Export for Anki") {
                             if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else ankiLauncher.launch("Shima-Sanpo-${island.id}.anki.txt")
                         },
@@ -302,13 +303,15 @@ private fun LinesTab(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item {
-            // The header above already names the island, so this introduces it without repeating the title.
+            // The one-line header can shorten a long name, so the island's full name opens its page.
             Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                Text(island.name, style = MaterialTheme.typography.headlineSmall, color = t.textPrimary)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IslandArtwork(islandColor(island.color, island.level), island.level, Modifier.size(width = 120.dp, height = 80.dp))
                     Column(Modifier.weight(1f).padding(start = Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-                        Tag(if (island.custom) "Personal island" else island.level)
-                        Text(island.kana, style = Ri.jp.inline, color = t.primary)
+                        LevelTag(if (island.custom) "mine" else island.level, if (island.custom) "Personal island" else island.level)
+                        Text(island.kana, style = Ri.jp.inline, color = t.reading)
+                        Text("${lines.size} ${if (lines.size == 1) "line" else "lines"}", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
                     }
                 }
                 if (island.description.isNotBlank()) Text(island.description, style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
@@ -327,7 +330,7 @@ private fun LinesTab(
                     Text("${i + 1}", color = t.textSecondary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(end = Space.md, top = Space.xs))
                     Column(Modifier.weight(1f)) {
                         Text(if (kanaOnly) LessonRules.kana(l, LessonRules.spacing(s)) else l.ttsText, style = Ri.jp.body, fontWeight = FontWeight.Medium, color = if (parked) t.textSecondary else t.textPrimary)
-                        if (!kanaOnly) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.primary, style = Ri.jp.inline)
+                        if (!kanaOnly) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.reading, style = Ri.jp.inline)
                         if (s.settingBool("romaji")) Text(l.romaji, color = t.textSecondary, style = MaterialTheme.typography.bodyMedium)
                         Text(l.english, color = t.textSecondary, style = MaterialTheme.typography.bodyLarge)
                         l.patternNote?.takeIf { it.isNotBlank() }?.let { Text(it, color = t.textSecondary, style = MaterialTheme.typography.bodyMedium) }
@@ -431,7 +434,7 @@ fun PracticePanel(
                         }, icon = Icons.AutoMirrored.Filled.VolumeUp)
                         SecondaryButton("Reveal kana hint", { hinted = true }, enabled = !hinted)
                     }
-                    if (hinted) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.primary)
+                    if (hinted) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.reading)
                 }
             }
         }

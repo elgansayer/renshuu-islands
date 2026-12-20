@@ -70,7 +70,20 @@ class DeviceSpeechRenderer(
 
     override suspend fun render(request: RenderRequest): RenderedClip {
         if (request.text.isBlank()) throw SpeechFailure.CorruptAudio("Empty speech text.")
-        val synth = synthFor(request.lang)
+        // reset() (a Voices check, or a newly chosen voice) can release a voice while a line is being
+        // rendered with it. That is not a speech failure: render again with the fresh voice.
+        var attempt = 1
+        while (true) {
+            val synth = synthFor(request.lang)
+            try {
+                return renderWith(synth, request)
+            } catch (e: SpeechFailure.EngineUnavailable) {
+                if (!synth.released || attempt++ >= RELEASE_RETRIES) throw e
+            }
+        }
+    }
+
+    private suspend fun renderWith(synth: Synth, request: RenderRequest): RenderedClip {
         val voice = synth.voice ?: throw missing(request.lang)
         val key = listOf("v1", "device", synth.engine, synth.engineVersion, voice.name, request.lang.tag, "%.2f".format(Locale.ROOT, request.speed), "wav16", request.text).joinToString("|")
         withContext(Dispatchers.IO) { cache.lookup(key) }?.let { (file, info) ->
@@ -128,6 +141,8 @@ class DeviceSpeechRenderer(
         private val pending = ConcurrentHashMap<String, CompletableDeferred<Unit>>()
         private val lock = Mutex()
         @Volatile var alive = false
+        /** Set once [shutdown] runs; a render that fails after this was cut short, not refused. */
+        @Volatile var released = false
         var voice: Voice? = null
         var engine: String = ""
         var engineVersion: String = "0"
@@ -198,6 +213,7 @@ class DeviceSpeechRenderer(
         }
 
         fun shutdown() {
+            released = true
             alive = false
             pending.values.forEach { it.completeExceptionally(SpeechFailure.EngineUnavailable("Voice released.")) }
             pending.clear()
@@ -209,6 +225,7 @@ class DeviceSpeechRenderer(
         private const val TAG = "DeviceSpeech"
         private const val INIT_TIMEOUT_MS = 12_000L
         private const val MIN_FREE_BYTES = 40L * 1024 * 1024
+        private const val RELEASE_RETRIES = 3
         init { Log.d(TAG, "device speech renderer available") }
     }
 }

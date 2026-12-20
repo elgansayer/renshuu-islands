@@ -42,11 +42,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.BuildConfig
+import com.elgansayer.shimasanpo.data.NativeSettings
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Choices
 import com.elgansayer.shimasanpo.ui.Heading
@@ -105,7 +107,7 @@ private fun ReminderCard(model: AppModel) {
 @Composable
 internal fun Section(title: String, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = Space.md), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-        Heading(title, style = MaterialTheme.typography.titleMedium)
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = Ri.c.primary)
         content()
     }
 }
@@ -142,18 +144,23 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
                 if (m != ThemeMode.SYSTEM) model.update { it.withSetting("dark", m == ThemeMode.DARK) }
             })
             Spacer(Modifier.height(Space.lg))
+            FieldLabel("App text size")
+            Text("All words, buttons and menus. Android's own font size applies on top.", style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(Space.xs))
+            Choices(NativeSettings.TEXT_SCALES.map { it to "$it%" }, native.textScale, { v -> scope.launch { model.graph.prefs.update { it.copy(textScale = v) } } })
+            Spacer(Modifier.height(Space.lg))
             FieldLabel("Japanese text size")
             Spacer(Modifier.height(Space.xs))
             Choices(listOf(30 to "Small", 44 to "Medium", 56 to "Large", 68 to "Largest"), listOf(30, 44, 56, 68).minBy { kotlin.math.abs(it - s.settingNumber("fontSize")) }, { v -> model.update { it.withSetting("fontSize", v) } })
-            Text("Android's own font size and display size settings also apply.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = Space.xs, bottom = Space.sm))
+            Text("Japanese lines, readings and furigana.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = Space.xs, bottom = Space.sm))
             Toggle("Show kanji (with kana above)", kanji) { on -> model.update { it.withCourse("kanji", JsonPrimitive(on)) } }
             Toggle("Show romaji", s.settingBool("romaji")) { on -> model.update { it.withSetting("romaji", on) } }
         } }
         Section("Voices") {
             LinkCard {
-                LinkRow("Offline voices", "Japanese and English voices on this phone", Icons.Filled.RecordVoiceOver) { open("voices") }
+                LinkRow("Offline voices", "Japanese and English voices on this phone", Icons.Filled.RecordVoiceOver, Ri.c.blue) { open("voices") }
                 HorizontalDivider(color = t.borderSubtle)
-                LinkRow("Online voices (optional)", "Only with your consent and your own key", Icons.Filled.Cloud) { open("providers") }
+                LinkRow("Online voices (optional)", "Only with your consent and your own key", Icons.Filled.Cloud, Ri.c.violet) { open("providers") }
             }
         }
         Section("Practice") {
@@ -195,9 +202,9 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
         }
         Section("Your data") {
             LinkCard {
-                LinkRow("Backup & restore", "Import from the website, export, reset", Icons.Filled.Backup) { open("backup") }
+                LinkRow("Backup & restore", "Import from the website, export, reset", Icons.Filled.Backup, Ri.c.green) { open("backup") }
                 HorizontalDivider(color = t.borderSubtle)
-                LinkRow("Privacy policy", "What stays on this phone and what is sent", Icons.Filled.PrivacyTip) {
+                LinkRow("Privacy policy", "What stays on this phone and what is sent", Icons.Filled.PrivacyTip, Ri.c.amber) {
                     if (!WebPages.open(context, WebPages.PRIVACY)) model.toast("No browser was found. The privacy policy is at ${WebPages.PRIVACY}")
                 }
             }

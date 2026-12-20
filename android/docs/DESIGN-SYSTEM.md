@@ -3,7 +3,9 @@
 The tokens live in `app/src/main/java/com/elgansayer/shimasanpo/ui/theme/Theme.kt`. `ThemeContrastTest`
 checks the floors below, so a token change that breaks one fails `make test`.
 
-The app is built for learners with low vision: high contrast, large text, clear edges.
+The app is built for learners with low vision: high contrast, large text, clear edges. The palette
+is "Matcha": soft green-tinted neutrals with a green primary, and one colour per level so the eye
+can find things by colour as well as by text.
 
 ## Colour
 
@@ -21,12 +23,25 @@ Use `Ri.c.<token>`. Never write a colour literal in a screen.
 | `primary` / `onPrimary` | One filled button per area, selection, progress |
 | `primaryContainer` / `onPrimaryContainer` | Tonal buttons and selected options |
 | `info`, `warning`, `danger` / `onDanger` | Status only |
+| `reading` | Kana readings next to the Japanese they read (6:1 or more on every surface) |
+| `green`, `blue`, `violet`, `amber`, `pink` | Accent pairs (`fg` ink, `container` fill) for levels and feature icons |
+
+`Ri.c.level(level)` gives a level's accent: N5 green, N4 blue, N3 violet, N2 amber, personal
+islands ("mine") pink. Use it for level tags (`LevelTag`) and level progress meters.
+Every accent `fg` reads at 4.5:1 or more on every surface and on its own `container`.
+Colour never carries meaning alone: a level tag always shows the level name.
 
 There is no fainter text colour; do not dim text with alpha, except for disabled controls.
 
 ## Type
 
 Material slots, never `fontSize` literals. UI text is 13sp or more, and reading text 14sp or more.
+Sizes below are at the default app text size.
+
+Settings has an "App text size" (85, 100, 115, 130 or 150%, the native `textScale` preference). It
+scales every Material slot on top of Android's own font size. For layout decisions that depend on
+text size (segmented controls, stacked buttons), read `Ri.fontScale`, which combines both; never
+read `LocalDensity.current.fontScale` directly.
 
 | Slot | sp / line | Use |
 |---|---|---|
@@ -65,12 +80,19 @@ bars. A shape nested in another uses the outer radius minus the inset.
 - A list row keeps the actions the learner uses every time in view (a line's Japanese and English)
   and puts the rest in its own `OverflowMenu`, labelled with the row ("More for line 3").
 - `Choices` shows two or three short options (12 characters or fewer) as equal-width segments. More
-  options, longer labels or a font scale above 1.3 switch it to a sideways-scrolling `ChipRow`; the
-  selected chip carries a tick and starts in view.
+  options, longer labels or a font scale above 1.3 switch it to a `ChipRow` that wraps onto more
+  lines, so no option is hidden off screen; the selected chip carries a tick.
 - Every screen has one `ScreenHeader`. Screens opened from another use `Page(title, onBack)` (or put
   `ScreenHeader(onBack = …)` above their own list) so the header stays put; a tab's first screen shows
-  a large title that scrolls. The header title is the only title: no overline repeating it, no
-  second headline. `context` is a short line of facts under the title.
+  a large title that scrolls. A pushed header is one line (56dp): its title shrinks a step and then
+  ends in an ellipsis rather than wrapping, so a long island name cannot eat the screen. Show the
+  full name in the screen's own hero instead. `context` is one short line of facts under the title.
+- Header actions: at most one icon besides `OverflowMenu`. Modes such as Focus mode live in the
+  overflow menu, not as extra header icons.
+- `LinkRow` leads with an `IconTile` (a 44dp tile in an accent's container colour with its `fg`
+  icon). Give related links different accents so each is easy to spot; keep a link's accent the same
+  wherever it appears. Section headings are `titleMedium` in `primary`.
+- Tags: `LevelTag(level)` for levels, `Tag(text, colors = accent)` for other coloured tags.
 - Secondary screen actions go in `OverflowMenu`; destructive ones are marked and confirmed with
   `ConfirmDialog`. Buttons: `PrimaryButton` (one per area), `TonalButton`, `SecondaryButton`,
   `QuietButton`, `DangerButton`.
@@ -83,6 +105,8 @@ bars. A shape nested in another uses the outer radius minus the inset.
 
 - Tabs: Islands, Study, Review, Progress, Settings. Study gathers the learning tools in titled groups;
   Settings is a tab root. Screens opened from a tab keep that tab highlighted.
+- Tab labels share one size: the largest (up to `labelMedium`) at which the longest label fits its
+  item, so at large font sizes the labels shrink together instead of unevenly.
 - The Player is not a tab. The mini player opens it as a pushed screen with Back, and the mini
   player shows only when something can be resumed.
 - A tab's first screen uses `Page(title)` without `onBack`; everything opened from it uses
@@ -97,4 +121,5 @@ bars. A shape nested in another uses the outer radius minus the inset.
   role because a screen title can share a tab's label.
 - Lint's XML report puts `<issue` alone on its line: count issues with
   `rg -c '^\s*<issue$' app/build/reports/lint-results-debug.xml`.
-- Look at every changed screen at font scale 1.0 and 1.5, in light and dark.
+- Look at every changed screen at font scale 1.0 and 2.0 (Android's largest), in light and dark, and
+  at app text size 150%.

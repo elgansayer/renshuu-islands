@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -127,7 +126,7 @@ private const val GRID_MAX_FONT_SCALE = 1.3f
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ActionGrid(modifier: Modifier = Modifier, content: @Composable FlowRowScope.(cell: Modifier) -> Unit) {
-    val perRow = if (LocalDensity.current.fontScale > GRID_MAX_FONT_SCALE) 1 else 2
+    val perRow = if (Ri.fontScale > GRID_MAX_FONT_SCALE) 1 else 2
     FlowRow(
         modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm),
         maxItemsInEachRow = perRow,

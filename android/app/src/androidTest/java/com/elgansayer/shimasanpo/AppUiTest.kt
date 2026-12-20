@@ -93,10 +93,10 @@ class AppUiTest {
     fun reselectingIslandsTabReturnsToTheMap() {
         finishOnboarding()
         rule.onAllNodesWithText("Island 1")[0].performClick()
-        rule.waitUntil(15_000) { rule.onAllNodesWithContentDescription("Enter focus mode").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(15_000) { rule.onAllNodesWithContentDescription("Island options").fetchSemanticsNodes().isNotEmpty() }
         rule.openTab("Islands")
         rule.waitUntil(15_000) { rule.onAllNodesWithText("Your islands").fetchSemanticsNodes().isNotEmpty() }
-        rule.waitUntil(5_000) { rule.onAllNodesWithContentDescription("Enter focus mode").fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(5_000) { rule.onAllNodesWithContentDescription("Island options").fetchSemanticsNodes().isEmpty() }
     }
 
     /** Screens with inner levels (course map, kanji list) take Back one level at a time. */

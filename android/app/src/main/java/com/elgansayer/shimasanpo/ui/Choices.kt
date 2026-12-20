@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,9 +12,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
@@ -26,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,11 +45,11 @@ internal fun segmentedFits(labels: List<String>, fontScale: Float): Boolean =
 /**
  * One choice among [options], with radio semantics (TalkBack reads "selected, 2 of 3"). Two or three
  * short options show as an equal-width segmented control. More options, longer labels or a large font
- * switch to a row of chips that scrolls sideways, so no label is ever clipped.
+ * switch to chips that wrap onto more lines, so no option is ever hidden or clipped.
  */
 @Composable
 fun <T> Choices(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
-    if (segmentedFits(options.map { it.second }, LocalDensity.current.fontScale)) Segmented(options, selected, onSelect, modifier)
+    if (segmentedFits(options.map { it.second }, Ri.fontScale)) Segmented(options, selected, onSelect, modifier)
     else ChipRow(options, selected, onSelect, modifier)
 }
 
@@ -85,15 +82,16 @@ private fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect:
     }
 }
 
-/** Chips in a sideways-scrolling row. The selected chip has a tick as well as its colour, and starts in view. */
+/** Chips that wrap onto further lines, so every option stays in view. The selected chip has a tick as well as its colour. */
 @Composable
 fun <T> ChipRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
     val t = Ri.c
-    val at = options.indexOfFirst { it.first == selected }
-    // Start one chip before the selected one, so it is in view and the row visibly continues.
-    val state = rememberLazyListState(initialFirstVisibleItemIndex = (at - 1).coerceAtLeast(0))
-    LazyRow(modifier.fillMaxWidth().selectableGroup(), state, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-        itemsIndexed(options) { _, (value, label) ->
+    FlowRow(
+        modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(Space.sm),
+        verticalArrangement = Arrangement.spacedBy(Space.sm),
+    ) {
+        for ((value, label) in options) {
             val on = value == selected
             Row(
                 Modifier
@@ -109,7 +107,7 @@ fun <T> ChipRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Un
                     Icon(Icons.Filled.Check, null, Modifier.size(18.dp), tint = t.onPrimaryContainer)
                     Spacer(Modifier.width(Space.xs))
                 }
-                Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) t.onPrimaryContainer else t.textPrimary, maxLines = 1)
+                Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) t.onPrimaryContainer else t.textPrimary)
             }
         }
     }
