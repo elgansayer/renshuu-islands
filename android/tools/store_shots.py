@@ -68,6 +68,16 @@ class Phone:
         self.shell("input", "keyevent", "KEYCODE_BACK")
         time.sleep(1.5)
 
+    def wait_for_any(self, labels, timeout=30.0):
+        """Wait until one of [labels] shows. A first launch right after boot can take well over 5s."""
+        end = time.monotonic() + timeout
+        while True:
+            if any(n.get("text") in labels or n.get("content-desc") in labels for n in self.nodes()):
+                return True
+            if time.monotonic() >= end:
+                return False
+            time.sleep(1)
+
     def swipe_up(self):
         self.shell("input", "swipe", "540", "1600", "540", "500", "300")
         time.sleep(1)
@@ -179,7 +189,9 @@ def ensure_mini_player(phone):
 def take(phone, workdir):
     phone.shell("am", "force-stop", PKG)
     phone.shell("am", "start", "-W", "-n", f"{PKG}/.MainActivity")
-    time.sleep(5)
+    if not phone.wait_for_any({"Welcome to Shima Sanpo", *TABS}):
+        raise RuntimeError("the app did not show its first screen within 30 seconds")
+    time.sleep(2)
     if phone.has("Welcome to Shima Sanpo"):  # a fresh install: its button is below the fold
         for _ in range(4):
             if phone.has("Start learning"):
@@ -229,7 +241,9 @@ def main():
         try:
             shots = take(phone, workdir)
         except (RuntimeError, subprocess.CalledProcessError) as e:
+            shown = [n.get("text") or n.get("content-desc") for n in phone.nodes()]
             print(f"Screenshots failed, the old ones are kept: {e}", file=sys.stderr)
+            print("On screen: " + " | ".join(t for t in shown if t)[:400], file=sys.stderr)
             return 1
         finally:
             restore()
