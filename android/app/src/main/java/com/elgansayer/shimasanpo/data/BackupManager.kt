@@ -100,6 +100,9 @@ class BackupManager(private val context: Context, private val ready: Ready, priv
 
     fun localBackups(): List<File> = dir.listFiles { f -> f.name.endsWith(".json") }?.sortedByDescending { it.lastModified() } ?: emptyList()
 
+    /** Deletes every safety backup, so that after a reset none of the learner's progress is left on the phone. */
+    fun deleteLocalBackups() { localBackups().forEach { it.delete() } }
+
     private suspend fun nativeJson(): String =
         BackupFile.nativeExport(ready.repo.state.value, prefs.current().toJson(), clock.nowMs(), BuildConfig.VERSION_NAME)
 

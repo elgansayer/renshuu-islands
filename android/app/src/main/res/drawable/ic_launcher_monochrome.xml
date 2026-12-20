@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon silhouette of ic_launcher_foreground: the trail is cut out of the island. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M63.5,35 a7.5,7.5 0,1 1,15.0,0 a7.5,7.5 0,1 1,-15.0,0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M27,68 C33,52 45,42.5 54.5,43.5 C64.5,44.5 74,55 81,68 Z M41.5,64.6 a1.5,1.5 0,1 1,3.0,0 a1.5,1.5 0,1 1,-3.0,0 Z M46.1,62.4 a1.5,1.5 0,1 1,3.0,0 a1.5,1.5 0,1 1,-3.0,0 Z M50.3,60.2 a1.5,1.5 0,1 1,3.0,0 a1.5,1.5 0,1 1,-3.0,0 Z M53.1,56.8 a1.5,1.5 0,1 1,3.0,0 a1.5,1.5 0,1 1,-3.0,0 Z M51.4,53.0 a1.5,1.5 0,1 1,3.0,0 a1.5,1.5 0,1 1,-3.0,0 Z M52.1,49.2 a1.5,1.5 0,1 1,3.0,0 a1.5,1.5 0,1 1,-3.0,0 Z M54.9,46.4 a1.5,1.5 0,1 1,3.0,0 a1.5,1.5 0,1 1,-3.0,0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M25,68 L83,68 C79.5,74 71.5,76.5 64,74.5 C55.5,78.5 45.5,78.5 37,74.5 C31,75.5 26.5,72.5 25,68 Z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M35,81 C40.5,79 45.5,83 51,81 C56.5,79 61.5,83 67,81 C70,80 72,80.5 73.5,81.5" />
+</vector>

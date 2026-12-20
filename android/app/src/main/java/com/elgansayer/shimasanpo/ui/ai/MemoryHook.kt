@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
@@ -37,6 +38,11 @@ internal fun MemoryHookEditor(model: AppModel, session: AiSession, kana: String,
             if (session.busy) "Thinking…" else "Ask the AI for a hook", { session.aiMnemonic(model, kana, meaning) },
             icon = Icons.Filled.AutoAwesome, enabled = !session.busy,
         )
+        // Any saved hook can be reported: an AI hook stays reportable after edits and restarts.
+        val saved = s.mnemonics[kana].orEmpty()
+        if (saved.isNotBlank()) {
+            ReportAiButton(model, AiReport.Feature.SOUND_HOOK, { "$kana ($meaning): $saved" }, "the memory hook for $kana", { session.clearHook(model, kana) })
+        }
     }
     StatusLine(session.error, color = Ri.c.gold)
     Muted("The more vivid or absurd the picture, the better it sticks. Keep practising the word in its sentences afterwards. AI hooks need the Gemini helper in the Lab.")

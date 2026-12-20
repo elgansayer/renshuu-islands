@@ -50,6 +50,21 @@ class AiIslandsTest {
         assertEquals(AiIslands.readyMessage(2), "Your island is ready. 2 new sentences to make yours.")
     }
 
+    @Test fun aReportedIslandCarriesItsLinesAndIsRemovedWithThem() {
+        val island = AiResults.island(AiFixtures.island())
+        val kept = AiIslands.addGenerated(UserState(), island, "keep")
+        val added = AiIslands.addGenerated(kept.state, island, "drop")
+        val text = AiIslands.reportText(added.state, added.islandId)!!
+        assertEquals(island.name, text.lines().first())
+        assertEquals(island.sentences.size + 1, text.lines().size)
+        assertTrue(text.contains(island.sentences.first().english))
+        val removed = AiIslands.removeIsland(added.state, added.islandId)
+        assertEquals(listOf(kept.islandId), removed.customIslands.map { it.s("id") })
+        assertTrue(removed.customSentences.all { it.s("islandId") == kept.islandId })
+        assertEquals(kept.count, removed.customSentences.size)
+        assertEquals(null, AiIslands.reportText(removed, added.islandId))
+    }
+
     @Test fun islandKanaOutsideTheAppAlphabetBecomesTheDefault() {
         val tilde = AiIslands.addGenerated(UserState(), AiResults.island(AiFixtures.island(AiFixtures.islandJson(islandKana = "しま〜"))), "a")
         assertEquals("わたしの しま", tilde.state.customIslands.single().s("kana"))

@@ -30,8 +30,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** One chat turn as shown: [kana] is never kanji; [ttsText] is the hidden speech text. */
-data class ChatEntry(val role: String, val kana: String, val english: String, val ttsText: String)
+/**
+ * One chat turn as shown: [kana] is never kanji; [ttsText] is the hidden speech text. A [hidden]
+ * coach reply was reported: it is no longer shown, played or sent back to the AI.
+ */
+data class ChatEntry(val role: String, val kana: String, val english: String, val ttsText: String, val hidden: Boolean = false)
 
 /**
  * Coach and Lab state for one visit (survives rotation, not process death, like the web's `ui`).
@@ -129,7 +132,7 @@ class AiSession(app: Application) : AndroidViewModel(app) {
     fun send(model: AppModel, onReplyDone: ((played: Boolean) -> Unit)? = null) {
         val text = currentText()
         if (text.isEmpty()) { model.toast("Say or type a turn first."); onReplyDone?.invoke(false); return }
-        val history = chat.map { ChatTurn(it.role, it.ttsText) } + ChatTurn("user", text)
+        val history = chat.filterNot { it.hidden }.map { ChatTurn(it.role, it.ttsText) } + ChatTurn("user", text)
         withAI(model, { c, a, level -> c.chat(history, level, a) }, { onReplyDone?.invoke(false) }) { r ->
             chat += ChatEntry("user", SpeechRules.visibleTurn(text), "", text)
             chat += ChatEntry("assistant", r.kana, r.english, r.ttsText)
@@ -153,6 +156,21 @@ class AiSession(app: Application) : AndroidViewModel(app) {
         val text = chat.filter { it.role == "user" }.joinToString("\n") { it.ttsText }
         if (text.isEmpty()) return
         withAI(model, { c, a, _ -> c.coach(text, a, AiPrompts.CONVERSATION_CORRECTIONS) }) { coachResults.clear(); coachResults.addAll(it); chatMode = false; handsFree = false }
+    }
+
+    /** A reported coach reply stays in place as a placeholder, so the turn order still reads. */
+    fun hideReply(model: AppModel, index: Int) {
+        val entry = chat.getOrNull(index) ?: return
+        if (model.preview.playing.value == "chat/$index") model.preview.stop()
+        chat[index] = entry.copy(hidden = true)
+    }
+
+    /** A reported suggestion is removed from the list. */
+    fun removeCoachResult(model: AppModel, line: CoachLine) {
+        val i = coachResults.indexOf(line)
+        if (i < 0) return
+        if (model.preview.playing.value == "coach/$i") model.preview.stop()
+        coachResults.removeAt(i)
     }
 
     /** `chat-play` and `coach-audio`: the learner's chosen voice, no listening credit. */
@@ -198,6 +216,12 @@ class AiSession(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** A reported sound hook is cleared from the draft and the saved note. */
+    fun clearHook(model: AppModel, kana: String) {
+        noteDrafts[kana] = ""
+        saveNote(model, kana, "", announce = false)
+    }
+
     /** `save-mnemonic` (app.js 783). */
     fun saveNote(model: AppModel, kana: String, text: String, announce: Boolean = true) {
         try { AiIslands.saveMnemonic(model.learner.value, kana, text) } catch (e: AiFailure) { error = e.message; return }
@@ -223,6 +247,22 @@ class AiSession(app: Application) : AndroidViewModel(app) {
             return
         }
         withAI(model, { c, a, _ -> c.generateIsland(request, a) }) { addIsland(model, it) }
+    }
+
+    /** A reported question is removed; the answers after it move up with their questions. */
+    fun removeQuestion(model: AppModel, index: Int) {
+        if (index !in questions.indices) return
+        if (model.preview.playing.value == "question/$index") model.preview.stop()
+        val kept = questions.indices.filter { it != index }.mapNotNull { i -> answers[i]?.let { a -> i to a } }
+        questions.removeAt(index)
+        answers.clear()
+        kept.forEach { (i, a) -> answers[if (i > index) i - 1 else i] = a }
+    }
+
+    /** A reported generated island is removed with its sentences, as the island screen's delete does. */
+    fun removeIsland(model: AppModel, islandId: String) {
+        if (lastIslandId == islandId) lastIslandId = null
+        model.update { s -> AiIslands.removeIsland(s, islandId) }
     }
 
     /** Native: the learner's own list, translated line for line into one island. */

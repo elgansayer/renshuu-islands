@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.elgansayer.shimasanpo.core.ai.AiIslands
 import com.elgansayer.shimasanpo.core.ai.AiPrompts
+import com.elgansayer.shimasanpo.core.ai.AiReport
 import com.elgansayer.shimasanpo.core.backup.UserState
 import com.elgansayer.shimasanpo.core.content.Sentence
 import com.elgansayer.shimasanpo.core.content.Token
@@ -79,6 +80,7 @@ fun LabScreen(model: AppModel, onBack: () -> Unit) {
         TopicPanel(model, session, s)
         OwnListPanel(model, session, s)
         QuestionsPanel(model, session, s)
+        NewIsland(model, session, s)
         StickyWords(model, session, s)
         SoundHooks(model, session, s)
     }
@@ -156,6 +158,19 @@ private fun TopicPanel(model: AppModel, session: AiSession, s: UserState) {
     }
 }
 
+/** The island the AI just made, with a way to report it (it is then removed). */
+@Composable
+private fun NewIsland(model: AppModel, session: AiSession, s: UserState) {
+    val id = session.lastIslandId ?: return
+    val text = AiIslands.reportText(s, id) ?: return
+    AiPanel {
+        Kicker("Your new island")
+        Heading(text.lines().first())
+        Muted("It is on your island map now. If anything in it is offensive, harmful or wrong, report it here.")
+        ReportAiButton(model, AiReport.Feature.ISLAND, { text }, "the new island", { session.removeIsland(model, id) }, removes = true)
+    }
+}
+
 @Composable
 private fun LevelChoice(session: AiSession, s: UserState) {
     Text("Challenge level", style = MaterialTheme.typography.titleSmall, color = Ri.c.text)
@@ -213,6 +228,7 @@ private fun QuestionsPanel(model: AppModel, session: AiSession, s: UserState) {
             val key = "question/$i"
             QuietButton(if (playing == key) "Playing…" else "Listen", { session.play(model, key, q.ttsText) },
                 Modifier.semantics { contentDescription = "Listen to question ${i + 1}" }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+            ReportAiButton(model, AiReport.Feature.QUESTION, { listOf(q.ttsText, q.kana, q.english).filter { it.isNotEmpty() }.joinToString("\n") }, "question ${i + 1}", { session.removeQuestion(model, i) })
             OutlinedTextField(
                 session.answers[i].orEmpty(), { session.answers[i] = it.take(AiPrompts.LIST_LINE_MAX) }, Modifier.fillMaxWidth(),
                 label = { Text("Your answer in English") },

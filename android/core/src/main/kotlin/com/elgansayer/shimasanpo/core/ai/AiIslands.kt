@@ -92,6 +92,22 @@ object AiIslands {
         return Added(next, id, sentences.size)
     }
 
+    private fun JsonObject.str(key: String): String? = (this[key] as? JsonPrimitive)?.content
+
+    /** Removes a personal island and its sentences: the island screen's delete, and a reported AI island. */
+    fun removeIsland(state: UserState, islandId: String): UserState = state.copy(
+        customIslands = state.customIslands.filter { it.str("id") != islandId },
+        customSentences = state.customSentences.filter { it.str("islandId") != islandId },
+    )
+
+    /** What a report about a personal island carries: its name, then each line's Japanese and English. */
+    fun reportText(state: UserState, islandId: String): String? {
+        val island = state.customIslands.firstOrNull { it.str("id") == islandId } ?: return null
+        val lines = state.customSentences.filter { it.str("islandId") == islandId }
+            .map { line -> listOfNotNull(line.str("ttsText"), line.str("english")).joinToString(" | ") }
+        return (listOf(island.str("name").orEmpty()) + lines).joinToString("\n")
+    }
+
     /** The web toast after `addGenerated`. */
     fun readyMessage(count: Int): String = "Your island is ready. $count new sentences to make yours."
 

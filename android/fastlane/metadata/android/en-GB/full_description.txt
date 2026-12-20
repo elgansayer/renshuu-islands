@@ -1,0 +1,30 @@
+Shima Sanpo (島散歩, "island walk") turns a walk into a Japanese lesson. Tap Play once, put your phone in your pocket and keep going: you hear a Japanese sentence, then its English meaning, then a pause to answer out loud before the Japanese plays again.
+
+LISTEN WITH THE SCREEN OFF
+• Playback keeps going with the phone locked, for as long as you walk.
+• Pause, resume and skip with your headphone buttons or the lock screen.
+• Come back later and carry on from exactly the same line.
+• A sleep timer stops the lesson when you want it to.
+
+A WHOLE COURSE OF ISLANDS
+• 620 islands and 9,300 lines of original course content, from first introductions at N5 to conversations at N2.
+• Every island has its own listening, grammar, vocabulary, speaking task and checks.
+• Shadowing, recall and practice modes, plus a kanji journey and a vocabulary of over 5,600 words.
+• 20 timed practice papers in the exam centre.
+• Make personal islands from your own phrases.
+
+MADE TO BE USED BY EAR
+• The core flow works without looking at the screen.
+• Readable at large text sizes, with light and dark themes and TalkBack labels throughout.
+• Japanese and English use your phone's own voices, offline.
+
+PRIVATE BY DESIGN
+• No account, no tracking, no adverts.
+• Your progress stays on your phone. Back it up to a file whenever you like, or export Anki CSV and WAV audio.
+
+OPTIONAL EXTRAS, ONLY IF YOU WANT THEM
+• Online voices from Google Gemini, OpenAI, Microsoft Azure or ElevenLabs, using your own API key.
+• An AI conversation coach and a Lab that builds islands from a topic or a transcript, using your own Gemini key.
+• Nothing is sent anywhere until you turn a feature on and agree to its terms. Any AI output can be reported from inside the app.
+
+Course levels N5 to N2 are practice bands for this course. Shima Sanpo is not affiliated with the Japan Foundation or Japan Educational Exchanges and Services (JEES), which run the JLPT.
