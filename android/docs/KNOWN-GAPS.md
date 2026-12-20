@@ -45,6 +45,10 @@ are summarised here.
   emulator, and two layout defects were fixed (see `TEST-RESULTS.md` section 6). TalkBack
   labels, 48 dp targets and countdown announcements were checked by code review only, not by a
   TalkBack user on a phone.
+- **Anki apps.** The Anki export was checked with the Anki 26.11 Python backend, which
+  desktop Anki uses for File → Import, not by importing through the desktop window or
+  AnkiDroid. KanaPanel does not write island packs yet, so its side was tested with the
+  spec's example pack only.
 
 ## Platform limits
 
@@ -126,4 +130,8 @@ are summarised here.
 - `connectedDebugAndroidTest` can print `BUILD SUCCESSFUL` when the APK failed to install and no
   test ran. This happens whenever the app is already installed, because this AGP test runner
   does not replace it; uninstall it first. Check the test count
-  in the result XML; see `TEST-RESULTS.md` section 2.
+  in the result XML; see `TEST-RESULTS.md` section 2. On the API 26 emulator on 20 December 2026
+  it failed even after uninstalling (`INSTALL_FAILED_VERSION_DOWNGRADE`); installing both APKs with
+  `adb install -r -t` and running `adb shell am instrument -w -r
+  com.elgansayer.shimasanpo.test/androidx.test.runner.AndroidJUnitRunner` ran every test
+  (`TEST-RESULTS.md` section 9b).

@@ -58,13 +58,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.core.audio.Wav
 import com.elgansayer.shimasanpo.core.backup.UserState
-import com.elgansayer.shimasanpo.core.builder.IslandBuilder
 import com.elgansayer.shimasanpo.core.content.Island
 import com.elgansayer.shimasanpo.core.content.Sentence
+import com.elgansayer.shimasanpo.core.interop.IslandPack
 import com.elgansayer.shimasanpo.core.lesson.LessonRules
 import com.elgansayer.shimasanpo.core.playback.RenderRequest
 import com.elgansayer.shimasanpo.core.progress.Progress
 import com.elgansayer.shimasanpo.core.session.Study
+import com.elgansayer.shimasanpo.core.time.Days
 import com.elgansayer.shimasanpo.core.walk.ClipPlanner
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.walk.Section
@@ -140,9 +141,14 @@ fun IslandScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
-    // app.js `exportFile` puts a UTF-8 BOM before every export, so the file matches the website's Anki CSV byte for byte.
-    val csvLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
-        if (uri != null) scope.launch { writeText(context, uri, "\uFEFF" + IslandBuilder.csv(lines)); model.toast("Anki CSV saved.") }
+    // Island pack and Anki exports (spec/island-pack), the same files the website writes. Course lines need the
+    // full catalogue for their word breakdown; "My collection" only has the light one.
+    fun islandPack() = IslandPack.fromIslands(listOf(island to (full?.takeIf { it.isNotEmpty() } ?: lines)), Days.isoNow(model.graph.clock.nowMs()))
+    val ankiLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) scope.launch { writeText(context, uri, IslandPack.anki(islandPack())); model.toast("Anki file saved.") }
+    }
+    val packLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) scope.launch { writeText(context, uri, IslandPack.encode(islandPack())); model.toast("Island pack saved.") }
     }
     val wavLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("audio/wav")) { uri ->
         if (uri != null) scope.launch { exportAudio(model, context, uri, island, lines.filterNot { s.isParked(it.id) }) }
@@ -208,7 +214,14 @@ fun IslandScreen(
                 Column {
                     QuietButton("More", { menu = true })
                     DropdownMenu(menu, { menu = false }) {
-                        DropdownMenuItem({ Text("Export Anki CSV") }, { menu = false; csvLauncher.launch("Shima-Sanpo-${island.id}.csv") })
+                        DropdownMenuItem({ Text("Export for Anki") }, {
+                            menu = false
+                            if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else ankiLauncher.launch("Shima-Sanpo-${island.id}.anki.txt")
+                        })
+                        DropdownMenuItem({ Text("Export island pack") }, {
+                            menu = false
+                            if (lines.isEmpty()) model.toast("This island has no sentences to export yet.") else packLauncher.launch("Shima-Sanpo-${island.id}.island-pack.json")
+                        })
                         DropdownMenuItem({ Text("Export island audio (WAV)") }, { menu = false; wavLauncher.launch("Shima-Sanpo-${island.id}.wav") })
                         DropdownMenuItem({ Text("Pre-render audio for offline") }, { menu = false; scope.launch { prerender(model, island, lines) } })
                         val skipped = island.id in s.retired
@@ -443,7 +456,7 @@ fun PracticePanel(
 
 private fun roundSize(s: UserState): Int = when (s.settingString("practiceRound")) { "5" -> 5; "10" -> 10; "continuous" -> 1000; else -> 2 }
 
-private suspend fun writeText(context: Context, uri: Uri, text: String) = withContext(Dispatchers.IO) {
+internal suspend fun writeText(context: Context, uri: Uri, text: String) = withContext(Dispatchers.IO) {
     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
 }
 

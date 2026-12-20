@@ -6,6 +6,7 @@ import com.elgansayer.shimasanpo.core.progress.Progress
 import com.elgansayer.shimasanpo.core.progress.ProgressRecord
 import com.elgansayer.shimasanpo.core.progress.ProgressState
 import com.elgansayer.shimasanpo.core.time.Days
+import com.elgansayer.shimasanpo.core.interop.IslandPack
 import com.elgansayer.shimasanpo.core.walk.WalkMode
 import com.elgansayer.shimasanpo.core.walk.WalkSettings
 import kotlinx.serialization.json.JsonArray
@@ -281,6 +282,9 @@ object WebNormaliser {
             put("patternNote", safeVisible(o["patternNote"] ?: JsonPrimitive(""), 1000))
             put("tokens", JsonArray(cleanTokens))
             put("level", o["level"].string()?.takeIf { it in LEVELS } ?: "N5")
+            // Where an imported line came from (island packs); kept so exports can name the same Anki note.
+            IslandPack.cleanOrigin(o["origin"])?.let { put("origin", it) }
+            IslandPack.cleanContext(o["context"])?.let { put("context", it) }
         }
     }
 

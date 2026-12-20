@@ -6,6 +6,7 @@
   const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・。、！？?!…\s]+$/u;
   const SYLLABLE = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
   const UNSAFE = /[<>\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u;
+  const DEFAULT_NOTE = 'Say this in your own words, then change one detail and try it again.';
   const EXAMPLE = 'I take the train. | でんしゃ に のります。\nI get off at Ueno. | うえの で おります。 | で marks the place.';
   function modal({esc, icon, level, seed = ''}) {
     const current = LEVELS.includes(level) ? level : 'N5';
@@ -45,6 +46,17 @@
 
   const cleanName = name => name.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
   const sentenceKey = kana => kana.normalize('NFKC').replace(/[\s。、・！？!?…]/gu, '');
+  // Kana as typed becomes word tiles plus the sentence ending. Shared with island pack import.
+  function splitKana(reading) {
+    const kana = reading.normalize('NFKC').replace(/\.\.\./gu, '…').replace(/\.$/u, '。');
+    if (!KANA.test(kana) || !SYLLABLE.test(kana)) throw new Error('The second column needs Japanese in hiragana or katakana.');
+    if (kana.length > 1999) throw new Error('Shorten the Japanese to fewer than 2,000 characters.');
+    const parts = kana.replace(/[。！？!?]+$/u, '').trim().replace(/\s+([。、!?…・])/gu, '$1').split(/\s+/u);
+    if (parts.length > 50 || parts.some(part => part.length > 250)) throw new Error('Use up to 50 words per row, each no longer than 250 characters.');
+    if (parts.some(part => !SYLLABLE.test(part))) throw new Error('Join punctuation to the word it belongs to.');
+    const end = kana.endsWith('?') ? '？' : kana.endsWith('!') ? '！' : '。';
+    return {parts, end, key:sentenceKey(kana)};
+  }
   function parseLine(raw, line) {
     const fail = message => { throw new Error(`Line ${line}. ${message}`); };
     const cols = raw.split(/[|｜\t]/u).map(s => s.trim().normalize('NFC'));
@@ -56,14 +68,23 @@
     if (cols.some(s => UNSAFE.test(s))) fail('Use plain text without angle brackets or control characters.');
     if (!/[\p{Script=Latin}\p{Number}]/u.test(english)) fail('Put the English meaning first.');
     if (english.length > 500 || note.length > 1000) fail('Keep the English within 500 characters and the note within 1,000.');
-    const kana = reading.normalize('NFKC').replace(/\.\.\./gu, '…').replace(/\.$/u, '。');
-    if (!KANA.test(kana) || !SYLLABLE.test(kana)) fail('The second column needs Japanese in hiragana or katakana.');
-    if (kana.length > 1999) fail('Shorten the Japanese to fewer than 2,000 characters.');
-    const parts = kana.replace(/[。！？!?]+$/u, '').trim().replace(/\s+([。、!?…・])/gu, '$1').split(/\s+/u);
-    if (parts.length > 50 || parts.some(part => part.length > 250)) fail('Use up to 50 words per row, each no longer than 250 characters.');
-    if (parts.some(part => !SYLLABLE.test(part))) fail('Join punctuation to the word it belongs to.');
-    const end = kana.endsWith('?') ? '？' : kana.endsWith('!') ? '！' : '。';
-    return {english, parts, note, end, line, key:sentenceKey(kana)};
+    let split;
+    try { split = splitKana(reading); } catch (error) { fail(error.message); }
+    return {english, note, line, ...split};
+  }
+
+  // The last word is the gap. Wrong answers come from the other lines' last words, then common replies.
+  function practice(rows) {
+    const endings = [...new Set(rows.map(r => r.parts.at(-1)))].slice(0, 4);
+    return rows.map(row => {
+      const blankIndex = row.parts.length - 1;
+      const right = row.parts[blankIndex];
+      const distractors = endings.filter(k => k !== right).slice(0, 3);
+      for (const extra of ['わかります', 'ちがいます', 'おねがいします', 'すみません']) {
+        if (distractors.length < 3 && right !== extra && !distractors.includes(extra)) distractors.push(extra);
+      }
+      return {blankIndex, distractors};
+    });
   }
 
   // A pasted pair provides a sentence translation, not a word-by-word gloss.
@@ -107,18 +128,13 @@
     const island = {id, name, level, kana:'わたしの しま', description: rows[0].english.slice(0, 150),
       icon:'leaf', color:'#9dbb8d', track:'personal'};
     const ids = new Set([id]);
-    const endings = [...new Set(rows.map(r => r.parts.at(-1)))].slice(0, 4);
+    const gaps = practice(rows);
     const sentences = rows.map((row, i) => {
       const tokens = makeTokens(row, romanise);
-      const blankIndex = tokens.length - 1;
-      const right = tokens[blankIndex].kana;
-      const distractors = endings.filter(k => k !== right).slice(0, 3);
-      for (const extra of ['わかります', 'ちがいます', 'おねがいします', 'すみません']) {
-        if (distractors.length < 3 && right !== extra && !distractors.includes(extra)) distractors.push(extra);
-      }
+      const {blankIndex, distractors} = gaps[i];
       const sentence = {id:id + '-' + i, islandId:id, level, english:row.english,
         ttsText:row.parts.join('') + row.end, tokens, blankIndex, distractors,
-        patternNote: row.note || 'Say this in your own words, then change one detail and try it again.'};
+        patternNote: row.note || DEFAULT_NOTE};
       try {
         return {...validateSentence(sentence, ids), level};
       } catch (error) {
@@ -128,5 +144,5 @@
     return {island, sentences};
   }
 
-  window.RIBuilder = Object.freeze({modal, create});
+  window.RIBuilder = Object.freeze({modal, create, splitKana, makeTokens, practice, NOTE:DEFAULT_NOTE});
 })();

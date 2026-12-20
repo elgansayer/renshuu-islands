@@ -9,7 +9,7 @@ const src = path.join(root, 'src');
 let html = fs.readFileSync(path.join(src, 'page.html'), 'utf8');
 const css = ['style','builder','journey','academy','kanji'].map(n=>fs.readFileSync(path.join(src,n+'.css'),'utf8')).join('\n');
 html = html.replace('@@STYLE@@', () => `<style>\n${css}\n</style>`);
-for (const name of ['data', 'book', 'papers', 'builder', 'atlas', 'dictionary', 'exam', 'journey', 'art', 'engine', 'background', 'characters', 'kanji', 'walk', 'progress', 'app']) {
+for (const name of ['data', 'book', 'papers', 'builder', 'pack', 'atlas', 'dictionary', 'exam', 'journey', 'art', 'engine', 'background', 'characters', 'kanji', 'walk', 'progress', 'app']) {
   const js = name==='book' ? courseScript() : name==='papers'?paperScript(): fs.readFileSync(path.join(src, name + '.js'), 'utf8');
   new vm.Script(js, { filename: name + '.js' });
   html = html.replace('@@' + name.toUpperCase() + '@@', () => `<script>\n${js}\n</script>`);

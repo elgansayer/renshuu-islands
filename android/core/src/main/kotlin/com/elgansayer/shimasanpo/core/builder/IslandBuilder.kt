@@ -56,12 +56,32 @@ object IslandBuilder {
     private val LATIN_OR_NUMBER = Regex("[\\p{sc=Latin}\\p{N}]")
     const val EXAMPLE = "I take the train. | でんしゃ に のります。\nI get off at Ueno. | うえの で おります。 | で marks the place."
 
+    const val NOTE = "Say this in your own words, then change one detail and try it again."
+
     data class Result(val island: JsonObject, val sentences: List<JsonObject>)
-    private data class Row(val english: String, val parts: List<String>, val note: String, val end: String, val line: Int, val key: String)
+    /** Kana split into word tiles, the sentence ending and a key for spotting repeats. */
+    data class Split(val parts: List<String>, val end: String, val key: String)
+    /** The gap of a practice question and its wrong answers. */
+    data class Gap(val blankIndex: Int, val distractors: List<String>)
+    private data class Row(val english: String, val note: String, val line: Int, val split: Split) {
+        val parts get() = split.parts
+    }
 
     private fun cleanName(name: String) = Normalizer.normalize(name, Normalizer.Form.NFKC).trim().replace(Regex("\\s+"), " ").lowercase()
     private fun sentenceKey(kana: String) = Normalizer.normalize(kana, Normalizer.Form.NFKC).replace(Regex("[\\s。、・！？!?…]"), "")
     private fun nfc(s: String) = Normalizer.normalize(s, Normalizer.Form.NFC)
+
+    /** Kana as typed becomes word tiles plus the sentence ending (`splitKana` in builder.js). Shared with island pack import. */
+    fun splitKana(reading: String): Split {
+        val kana = Normalizer.normalize(reading, Normalizer.Form.NFKC).replace("...", "…").replace(Regex("\\.$"), "。")
+        if (!KANA.matches(kana) || !SYLLABLE.containsMatchIn(kana)) throw BackupException("The second column needs Japanese in hiragana or katakana.")
+        if (kana.length > 1999) throw BackupException("Shorten the Japanese to fewer than 2,000 characters.")
+        val parts = kana.replace(Regex("[。！？!?]+$"), "").trim().replace(Regex("\\s+([。、!?…・])"), "$1").split(Regex("\\s+"))
+        if (parts.size > 50 || parts.any { it.length > 250 }) throw BackupException("Use up to 50 words per row, each no longer than 250 characters.")
+        if (parts.any { !SYLLABLE.containsMatchIn(it) }) throw BackupException("Join punctuation to the word it belongs to.")
+        val end = if (kana.endsWith("?")) "？" else if (kana.endsWith("!")) "！" else "。"
+        return Split(parts, end, sentenceKey(kana))
+    }
 
     private fun parseLine(raw: String, line: Int): Row {
         fun fail(message: String): Nothing = throw BackupException("Line $line. $message")
@@ -74,28 +94,39 @@ object IslandBuilder {
         if (cols.any { UNSAFE.containsMatchIn(it) }) fail("Use plain text without angle brackets or control characters.")
         if (!LATIN_OR_NUMBER.containsMatchIn(english)) fail("Put the English meaning first.")
         if (english.length > 500 || note.length > 1000) fail("Keep the English within 500 characters and the note within 1,000.")
-        val kana = Normalizer.normalize(reading, Normalizer.Form.NFKC).replace("...", "…").replace(Regex("\\.$"), "。")
-        if (!KANA.matches(kana) || !SYLLABLE.containsMatchIn(kana)) fail("The second column needs Japanese in hiragana or katakana.")
-        if (kana.length > 1999) fail("Shorten the Japanese to fewer than 2,000 characters.")
-        val parts = kana.replace(Regex("[。！？!?]+$"), "").trim().replace(Regex("\\s+([。、!?…・])"), "$1").split(Regex("\\s+"))
-        if (parts.size > 50 || parts.any { it.length > 250 }) fail("Use up to 50 words per row, each no longer than 250 characters.")
-        if (parts.any { !SYLLABLE.containsMatchIn(it) }) fail("Join punctuation to the word it belongs to.")
-        val end = if (kana.endsWith("?")) "？" else if (kana.endsWith("!")) "！" else "。"
-        return Row(english, parts, note, end, line, sentenceKey(kana))
+        val split = try { splitKana(reading) } catch (e: BackupException) { fail(e.message ?: "") }
+        return Row(english, note, line, split)
     }
 
-    private fun tokens(row: Row): JsonArray {
+    /** The last word is the gap. Wrong answers come from the other lines' last words, then common replies. */
+    fun practice(lines: List<List<String>>): List<Gap> {
+        val endings = lines.map { it.last() }.distinct().take(4)
+        return lines.map { parts ->
+            val right = parts.last()
+            val distractors = endings.filter { it != right }.take(3).toMutableList()
+            for (extra in listOf("わかります", "ちがいます", "おねがいします", "すみません")) {
+                if (distractors.size < 3 && right != extra && extra !in distractors) distractors += extra
+            }
+            Gap(parts.lastIndex, distractors)
+        }
+    }
+
+    /**
+     * Word tiles for a pasted sentence (`makeTokens`). A pasted pair gives a sentence translation, not a
+     * word-by-word gloss, so each word gets an honest gap cue instead.
+     */
+    fun tokens(english: String, parts: List<String>): JsonArray {
         val particles = listOf("は", "を", "に", "で", "が", "と", "へ", "も", "の", "から", "まで")
-        return JsonArray(row.parts.mapIndexed { i, kana ->
+        return JsonArray(parts.mapIndexed { i, kana ->
             val particle = i > 0 && kana in particles
             val tts = if (particle) (mapOf("は" to "わ", "を" to "お", "へ" to "え")[kana] ?: kana) else kana
-            val cue = row.parts.mapIndexed { j, p -> if (j == i) "＿" else p }.joinToString(" ")
-            val meaning = if (row.parts.size == 1) row.english else if (cue.length <= 500) cue else "Part of your sentence"
+            val cue = parts.mapIndexed { j, p -> if (j == i) "＿" else p }.joinToString(" ")
+            val meaning = if (parts.size == 1) english else if (cue.length <= 500) cue else "Part of your sentence"
             val roman = Romanise(tts)
             buildJsonObject {
                 put("kana", kana)
                 put("romaji", if (roman.length <= 300) roman else "")
-                put("pos", if (particle) "particle" else if (row.parts.size == 1) "phrase" else "word")
+                put("pos", if (particle) "particle" else if (parts.size == 1) "phrase" else "word")
                 put("meaning", meaning)
                 put("tts", tts)
             }
@@ -128,8 +159,8 @@ object IslandBuilder {
             if (raw.isBlank()) return@forEachIndexed
             if (rows.size >= remaining) throw BackupException("You have room for ${maxOf(0, remaining)} more personal sentences.")
             val row = parseLine(raw, index + 1)
-            seen[row.key]?.let { throw BackupException("Line ${row.line} repeats the Japanese on line $it. Keep one copy.") }
-            seen[row.key] = row.line
+            seen[row.split.key]?.let { throw BackupException("Line ${row.line} repeats the Japanese on line $it. Keep one copy.") }
+            seen[row.split.key] = row.line
             rows += row
         }
         val used = (customIslands + customSentences).mapNotNull { (it["id"] as? JsonPrimitive)?.content }.toSet()
@@ -141,22 +172,17 @@ object IslandBuilder {
             put("id", id); put("name", cleanedName); put("level", level); put("kana", "わたしの しま")
             put("description", rows[0].english.take(150)); put("icon", "leaf"); put("color", "#9dbb8d"); put("track", "personal")
         }
-        val endings = rows.map { it.parts.last() }.distinct().take(4)
+        val gaps = practice(rows.map { it.parts })
         val ids = setOf(id)
         val sentenceIds = HashSet<String>()
         val sentences = rows.mapIndexed { i, row ->
-            val tk = tokens(row)
-            val blankIndex = tk.size - 1
-            val right = row.parts[blankIndex]
-            val distractors = endings.filter { it != right }.take(3).toMutableList()
-            for (extra in listOf("わかります", "ちがいます", "おねがいします", "すみません")) {
-                if (distractors.size < 3 && right != extra && extra !in distractors) distractors += extra
-            }
+            val tk = tokens(row.english, row.parts)
+            val (blankIndex, distractors) = gaps[i]
             val raw = buildJsonObject {
                 put("id", "$id-$i"); put("islandId", id); put("level", level); put("english", row.english)
-                put("ttsText", row.parts.joinToString("") + row.end); put("tokens", tk); put("blankIndex", blankIndex)
+                put("ttsText", row.parts.joinToString("") + row.split.end); put("tokens", tk); put("blankIndex", blankIndex)
                 put("distractors", JsonArray(distractors.map(::JsonPrimitive)))
-                put("patternNote", row.note.ifEmpty { "Say this in your own words, then change one detail and try it again." })
+                put("patternNote", row.note.ifEmpty { NOTE })
             }
             try {
                 WebNormaliser.validateSentence(raw, ids, sentenceIds)
@@ -165,12 +191,5 @@ object IslandBuilder {
             }
         }
         return Result(island, sentences)
-    }
-
-    /** `exportCSV()`: English, Kana, Romaji, Notes; every cell quoted; CRLF line ends. */
-    fun csv(lines: List<Sentence>): String {
-        fun q(v: String?) = "\"" + (v ?: "").replace("\"", "\"\"") + "\""
-        val rows = listOf(listOf("English", "Kana", "Romaji", "Notes")) + lines.map { listOf(it.english, it.kana, it.romaji, it.patternNote ?: "") }
-        return rows.joinToString("\r\n") { r -> r.joinToString(",") { q(it) } }
     }
 }

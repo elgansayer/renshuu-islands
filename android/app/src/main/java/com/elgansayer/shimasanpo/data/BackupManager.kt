@@ -9,8 +9,10 @@ import com.elgansayer.shimasanpo.core.backup.BackupException
 import com.elgansayer.shimasanpo.core.backup.BackupFile
 import com.elgansayer.shimasanpo.core.backup.UserState
 import com.elgansayer.shimasanpo.core.backup.WebNormaliser
+import com.elgansayer.shimasanpo.core.interop.IslandPack
 import com.elgansayer.shimasanpo.core.playback.Clock
 import com.elgansayer.shimasanpo.core.time.Days
+import kotlinx.serialization.json.JsonObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -31,7 +33,7 @@ class BackupManager(private val context: Context, private val ready: Ready, priv
     private val dir: File get() = File(context.filesDir, "backups").apply { mkdirs() }
 
     /** Reads at most [BackupFile.MAX_BYTES] + 1 bytes so an oversized file is rejected without loading it all. */
-    private fun readBounded(open: () -> java.io.InputStream?): ByteArray {
+    private fun readBounded(tooLarge: String = BackupFile.TOO_LARGE, open: () -> java.io.InputStream?): ByteArray {
         val input = open() ?: throw BackupException(BackupFile.UNREADABLE)
         input.use { s ->
             val out = ByteArrayOutputStream()
@@ -41,7 +43,7 @@ class BackupManager(private val context: Context, private val ready: Ready, priv
                 val n = s.read(buf)
                 if (n < 0) break
                 total += n
-                if (total > BackupFile.MAX_BYTES) throw BackupException(BackupFile.TOO_LARGE)
+                if (total > BackupFile.MAX_BYTES) throw BackupException(tooLarge)
                 out.write(buf, 0, n)
             }
             return out.toByteArray()
@@ -50,6 +52,11 @@ class BackupManager(private val context: Context, private val ready: Ready, priv
 
     suspend fun stage(uri: Uri, label: String): Staged = withContext(Dispatchers.IO) {
         stageBytes(readBounded { context.contentResolver.openInputStream(uri) }, label)
+    }
+
+    /** Reads and checks an island pack (spec/island-pack). Nothing is changed until the caller merges it. */
+    suspend fun readPack(uri: Uri): JsonObject = withContext(Dispatchers.IO) {
+        IslandPack.parse(readBounded(IslandPack.TOO_LARGE) { context.contentResolver.openInputStream(uri) })
     }
 
     suspend fun stageFile(file: File): Staged = withContext(Dispatchers.IO) { stageBytes(readBounded { file.inputStream() }, file.name) }

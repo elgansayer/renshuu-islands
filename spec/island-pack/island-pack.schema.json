@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elgansayer/renshuu-islands/blob/main/spec/island-pack/island-pack.schema.json",
+  "title": "Island Pack",
+  "description": "Study material shared between language apps. Version 1. See README.md in this folder.",
+  "type": "object",
+  "required": ["format", "version", "language", "app", "islands"],
+  "properties": {
+    "format": { "const": "island-pack" },
+    "version": { "const": 1 },
+    "language": { "$ref": "#/$defs/languageTag" },
+    "app": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/appId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "version": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "exportedAt": { "type": "string", "format": "date-time" },
+    "islands": { "type": "array", "minItems": 1, "maxItems": 300, "items": { "$ref": "#/$defs/island" } }
+  },
+  "$defs": {
+    "appId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$" },
+    "languageTag": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$" },
+    "label": { "type": "string", "maxLength": 20 },
+    "extra": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/appId" },
+      "additionalProperties": { "type": "object" }
+    },
+    "island": {
+      "type": "object",
+      "required": ["id", "name", "items"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kana": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "level": { "$ref": "#/$defs/label" },
+        "items": { "type": "array", "minItems": 1, "maxItems": 5000, "items": { "$ref": "#/$defs/item" } },
+        "extra": { "$ref": "#/$defs/extra" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "kind", "kana", "translation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["sentence", "word"] },
+        "kana": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "romaji": { "type": "string", "maxLength": 2000 },
+        "translation": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/languageTag" },
+          "additionalProperties": { "type": "string", "maxLength": 2000 }
+        },
+        "tokens": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/token" } },
+        "note": { "type": "string", "maxLength": 2000 },
+        "level": { "$ref": "#/$defs/label" },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "pattern": "^[^\\s\"]{1,60}$" }
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "work": { "type": "string", "maxLength": 200 },
+            "section": { "type": "string", "maxLength": 200 },
+            "location": { "type": "string", "maxLength": 200 },
+            "url": { "type": "string", "format": "uri", "maxLength": 500 }
+          }
+        },
+        "origin": {
+          "type": "object",
+          "required": ["app", "id"],
+          "properties": { "app": { "$ref": "#/$defs/appId" }, "id": { "$ref": "#/$defs/id" } }
+        },
+        "addedAt": { "type": "string", "format": "date-time" },
+        "extra": { "$ref": "#/$defs/extra" }
+      }
+    },
+    "token": {
+      "type": "object",
+      "required": ["kana"],
+      "properties": {
+        "kana": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "surface": { "type": "string", "maxLength": 250 },
+        "romaji": { "type": "string", "maxLength": 300 },
+        "gloss": { "type": "string", "maxLength": 500 },
+        "pos": { "type": "string", "maxLength": 80 }
+      }
+    }
+  }
+}
