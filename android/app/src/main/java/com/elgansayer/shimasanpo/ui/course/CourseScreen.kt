@@ -49,6 +49,7 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import com.elgansayer.shimasanpo.ui.ScreenHeader
 
 /**
  * The guided course (journey.js): island map by level, unit lessons, checks, spoken recall, the
@@ -140,10 +141,8 @@ fun CourseScreen(
 
 @Composable
 private fun TopBar(backLabel: String, caption: String?, onBack: () -> Unit, onStop: (() -> Unit)?) {
-    Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backLabel) }
-        Text(caption ?: "Course", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Ri.c.textSecondary, maxLines = 2)
-        if (onStop != null) QuietButton("Stop audio", onStop, icon = Icons.Filled.Stop)
+    ScreenHeader("Course journey", onBack = onBack, backLabel = backLabel, context = caption) {
+        if (onStop != null) IconButton(onStop) { Icon(Icons.Filled.Stop, contentDescription = "Stop audio") }
     }
 }
 

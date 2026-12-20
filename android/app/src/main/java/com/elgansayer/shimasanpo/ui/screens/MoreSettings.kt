@@ -64,6 +64,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.theme.ThemeMode
 import kotlinx.serialization.json.booleanOrNull
+import com.elgansayer.shimasanpo.ui.Page
 
 @Composable
 fun MoreScreen(model: AppModel, open: (String) -> Unit) {
@@ -147,62 +148,56 @@ fun SettingsScreen(model: AppModel, onBack: () -> Unit, open: (String) -> Unit) 
     LaunchedEffect(Unit) { cacheBytes = withContext(Dispatchers.IO) { model.graph.cache.sizeBytes() } }
     val kanji = (s.course["kanji"] as? JsonPrimitive)?.content == "true"
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
-            Kicker("Settings")
-            Heading("Settings", style = MaterialTheme.typography.headlineMedium)
-
-            RiCard {
-                Text("Display", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-                Text("Appearance", color = t.textPrimary)
-                val mode = ThemeMode.of(native.themeMode, s.setting("dark")?.booleanOrNull)
-                Choices(ThemeMode.entries.map { it to it.label }, mode, { m ->
-                    scope.launch { model.graph.prefs.update { it.copy(themeMode = m.key) } }
-                    // The web app has only light and dark; keep its setting in step for backups.
-                    if (m != ThemeMode.SYSTEM) model.update { it.withSetting("dark", m == ThemeMode.DARK) }
-                })
-                Toggle("Show kanji (with kana above)", kanji) { on -> model.update { it.withCourse("kanji", JsonPrimitive(on)) } }
-                Toggle("Show romaji", s.settingBool("romaji")) { on -> model.update { it.withSetting("romaji", on) } }
-                Text("Japanese text size", color = t.textPrimary)
-                Choices(listOf(30 to "Small", 44 to "Medium", 56 to "Large", 68 to "Largest"), listOf(30, 44, 56, 68).minBy { kotlin.math.abs(it - s.settingNumber("fontSize")) }, { v -> model.update { it.withSetting("fontSize", v) } })
-                Text("Android's own font size and display size settings also apply.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
-            }
-            ReminderCard(model)
-            RiCard {
-                Text("Practice", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-                Toggle("Play the Japanese after answering", s.settingBool("autoAudio")) { on -> model.update { it.withSetting("autoAudio", on) } }
-                Toggle("Listen only (no repeating aloud)", s.settingBool("inputOnly")) { on -> model.update { it.withSetting("inputOnly", on) } }
-                Text("Questions per practice round", color = t.textPrimary)
-                Choices(listOf("2" to "2", "5" to "5", "10" to "10", "continuous" to "Continuous"), s.settingString("practiceRound").ifEmpty { "2" }, { v -> model.update { it.withSetting("practiceRound", v) } })
-            }
-            com.elgansayer.shimasanpo.ui.lesson.LessonSettingsSection(model)
-            RiCard {
-                Text("Audio", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-                Text("Speaking speed", color = t.textPrimary)
-                Choices(listOf(0.7, 0.8, 0.9, 1.0, 1.1).map { it to "${(it * 100).toInt()}%" }, Math.round(s.settingNumber("speed") * 10) / 10.0, { v -> model.update { it.withSetting("speed", v) } })
-                Text("Lock screen and notification", color = t.textPrimary)
-                Choices(listOf("full" to "Show sentences", "private" to "Island and line only"), native.lockScreenText, { v -> scope.launch { model.graph.prefs.update { it.copy(lockScreenText = v) } } })
-                Toggle("Announce each phase to TalkBack", native.announcePhases) { on -> scope.launch { model.graph.prefs.update { it.copy(announcePhases = on) } } }
-                Text("Playback continues with the screen off. The app never keeps the screen awake.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
-                SecondaryButton("Voices", { open("voices") })
-            }
-            RiCard {
-                Text("Storage", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-                Text(
-                    "Spoken audio is cached so lines replay instantly: " + (if (cacheBytes < 0) "…" else "%.1f MB".format(cacheBytes / 1_048_576.0)) + " used.",
-                    color = t.textSecondary, style = MaterialTheme.typography.bodySmall,
-                )
-                Text("Cache limit", color = t.textPrimary)
-                Choices(listOf(100 to "100 MB", 300 to "300 MB", 1000 to "1 GB"), native.cacheCapMb, { v -> scope.launch { model.graph.prefs.update { it.copy(cacheCapMb = v) }; withContext(Dispatchers.IO) { model.graph.cache.trim() } } })
-                SecondaryButton("Clear audio cache", {
-                    scope.launch {
-                        withContext(Dispatchers.IO) { model.graph.cache.clear() }
-                        cacheBytes = withContext(Dispatchers.IO) { model.graph.cache.sizeBytes() }
-                        model.toast("Audio cache cleared. Clips in use were kept.")
-                    }
-                })
-            }
+    Page("Settings", onBack) {
+        RiCard {
+            Text("Display", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+            Text("Appearance", color = t.textPrimary)
+            val mode = ThemeMode.of(native.themeMode, s.setting("dark")?.booleanOrNull)
+            Choices(ThemeMode.entries.map { it to it.label }, mode, { m ->
+                scope.launch { model.graph.prefs.update { it.copy(themeMode = m.key) } }
+                // The web app has only light and dark; keep its setting in step for backups.
+                if (m != ThemeMode.SYSTEM) model.update { it.withSetting("dark", m == ThemeMode.DARK) }
+            })
+            Toggle("Show kanji (with kana above)", kanji) { on -> model.update { it.withCourse("kanji", JsonPrimitive(on)) } }
+            Toggle("Show romaji", s.settingBool("romaji")) { on -> model.update { it.withSetting("romaji", on) } }
+            Text("Japanese text size", color = t.textPrimary)
+            Choices(listOf(30 to "Small", 44 to "Medium", 56 to "Large", 68 to "Largest"), listOf(30, 44, 56, 68).minBy { kotlin.math.abs(it - s.settingNumber("fontSize")) }, { v -> model.update { it.withSetting("fontSize", v) } })
+            Text("Android's own font size and display size settings also apply.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+        }
+        ReminderCard(model)
+        RiCard {
+            Text("Practice", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+            Toggle("Play the Japanese after answering", s.settingBool("autoAudio")) { on -> model.update { it.withSetting("autoAudio", on) } }
+            Toggle("Listen only (no repeating aloud)", s.settingBool("inputOnly")) { on -> model.update { it.withSetting("inputOnly", on) } }
+            Text("Questions per practice round", color = t.textPrimary)
+            Choices(listOf("2" to "2", "5" to "5", "10" to "10", "continuous" to "Continuous"), s.settingString("practiceRound").ifEmpty { "2" }, { v -> model.update { it.withSetting("practiceRound", v) } })
+        }
+        com.elgansayer.shimasanpo.ui.lesson.LessonSettingsSection(model)
+        RiCard {
+            Text("Audio", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+            Text("Speaking speed", color = t.textPrimary)
+            Choices(listOf(0.7, 0.8, 0.9, 1.0, 1.1).map { it to "${(it * 100).toInt()}%" }, Math.round(s.settingNumber("speed") * 10) / 10.0, { v -> model.update { it.withSetting("speed", v) } })
+            Text("Lock screen and notification", color = t.textPrimary)
+            Choices(listOf("full" to "Show sentences", "private" to "Island and line only"), native.lockScreenText, { v -> scope.launch { model.graph.prefs.update { it.copy(lockScreenText = v) } } })
+            Toggle("Announce each phase to TalkBack", native.announcePhases) { on -> scope.launch { model.graph.prefs.update { it.copy(announcePhases = on) } } }
+            Text("Playback continues with the screen off. The app never keeps the screen awake.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+            SecondaryButton("Voices", { open("voices") })
+        }
+        RiCard {
+            Text("Storage", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
+            Text(
+                "Spoken audio is cached so lines replay instantly: " + (if (cacheBytes < 0) "…" else "%.1f MB".format(cacheBytes / 1_048_576.0)) + " used.",
+                color = t.textSecondary, style = MaterialTheme.typography.bodySmall,
+            )
+            Text("Cache limit", color = t.textPrimary)
+            Choices(listOf(100 to "100 MB", 300 to "300 MB", 1000 to "1 GB"), native.cacheCapMb, { v -> scope.launch { model.graph.prefs.update { it.copy(cacheCapMb = v) }; withContext(Dispatchers.IO) { model.graph.cache.trim() } } })
+            SecondaryButton("Clear audio cache", {
+                scope.launch {
+                    withContext(Dispatchers.IO) { model.graph.cache.clear() }
+                    cacheBytes = withContext(Dispatchers.IO) { model.graph.cache.sizeBytes() }
+                    model.toast("Audio cache cleared. Clips in use were kept.")
+                }
+            })
         }
     }
 }

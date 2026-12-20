@@ -46,8 +46,6 @@ internal fun ExamHome(ctl: ExamController, e: ExamsState) {
     val r = e.active
     val t = Ri.c
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Kicker("JLPT practice · N5 to N2")
-        Heading("Exam centre", style = MaterialTheme.typography.headlineMedium)
         if (r == null) PrimaryButton("Quick diagnostic", { ctl.start(c::diagnostic) })
         else PrimaryButton("Resume ${r.level}", { ctl.resume() })
     }

@@ -44,11 +44,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -185,34 +183,32 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
     }
 }
 
-/** Segmented choice with real radio semantics (TalkBack reads "selected, 2 of 3"). */
+/** A quieter filled action: the second most important action in an area. */
 @Composable
-fun <T> Choices(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+fun TonalButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
     val t = Ri.c
-    androidx.compose.foundation.layout.FlowRow(
-        modifier.fillMaxWidth().clip(Radius.md).background(t.surface3).padding(Space.xs),
-        horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalArrangement = Arrangement.spacedBy(Space.xs),
+    Button(
+        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md,
+        colors = ButtonDefaults.buttonColors(containerColor = t.primaryContainer, contentColor = t.onPrimaryContainer),
     ) {
-        for ((value, label) in options) {
-            val on = value == selected
-            Box(
-                Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(Radius.sm)
-                    .background(if (on) t.primaryContainer else Color.Transparent)
-                    .then(if (on) Modifier.border(1.dp, t.primary, Radius.sm) else Modifier)
-                    .androidSelectable(on) { onSelect(value) }
-                    .padding(horizontal = Space.md, vertical = Space.sm),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) t.onPrimaryContainer else t.textSecondary, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium)
-            }
-        }
+        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(Space.sm)) }
+        Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 
-fun Modifier.androidSelectable(selected: Boolean, onClick: () -> Unit): Modifier =
-    this.selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+/** An action that deletes or resets something. Pair it with [ConfirmDialog] unless it can be undone. */
+@Composable
+fun DangerButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
+    val t = Ri.c
+    OutlinedButton(
+        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md,
+        border = BorderStroke(1.dp, if (enabled) t.danger else t.borderSubtle),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = t.danger, disabledContentColor = t.textSecondary.copy(alpha = 0.6f)),
+    ) {
+        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(Space.sm)) }
+        Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+}
 
 @Composable
 fun Dot(color: Color, size: Dp = 8.dp) {

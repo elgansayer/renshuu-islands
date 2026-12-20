@@ -56,6 +56,7 @@ import com.elgansayer.shimasanpo.ui.theme.Ri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.Page
 
 /**
  * The Lab (app.js 602 `labView`, 634 topic form, 601 sound hooks): build a kana-only listening
@@ -69,9 +70,7 @@ fun LabScreen(model: AppModel, onBack: () -> Unit) {
     val s by model.learner.collectAsStateWithLifecycle()
     val t = Ri.c
 
-    AiPage(onBack) {
-        Kicker("Lab")
-        Heading("Make your next listen feel familiar.", style = MaterialTheme.typography.headlineMedium)
+    Page("Lab", onBack) {
         Text("Bring a Japanese podcast or video transcript, or a topic. Get a kana-only island of useful sentences and vocabulary before you listen.", color = t.textSecondary)
         GeminiConnection(model, conn)
         StatusLine(session.error, color = t.warning)

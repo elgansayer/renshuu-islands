@@ -40,6 +40,7 @@ import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
 import com.elgansayer.shimasanpo.ui.theme.JA
+import com.elgansayer.shimasanpo.ui.Page
 
 /**
  * The kana coach (app.js 603 `coachView`): a one-minute monologue reviewed by the AI, or a relaxed
@@ -55,9 +56,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
     val t = Ri.c
     val chatMode = session.chatMode
 
-    AiPage(onBack) {
-        Kicker("Kana coach")
-        Heading(if (chatMode) "Keep the conversation going." else "A minute in your own words.", style = MaterialTheme.typography.headlineMedium)
+    Page("Kana coach", onBack, context = if (chatMode) "Keep the conversation going." else "A minute in your own words.") {
         Choices(listOf(false to "One-minute speak", true to "Conversation"), chatMode, { mode ->
             capture.cancel()
             model.preview.stop()

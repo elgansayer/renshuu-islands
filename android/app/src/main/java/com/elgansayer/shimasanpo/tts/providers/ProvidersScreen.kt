@@ -86,6 +86,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.text.DateFormat
 import java.util.Date
 import com.elgansayer.shimasanpo.ui.theme.Space
+import com.elgansayer.shimasanpo.ui.Page
 
 private const val SAMPLE_JA = "こんにちは。きょうも いっしょに れんしゅう しましょう。"
 private const val SAMPLE_EN = "Hello. Let's practise together today."
@@ -118,53 +119,48 @@ fun ProvidersScreen(model: AppModel, onBack: () -> Unit) {
     }
     val t = Ri.c
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconButton(onBack, Modifier.semantics { contentDescription = "Back" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
-            Kicker("Voice providers")
-            Heading("Connected voices", style = MaterialTheme.typography.headlineMedium)
-            Text(
-                "Lessons use the voice on this phone unless you choose another. Choose a voice below and its setup opens: " +
-                    "agree to its terms, add your key if it needs one, and it is used from then on. It receives only the text of the lines you play. " +
-                    "Your voice choice is saved with your progress; keys and agreements stay on this phone.",
-                color = t.textSecondary,
-            )
-            val s = state ?: return@Column
-            val selected = ProviderId.fromWeb(learner.settingString("provider"))
-            // The provider whose setup is open, and one the learner chose before it was ready.
-            var shownWeb by rememberSaveable { mutableStateOf(selected?.web) }
-            var pendingWeb by rememberSaveable { mutableStateOf<String?>(null) }
-            val shown = shownWeb?.let { ProviderId.fromWeb(it) }
-            val pending = pendingWeb?.let { ProviderId.fromWeb(it) }
-            val ready = { p: ProviderId -> s.consented(p) && (!p.needsKey || p in savedKeys) }
+    Page("Online voices", onBack) {
+        Text(
+            "Lessons use the voice on this phone unless you choose another. Choose a voice below and its setup opens: " +
+                "agree to its terms, add your key if it needs one, and it is used from then on. It receives only the text of the lines you play. " +
+                "Your voice choice is saved with your progress; keys and agreements stay on this phone.",
+            color = t.textSecondary,
+        )
+        val s = state ?: return@Page
+        val selected = ProviderId.fromWeb(learner.settingString("provider"))
+        // The provider whose setup is open, and one the learner chose before it was ready.
+        var shownWeb by rememberSaveable { mutableStateOf(selected?.web) }
+        var pendingWeb by rememberSaveable { mutableStateOf<String?>(null) }
+        val shown = shownWeb?.let { ProviderId.fromWeb(it) }
+        val pending = pendingWeb?.let { ProviderId.fromWeb(it) }
+        val ready = { p: ProviderId -> s.consented(p) && (!p.needsKey || p in savedKeys) }
 
-            // Finishing the setup of a chosen voice switches lessons to it.
-            val pendingReady = pending != null && ready(pending)
-            LaunchedEffect(pendingReady) {
-                if (pending != null && pendingReady) {
-                    pendingWeb = null
-                    if (saveWebSetting(model, "provider", pending.web) == null) model.toast("Lessons now use ${pending.label}.")
-                }
-            }
-
-            LessonVoicePanel(selected, pending, savedKeys, s) { p ->
-                shownWeb = p?.web
+        // Finishing the setup of a chosen voice switches lessons to it.
+        val pendingReady = pending != null && ready(pending)
+        LaunchedEffect(pendingReady) {
+            if (pending != null && pendingReady) {
                 pendingWeb = null
-                when {
-                    p == null -> saveWebSetting(model, "provider", "browser")
-                    ready(p) -> saveWebSetting(model, "provider", p.web)
-                    else -> { pendingWeb = p.web }
-                }
+                if (saveWebSetting(model, "provider", pending.web) == null) model.toast("Lessons now use ${pending.label}.")
             }
+        }
 
-            shown?.let { p ->
-                val info = ProviderCatalog.of(p)
-                ProviderPanel(
-                    model = model, info = info, prefs = prefs, state = s, learner = learner, selected = selected,
-                    keySaved = p in savedKeys, playing = playing, providers = providers, scope = scope,
-                    onKeysChanged = { keysChanged++ },
-                )
+        LessonVoicePanel(selected, pending, savedKeys, s) { p ->
+            shownWeb = p?.web
+            pendingWeb = null
+            when {
+                p == null -> saveWebSetting(model, "provider", "browser")
+                ready(p) -> saveWebSetting(model, "provider", p.web)
+                else -> { pendingWeb = p.web }
             }
+        }
+
+        shown?.let { p ->
+            val info = ProviderCatalog.of(p)
+            ProviderPanel(
+                model = model, info = info, prefs = prefs, state = s, learner = learner, selected = selected,
+                keySaved = p in savedKeys, playing = playing, providers = providers, scope = scope,
+                onKeysChanged = { keysChanged++ },
+            )
         }
     }
 }
