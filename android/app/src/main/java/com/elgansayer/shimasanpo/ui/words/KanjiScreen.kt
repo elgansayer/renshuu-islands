@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -309,14 +308,14 @@ private fun LazyListScope.hub(
                 )
                 Spacer(Modifier.height(Space.md))
                 // Side by side only when each picker has room for "All characters"; stacked on phones.
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalArrangement = Arrangement.spacedBy(Space.md)) {
+                PickerRow(minWidth = 220.dp) { each ->
                     Picker(
                         "Collection", KanjiSource.entries.filter { it != KanjiSource.SET || page.set.isNotEmpty() }.map { it to it.label }, page.source,
-                        { go(page.copy(source = it, title = "", page = 0)) }, Modifier.weight(1f).widthIn(min = 220.dp),
+                        { go(page.copy(source = it, title = "", page = 0)) }, each,
                     )
                     Picker(
                         "Level", listOf("all" to "All levels") + index.levels.map { it to it }, page.level,
-                        { go(page.copy(level = it, page = 0)) }, Modifier.weight(1f).widthIn(min = 220.dp),
+                        { go(page.copy(level = it, page = 0)) }, each,
                     )
                 }
                 Spacer(Modifier.height(Space.md))

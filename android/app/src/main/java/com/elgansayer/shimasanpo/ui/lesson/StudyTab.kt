@@ -82,6 +82,7 @@ import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.toggleFavourite
 import com.elgansayer.shimasanpo.ui.words.Jp
 import com.elgansayer.shimasanpo.ui.words.Picker
+import com.elgansayer.shimasanpo.ui.words.PickerRow
 
 /** Session state of the Study tab (the web's `ui.stage`, `ui.index`, `ui.peek`, `ui.word`). */
 @Stable
@@ -278,9 +279,8 @@ private fun StudyCard(
                 Icon(Icons.AutoMirrored.Filled.VolumeUp, null)
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm), modifier = Modifier.padding(top = Space.sm)) {
-            // Equal shares of each row: one picker per row on narrow phones, all three on a tablet.
-            val pick = Modifier.weight(1f).widthIn(min = 150.dp)
+        // Equal shares of each row: two then one on a phone, all three on a tablet, one each with large text.
+        PickerRow(Modifier.padding(top = Space.sm)) { pick ->
             Picker("Repeat", listOf(1 to "1 time", 2 to "2 times", 3 to "3 times", 5 to "5 times"), s.settingNumber("shadowReps").toInt(), { v ->
                 runner.stop(); model.update { LessonRules.withSetting(it, "shadowReps", v) }
             }, pick)
