@@ -30,6 +30,8 @@ DIST     := dist
 AAB      = $(DIST)/shima-sanpo-$(VERSION).aab
 PY       := uv run -q --python 3.12 --with google-auth --with requests
 PUBLISH  := $(PY) python -I $(ANDROID)/tools/play_publish.py
+BUNDLETOOL_JAR ?= $(HOME)/.local/opt/bundletool/bundletool.jar
+SIGNING  := $(or $(GRADLE_USER_HOME),$(HOME)/.gradle)/gradle.properties
 
 .PHONY: help test test-device test-publish build install install-release uninstall devices pair connect \
         logs bundle publish listing art tag clean need-version
@@ -87,6 +89,24 @@ connect: ## Connect to a paired phone over Wi-Fi: PHONE=ip:port, then use SERIAL
 logs: ## Follow the app's log on the phone (it must be running)
 	pid=$$($(ADB_S) shell pidof -s $(PACKAGE) | tr -d '\r') || { echo "Shima Sanpo is not running."; exit 1; }
 	$(ADB_S) logcat --pid="$$pid"
+
+install-bundle: bundle ## Install the Play bundle split for this phone, as Play delivers it, via bundletool (VERSION=x.y.z)
+	[ -f "$(BUNDLETOOL_JAR)" ] || { echo "No bundletool at $(BUNDLETOOL_JAR): download bundletool-all-*.jar from github.com/google/bundletool/releases there, or pass BUNDLETOOL_JAR=path."; exit 1; }
+	prop() { sed -n "s/^$$1=//p" "$(SIGNING)" | tail -1; }
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT
+	(umask 077; prop riStorePassword > "$$tmp/store"; prop riKeyPassword > "$$tmp/key")
+	device=$(if $(SERIAL),--device-id=$(SERIAL))
+	java -jar "$(BUNDLETOOL_JAR)" build-apks --bundle=$(AAB) --output="$$tmp/app.apks" \
+	  --connected-device $$device --adb="$(ADB)" --ks="$$(prop riStoreFile)" \
+	  --ks-key-alias="$$(prop riKeyAlias)" --ks-pass=file:"$$tmp/store" --key-pass=file:"$$tmp/key"
+	if ! out=$$(java -jar "$(BUNDLETOOL_JAR)" install-apks --apks="$$tmp/app.apks" $$device --adb="$(ADB)" 2>&1); then
+	  echo "$$out"
+	  case "$$out" in *UPDATE_INCOMPATIBLE*) echo "A debug build (another signing key) is installed. Back up in the app, then 'make uninstall' first.";; esac
+	  case "$$out" in *VERSION_DOWNGRADE*) echo "A newer version code is installed. Use a higher VERSION, or 'make uninstall' first.";; esac
+	  exit 1
+	fi
+	$(ADB_S) shell am start -n $(PACKAGE)/.MainActivity >/dev/null
+	echo "Installed the $(VERSION) bundle ($(VERSION_CODE)) as Play would split it for this device."
 
 # ---- Google Play ----------------------------------------------------------------------------
 
