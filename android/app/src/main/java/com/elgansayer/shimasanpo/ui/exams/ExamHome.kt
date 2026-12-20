@@ -61,29 +61,29 @@ internal fun ExamHome(ctl: ExamController, e: ExamsState) {
     if (r == null) PrimaryButton("Quick diagnostic", { ctl.start(c::diagnostic) })
     else PrimaryButton("Resume ${r.level}", { ctl.resume() })
 
-    // The level choice: the selected tile is filled, has a thicker edge and a tick.
+    // The level choice, each in its level's colour: the selected tile is filled, has a thicker edge and a tick.
     FlowRow(
         Modifier.fillMaxWidth().selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm),
     ) {
         ExamCentre.LEVELS.forEachIndexed { i, k ->
             val on = k == l
-            val ink = if (on) t.onPrimaryContainer else t.textPrimary
+            val accent = t.level(k)
             Column(
                 Modifier.weight(1f).widthIn(min = 150.dp).heightIn(min = 48.dp)
                     .clip(Radius.md)
-                    .background(if (on) t.primaryContainer else t.surface1)
-                    .border(if (on) 2.dp else 1.dp, if (on) t.primary else t.borderStrong, Radius.md)
+                    .background(if (on) accent.container else t.surface1)
+                    .border(if (on) 2.dp else 1.dp, if (on) accent.fg else t.borderStrong, Radius.md)
                     .selectable(on, role = Role.RadioButton) { ctl.act { c.setLevel(it, k) } }
                     .padding(Space.md),
                 verticalArrangement = Arrangement.spacedBy(Space.xs),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(k, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = ink)
-                    if (on) Icon(Icons.Filled.CheckCircle, null, Modifier.size(24.dp), tint = ink)
+                    Text(k, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = accent.fg)
+                    if (on) Icon(Icons.Filled.CheckCircle, null, Modifier.size(24.dp), tint = accent.fg)
                 }
-                Text("${ExamCentre.times(k).sum()} min", style = MaterialTheme.typography.bodyMedium, color = if (on) ink else t.textSecondary)
-                Text(ExamCentre.SUBTITLES[i], style = MaterialTheme.typography.bodyMedium, color = ink)
+                Text("${ExamCentre.times(k).sum()} min", style = MaterialTheme.typography.bodyMedium, color = if (on) t.textPrimary else t.textSecondary)
+                Text(ExamCentre.SUBTITLES[i], style = MaterialTheme.typography.bodyMedium, color = t.textPrimary)
             }
         }
     }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -306,19 +308,24 @@ private fun LazyListScope.hub(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 )
                 Spacer(Modifier.height(Space.md))
-                Row(horizontalArrangement = Arrangement.spacedBy(Space.md)) {
+                // Side by side only when each picker has room for "All characters"; stacked on phones.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalArrangement = Arrangement.spacedBy(Space.md)) {
                     Picker(
                         "Collection", KanjiSource.entries.filter { it != KanjiSource.SET || page.set.isNotEmpty() }.map { it to it.label }, page.source,
-                        { go(page.copy(source = it, title = "", page = 0)) }, Modifier.weight(1f),
+                        { go(page.copy(source = it, title = "", page = 0)) }, Modifier.weight(1f).widthIn(min = 220.dp),
                     )
                     Picker(
                         "Level", listOf("all" to "All levels") + index.levels.map { it to it }, page.level,
-                        { go(page.copy(level = it, page = 0)) }, Modifier.weight(1f),
+                        { go(page.copy(level = it, page = 0)) }, Modifier.weight(1f).widthIn(min = 220.dp),
                     )
                 }
                 Spacer(Modifier.height(Space.md))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-                    Text("${count(n)} characters · ${pool.count(bank::known)} unlocked", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
+                // The button moves under the count when both do not fit on one line.
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("${count(n)} characters · ${pool.count(bank::known)} unlocked", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
                     if (n > 0) PrimaryButton("Study up to 5", { act { journey.batch(page, bank, model.today(), exams) } })
                 }
                 Spacer(Modifier.height(Space.md))
