@@ -79,6 +79,15 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     fun today(): String = ready.value?.repo?.today() ?: ""
 
+    /** Native: `SystemClock.elapsedRealtime()` of the last touch, for the study-time clock. */
+    @Volatile var lastTouchMs: Long = 0L
+
+    /** Native: adds practice time to today's activity. */
+    fun addStudyTime(seconds: Double) = update { s ->
+        val day = ready.value?.repo?.today() ?: return@update s
+        com.elgansayer.shimasanpo.core.session.WalkActions.addStudyTime(s, day, seconds)
+    }
+
     /** A completed Japanese line heard outside the island player (preview, study listening). */
     fun creditListen(lineId: String, kind: String) = update { s ->
         val day = ready.value?.repo?.today() ?: return@update s

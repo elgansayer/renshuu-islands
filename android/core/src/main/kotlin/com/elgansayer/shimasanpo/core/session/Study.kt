@@ -56,15 +56,20 @@ object Study {
 
     enum class Grade { MISSED, HARD, EASY }
 
-    /** `gradeRecall`: self-rated speaking (0..3) and a recall touch. Never a listening credit. */
-    fun gradeRecall(st: UserState, id: String, grade: Grade, hinted: Boolean, day: String): UserState {
+    /**
+     * `gradeRecall`: self-rated speaking (0..3) and a recall touch. Never a listening credit.
+     * Native addition: [elapsedMs], the time from the prompt to the reveal, is kept on the progress
+     * record ([Progress.recordRecallTime]).
+     */
+    fun gradeRecall(st: UserState, id: String, grade: Grade, hinted: Boolean, day: String, elapsedMs: Long? = null): UserState {
         val cur = st.speaking[id] ?: 0
         val next = when (grade) {
             Grade.MISSED -> 0
             Grade.HARD -> maxOf(1, cur - 1)
             Grade.EASY -> if (hinted) cur else minOf(3, cur + 1)
         }
-        return WalkActions.touch(st.copy(speaking = st.speaking + (id to next)), "recall", id, day)
+        val progress = Progress.recordRecallTime(st.progress, id, grade == Grade.MISSED, grade == Grade.EASY, hinted, elapsedMs, day)
+        return WalkActions.touch(st.copy(speaking = st.speaking + (id to next), progress = progress), "recall", id, day)
     }
 
     /** Builder check: the placed kana sequence equals the sentence's token sequence. */

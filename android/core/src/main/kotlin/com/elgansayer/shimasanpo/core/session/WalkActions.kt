@@ -12,6 +12,7 @@ import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.walk.Phase
 import com.elgansayer.shimasanpo.core.walk.Route
 import com.elgansayer.shimasanpo.core.walk.WalkMode
+import com.elgansayer.shimasanpo.core.walk.WalkSettings
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -67,6 +68,13 @@ object WalkActions {
         return touch(s.copy(progress = progress, passes = passes), kind, lineId, day)
     }
 
+    /** Native: adds practice time to [day] (player, study screens, logged outside listening). */
+    fun addStudyTime(s: UserState, day: String, seconds: Double): UserState {
+        if (!Days.isDate(day) || seconds <= 0) return s
+        val row = (s.activity[day] ?: DayActivity()).addSeconds(seconds)
+        return s.copy(activity = s.activity + (day to row))
+    }
+
     /** app.js `touch(kind, id)`. */
     fun touch(s: UserState, kind: String, id: String, day: String): UserState {
         val row = (s.activity[day] ?: DayActivity()).touch(kind, id)
@@ -88,5 +96,28 @@ object WalkActions {
             )
             if (learnerTurn) c.copy(gapMs = c.gapMs + extra) else c
         }
+    }
+
+    /** Spoken before a speaking break; the silence that follows is the learner's turn. */
+    fun talkPrompt(seconds: Int): String {
+        val span = when (seconds) { 30 -> "half a minute"; 60 -> "a minute"; else -> "${seconds / 60} minutes" }
+        return "Speaking break. Talk about what you just heard, in Japanese, for $span. Use the sentences you know."
+    }
+
+    const val TALK_END = "Back to listening."
+
+    /**
+     * Native addition (off by default): after every [WalkSettings.talkEvery] lines of the route, a
+     * spoken English prompt, [WalkSettings.talkSeconds] of silence for the learner to talk, then a
+     * short cue before the next line. The break uses [Phase.TALK], so it never credits the line.
+     * English-only preview routes get no break because nothing Japanese was heard.
+     */
+    fun withTalkBreak(clips: List<Clip>, routeIndex: Int, walk: WalkSettings): List<Clip> {
+        val every = walk.talkEvery
+        if (every <= 0 || clips.isEmpty() || (walk.mode == WalkMode.LISTEN && walk.englishOnly)) return clips
+        if ((routeIndex + 1) % every != 0) return clips
+        return clips +
+            Clip(talkPrompt(walk.talkSeconds), Lang.EN, walk.talkSeconds * 1000, "Talk about it", Phase.TALK) +
+            Clip(TALK_END, Lang.EN, maxOf(walk.gap, 1000), "Next line", Phase.TALK)
     }
 }

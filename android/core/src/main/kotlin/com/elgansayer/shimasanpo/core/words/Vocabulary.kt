@@ -35,7 +35,8 @@ enum class WordFilter(val key: String, val label: String) {
 /** `[due, step, last]` for one skill of one word. */
 data class Review(val due: String, val step: Int, val last: String)
 
-data class WordRecord(val parked: Boolean = false, val reviews: Map<Skill, Review> = emptyMap())
+/** [misses] is native only: wrong answers in word drills, across skills, never reset. */
+data class WordRecord(val parked: Boolean = false, val reviews: Map<Skill, Review> = emptyMap(), val misses: Int = 0)
 
 /** Read view of `S.dictionary` (`{wordId: {parked?, meaning?, reading?, listening?}}`). */
 class WordBank(val rows: Map<String, WordRecord>) {
@@ -46,10 +47,16 @@ class WordBank(val rows: Map<String, WordRecord>) {
     fun anyDue(id: String, today: String): Boolean = Skill.entries.any { due(id, it, today) }
     /** Correct on at least two separate days (`step >= 2`). */
     fun checked(id: String, skill: Skill): Boolean = (review(id, skill)?.step ?: -1) >= 2
+    fun misses(id: String): Int = rows[id]?.misses ?: 0
+    /** A word that keeps slipping: missed at least [STICKY_MISSES] times. */
+    fun sticky(id: String): Boolean = misses(id) >= STICKY_MISSES
 
     companion object {
         /** Review intervals in days by step. */
         val STEPS = listOf(0, 1, 3, 7, 14, 30, 60)
+        /** Misses after which a memory hook is suggested. */
+        const val STICKY_MISSES = 3
+        const val MAX_MISSES = 9999
 
         fun from(json: JsonObject): WordBank = WordBank(json.mapNotNull { (id, v) -> (v as? JsonObject)?.let { id to parse(it) } }.toMap())
 
@@ -62,12 +69,14 @@ class WordBank(val rows: Map<String, WordRecord>) {
                 val last = (t.getOrNull(2) as? JsonPrimitive)?.contentOrNull ?: return@mapNotNull null
                 s to Review(due, step, last)
             }.toMap(),
+            misses = (o["misses"] as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull?.coerceIn(0, MAX_MISSES) ?: 0,
         )
 
         /** The web entry shape; `parked` only when true. Empty rows are omitted by the caller. */
         fun entryJson(r: WordRecord): JsonObject = buildJsonObject {
             if (r.parked) put("parked", true)
             for (s in Skill.entries) r.reviews[s]?.let { v -> put(s.key, buildJsonArray { add(JsonPrimitive(v.due)); add(JsonPrimitive(v.step)); add(JsonPrimitive(v.last)) }) }
+            if (r.misses > 0) put("misses", r.misses)
         }
 
         /**
@@ -87,13 +96,18 @@ class WordBank(val rows: Map<String, WordRecord>) {
             val before = (dict[id] as? JsonObject)?.let(::parse) ?: WordRecord()
             val after = change(before)
             val out = LinkedHashMap(dict)
-            if (!after.parked && after.reviews.isEmpty()) out.remove(id) else out[id] = entryJson(after)
+            if (!after.parked && after.reviews.isEmpty() && after.misses == 0) out.remove(id) else out[id] = entryJson(after)
             return JsonObject(out)
         }
 
         /** Records an answer for [skill] in `S.dictionary`, returning the new object. */
         fun answer(dict: JsonObject, id: String, skill: Skill, right: Boolean, today: String): JsonObject =
-            edit(dict, id) { r -> r.copy(reviews = r.reviews + (skill to nextReview(r.reviews[skill], right, today))) }
+            edit(dict, id) { r ->
+                r.copy(
+                    reviews = r.reviews + (skill to nextReview(r.reviews[skill], right, today)),
+                    misses = if (right) r.misses else minOf(MAX_MISSES, r.misses + 1),
+                )
+            }
 
         /** "I know this" / "Bring back". */
         fun togglePark(dict: JsonObject, id: String): JsonObject = edit(dict, id) { it.copy(parked = !it.parked) }
@@ -176,6 +190,18 @@ class Vocabulary(val entries: List<VocabWord>, val lines: List<LineRef>) {
     /** Words due for review in [level] (map indicator "n vocabulary reviews due"). */
     fun dueCount(bank: WordBank, level: String, today: String): Int =
         entries.count { it.level == level && !bank.parked(it.id) && bank.anyDue(it.id, today) }
+
+    /**
+     * Native addition: words that keep slipping (see [WordBank.sticky]) and have no memory hook in
+     * [mnemonics] (keyed by kana), most missed first, at most [limit].
+     */
+    fun sticky(bank: WordBank, mnemonics: Map<String, String>, limit: Int = 20): List<VocabWord> =
+        bank.rows.asSequence()
+            .filter { (_, r) -> r.misses >= WordBank.STICKY_MISSES && !r.parked }
+            .mapNotNull { (id, r) -> byId[id]?.let { it to r.misses } }
+            .filter { (w, _) -> mnemonics[w.k].isNullOrBlank() }
+            .sortedWith(compareByDescending<Pair<VocabWord, Int>> { it.second }.thenBy { it.first.id })
+            .take(limit).map { it.first }.toList()
 
     fun summary(bank: WordBank): VocabSummary = VocabSummary(
         entries.size, bank.rows.values.count { it.parked },

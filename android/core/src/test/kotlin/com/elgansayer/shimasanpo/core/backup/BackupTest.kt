@@ -149,7 +149,7 @@ class BackupTest {
         val s = WebNormaliser.normalise(parseObject(legacyFixture), ids).state
         val o = RiJson.parseToJsonElement(BackupFile.webExport(s, 0).removePrefix("\uFEFF")).jsonObject
         assertEquals(listOf("activeIslandId", "tab", "settings", "comprehension", "speaking", "favorites", "passes", "mnemonics", "vocabMissed",
-            "customIslands", "customSentences", "activity", "progress", "storyProgress", "savedAt", "course", "exams", "dictionary", "walk", "kanji", "version", "exportedAt"), o.keys.toList())
+            "customIslands", "customSentences", "activity", "progress", "storyProgress", "savedAt", "course", "exams", "dictionary", "walk", "kanji", "listening", "version", "exportedAt"), o.keys.toList())
         assertTrue(o["settings"]!!.jsonObject.keys.none { it.endsWith("Key") })
     }
 }

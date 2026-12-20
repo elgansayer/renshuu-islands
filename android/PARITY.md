@@ -14,6 +14,7 @@ How this was built: web items were collected by grep of the sources named in the
 - Native test is a path under `core/src/test`, `app/src/test` or `app/src/androidTest` (shown as `core-test/...`, `app-test/...`, `android-test/...`).
 - Result: `pass` means every native test named in that row was found in the JUnit XML results of the final run and passed. `pass (whole suite)` means the row names a test class but no single test, and every test in that class passed. Results come from `core/build/test-results/test`, `app/build/test-results/testDebugUnitTest` and the instrumented XML for both emulators in `evidence/connected-emulator-*/`. `tools/parity-check.py` checks them against the names in this table. Rows that name a device script (`tools/web-roundtrip/run.sh`, `tools/media-keys.sh`, `tools/device-soak.sh`) are checked against that script's saved evidence in `evidence/`, which must have no FAIL line. On the final run it confirmed all 242 `pass` rows: 192 by named tests, 47 by whole suites and 3 by device-script evidence. A pass shows the native test passed. It does not show that the test asserts everything the web item does (see "closest" above). `MISSING` means no native feature was found by grep. `N/A` means a web-only concern. `MISSING (no native test)` means the feature exists but no matching native test was found.
 - `IMPROVED:` marks an intentional native improvement.
+- Shorts-review branch (`feat/shorts-review-gaps`, 20 December 2026): core 278 tests, app unit 4, lint with no issues, and the 14 instrumented tests on API 26 all passed. The instrumented tests were not rerun on API 37, and the device scripts were not rerun. The `evidence/` files still come from the final run below.
 - Final run (20 December 2026, see `docs/TEST-RESULTS.md`): core 254 tests, app unit 4, instrumented 14 on API 37 and 14 on API 26, then 15 on API 37 after the voice setup change (`evidence/connected-emulator-5554-provider-setup/`). All passed, with 0 failures and 0 errors. Lint found no issues. Device scripts on the same build: website round trip 25/25 device checks (including the next-day reopen) and 7/7 website checks on each emulator, media keys 7/7 on each, and a 60-minute screen-off soak on API 37 with 3/3 checks and 13/13 samples asleep and playing (12 in Doze deep idle, 1 in a Doze maintenance window).
 
 ## 1. First run and voices
@@ -382,6 +383,11 @@ Names are shortened from `web/tests/*.test.mjs` (line numbers are the `test(` li
 | core-test/providers/LocalVoiceServerTest.kt `onlyLoopbackAddressesAreAccepted` | Local server safety | pass |
 | android-test/MigrationTest.kt, android-test/BackupImportTest.kt | Room migration, import preview, rollback | pass (whole suite) |
 | core-test/words/ScheduleEdgesTest.kt | DST, midnight and leap-day review intervals | pass (whole suite) |
+| core-test/session/ShortsReviewRulesTest.kt | Native addition (shorts review, December 2026): speaking breaks, answer timer and "said at once", question and answer pairs, repeat-until-clean rounds, practice minutes and the minutes goal | pass (whole suite) |
+| core-test/playback/LessonEngineTest.kt `speakingBreakPlaysAfterTheLineWithoutHoldingBackItsCredit` | A speaking break never credits a line and does not delay the bookmark | pass |
+| core-test/progress/ListeningLogTest.kt | Native addition: native-listening log (validation, backup round trip, trend) and the daily reminder time, including a daylight-saving gap | pass (whole suite) |
+| core-test/words/StickyWordsTest.kt | Native addition: word-drill misses, sticky-word memory-hook suggestions, backup round trip | pass (whole suite) |
+| core-test/ai/OwnListTest.kt | Native addition: AI list translation in batches of 20, topic questions, question and answer lines, "Add all corrections" island (mock server only) | pass (whole suite) |
 
 ## Missing in native
 

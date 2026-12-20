@@ -59,6 +59,7 @@ class AppUiTest {
             "Vocabulary" to "Word list, search and drills",
             "Kanji journey" to "Learn kanji",
             "Exam centre" to "Quick diagnostic",
+            "Native listening" to "Real Japanese, a few minutes at a time.",
             "New personal island" to null,
             "Coach (optional AI)" to "A minute in your own words.",
             "Lab (optional AI)" to "Make your next listen feel familiar.",

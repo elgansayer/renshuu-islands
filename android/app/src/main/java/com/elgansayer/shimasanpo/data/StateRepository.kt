@@ -185,7 +185,7 @@ class StateRepository(
         private const val TAG = "StateRepository"
         val SECTION_KEYS = listOf(
             "settings", "favorites", "mnemonics", "vocabMissed", "customIslands", "customSentences",
-            "storyProgress", "course", "exams", "dictionary", "walk", "kanji",
+            "storyProgress", "course", "exams", "dictionary", "walk", "kanji", "listening",
         )
         val COUNTER_KINDS = listOf("comprehension", "speaking", "passes")
     }

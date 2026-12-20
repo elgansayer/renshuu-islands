@@ -72,6 +72,8 @@ class BackupManager(private val context: Context, private val ready: Ready, priv
         staged.native?.let { n ->
             // Voice choices are device-specific; keep this device's voices, take the rest.
             prefs.update { n.copy(onboardingDone = true, jaEngine = keepVoices.jaEngine, jaVoice = keepVoices.jaVoice, enEngine = keepVoices.enEngine, enVoice = keepVoices.enVoice) }
+            // The backup may turn the daily reminder on or change its time.
+            com.elgansayer.shimasanpo.notify.Reminders.scheduleDaily(context, prefs.current())
         }
         prefs.saveCheckpoint(null)
         return safety

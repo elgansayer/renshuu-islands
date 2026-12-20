@@ -367,6 +367,15 @@ fun RoutineEditor(model: AppModel) {
         Choices(listOf(WalkScope.ALL to "All islands", WalkScope.LEVEL to "This level", WalkScope.ISLAND to "This island"), w.scope, { v -> walk { it.copy(scope = v) } })
         Toggle("Mix my personal islands into the course", w.mix) { on -> walk { it.copy(mix = on) } }
         Toggle("Announce each island's name in English", w.announce) { on -> walk { it.copy(announce = on) } }
+        Label("Speaking breaks")
+        Choices(WalkSettings.TALK_EVERY_CHOICES.map { it to if (it == 0) "Off" else "Every $it lines" }, w.talkEvery, { v -> walk { it.copy(talkEvery = v) } })
+        if (w.talkEvery > 0) {
+            Choices(WalkSettings.TALK_SECONDS_CHOICES.map { it to if (it < 60) "$it s" else "${it / 60} min" }, w.talkSeconds, { v -> walk { it.copy(talkSeconds = v) } })
+        }
+        Text(
+            "A pause to talk about what you just heard, in Japanese, using the sentences you know. Say it as if you were leaving a voice message.",
+            style = MaterialTheme.typography.bodySmall, color = t.muted,
+        )
         Toggle("More speaking time for long sentences", native.longSentenceTime) { on -> scope.launch { model.graph.prefs.update { it.copy(longSentenceTime = on) } } }
         Label("Speaking speed")
         Choices(listOf(0.7, 0.8, 0.9, 1.0, 1.1).map { it to "${(it * 100).toInt()}%" }, Math.round(s.settingNumber("speed") * 10) / 10.0, { v -> model.update { it.withSetting("speed", v) } })

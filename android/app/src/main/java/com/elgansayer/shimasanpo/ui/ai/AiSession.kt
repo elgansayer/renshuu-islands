@@ -62,8 +62,18 @@ class AiSession(app: Application) : AndroidViewModel(app) {
     val noteDrafts = mutableStateMapOf<String, String>()
     var lastIslandId by mutableStateOf<String?>(null)
 
-    private fun <T> withAI(model: AppModel, work: suspend (GeminiText, AiAccess, String) -> T, onSuccess: (T) -> Unit) {
-        if (busy) return
+    // Native additions to the Lab: the learner's own list, and questions about a topic
+    var ownList by mutableStateOf("")
+    var questionTopic by mutableStateOf("")
+    val questions = mutableStateListOf<CoachLine>()
+    /** The learner's English answer for each question, by index in [questions]. */
+    val answers = mutableStateMapOf<Int, String>()
+
+    // Native addition to the Coach: hands-free turns
+    var handsFree by mutableStateOf(false)
+
+    private fun <T> withAI(model: AppModel, work: suspend (GeminiText, AiAccess, String) -> T, onFailure: () -> Unit = {}, onSuccess: (T) -> Unit) {
+        if (busy) { onFailure(); return }
         busy = true
         error = null
         job = viewModelScope.launch {
@@ -77,8 +87,10 @@ class AiSession(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: AiFailure) {
                 error = e.message
+                onFailure()
             } catch (_: Exception) {
                 error = "The AI service is unavailable. Check your connection and the AI helper settings."
+                onFailure()
             } finally {
                 busy = false
             }
@@ -109,17 +121,30 @@ class AiSession(app: Application) : AndroidViewModel(app) {
         withAI(model, { c, a, _ -> c.coach(text, a) }) { coachResults.clear(); coachResults.addAll(it) }
     }
 
-    /** `send-chat` (app.js 660). */
-    fun send(model: AppModel) {
+    /**
+     * `send-chat` (app.js 660). [onReplyDone] runs once however the turn ends: true when the
+     * reply played to the end, false when it was stopped or nothing was sent (hands-free turns
+     * listen again only after a completed reply).
+     */
+    fun send(model: AppModel, onReplyDone: ((played: Boolean) -> Unit)? = null) {
         val text = currentText()
-        if (text.isEmpty()) { model.toast("Say or type a turn first."); return }
+        if (text.isEmpty()) { model.toast("Say or type a turn first."); onReplyDone?.invoke(false); return }
         val history = chat.map { ChatTurn(it.role, it.ttsText) } + ChatTurn("user", text)
-        withAI(model, { c, a, level -> c.chat(history, level, a) }) { r ->
+        withAI(model, { c, a, level -> c.chat(history, level, a) }, { onReplyDone?.invoke(false) }) { r ->
             chat += ChatEntry("user", SpeechRules.visibleTurn(text), "", text)
             chat += ChatEntry("assistant", r.kana, r.english, r.ttsText)
             coachText = ""
             spoken = ""
-            play(model, "chat/${chat.lastIndex}", r.ttsText)
+            play(model, "chat/${chat.lastIndex}", r.ttsText, onReplyDone)
+        }
+    }
+
+    /** Native: hands-free starts with the coach's greeting when the conversation is empty. */
+    fun greet(model: AppModel, onReplyDone: ((played: Boolean) -> Unit)? = null) {
+        if (chat.isNotEmpty()) { onReplyDone?.invoke(true); return }
+        withAI(model, { c, a, level -> c.chat(emptyList(), level, a) }, { onReplyDone?.invoke(false) }) { r ->
+            chat += ChatEntry("assistant", r.kana, r.english, r.ttsText)
+            play(model, "chat/${chat.lastIndex}", r.ttsText, onReplyDone)
         }
     }
 
@@ -127,12 +152,27 @@ class AiSession(app: Application) : AndroidViewModel(app) {
     fun endChat(model: AppModel) {
         val text = chat.filter { it.role == "user" }.joinToString("\n") { it.ttsText }
         if (text.isEmpty()) return
-        withAI(model, { c, a, _ -> c.coach(text, a) }) { coachResults.clear(); coachResults.addAll(it); chatMode = false }
+        withAI(model, { c, a, _ -> c.coach(text, a, AiPrompts.CONVERSATION_CORRECTIONS) }) { coachResults.clear(); coachResults.addAll(it); chatMode = false; handsFree = false }
     }
 
     /** `chat-play` and `coach-audio`: the learner's chosen voice, no listening credit. */
-    fun play(model: AppModel, key: String, ttsText: String) =
-        model.preview.play(key, listOf(PreviewPlayer.Part(ttsText, Lang.JA, null)))
+    fun play(model: AppModel, key: String, ttsText: String, onDone: ((completed: Boolean) -> Unit)? = null) =
+        model.preview.play(key, listOf(PreviewPlayer.Part(ttsText, Lang.JA, null)), onDone)
+
+    /** Native: every suggestion becomes one new personal island, so a whole conversation can be practised. */
+    fun addAllCorrections(model: AppModel) {
+        if (model.ready.value == null) return
+        val now = model.learner.value
+        val lines = coachResults.toList()
+        if (lines.isEmpty()) return
+        val name = "Conversation " + model.today()
+        val level = now.courseLevel
+        val seed = AiIslands.idSeed(System.currentTimeMillis())
+        val added = try { AiIslands.addLines(now, name, lines, level, seed) } catch (e: AiFailure) { model.toast(e.message ?: "These sentences could not be added."); return }
+        model.update { s -> runCatching { AiIslands.addLines(s, name, lines, level, seed).state }.getOrDefault(s) }
+        lastIslandId = added.islandId
+        model.toast("Added ${added.count} ${if (added.count == 1) "sentence" else "sentences"} to $name.")
+    }
 
     /** `coach-add` (app.js 788): the correction becomes a sentence on the active island. */
     fun addCorrection(model: AppModel, line: CoachLine) {
@@ -183,6 +223,33 @@ class AiSession(app: Application) : AndroidViewModel(app) {
             return
         }
         withAI(model, { c, a, _ -> c.generateIsland(request, a) }) { addIsland(model, it) }
+    }
+
+    /** Native: the learner's own list, translated line for line into one island. */
+    fun translateOwnList(model: AppModel) {
+        val lines = AiPrompts.listLines(ownList)
+        try { AiPrompts.checkList(lines) } catch (e: AiFailure) { error = e.message; return }
+        withAI(model, { c, a, level -> c.translateList(lines, topicLevel ?: level, a) }) { addIsland(model, it); ownList = "" }
+    }
+
+    /** Native: questions a Japanese speaker might ask about [questionTopic]. */
+    fun askQuestions(model: AppModel) {
+        val topic = questionTopic.trim()
+        if (topic.isEmpty()) { error = "Describe a topic first."; return }
+        withAI(model, { c, a, level -> c.questions(topic, topicLevel ?: level, a) }) { qs ->
+            questions.clear(); questions.addAll(qs); answers.clear()
+        }
+    }
+
+    /** Native: the answered questions become a question-and-answer island. */
+    fun buildAnswers(model: AppModel) {
+        val lines = AiPrompts.qaLines(questions.mapIndexed { i, q -> q.english to (answers[i] ?: "") })
+        if (lines.isEmpty()) { error = "Answer at least one question in English first."; return }
+        try { AiPrompts.checkList(lines) } catch (e: AiFailure) { error = e.message; return }
+        withAI(model, { c, a, level -> c.translateList(lines, topicLevel ?: level, a) }) { island ->
+            addIsland(model, island)
+            questions.clear(); answers.clear(); questionTopic = ""
+        }
     }
 
     /** app.js 656 `addGenerated`. */

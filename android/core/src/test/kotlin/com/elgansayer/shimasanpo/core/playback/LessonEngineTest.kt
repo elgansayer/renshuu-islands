@@ -1,5 +1,6 @@
 package com.elgansayer.shimasanpo.core.playback
 
+import com.elgansayer.shimasanpo.core.session.WalkActions
 import com.elgansayer.shimasanpo.core.support.FakeRenderer
 import com.elgansayer.shimasanpo.core.support.FakeSink
 import com.elgansayer.shimasanpo.core.support.TestData
@@ -47,7 +48,8 @@ class LessonEngineTest {
         val rec = Recorder()
         val planner = LinePlanner { r, i, starting ->
             val s = r.lines[i]
-            ClipPlanner.clips(walk, PracticeSettings(), s, r.sections[s.islandId]?.let { Section(it.island, it.firstLine) }, starting)
+            val clips = ClipPlanner.clips(walk, PracticeSettings(), s, r.sections[s.islandId]?.let { Section(it.island, it.firstLine) }, starting)
+            WalkActions.withTalkBreak(clips, i, walk)
         }
         val engine = LessonEngine(scope.backgroundScope, VirtualClock(scope), renderer, sink, rec)
         fun load(index: Int = 0, play: Boolean = true) = engine.load(route, planner, 1f, index, 0, play)
@@ -96,6 +98,27 @@ class LessonEngineTest {
         assertEquals(0, rig.engine.state.value.visibleIndex)
         assertTrue(rig.engine.state.value.inGap)
         assertEquals(1, rig.engine.state.value.bookmarkIndex)
+    }
+
+    @Test fun speakingBreakPlaysAfterTheLineWithoutHoldingBackItsCredit() = runTest {
+        val walk = guided.copy(talkEvery = 1, talkSeconds = 30)
+        val r = route(walk)
+        val rig = Rig(this, walk, r)
+        val clips = rig.planner.clips(r, 0, true)
+        assertEquals(listOf(Phase.TALK, Phase.TALK), clips.takeLast(2).map { it.phase })
+        rig.load()
+        val s = r.lines[0]
+        val ja = dur(s.ttsText); val en = dur(s.english)
+        advanceTimeBy(50 + ja + 2000 + en + 5000 + ja + 10); runCurrent()
+        // The line is credited and the bookmark moves when the last Japanese clip ends, before the break.
+        assertEquals(listOf(Phase.MODEL, Phase.FINISH), rig.rec.heard.map { it.phase })
+        assertEquals(r.lines[1].id to false, rig.rec.bookmarks.last())
+        val starts = rig.sink.starts().size
+        advanceTimeBy(clips.sumOf { dur(it.text) + it.gapMs } + 1_000); runCurrent()
+        val played = rig.sink.starts().drop(starts).map { it.id }
+        assertTrue(played.any { it.contains(".s.0.${clips.size - 2}") })
+        assertTrue(played.any { it.contains(".s.1.0") })
+        assertTrue(rig.rec.heard.none { it.phase == Phase.TALK })
     }
 
     @Test fun pauseInAnswerGapResumesTheRemainderOfTheSameExercise() = runTest {
