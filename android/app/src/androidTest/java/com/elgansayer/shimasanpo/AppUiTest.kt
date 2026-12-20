@@ -63,7 +63,7 @@ class AppUiTest {
             "Lab (optional AI)" to "Lab",
         )
         val settings = listOf(
-            "Voices" to "Offline voices",
+            "Offline voices" to "Offline voices",
             "Online voices (optional)" to "Online voices",
             "Backup & restore" to "Backup & restore",
         )

@@ -151,7 +151,7 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
         } }
         Section("Voices") {
             LinkCard {
-                LinkRow("Voices", "Offline Japanese and English voices", Icons.Filled.RecordVoiceOver) { open("voices") }
+                LinkRow("Offline voices", "Japanese and English voices on this phone", Icons.Filled.RecordVoiceOver) { open("voices") }
                 HorizontalDivider(color = t.borderSubtle)
                 LinkRow("Online voices (optional)", "Only with your consent and your own key", Icons.Filled.Cloud) { open("providers") }
             }
