@@ -27,7 +27,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -63,7 +62,6 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
     val s by model.learner.collectAsStateWithLifecycle()
     val native by model.native.collectAsStateWithLifecycle()
     val context = LocalContext.current.applicationContext
-    val scope = rememberCoroutineScope()
     val t = Ri.c
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     // Rating step: the minutes to log, or null when not rating.
@@ -74,16 +72,25 @@ fun ListeningScreen(model: AppModel, onBack: () -> Unit, openLab: () -> Unit) {
     val endsAt = native.listeningEndsAt
     val running = endsAt > 0 && now < endsAt
     val finished = endsAt in 1..now
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    // Allowed after the timer started: post the countdown that could not be shown before.
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) model.graph.scope.launch {
+            val end = model.graph.prefs.current().listeningEndsAt
+            if (end > System.currentTimeMillis()) Reminders.scheduleListening(context, end)
+        }
+    }
 
     LaunchedEffect(endsAt) {
         while (endsAt > 0) { now = System.currentTimeMillis(); if (now >= endsAt) break; delay(1000) }
     }
     LaunchedEffect(finished) { if (finished && rating == null) rating = native.listeningMinutes }
 
+    // The app scope, so leaving the screen at once cannot drop the saved end time behind the alarm.
     fun setTimer(endAt: Long, m: Int) {
-        scope.launch { model.graph.prefs.update { it.copy(listeningEndsAt = endAt, listeningMinutes = m) } }
-        Reminders.scheduleListening(context, endAt)
+        model.graph.scope.launch {
+            model.graph.prefs.update { it.copy(listeningEndsAt = endAt, listeningMinutes = m) }
+            Reminders.scheduleListening(context, endAt)
+        }
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {

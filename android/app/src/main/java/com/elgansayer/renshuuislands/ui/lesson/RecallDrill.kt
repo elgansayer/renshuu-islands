@@ -86,8 +86,11 @@ private fun RecallCards(
     var round by rememberSaveable { mutableIntStateOf(1) }
     var reveal by remember { mutableStateOf(false) }
     var hint by remember { mutableStateOf(false) }
-    var grades by remember { mutableStateOf(listOf<Study.Grade>()) }
-    var results by remember { mutableStateOf(listOf<RecallRounds.Result>()) }
+    // This round's grades, kept across rotation: one "GRADE<tab>clean<tab>lineId" entry per line.
+    var log by rememberSaveable { mutableStateOf("") }
+    val entries = remember(log) { log.lineSequence().filter { it.isNotEmpty() }.map { it.split('\t', limit = 3) }.toList() }
+    val grades = entries.map { Study.Grade.valueOf(it[0]) }
+    val results = entries.map { RecallRounds.Result(it[2], it[1] == "1") }
     // The answer clock: started when the prompt is ready, stopped at the reveal.
     var startedAt by remember { mutableLongStateOf(0L) }
     var elapsed by remember { mutableStateOf<Long?>(null) }
@@ -96,7 +99,7 @@ private fun RecallCards(
     if (queue.isEmpty() || (pairs == null && studyDeck.isEmpty())) { EmptyNote("Start with a few sentences."); return }
 
     fun restart(next: List<String>, nextRound: Int) {
-        queue = next; at = 0; round = nextRound; grades = emptyList(); results = emptyList(); reveal = false; hint = false
+        queue = next; at = 0; round = nextRound; log = ""; reveal = false; hint = false
     }
 
     if (at >= queue.size) {
@@ -188,8 +191,7 @@ private fun RecallCards(
                     model.update { st -> Study.gradeRecall(st, target.id, g, usedHint, model.today(), ms) }
                     if (g == Study.Grade.EASY && usedHint) model.toast("Saved as supported practice. Try without a hint when you are ready.")
                     if (g == Study.Grade.MISSED) queue = queue.toMutableList().also { it.add(minOf(at + 3, it.size), id) }
-                    grades = grades + g
-                    results = results + RecallRounds.Result(id, RecallRounds.clean(g, usedHint))
+                    log += "${g.name}\t${if (RecallRounds.clean(g, usedHint)) 1 else 0}\t$id\n"
                     at++; reveal = false; hint = false
                 })
             }

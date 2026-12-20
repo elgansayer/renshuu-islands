@@ -68,10 +68,14 @@ class SpeechCapture internal constructor(
     internal var requestPermission: () -> Unit = {}
     /**
      * Native hands-free turns: when true, transcription ends at the first pause after speech and
-     * [onTurnEnd] receives the turn, instead of listening on until Finish.
+     * [onTurnEnd] receives the turn, instead of listening on until Finish. It receives null when
+     * the session ends without a turn (silence, an error, no permission), so the caller never waits
+     * for a turn that will not come. [cancel] reports nothing.
      */
     internal var singleTurn: Boolean = false
-    internal var onTurnEnd: (String) -> Unit = {}
+    internal var onTurnEnd: (String?) -> Unit = {}
+
+    private fun noTurn() { if (singleTurn && mode == CaptureMode.TRANSCRIBE) onTurnEnd(null) }
 
     val choice: RecognizerChoice get() = RecognizerPolicy.choose(availability.onDevice, lacksJapanese, availability.online, onlineConsented)
     val busy: Boolean get() = listening || waiting
@@ -90,8 +94,8 @@ class SpeechCapture internal constructor(
     fun start() {
         if (busy) return
         when (choice) {
-            RecognizerChoice.NONE -> { status = if (mode == CaptureMode.MIC_CHECK) SpeechRules.MIC_UNSUPPORTED else SpeechRules.TRANSCRIBE_UNSUPPORTED; return }
-            RecognizerChoice.NEEDS_CONSENT -> { status = NEEDS_CONSENT; return }
+            RecognizerChoice.NONE -> { status = if (mode == CaptureMode.MIC_CHECK) SpeechRules.MIC_UNSUPPORTED else SpeechRules.TRANSCRIBE_UNSUPPORTED; noTurn(); return }
+            RecognizerChoice.NEEDS_CONSENT -> { status = NEEDS_CONSENT; noTurn(); return }
             else -> Unit
         }
         beforeStart()
@@ -109,6 +113,7 @@ class SpeechCapture internal constructor(
         if (!granted) {
             gate.ended(t)
             status = if (mode == CaptureMode.MIC_CHECK) SpeechRules.MIC_PERMISSION else PERMISSION_TRANSCRIBE
+            noTurn()
             return
         }
         begin(t)
@@ -119,6 +124,7 @@ class SpeechCapture internal constructor(
         val rec = try { JapaneseRecognizer(context, onDevice, callbacks(t)) } catch (_: Exception) {
             gate.ended(t)
             status = unavailable()
+            noTurn()
             return
         }
         recognizer = rec
@@ -149,7 +155,7 @@ class SpeechCapture internal constructor(
             segments += text
             val joined = SpeechRules.join(segments)
             status = onText(joined) ?: SpeechRules.capturedStatus(joined)
-            if (singleTurn && joined.isNotBlank()) { end(t, null); onTurnEnd(joined); return }
+            if (singleTurn && joined.isNotBlank()) { end(t, null); return }
             if (wanted && seconds < SpeechRules.LIMIT_SECONDS) relisten(t) else end(t, null)
         }
 
@@ -181,6 +187,7 @@ class SpeechCapture internal constructor(
         stopHardware()
         if (message != null) status = message
         else if (mode == CaptureMode.TRANSCRIBE && segments.isEmpty()) status = SpeechRules.TRANSCRIBE_PAUSED
+        if (singleTurn && mode == CaptureMode.TRANSCRIBE) onTurnEnd(SpeechRules.join(segments).takeIf { it.isNotBlank() })
     }
 
     /** "Finish speaking": the service still returns what it heard. */

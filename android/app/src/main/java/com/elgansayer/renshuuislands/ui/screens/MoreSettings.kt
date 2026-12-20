@@ -98,10 +98,10 @@ fun MoreScreen(model: AppModel, open: (String) -> Unit) {
 private fun ReminderCard(model: AppModel) {
     val native by model.native.collectAsStateWithLifecycle()
     val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
-    val scope = rememberCoroutineScope()
     val t = Ri.c
     fun change(f: (com.elgansayer.renshuuislands.data.NativeSettings) -> com.elgansayer.renshuuislands.data.NativeSettings) {
-        scope.launch {
+        // The app scope, so leaving the screen cannot drop the save between it and the alarm.
+        model.graph.scope.launch {
             model.graph.prefs.update(f)
             com.elgansayer.renshuuislands.notify.Reminders.scheduleDaily(context, model.graph.prefs.current())
         }

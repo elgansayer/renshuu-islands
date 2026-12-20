@@ -72,8 +72,8 @@ class AiSession(app: Application) : AndroidViewModel(app) {
     // Native addition to the Coach: hands-free turns
     var handsFree by mutableStateOf(false)
 
-    private fun <T> withAI(model: AppModel, work: suspend (GeminiText, AiAccess, String) -> T, onSuccess: (T) -> Unit) {
-        if (busy) return
+    private fun <T> withAI(model: AppModel, work: suspend (GeminiText, AiAccess, String) -> T, onFailure: () -> Unit = {}, onSuccess: (T) -> Unit) {
+        if (busy) { onFailure(); return }
         busy = true
         error = null
         job = viewModelScope.launch {
@@ -87,8 +87,10 @@ class AiSession(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: AiFailure) {
                 error = e.message
+                onFailure()
             } catch (_: Exception) {
                 error = "The AI service is unavailable. Check your connection and the AI helper settings."
+                onFailure()
             } finally {
                 busy = false
             }
@@ -120,14 +122,15 @@ class AiSession(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * `send-chat` (app.js 660). [onReplyDone] runs when the reply has played (hands-free turns
-     * start listening again there).
+     * `send-chat` (app.js 660). [onReplyDone] runs once however the turn ends: true when the
+     * reply played to the end, false when it was stopped or nothing was sent (hands-free turns
+     * listen again only after a completed reply).
      */
-    fun send(model: AppModel, onReplyDone: (() -> Unit)? = null) {
+    fun send(model: AppModel, onReplyDone: ((played: Boolean) -> Unit)? = null) {
         val text = currentText()
-        if (text.isEmpty()) { model.toast("Say or type a turn first."); return }
+        if (text.isEmpty()) { model.toast("Say or type a turn first."); onReplyDone?.invoke(false); return }
         val history = chat.map { ChatTurn(it.role, it.ttsText) } + ChatTurn("user", text)
-        withAI(model, { c, a, level -> c.chat(history, level, a) }) { r ->
+        withAI(model, { c, a, level -> c.chat(history, level, a) }, { onReplyDone?.invoke(false) }) { r ->
             chat += ChatEntry("user", SpeechRules.visibleTurn(text), "", text)
             chat += ChatEntry("assistant", r.kana, r.english, r.ttsText)
             coachText = ""
@@ -137,9 +140,9 @@ class AiSession(app: Application) : AndroidViewModel(app) {
     }
 
     /** Native: hands-free starts with the coach's greeting when the conversation is empty. */
-    fun greet(model: AppModel, onReplyDone: (() -> Unit)? = null) {
-        if (chat.isNotEmpty()) { onReplyDone?.invoke(); return }
-        withAI(model, { c, a, level -> c.chat(emptyList(), level, a) }) { r ->
+    fun greet(model: AppModel, onReplyDone: ((played: Boolean) -> Unit)? = null) {
+        if (chat.isNotEmpty()) { onReplyDone?.invoke(true); return }
+        withAI(model, { c, a, level -> c.chat(emptyList(), level, a) }, { onReplyDone?.invoke(false) }) { r ->
             chat += ChatEntry("assistant", r.kana, r.english, r.ttsText)
             play(model, "chat/${chat.lastIndex}", r.ttsText, onReplyDone)
         }
@@ -153,8 +156,8 @@ class AiSession(app: Application) : AndroidViewModel(app) {
     }
 
     /** `chat-play` and `coach-audio`: the learner's chosen voice, no listening credit. */
-    fun play(model: AppModel, key: String, ttsText: String, onDone: (() -> Unit)? = null) =
-        model.preview.play(key, listOf(PreviewPlayer.Part(ttsText, Lang.JA, null)), onDone?.let { f -> { _: Boolean -> f() } })
+    fun play(model: AppModel, key: String, ttsText: String, onDone: ((completed: Boolean) -> Unit)? = null) =
+        model.preview.play(key, listOf(PreviewPlayer.Part(ttsText, Lang.JA, null)), onDone)
 
     /** Native: every suggestion becomes one new personal island, so a whole conversation can be practised. */
     fun addAllCorrections(model: AppModel) {

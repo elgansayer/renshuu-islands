@@ -100,7 +100,7 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
                     },
                     { if (chatMode) session.send(model) else session.review(model) },
                     icon = Icons.Filled.AutoAwesome,
-                    enabled = !session.busy && !capture.busy,
+                    enabled = !session.busy && !capture.busy && !session.handsFree,
                 )
                 if (chatMode && session.chat.isNotEmpty()) SecondaryButton("Finish & review", { session.endChat(model) }, enabled = !session.busy && !capture.busy)
             }
@@ -123,23 +123,51 @@ fun CoachScreen(model: AppModel, onBack: () -> Unit) {
 @Composable
 private fun HandsFree(model: AppModel, session: AiSession, capture: SpeechCapture) {
     val view = androidx.compose.ui.platform.LocalView.current
-    fun listen() { if (session.handsFree) capture.start() }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    fun stop(message: String? = null) {
+        if (!session.handsFree) return
+        session.handsFree = false
+        capture.cancel()
+        message?.let(model::toast)
+    }
+    // Every turn ends here exactly once. The microphone opens again only after the coach's reply
+    // played to the end while the app is in view; anything else ends hands-free, so it never
+    // waits silently or picks up the coach's own voice.
+    fun next(replyPlayed: Boolean) {
+        if (!session.handsFree) return
+        if (replyPlayed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) capture.start() else stop()
+    }
     androidx.compose.runtime.SideEffect {
         capture.singleTurn = session.handsFree
-        capture.onTurnEnd = { if (session.handsFree) session.send(model) { listen() } }
+        capture.onTurnEnd = { turn ->
+            when {
+                !session.handsFree -> Unit
+                turn == null -> stop("Hands-free paused after a silence. Turn it on again to carry on.")
+                else -> session.send(model, ::next)
+            }
+        }
     }
     androidx.compose.runtime.DisposableEffect(session.handsFree) {
         view.keepScreenOn = session.handsFree
         onDispose { view.keepScreenOn = false }
     }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { session.handsFree = false } }
+    // Hidden app: the microphone has stopped, so end hands-free and drop a reply still on its way.
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) {
+        if (session.handsFree) { stop(); session.cancel() }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose {
+            session.handsFree = false
+            capture.singleTurn = false
+            capture.onTurnEnd = {}
+        }
+    }
     AiPanel {
         com.elgansayer.renshuuislands.ui.screens.Toggle("Hands-free conversation", session.handsFree) { on ->
-            session.handsFree = on
-            if (on) session.greet(model) { listen() } else { capture.cancel(); model.preview.stop() }
+            if (on) { session.handsFree = true; session.greet(model, ::next) } else { stop(); model.preview.stop() }
         }
         Muted(
-            if (session.handsFree) "Speak when the coach has finished. A pause sends your turn, and the coach replies aloud. The screen stays on; hold the phone as if you were recording a voice message."
+            if (session.handsFree) "Speak when the coach has finished. A pause sends your turn, and the coach replies aloud. The screen stays on; hold the phone as if you were recording a voice message. Leaving the app ends hands-free."
             else "Talk while you walk: the coach replies aloud and listens again after each reply. Finish & review turns your turns into corrected sentences.",
         )
     }

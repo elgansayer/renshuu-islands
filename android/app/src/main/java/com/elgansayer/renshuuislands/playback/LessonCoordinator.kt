@@ -28,11 +28,16 @@ import com.elgansayer.renshuuislands.data.NativePrefs
 import com.elgansayer.renshuuislands.data.NativeSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.int
@@ -82,23 +87,32 @@ class LessonCoordinator(
 
     /**
      * Native: practice minutes. While the route is playing, elapsed time (gaps included: they are
-     * the learner's turns) is checked every [TIME_POLL_MS] and written to today's activity every
-     * [TIME_FLUSH_S] seconds and when playback stops. Study screens count only while it is not playing.
+     * the learner's turns) is added every [TIME_POLL_MS] and written to today's activity every
+     * [TIME_FLUSH_S] seconds, when playback stops and when the service ends. Nothing polls while
+     * paused. Study screens count only while it is not playing.
      */
     private suspend fun countPlayingTime(r: Ready) {
-        var last = -1L
         var pending = 0.0
-        while (true) {
-            delay(TIME_POLL_MS)
-            val now = clock.nowMs()
-            val playing = engine.state.value.status == EngineStatus.PLAYING
-            if (playing && last >= 0) pending += (now - last).coerceIn(0, 2 * TIME_POLL_MS) / 1000.0
-            last = if (playing) now else -1L
-            if (pending >= TIME_FLUSH_S || (!playing && pending > 0)) {
-                val seconds = pending
-                pending = 0.0
-                r.repo.update { s -> WalkActions.addStudyTime(s, r.repo.today(), seconds) }
+        suspend fun flush() {
+            if (pending <= 0) return
+            val seconds = pending
+            pending = 0.0
+            r.repo.update { s -> WalkActions.addStudyTime(s, r.repo.today(), seconds) }
+        }
+        try {
+            engine.state.map { it.status == EngineStatus.PLAYING }.distinctUntilChanged().collectLatest { playing ->
+                if (!playing) { flush(); return@collectLatest }
+                var last = clock.nowMs()
+                while (true) {
+                    delay(TIME_POLL_MS)
+                    val now = clock.nowMs()
+                    pending += (now - last).coerceIn(0, 2 * TIME_POLL_MS) / 1000.0
+                    last = now
+                    if (pending >= TIME_FLUSH_S) flush()
+                }
             }
+        } finally {
+            withContext(NonCancellable) { flush() }
         }
     }
 
