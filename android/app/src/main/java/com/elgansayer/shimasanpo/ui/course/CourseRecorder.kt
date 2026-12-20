@@ -8,10 +8,15 @@ import android.media.MediaRecorder
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,10 +28,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import kotlinx.coroutines.delay
 import java.io.File
 
@@ -100,18 +110,22 @@ internal fun RetellRecorder(ctl: CourseController, unitId: String) {
         }
     }
 
-    if (denied) Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", color = Ri.c.danger, style = MaterialTheme.typography.bodySmall)
-    Buttons {
-        if (recorder == null) SecondaryButton("Record a reply", {
+    if (denied) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+        Icon(Icons.Filled.MicOff, null, Modifier.size(20.dp), tint = Ri.c.danger)
+        Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", Modifier.weight(1f), color = Ri.c.textPrimary, style = MaterialTheme.typography.bodyMedium)
+    }
+    // Record (or Stop while recording) is the one filled action; playing the take back is secondary.
+    ActionGrid { cell ->
+        if (recorder == null) PrimaryButton("Record a reply", {
             if (granted(context)) start() else permission.launch(Manifest.permission.RECORD_AUDIO)
-        }, icon = Icons.Filled.Mic)
-        else SecondaryButton("Stop · ${seconds}s", { finish() }, icon = Icons.Filled.Stop, selected = true)
+        }, cell, icon = Icons.Filled.Mic)
+        else PrimaryButton("Stop · ${seconds}s", { finish() }, cell, icon = Icons.Filled.Stop)
         SecondaryButton("Play my reply", {
             ctl.stopAudio()
             player?.release()
             player = runCatching { MediaPlayer().apply { setDataSource(file.path); prepare(); start() } }
                 .onFailure { ctl.model.toast("Your recording could not be played.") }.getOrNull()
-        }, icon = Icons.Filled.PlayArrow, enabled = recorder == null && takeFor == "retell-$unitId" && file.exists())
+        }, cell, icon = Icons.Filled.PlayArrow, enabled = recorder == null && takeFor == "retell-$unitId" && file.exists())
     }
 }
 

@@ -30,7 +30,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.elgansayer.shimasanpo.core.backup.UserState
 import com.elgansayer.shimasanpo.core.course.AtlasFilter
@@ -46,10 +45,11 @@ import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.EmptyNote
 import com.elgansayer.shimasanpo.ui.PreviewPlayer
 import com.elgansayer.shimasanpo.ui.QuietButton
+import com.elgansayer.shimasanpo.ui.ScreenHeader
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import com.elgansayer.shimasanpo.ui.ScreenHeader
 
 /**
  * The guided course (journey.js): island map by level, unit lessons, checks, spoken recall, the
@@ -116,14 +116,15 @@ fun CourseScreen(
             if (n >= qs.size) journey.results(c, c.quiz!!).let { "${it.level} · ${it.score} / ${it.total}" } else "${qs[n].kind} · ${n + 1} of ${qs.size}"
         }
         "kana" -> "${c.kanaRows.size} / ${journey.book.syllabary.size} rows familiar"
+        "map" -> "Island map · N5 to N2"
         else -> null
     }
     Column(Modifier.fillMaxSize()) {
         TopBar(if (view == "map") "Back" else "Island map", caption, { if (view == "map") onBack() else ctl.act("map") }, if (ui.audio != null) ({ ctl.stopAudio() }) else null)
         LazyColumn(
             Modifier.fillMaxSize(), state = list,
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 40.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(start = Space.gutter, end = Space.gutter, top = Space.xs, bottom = Space.xxxl),
+            verticalArrangement = Arrangement.spacedBy(Space.md),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             when (view) {

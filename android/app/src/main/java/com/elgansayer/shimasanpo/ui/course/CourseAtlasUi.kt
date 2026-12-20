@@ -7,12 +7,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,12 +33,16 @@ import com.elgansayer.shimasanpo.core.course.CourseAtlas
 import com.elgansayer.shimasanpo.core.course.CourseUnit
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.core.words.JapaneseText
+import com.elgansayer.shimasanpo.ui.EmptyState
+import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.SecondaryButton
+import com.elgansayer.shimasanpo.ui.theme.Radius
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.words.Expandable
+import com.elgansayer.shimasanpo.ui.words.Jp
 import com.elgansayer.shimasanpo.ui.words.Pager
 import com.elgansayer.shimasanpo.ui.words.Picker
-import com.elgansayer.shimasanpo.ui.theme.Radius
 
 private const val PAGE = 10
 
@@ -65,21 +69,21 @@ internal fun LazyListScope.atlasList(ctl: CourseController, s: UserState, c: Cou
             f.status, { ui.filter = f.copy(status = it, page = 0); ui.selected = emptySet() }, Modifier.fillMaxWidth(),
         )
         Text("${count(items.size)} " + if (grammar) "grammar focuses" else "islands", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
-        Buttons {
+        // Selecting: the one action that applies the selection leads, full width.
+        if (ui.bulk && ui.selected.isNotEmpty()) {
+            PrimaryButton("I know these · ${ui.selected.size}", { ctl.bulk(ui.selected, skip = true) }, Modifier.fillMaxWidth())
+        }
+        ActionGrid { cell ->
             if (ui.bulk) {
-                SecondaryButton("Select page", { ui.selected = ui.selected + visible.map { it.id } })
-                SecondaryButton("Select all ${items.size}", { ui.selected = ui.selected + items.map { it.id } })
-                SecondaryButton("Cancel", { ui.bulk = false; ui.selected = emptySet() })
-            } else SecondaryButton("Select islands", { ui.bulk = true; ui.selected = emptySet() })
-            if (ui.bulk && ui.selected.isNotEmpty()) {
-                com.elgansayer.shimasanpo.ui.PrimaryButton("I know these · ${ui.selected.size}", { ctl.bulk(ui.selected, skip = true) })
-                if (ui.selected.any { ctl.journey.retired(c, it) }) SecondaryButton("Bring back", { ctl.bulk(ui.selected, skip = false) })
-            }
-            if (ui.lastSkipped.isNotEmpty()) SecondaryButton("Undo last group", { ctl.bulk(ui.lastSkipped, skip = false, undo = true) })
+                SecondaryButton("Select page", { ui.selected = ui.selected + visible.map { it.id } }, cell)
+                SecondaryButton("Select all ${items.size}", { ui.selected = ui.selected + items.map { it.id } }, cell)
+                SecondaryButton("Cancel", { ui.bulk = false; ui.selected = emptySet() }, cell)
+            } else SecondaryButton("Select islands", { ui.bulk = true; ui.selected = emptySet() }, cell)
+            if (ui.bulk && ui.selected.any { ctl.journey.retired(c, it) }) SecondaryButton("Bring back", { ctl.bulk(ui.selected, skip = false) }, cell)
+            if (ui.lastSkipped.isNotEmpty()) SecondaryButton("Undo last group", { ctl.bulk(ui.lastSkipped, skip = false, undo = true) }, cell)
         }
         if (visible.isEmpty()) {
-            Para("No islands match these filters.")
-            SecondaryButton("Clear filters", { ui.filter = AtlasFilter() })
+            EmptyState(Icons.Filled.SearchOff, "No islands match these filters.", action = "Clear filters", onAction = { ui.filter = AtlasFilter() })
         }
     }
     for (u in visible) item("atlas-${u.id}") { AtlasRow(ctl, s, c, u, writer, grammar, u == active) }
@@ -97,23 +101,26 @@ private fun AtlasRow(ctl: CourseController, s: UserState, c: Course, u: CourseUn
     val heard = lines.count { (s.progress.records[it.id]?.listens ?: 0) > 0 }
     val hasGrammar = u.id in c.grammar
     val due = j.reviewDue(c, u, ctl.model.today())
-    Column(Wide, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Wide, verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         val open = Modifier.fillMaxWidth().heightIn(min = 48.dp)
         val shape = Radius.md
-        val fill = if (current || picked) t.surface2 else t.surface1
-        val edge = BorderStroke(1.dp, if (current || picked) t.primary else t.borderStrong)
+        // The next island and picked islands stand out with a heavier primary edge, not colour alone:
+        // the next one also says "Up next" and a picked one shows a ticked box.
+        val marked = current || picked
+        val fill = if (marked) t.surface2 else t.surface1
+        val edge = BorderStroke(if (marked) 2.dp else 1.dp, if (marked) t.primary else t.borderStrong)
         val body: @Composable () -> Unit = {
-            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.Top) {
+            Row(Modifier.padding(Space.md), verticalAlignment = Alignment.Top) {
                 when {
                     ui.bulk -> Checkbox(picked, onCheckedChange = null)
                     c.passed[u.id] != null -> Icon(Icons.Filled.Check, null, tint = t.primary)
                     else -> Text("${u.number}", style = MaterialTheme.typography.titleMedium, color = t.textSecondary)
                 }
-                Column(Modifier.padding(start = 12.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(Modifier.padding(start = Space.md).weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                     Small("${u.level} · ${u.topic} · ${j.evidence(s, c, u)}" + if (due) " · Review due" else "")
                     Text(u.name, style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
                     if (grammar) {
-                        Text(focus, style = MaterialTheme.typography.titleMedium, color = t.primary)
+                        Text(focus, style = MaterialTheme.typography.titleMedium, color = t.textPrimary)
                         Para(writer.plain(u.focusExplain))
                     } else Para(writer.plain(u.description))
                     Small(
@@ -136,14 +143,14 @@ private fun AtlasRow(ctl: CourseController, s: UserState, c: Course, u: CourseUn
         if (grammar) {
             val ex = lines.getOrNull(u.focusIndex)
             if (ex != null) Expandable("Example & audio · ${u.name}", false) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    JpLine(writer, ex.ttsText, writer.kana(ex), MaterialTheme.typography.titleLarge)
-                    Para(ex.ttsText)
+                Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                    JpLine(writer, ex.ttsText, writer.kana(ex))
+                    Jp(ex.ttsText, style = Ri.jp.inline)
                     Para(ex.english, muted = true)
-                    Buttons {
-                        ActButton(Act("Listen", "sample", ex.id), ctl, icon = Icons.AutoMirrored.Filled.VolumeUp)
-                        ActButton(Act("Check grammar", "grammar-test", u.id), ctl)
-                        ActButton(Act("Study island", "open", u.id), ctl)
+                    ActionGrid { cell ->
+                        ActButton(Act("Listen", "sample", ex.id), ctl, icon = Icons.AutoMirrored.Filled.VolumeUp, modifier = cell)
+                        ActButton(Act("Check grammar", "grammar-test", u.id), ctl, modifier = cell)
+                        ActButton(Act("Study island", "open", u.id), ctl, modifier = cell)
                     }
                 }
             }
@@ -163,14 +170,14 @@ internal fun LazyListScope.grammarView(ctl: CourseController, s: UserState, c: C
 
 /** journey.js:222 `spelling()`: "Show all here" toggles kanji in the course only. */
 @Composable
-internal fun Spelling(ctl: CourseController, c: Course) {
-    ActButton(Act(if (c.kanji) "Use my writing setting" else "Show all here", "kanji"), ctl, selected = c.kanji)
+internal fun Spelling(ctl: CourseController, c: Course, modifier: Modifier = Modifier) {
+    ActButton(Act(if (c.kanji) "Use my writing setting" else "Show all here", "kanji"), ctl, selected = c.kanji, modifier = modifier)
 }
 
 /** English for a line (`listen-english`): no listening credit. */
 @Composable
-internal fun EnglishButton(ctl: CourseController, s: Sentence, label: String = "English") {
-    SecondaryButton(label, { ctl.listen("en:${s.id}", listOf(Say(s.english, Lang.EN))) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+internal fun EnglishButton(ctl: CourseController, s: Sentence, label: String = "English", modifier: Modifier = Modifier) {
+    SecondaryButton(label, { ctl.listen("en:${s.id}", listOf(Say(s.english, Lang.EN))) }, modifier, icon = Icons.AutoMirrored.Filled.VolumeUp)
 }
 
 /** atlas.js:124 `words()`: search course lines by word, sound or meaning. */
@@ -188,30 +195,27 @@ internal fun LazyListScope.wordsView(ctl: CourseController, s: UserState, c: Cou
         Picker("Level", listOf("all" to "All levels") + ctl.book.levels.map { it to it }, level, { ui.lexLevel = it; ui.lexPage = 0 }, Modifier.fillMaxWidth())
         Buttons { Spelling(ctl, c) }
         Text("${count(pool.size)} lines · ${ctl.atlas.kanjiCount(pool)} different kanji in context", style = MaterialTheme.typography.titleSmall, color = Ri.c.textPrimary)
-        if (set.isEmpty()) Para("No matching lines. Try part of a word or a different level.")
+        if (set.isEmpty()) EmptyState(Icons.Filled.SearchOff, "No matching lines", "Try part of a word or a different level.")
     }
     for (line in set) item("line-${line.id}") {
         Card {
             Small("${line.level} · ${ctl.book.unit(line.islandId)?.name ?: ""}")
-            JpLine(writer, line.ttsText, writer.kana(line), MaterialTheme.typography.titleLarge)
+            JpLine(writer, line.ttsText, writer.kana(line))
             Expandable("Reading & meaning", false) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Para(if (c.kanji) writer.kana(line) else line.ttsText)
+                Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                    Jp(if (c.kanji) writer.kana(line) else line.ttsText, style = Ri.jp.inline)
                     Para(line.english, muted = true)
                 }
             }
-            Buttons {
-                ActButton(Act("Japanese", "sample", line.id), ctl, icon = Icons.AutoMirrored.Filled.VolumeUp)
-                EnglishButton(ctl, line)
-                if (JapaneseText.hasHan(line.ttsText)) SecondaryButton("Kanji in this line", { ctl.act("kanji-open") })
-                ActButton(Act("Open island", "open", line.islandId), ctl)
+            ActionGrid { cell ->
+                ActButton(Act("Japanese", "sample", line.id), ctl, icon = Icons.AutoMirrored.Filled.VolumeUp, modifier = cell)
+                EnglishButton(ctl, line, modifier = cell)
+                if (JapaneseText.hasHan(line.ttsText)) SecondaryButton("Kanji in this line", { ctl.act("kanji-open") }, cell)
+                ActButton(Act("Open island", "open", line.islandId), ctl, modifier = cell)
                 val parked = ctl.journey.parked(s, line.id)
-                ActButton(Act(if (parked) "Bring back" else "I know this", "park", line.id), ctl)
+                ActButton(Act(if (parked) "Bring back" else "I know this", "park", line.id), ctl, modifier = cell)
             }
         }
     }
     if (pages > 1) block("words-pager") { Pager(page, pages, { ui.lexPage = it }) }
 }
-
-@Composable
-internal fun Gap() = androidx.compose.foundation.layout.Spacer(Modifier.width(4.dp))
