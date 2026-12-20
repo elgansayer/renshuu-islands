@@ -283,7 +283,7 @@ private fun Routes(model: AppModel, nav: NavHostController, onFocusChange: (Bool
         composable("player") {
             PlayerScreen(model, onBack = back, openIsland = { nav.navigate("island/$it") }, openVoices = { nav.navigate("voices") })
         }
-        composable("review") { ReviewScreen(model, openIsland = { nav.navigate("island/$it") }) }
+        composable("review") { ReviewScreen(model, openIsland = { nav.navigate("island/$it") }, openIslands = { nav.popBackStack("islands", inclusive = false) }) }
         composable("progress") { ProgressScreen(model, onOpen = { r -> nav.navigate(r) }) }
         composable("study") { StudyScreen(open = { nav.navigate(it) }) }
         composable("settings") { SettingsScreen(model, open = { nav.navigate(it) }) }

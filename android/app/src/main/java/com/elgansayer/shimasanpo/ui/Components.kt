@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -147,9 +148,12 @@ fun Meter(fraction: Float, modifier: Modifier = Modifier, color: Color = Ri.c.pr
     }
 }
 
+/** Narrower than Material's 24dp sides, so labels keep their room in equal-width rows and at large font sizes. */
+private val ButtonPadding = PaddingValues(horizontal = Space.lg, vertical = Space.sm)
+
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
-    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md) {
+    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md, contentPadding = ButtonPadding) {
         if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(Space.sm)) }
         Text(text, style = MaterialTheme.typography.labelLarge)
     }
@@ -161,7 +165,7 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
     val t = Ri.c
     val edge = when { selected -> t.primary; enabled -> t.borderStrong; else -> t.borderSubtle }
     OutlinedButton(
-        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md,
+        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md, contentPadding = ButtonPadding,
         border = BorderStroke(1.dp, edge),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (selected) t.primaryContainer else t.surface2,
@@ -188,7 +192,7 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 fun TonalButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
     val t = Ri.c
     Button(
-        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md,
+        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md, contentPadding = ButtonPadding,
         colors = ButtonDefaults.buttonColors(containerColor = t.primaryContainer, contentColor = t.onPrimaryContainer),
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(Space.sm)) }
@@ -201,7 +205,7 @@ fun TonalButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 fun DangerButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
     val t = Ri.c
     OutlinedButton(
-        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md,
+        onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = Radius.md, contentPadding = ButtonPadding,
         border = BorderStroke(1.dp, if (enabled) t.danger else t.borderSubtle),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = t.danger, disabledContentColor = t.textSecondary.copy(alpha = 0.6f)),
     ) {

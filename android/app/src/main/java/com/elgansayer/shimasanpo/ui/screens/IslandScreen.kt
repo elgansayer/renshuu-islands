@@ -106,6 +106,7 @@ import kotlinx.serialization.json.booleanOrNull
 import com.elgansayer.shimasanpo.ui.ScreenHeader
 import com.elgansayer.shimasanpo.ui.OverflowMenu
 import com.elgansayer.shimasanpo.ui.MenuItem
+import com.elgansayer.shimasanpo.ui.theme.Space
 import com.elgansayer.shimasanpo.ui.ConfirmDialog
 
 fun UserState.kanaOnly(): Boolean = (course["kanji"] as? JsonPrimitive)?.booleanOrNull != true
@@ -296,71 +297,76 @@ private fun LinesTab(
     val playing by model.preview.playing.collectAsStateWithLifecycle()
     val kanaOnly = s.kanaOnly()
     LazyColumn(
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = Space.gutter, end = Space.gutter, top = Space.sm, bottom = Space.xl),
+        verticalArrangement = Arrangement.spacedBy(Space.md),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item {
-            Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // The header above already names the island, so this introduces it without repeating the title.
+            Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IslandArtwork(islandColor(island.color, island.level), island.level, Modifier.size(width = 150.dp, height = 98.dp))
-                    Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                    IslandArtwork(islandColor(island.color, island.level), island.level, Modifier.size(width = 120.dp, height = 80.dp))
+                    Column(Modifier.weight(1f).padding(start = Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                         Tag(if (island.custom) "Personal island" else island.level)
-                        Heading(island.name)
-                        Text(island.kana, color = t.primary)
+                        Text(island.kana, style = Ri.jp.inline, color = t.primary)
                     }
                 }
-                if (island.description.isNotBlank()) Text(island.description, color = t.textSecondary)
-                island.grammar?.takeIf { it.isNotBlank() }?.let { Text("Grammar · $it", color = t.info, style = MaterialTheme.typography.bodySmall) }
+                if (island.description.isNotBlank()) Text(island.description, style = MaterialTheme.typography.bodyLarge, color = t.textSecondary)
+                island.grammar?.takeIf { it.isNotBlank() }?.let { Text("Grammar · $it", color = t.info, style = MaterialTheme.typography.bodyMedium) }
                 val first = lines.firstOrNull { !s.isParked(it.id) }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PrimaryButton("Play from line 1", { first?.let { model.playFrom(it.id); openPlayer() } }, icon = Icons.Filled.Headphones, enabled = first != null)
-                    SecondaryButton("Play this island only", { first?.let { model.playFrom(it.id, com.elgansayer.shimasanpo.core.walk.WalkScope.ISLAND); openPlayer() } }, enabled = first != null)
-                }
+                Spacer(Modifier.height(Space.xs))
+                PrimaryButton("Play from line 1", { first?.let { model.playFrom(it.id); openPlayer() } }, Modifier.fillMaxWidth(), icon = Icons.Filled.Headphones, enabled = first != null)
+                SecondaryButton("Play this island only", { first?.let { model.playFrom(it.id, com.elgansayer.shimasanpo.core.walk.WalkScope.ISLAND); openPlayer() } }, Modifier.fillMaxWidth(), enabled = first != null)
                 if (first == null) Text("These lines are set aside. Bring one back to listen.", color = t.textSecondary)
             }
         }
         itemsIndexed(lines, key = { _, l -> l.id }) { i, l ->
             val parked = s.isParked(l.id)
-            RiCard(Modifier.widthIn(max = 860.dp), padding = 16.dp, highlighted = s.walk.id == l.id) {
+            RiCard(Modifier.widthIn(max = 720.dp), highlighted = s.walk.id == l.id) {
                 Row(verticalAlignment = Alignment.Top) {
-                    Text("${i + 1}", color = t.textSecondary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(end = 10.dp, top = 4.dp))
+                    Text("${i + 1}", color = t.textSecondary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(end = Space.md, top = Space.xs))
                     Column(Modifier.weight(1f)) {
                         Text(if (kanaOnly) LessonRules.kana(l, LessonRules.spacing(s)) else l.ttsText, style = Ri.jp.body, fontWeight = FontWeight.Medium, color = if (parked) t.textSecondary else t.textPrimary)
                         if (!kanaOnly) Text(LessonRules.kana(l, LessonRules.spacing(s)), color = t.primary, style = Ri.jp.inline)
-                        if (s.settingBool("romaji")) Text(l.romaji, color = t.textSecondary, style = MaterialTheme.typography.bodySmall)
-                        Text(l.english, color = t.textSecondary)
-                        l.patternNote?.takeIf { it.isNotBlank() }?.let { Text(it, color = t.textSecondary, style = MaterialTheme.typography.bodySmall) }
+                        if (s.settingBool("romaji")) Text(l.romaji, color = t.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                        Text(l.english, color = t.textSecondary, style = MaterialTheme.typography.bodyLarge)
+                        l.patternNote?.takeIf { it.isNotBlank() }?.let { Text(it, color = t.textSecondary, style = MaterialTheme.typography.bodyMedium) }
                     }
                     IconButton({ model.update { it.toggleFavourite(l.id) } }, Modifier.semantics { contentDescription = if (s.isFavourite(l.id)) "Remove from favourites" else "Add to favourites" }) {
                         Icon(if (s.isFavourite(l.id)) Icons.Filled.Star else Icons.Filled.StarBorder, null, tint = t.warning)
                     }
                 }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Spacer(Modifier.height(Space.sm))
+                // Listening to the line stays in view; the rest of its actions are in the menu.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                     // A course lesson's "Japanese" (journey.js `audio` -> app.js `listenCourse`): a completed
                     // play is a listen and the first one schedules tomorrow's review. Never a known mark.
-                    QuietButton(if (playing == "${l.id}/ja-JP") "Playing…" else "Japanese", {
+                    SecondaryButton(if (playing == "${l.id}/ja-JP") "Playing…" else "Japanese", {
                         model.preview.play("${l.id}/ja-JP", listOf(PreviewPlayer.Part(l.ttsText, Lang.JA, null))) { done ->
                             if (done) model.update { LessonRules.heardCourse(it, l.id, model.today()) }
                         }
                     }, icon = Icons.AutoMirrored.Filled.VolumeUp)
-                    QuietButton("English", { model.preview.line(l, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.textSecondary)
-                    QuietButton("Play from here", { model.playFrom(l.id); openPlayer() }, icon = Icons.Filled.PlayArrow)
-                    // app.js:726 `jump`: open this line in the Study tab.
-                    QuietButton("Study", { onStudy(l.id) }, icon = Icons.Filled.School)
-                    QuietButton(if (parked) "Bring back" else "I know this", {
-                        model.update { st ->
-                            val p = Progress.mark(st.progress, l.id, if (parked) "restore" else "easy", model.today())
-                            val c = if (parked) st.comprehension else st.comprehension + (l.id to maxOf(2, st.comprehension[l.id] ?: 0))
-                            st.copy(progress = p, comprehension = c)
-                        }
-                        // journey.js:533 `park` restarts the Study, Recall and Practice positions.
-                        onParkChange()
-                    }, color = t.textSecondary)
+                    SecondaryButton("English", { model.preview.line(l, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp)
+                    OverflowMenu(
+                        listOf(
+                            MenuItem("Play from here") { model.playFrom(l.id); openPlayer() },
+                            // app.js:726 `jump`: open this line in the Study tab.
+                            MenuItem("Study this line") { onStudy(l.id) },
+                            MenuItem(if (parked) "Bring back" else "I know this") {
+                                model.update { st ->
+                                    val p = Progress.mark(st.progress, l.id, if (parked) "restore" else "easy", model.today())
+                                    val c = if (parked) st.comprehension else st.comprehension + (l.id to maxOf(2, st.comprehension[l.id] ?: 0))
+                                    st.copy(progress = p, comprehension = c)
+                                }
+                                // journey.js:533 `park` restarts the Study, Recall and Practice positions.
+                                onParkChange()
+                            },
+                        ),
+                        label = "More for line ${i + 1}",
+                    )
                 }
             }
         }
-        item { Spacer(Modifier.height(32.dp)) }
     }
 }
 
