@@ -40,3 +40,12 @@ jobs:
             android/*/build/test-results/
             android/app/build/reports/lint-results-debug.*
           if-no-files-found: ignore
+
+  publish-script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Play upload script against a mock API
+        run: make test-publish
