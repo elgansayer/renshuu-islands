@@ -57,6 +57,13 @@ bars. A shape nested in another uses the outer radius minus the inset.
 ## Components
 
 - One filled (`PrimaryButton`) action per area. Beyond three actions, move the rest into a menu.
+  Buttons use 16dp sides (not Material's 24dp) so labels keep their room.
+- Rows of two or three related buttons share the width equally and stack full-width above a font
+  scale of 1.3 (`EqualButtons` in the lesson tabs). A row whose labels cannot fit side by side
+  (Resume audio and Open island on the home card) is stacked at every size rather than wrapping a
+  word mid-label. Where buttons keep their natural width, use `FlowRow` so they wrap whole.
+- A list row keeps the actions the learner uses every time in view (a line's Japanese and English)
+  and puts the rest in its own `OverflowMenu`, labelled with the row ("More for line 3").
 - `Choices` shows two or three short options (12 characters or fewer) as equal-width segments. More
   options, longer labels or a font scale above 1.3 switch it to a sideways-scrolling `ChipRow`; the
   selected chip carries a tick and starts in view.
@@ -71,3 +78,23 @@ bars. A shape nested in another uses the outer radius minus the inset.
 - Disabled controls drop their fill and strong edge so they never look available.
 - Theme: System (default), Light or Dark, stored as the native `themeMode` preference. The system
   bar icons follow the app's theme.
+
+## Navigation
+
+- Tabs: Islands, Study, Review, Progress, Settings. Study gathers the learning tools in titled groups;
+  Settings is a tab root. Screens opened from a tab keep that tab highlighted.
+- The Player is not a tab. The mini player opens it as a pushed screen with Back, and the mini
+  player shows only when something can be resumed.
+- A tab's first screen uses `Page(title)` without `onBack`; everything opened from it uses
+  `Page(title, onBack)` or a pinned `ScreenHeader(onBack = …)`.
+- Link labels match the title of the screen they open (Study's "Kanji journey" opens "Kanji
+  journey"), and a section heading never repeats a link label inside it.
+
+## Checking a change
+
+- Unit tests include `ThemeContrastTest` (contrast and type floors) and `ChoicesTest`.
+- Instrumented tests reach tabs through `androidTest/.../Navigation.kt`, which matches the tab
+  role because a screen title can share a tab's label.
+- Lint's XML report puts `<issue` alone on its line: count issues with
+  `rg -c '^\s*<issue$' app/build/reports/lint-results-debug.xml`.
+- Look at every changed screen at font scale 1.0 and 1.5, in light and dark.

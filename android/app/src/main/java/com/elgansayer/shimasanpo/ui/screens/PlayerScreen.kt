@@ -253,7 +253,7 @@ private fun PhaseLine(v: PlayerView, announce: Boolean) {
     )
     if (v.inGap && v.gapMs > 0) {
         val remaining = v.gapRemainingMs(now)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(Space.sm))
         // Visual countdown only: TalkBack hears the label once, not every tick.
         Row(Modifier.clearAndSetSemantics { stateDescription = "${secs(v.gapMs.toInt())} pause" }, verticalAlignment = Alignment.CenterVertically) {
             LinearProgressIndicator(progress = { 1f - remaining.toFloat() / v.gapMs }, modifier = Modifier.weight(1f), color = t.primary, trackColor = t.borderSubtle)
@@ -297,7 +297,7 @@ private fun SleepTimer(model: AppModel, v: PlayerView) {
             },
             style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Space.sm))
         Choices(
             listOf(0 to "Off", 10 to "10 min", 20 to "20 min", 30 to "30 min", 60 to "60 min", -1 to "End of island"),
             if (active) (if (current == -1) -1 else 1000) else 0,
@@ -315,7 +315,7 @@ fun RoutineEditor(model: AppModel) {
     val routine = Routine.of(w)
     val t = Ri.c
     fun walk(f: (WalkSettings) -> WalkSettings) = model.update { it.copy(walk = f(it.walk)) }
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
         Text("How each line plays", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
         Choices(Routine.entries.map { it to it.label }, routine, { r -> walk { r.apply(it) } })
         Text(routineHelp(routine), style = MaterialTheme.typography.bodySmall, color = t.textSecondary)

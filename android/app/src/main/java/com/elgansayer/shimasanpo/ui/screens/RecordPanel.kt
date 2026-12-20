@@ -8,9 +8,9 @@ import android.media.MediaRecorder
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
@@ -22,15 +22,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.elgansayer.shimasanpo.core.content.Sentence
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
+import com.elgansayer.shimasanpo.ui.TonalButton
+import com.elgansayer.shimasanpo.ui.lesson.EqualButtons
 import com.elgansayer.shimasanpo.ui.theme.Ri
+import com.elgansayer.shimasanpo.ui.theme.Space
 import java.io.File
 
 /**
@@ -84,21 +87,22 @@ fun RecordPanel(model: AppModel, line: Sentence) {
 
     RiCard {
         Text("Record yourself", style = MaterialTheme.typography.titleSmall, color = t.textPrimary)
-        Text("Say the line, then compare it with the model. Recordings stay on this phone.", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
-        if (denied) Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", color = t.danger, style = MaterialTheme.typography.bodySmall)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Say the line, then compare it with the model. Recordings stay on this phone.", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+        if (denied) Text("Microphone access is off. You can allow it in Android settings for Shima Sanpo.", color = t.danger, style = MaterialTheme.typography.bodyMedium)
+        // Record (or Stop) leads as the card's tonal action; the Study card's play button stays the screen's one filled action.
+        EqualButtons(Modifier.padding(top = Space.sm)) {
             if (recorder == null) {
-                SecondaryButton("Record", {
+                TonalButton("Record", {
                     if (granted(context)) start() else permission.launch(Manifest.permission.RECORD_AUDIO)
                 }, icon = Icons.Filled.Mic)
             } else {
-                SecondaryButton("Stop recording", { recorder?.let { runCatching { it.stop() }; it.release() }; recorder = null; hasTake = file.length() > 0 }, icon = Icons.Filled.Stop, selected = true)
+                TonalButton("Stop recording", { recorder?.let { runCatching { it.stop() }; it.release() }; recorder = null; hasTake = file.length() > 0 }, icon = Icons.Filled.Stop)
             }
             SecondaryButton("Play my recording", {
                 player?.release()
                 player = MediaPlayer().apply { setDataSource(file.path); prepare(); start() }
             }, icon = Icons.Filled.PlayArrow, enabled = hasTake && recorder == null)
-            SecondaryButton("Play the model", { model.preview.line(line, Lang.JA) }, enabled = recorder == null)
+            SecondaryButton("Play the model", { model.preview.line(line, Lang.JA) }, icon = Icons.AutoMirrored.Filled.VolumeUp, enabled = recorder == null)
         }
     }
 }

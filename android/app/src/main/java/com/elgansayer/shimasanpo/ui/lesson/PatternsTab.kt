@@ -3,6 +3,7 @@ package com.elgansayer.shimasanpo.ui.lesson
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -20,6 +21,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -63,15 +65,15 @@ import com.elgansayer.shimasanpo.core.lesson.Story
 import com.elgansayer.shimasanpo.core.walk.Lang
 import com.elgansayer.shimasanpo.ui.AppModel
 import com.elgansayer.shimasanpo.ui.Choices
-import com.elgansayer.shimasanpo.ui.EmptyNote
+import com.elgansayer.shimasanpo.ui.EmptyState
 import com.elgansayer.shimasanpo.ui.Grow
 import com.elgansayer.shimasanpo.ui.Heading
-import com.elgansayer.shimasanpo.ui.Kicker
 import com.elgansayer.shimasanpo.ui.Meter
 import com.elgansayer.shimasanpo.ui.PrimaryButton
 import com.elgansayer.shimasanpo.ui.QuietButton
 import com.elgansayer.shimasanpo.ui.RiCard
 import com.elgansayer.shimasanpo.ui.SecondaryButton
+import com.elgansayer.shimasanpo.ui.TonalButton
 import com.elgansayer.shimasanpo.ui.screens.Toggle
 import com.elgansayer.shimasanpo.ui.screens.kanaOnly
 import com.elgansayer.shimasanpo.ui.theme.Ri
@@ -80,6 +82,7 @@ import com.elgansayer.shimasanpo.ui.words.Jp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.elgansayer.shimasanpo.ui.theme.Radius
+import com.elgansayer.shimasanpo.ui.theme.Space
 import androidx.compose.foundation.shape.CircleShape
 
 /** Session state of the Patterns tab (the web's `ui.pattern`, `verb`, `mask`, `unmasked`, `step`, `monologue`, `storySpan`, `storyEnglish`). */
@@ -157,10 +160,9 @@ fun PatternsTab(model: AppModel, s: UserState, ui: PatternsUi, runner: LessonRun
         }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Space.gutter), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 860.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.md)) {
             if (!focus) {
-                Kicker("Connected Japanese at your pace")
                 Heading("From a sentence to a story.")
                 Text("Follow the meaning, add a little more, and speak when you want to.", color = t.textSecondary)
             }
@@ -170,44 +172,44 @@ fun PatternsTab(model: AppModel, s: UserState, ui: PatternsUi, runner: LessonRun
             RiCard {
                 val (title, sub) = Patterns.title(ui.mode)
                 Text(title, style = MaterialTheme.typography.titleMedium, color = t.textPrimary, modifier = Modifier.semantics { heading() })
-                Text(sub, style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
-                Spacer(Modifier.height(8.dp))
+                Text(sub, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
+                Spacer(Modifier.height(Space.sm))
                 if (ui.mode != PatternMode.MONOLOGUES) Toggle("Recall mask · hide the kana", ui.mask) { on -> ui.mask = on; ui.unmasked = emptySet() }
                 PrimaryButton(
                     if (playing) "Stop playing" else if (ui.mode == PatternMode.MONOLOGUES) "Listen to this passage" else "Shadow this set",
-                    ::play, icon = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    ::play, Modifier.fillMaxWidth(), icon = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                 )
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(Space.md))
                 when (ui.mode) {
                     PatternMode.MATRIX -> {
                         VerbPicker(b, ui, runner)
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(Space.md))
                         Cards(list.size) { i -> PatternCard(model, s, list[i], i, ui, runner) }
                     }
-                    PatternMode.ESCALATOR -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PatternMode.ESCALATOR -> Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
                         list.forEachIndexed { i, f ->
                             Row(verticalAlignment = Alignment.Top) {
                                 StepNumber(i, ui.step == i) { ui.step = i; ui.unmasked = ui.unmasked + i }
-                                Spacer(Modifier.size(12.dp))
+                                Spacer(Modifier.size(Space.md))
                                 Column(Modifier.weight(1f)) { PatternCard(model, s, f, i, ui, runner, active = ui.step == i) }
                             }
                         }
                     }
-                    PatternMode.MONOLOGUES -> if (story != null) StoryView(model, s, b, story, ui, runner) else EmptyNote("No stories are available.")
+                    PatternMode.MONOLOGUES -> if (story != null) StoryView(model, s, b, story, ui, runner) else EmptyState(Icons.Filled.AutoStories, "No stories are available.")
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(Space.md))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         if (playing && runner.status.isNotEmpty()) runner.status
                         else if (ui.mode == PatternMode.MONOLOGUES) "Enjoy the message. English support is there if you need it."
                         else "Listen to the full set, then try it from memory when you feel ready.",
-                        Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = t.textSecondary,
+                        Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = t.textSecondary,
                     )
-                    Text("${s.settingNumber("speed")}× speed", style = MaterialTheme.typography.bodySmall, color = t.textSecondary)
+                    Text("${s.settingNumber("speed")}× speed", style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
                 }
-                Meter(if (playing) runner.fraction else 0f, Modifier.padding(top = 6.dp))
+                Meter(if (playing) runner.fraction else 0f, Modifier.padding(top = Space.sm))
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(Space.xl))
         }
     }
 }
@@ -217,9 +219,9 @@ fun PatternsTab(model: AppModel, s: UserState, ui: PatternsUi, runner: LessonRun
 private fun Cards(count: Int, card: @Composable (Int) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val cols = if (maxWidth >= 600.dp) 2 else 1
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
             (0 until count).chunked(cols).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Space.md)) {
                     row.forEach { i -> Column(Modifier.weight(1f)) { card(i) } }
                     if (row.size < cols) Spacer(Modifier.weight(1f))
                 }
@@ -232,21 +234,22 @@ private fun Cards(count: Int, card: @Composable (Int) -> Unit) {
 @Composable
 private fun VerbPicker(b: PatternBook, ui: PatternsUi, runner: LessonRunner) {
     val t = Ri.c
-    FlowRow(Modifier.fillMaxWidth().semantics { selectableGroup() }, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(Modifier.fillMaxWidth().semantics { selectableGroup() }, horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         b.verbs.forEachIndexed { i, v ->
             val on = ui.verb == i
             Column(
                 Modifier.heightIn(min = 56.dp).widthIn(min = 72.dp)
                     .clip(Radius.sm)
                     .background(if (on) t.primaryContainer else t.surface3)
-                    .border(1.dp, if (on) t.primary else t.borderStrong, Radius.sm)
+                    // The chosen verb has a 2dp edge, so it never rests on colour alone.
+                    .border(if (on) 2.dp else 1.dp, if (on) t.primary else t.borderStrong, Radius.sm)
                     .selectable(on, role = Role.RadioButton) { runner.stop(); ui.verb = i; ui.unmasked = emptySet() }
                     .semantics { contentDescription = "${v.kana}, ${v.english}" }
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = Space.md, vertical = Space.sm),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Jp(v.kana, color = if (on) t.primary else t.textPrimary, style = MaterialTheme.typography.titleSmall)
-                Text(v.english, style = MaterialTheme.typography.labelSmall, color = if (on) t.primary else t.textSecondary)
+                Jp(v.kana, color = if (on) t.onPrimaryContainer else t.textPrimary, style = Ri.jp.inline, weight = FontWeight.SemiBold)
+                Text(v.english, style = MaterialTheme.typography.labelSmall, color = if (on) t.onPrimaryContainer else t.textSecondary)
             }
         }
     }
@@ -255,16 +258,16 @@ private fun VerbPicker(b: PatternBook, ui: PatternsUi, runner: LessonRunner) {
 @Composable
 private fun StepNumber(i: Int, active: Boolean, onClick: () -> Unit) {
     val t = Ri.c
-    Text(
-        "${i + 1}",
-        Modifier.padding(top = 12.dp).size(48.dp).clip(CircleShape)
+    Box(
+        Modifier.padding(top = Space.md).size(48.dp).clip(CircleShape)
             .background(if (active) t.primary else t.surface3)
             .border(1.dp, if (active) t.primary else t.borderStrong, CircleShape)
             .selectable(active, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = "Step ${i + 1}" }
-            .padding(top = 13.dp),
-        color = if (active) t.onPrimary else t.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge,
-    )
+            .semantics { contentDescription = "Step ${i + 1}" },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("${i + 1}", color = if (active) t.onPrimary else t.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge)
+    }
 }
 
 /** Japanese of a pattern line: kana with spacing, or the written form (app.js:574 `kanji.writing`). */
@@ -277,7 +280,9 @@ private fun PatternCard(model: AppModel, s: UserState, f: PatternLine, i: Int, u
     val t = Ri.c
     val hidden = Patterns.hidden(ui.mask, ui.unmasked, i)
     val playingHere = runner.kind == "pattern" && runner.current == i
-    RiCard(padding = 14.dp, highlighted = playingHere || active) {
+    // The playing or active card has a 2dp edge as well as its fill, so it never rests on colour alone.
+    val marked = playingHere || active
+    RiCard(if (marked) Modifier.border(2.dp, t.primary, Radius.lg) else Modifier, padding = Space.card, highlighted = marked) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(Patterns.cardLabel(f, i).uppercase(), style = MaterialTheme.typography.labelMedium, color = t.primary, modifier = Modifier.weight(1f))
             // app.js:766 `pattern-audio`: one Japanese play, no listening credit.
@@ -288,11 +293,11 @@ private fun PatternCard(model: AppModel, s: UserState, f: PatternLine, i: Int, u
         if (hidden) SecondaryButton("Tap to reveal kana", { ui.unmasked = ui.unmasked + i }, Modifier.fillMaxWidth(), icon = Icons.Filled.Visibility)
         else {
             Jp(patternText(f, s), style = Ri.jp.body.copy(fontWeight = FontWeight.SemiBold))
-            if (!s.kanaOnly()) Jp(LessonRules.kanaText(f.kana, LessonRules.spacing(s)), color = t.primary, style = Ri.jp.inline)
+            if (!s.kanaOnly()) Jp(LessonRules.kanaText(f.kana, LessonRules.spacing(s)), color = t.textSecondary, style = Ri.jp.inline)
         }
         Text(f.english, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary)
         QuietButton("English", { model.single(runner, "pattern-en-$i", f.english, Lang.EN) }, icon = Icons.AutoMirrored.Filled.VolumeUp, color = t.textSecondary)
-        f.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = t.textSecondary) }
+        f.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = t.textSecondary) }
     }
 }
 
@@ -302,27 +307,31 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
     val t = Ri.c
     val lines = Patterns.storyLines(story, ui.span)
     val saved = Patterns.progress(s, story)
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
         Choices(b.stories.mapIndexed { i, m -> i to m.title }, ui.monologue, { i ->
             runner.stop(); ui.monologue = i; ui.unmasked = emptySet()
         }, Modifier.semantics { selectableGroup() })
         Text("${story.description} Start with enough context to follow the message; add more when it feels comfortable.", color = t.textSecondary)
         Text("Connected speech length", style = MaterialTheme.typography.labelLarge, color = t.textSecondary)
-        FlowRow(Modifier.semantics { selectableGroup() }, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The tick marks a length already followed; the chosen length has a 2dp edge.
+        EqualButtons(Modifier.semantics { selectableGroup() }) {
             for ((v, label) in Patterns.SPANS) {
                 val on = ui.span == v
                 val done = Patterns.spanDone(s, story, v)
                 SecondaryButton(label, { runner.stop(); ui.span = v },
-                    Modifier.semantics { selected = on; if (done) stateDescription = "Followed" },
+                    Modifier.semantics { selected = on; if (done) stateDescription = "Followed" }
+                        .then(if (on) Modifier.border(2.dp, t.primary, Radius.md) else Modifier),
                     icon = if (done) Icons.Filled.Check else null, selected = on)
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
             lines.forEachIndexed { i, l ->
                 val now = runner.kind == "pattern" && runner.current == i
                 Jp(
                     patternText(l, s),
-                    Modifier.fillMaxWidth().clip(Radius.sm).background(if (now) t.primaryContainer else Color.Transparent).padding(6.dp),
+                    Modifier.fillMaxWidth().clip(Radius.sm).background(if (now) t.primaryContainer else Color.Transparent)
+                        .then(if (now) Modifier.border(2.dp, t.primary, Radius.sm) else Modifier)
+                        .padding(horizontal = Space.sm, vertical = Space.xs),
                     style = Ri.jp.body.copy(fontWeight = FontWeight.SemiBold),
                 )
             }
@@ -332,7 +341,7 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
             Modifier.semantics { stateDescription = if (ui.english) "Expanded" else "Collapsed" },
             icon = if (ui.english) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
         )
-        if (ui.english) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (ui.english) Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
             lines.forEachIndexed { i, l ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(l.english, Modifier.weight(1f), color = t.textPrimary)
@@ -341,8 +350,9 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
                 }
             }
         }
-        RiCard(padding = 14.dp) {
-            PrimaryButton("I followed these ${lines.size} sentences", {
+        // A tonal button: "Listen to this passage" above is this card's one filled action.
+        RiCard(padding = Space.card) {
+            TonalButton("I followed these ${lines.size} sentences", {
                 // app.js:714 `story-followed`.
                 model.update { Patterns.followed(it, story, ui.span, model.today()) }
                 model.toast(Patterns.followedToast(lines.size))
@@ -350,7 +360,7 @@ private fun StoryView(model: AppModel, s: UserState, b: PatternBook, story: Stor
             Text(
                 (if (lines.size in saved.steps) "You marked this step as understood. Revisit it whenever you want."
                 else "A personal check-in. It does not award a tested known label.") + " Speaking is optional.",
-                style = MaterialTheme.typography.bodySmall, color = t.textSecondary, modifier = Modifier.padding(top = 6.dp),
+                style = MaterialTheme.typography.bodyMedium, color = t.textSecondary, modifier = Modifier.padding(top = Space.sm),
             )
         }
     }
