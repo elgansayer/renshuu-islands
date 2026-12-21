@@ -378,6 +378,18 @@ fun RoutineEditor(model: AppModel) {
     }
 }
 
+/** Settings, Playback routine: the Player's routine options, reachable without starting playback. */
+@Composable
+fun RoutineScreen(model: AppModel, onBack: () -> Unit) {
+    Page("Playback routine", onBack) {
+        Text(
+            "How each line is spoken, how long the player waits for you, and which islands it plays. Changes apply straight away.",
+            style = MaterialTheme.typography.bodyLarge, color = Ri.c.textPrimary,
+        )
+        RiCard { RoutineEditor(model) }
+    }
+}
+
 private fun routineHelp(r: Routine) = when (r) {
     Routine.GUIDED -> "Japanese, a short pause, the English meaning, time for you to say it, then the Japanese answer."
     Routine.JA_EN -> "Each line in Japanese, then its English meaning."

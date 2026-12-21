@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.DownloadForOffline
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Forum
@@ -179,6 +180,11 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
             com.elgansayer.shimasanpo.ui.lesson.LessonSettingsSection(model)
         }
         Section("Audio") {
+            LinkCard {
+                LinkRow("Playback routine", "Repeats, pauses, answer time and route", Icons.Filled.Tune, Ri.c.amber) { open("routine") }
+                HorizontalDivider(color = t.borderSubtle)
+                LinkRow("Offline downloads", "Download audio for whole levels to use without the internet", Icons.Filled.DownloadForOffline, Ri.c.green) { open("offline") }
+            }
             RiCard {
                 FieldLabel("Speaking speed")
                 Choices(listOf(0.7, 0.8, 0.9, 1.0, 1.1).map { it to "${(it * 100).toInt()}%" }, Math.round(s.settingNumber("speed") * 10) / 10.0, { v -> model.update { it.withSetting("speed", v) } })
@@ -187,9 +193,6 @@ fun SettingsScreen(model: AppModel, open: (String) -> Unit) {
                 Choices(listOf("full" to "Show sentences", "private" to "Island and line only"), native.lockScreenText, { v -> scope.launch { model.graph.prefs.update { it.copy(lockScreenText = v) } } })
                 Toggle("Announce each phase to TalkBack", native.announcePhases) { on -> scope.launch { model.graph.prefs.update { it.copy(announcePhases = on) } } }
                 Text("Playback continues with the screen off. The app never keeps the screen awake.", style = MaterialTheme.typography.bodySmall)
-            }
-            LinkCard {
-                LinkRow("Offline downloads", "Download audio for whole levels to use without the internet", Icons.Filled.DownloadForOffline, Ri.c.green) { open("offline") }
             }
             RiCard {
                 Heading("Storage", style = MaterialTheme.typography.titleMedium)
