@@ -2,8 +2,9 @@
 """Take the Google Play phone screenshots from an installed build, over adb.
 
 The phone is switched to the theme, a 1080 x 2160 screen and a clean demo status bar for the
-shots, and put back exactly as it was afterwards, even when a step fails. The old screenshots
-are replaced only once every new one was taken.
+shots, with the screen kept on, and put back exactly as it was afterwards, even when a step
+fails. The old screenshots are replaced only once every new one was taken. A locked phone is
+refused: unlock it first.
 
 Usage: store_shots.py --out DIR [--serial SERIAL] [--adb PATH] [--theme dark|light]
 """
@@ -127,18 +128,30 @@ def demo(phone, *args):
     phone.shell("am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", *args)
 
 
+def locked(phone):
+    """Wake the screen and report whether a secure lock (PIN, pattern, password) still covers it."""
+    phone.shell("input", "keyevent", "KEYCODE_WAKEUP")
+    phone.shell("wm", "dismiss-keyguard")  # only a swipe lock goes; a secure one stays
+    time.sleep(1)
+    return "deviceLocked=1" in phone.shell("dumpsys", "trust")
+
+
 def prepare(phone, theme):
     """Switch the phone to screenshot settings and return a function that undoes it."""
     night = phone.shell("cmd", "uimode", "night").split(":")[-1].strip() or "no"
     size_override = re.search(r"Override size: (\d+x\d+)", phone.shell("wm", "size"))
     demo_allowed = phone.shell("settings", "get", "global", "sysui_demo_allowed")
+    stay_on = phone.shell("settings", "get", "global", "stay_on_while_plugged_in")
 
     def restore():
         demo(phone, "exit")
         phone.shell("settings", "put", "global", "sysui_demo_allowed", demo_allowed if demo_allowed in ("0", "1") else "0")
         phone.shell("wm", "size", size_override.group(1) if size_override else "reset")
         phone.shell("cmd", "uimode", "night", night)
+        phone.shell("settings", "put", "global", "stay_on_while_plugged_in", stay_on if stay_on.isdigit() else "0")
 
+    # A short screen timeout would turn the screen off and lock the phone mid-run.
+    phone.shell("settings", "put", "global", "stay_on_while_plugged_in", "7")
     phone.shell("cmd", "uimode", "night", "yes" if theme == "dark" else "no")
     phone.shell("wm", "size", f"{SIZE[0]}x{SIZE[1]}")
     phone.shell("settings", "put", "global", "sysui_demo_allowed", "1")
@@ -236,6 +249,8 @@ def main():
     phone = Phone(args.adb, args.serial)
     if not phone.shell("pm", "path", PKG):
         sys.exit(f"{PKG} is not installed on the phone; run 'make install' first.")
+    if locked(phone):
+        sys.exit("The phone is locked. Unlock it, then run this again.")
     restore = prepare(phone, args.theme)
     with tempfile.TemporaryDirectory() as workdir:
         try:
