@@ -129,14 +129,15 @@ A release is two commands:
    a clean status bar, captures Islands, Player, Course journey, Vocabulary and Kanji journey,
    and restores the phone afterwards. It also works on a fresh install (it scrolls to "Start
    learning") and on Android 8 emulators, whose captures keep the physical height with the
-   screen centred between bars: it crops those (needs Pillow). Unlock the phone first. The tool
-   waits up to 30 seconds for the app's first screen and, if a step fails, prints what was on
-   screen. An emulator started with wiped data opens Google's own setup screens during its
-   first minute, which push the app away: let it settle before running. The notes come from
-   `android/tools/changelog.py`: the titles of pull requests merged since the last tag that
-   changed app or course code, within Play's 500 characters. An existing notes file is kept
-   (`FORCE=1` redrafts). Rewrite the draft for learners, then commit the store files through a
-   pull request.
+   screen centred between bars: it crops those (needs Pillow). Unlock the phone first: the tool
+   refuses a locked phone, and keeps the screen on while it runs. Leave the phone alone, and
+   stop anything else using it over adb, until it finishes. It waits up to 30 seconds for the
+   app's first screen and, if a step fails, prints what was on screen. An emulator started with
+   wiped data opens Google's own setup screens during its first minute, which push the app
+   away: let it settle before running. The notes come from `android/tools/changelog.py`: the
+   titles of pull requests merged since the last tag that changed app or course code, within
+   Play's 500 characters. An existing notes file is kept (`FORCE=1` redrafts). Rewrite the
+   draft for learners, then commit the store files through a pull request.
 2. `make release TRACK=internal` (add `STATUS=draft` while the app has never been published)
    refuses to run with uncommitted store files, then uploads the bundle with its notes,
    uploads the listing and screenshots, and tags `vVERSION`.
