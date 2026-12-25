@@ -29,7 +29,7 @@ is declared conservatively as collected.
 | Data type | Collected | Shared | Ephemeral | Required | Purpose |
 |---|---|---|---|---|---|
 | App activity > Other user-generated content (lines played through an online voice; topics, transcripts, coach turns and words sent to the AI helper) | Yes | No | No | Optional | App functionality |
-| Audio > Voice or sound recordings (only when the phone has no on-device recogniser and the learner agrees to its online one) | Yes | No | Yes | Optional | App functionality |
+| Audio > Voice or sound recordings (only when the phone has no on-device recogniser and the learner agrees to its online one) | Yes | No | No | Optional | App functionality |
 
 "Shared: No" relies on Google's exemption for transfers the user starts and expects: each
 transfer goes to the provider the learner chose, with their own key, after they agreed in the
@@ -43,7 +43,8 @@ stored encrypted on the device and sent only to their own provider.
 
 - Data is encrypted in transit: yes. Cloud endpoints must be HTTPS; cleartext is allowed only to
   the phone's own loopback address for local voice servers.
-- Users can request deletion: yes. Settings > Backup & restore > Reset this app, then Delete safety
+- Users can request deletion: left blank (the question is optional), because the developer cannot
+  delete text already sent to an online provider. On the phone: Settings > Backup & restore > Reset this app, then Delete safety
   backups; or uninstall.
 - Independent security review: no.
 
