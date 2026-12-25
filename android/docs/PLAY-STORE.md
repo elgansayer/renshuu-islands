@@ -23,9 +23,9 @@ Items marked **you** need the account owner.
 On 25 December 2026 the app was created in the console and 1.0.0 (10000) was released to the
 internal testing track, with the owner's accounts as its only testers. The console's setup
 checklist is complete: every declaration, the content rating and the store listing are saved.
-Nothing has been sent for review. Next is the closed test: choose countries, create the release,
-add at least 12 testers ([`TESTER-INVITE.md`](TESTER-INVITE.md)) and send the app for review. The
-console keeps **Send app for review** locked; the closed test is the next step it lists.
+The closed test (track Alpha, 1.0.0, all countries) was submitted for Google's review the same
+day. Next: at least 12 real testers opted in for 14 days in a row
+([`TESTER-INVITE.md`](TESTER-INVITE.md)), then apply for production.
 
 - [ ] Sign in at <https://play.google.com/console> with the Google account you want to publish
   under. If the console offers to create a developer account, none exists yet: register as a
