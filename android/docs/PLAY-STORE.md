@@ -20,8 +20,10 @@ Items marked **you** need the account owner.
 
 ## 1. Developer account (you)
 
-As of 25 December 2026 the personal account is verified and the console offers **Create app**.
-It reported `com.elgansayer.shimasanpo` as available.
+On 25 December 2026 the app was created in the console and 1.0.0 (10000) was released to the
+internal testing track. Nothing has been sent for review. Still open there: testers, the content
+rating (IARC terms), the foreground-service declaration (two YouTube links), the store listing's
+AI asset declaration (the listing is saved as a draft), then the closed test.
 
 - [ ] Sign in at <https://play.google.com/console> with the Google account you want to publish
   under. If the console offers to create a developer account, none exists yet: register as a
@@ -170,8 +172,8 @@ The single steps:
 
 One-time setup (**you**):
 
-- [ ] Upload the first bundle by hand (Play Console > Testing > Internal testing > Create new
-  release, with `dist/shima-sanpo-1.0.0.aab`). Google does not let the API create the app.
+- [x] First bundle. The app has to be created in the console, but on 25 December 2026 the API
+  accepted its first bundle with `--status draft`; the draft was then rolled out in the console.
 - [x] Service account: Google Cloud project `shima-sanpo-play` with the Google Play Android
   Developer API on, and service account
   `play-publisher@shima-sanpo-play.iam.gserviceaccount.com`. Its JSON key is at
@@ -186,7 +188,7 @@ One-time setup (**you**):
     --iam-account play-publisher@shima-sanpo-play.iam.gserviceaccount.com
   ```
 
-- [ ] Play Console > Users and permissions > Invite new users: add the service account email,
+- [x] Play Console > Users and permissions > Invite new users: add the service account email,
   and under App permissions give it Shima Sanpo with the release-to-testing-tracks,
   manage-testing-tracks and edit-store-listing permissions; add release-to-production when
   ready. The console's exact wording changes now and then. No Cloud project linking is needed.
@@ -194,7 +196,9 @@ One-time setup (**you**):
   use `STATUS=draft` and roll the draft out in the console.
 
 `make test-publish` checks the upload script offline against a mock Play API, including the
-service-account sign-in; no live upload has been tried yet.
+service-account sign-in. Live, the bundle upload works. `make listing` failed with HTTP 403 on
+commit while the app was an unpublished draft: the service account does not have "Edit and delete
+draft apps", left off because it also allows deletion. The listing was entered by hand instead.
 
 ## 8. Release tracks
 

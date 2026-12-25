@@ -10,7 +10,7 @@ the fastlane-style folder fastlane/metadata/android/<language>/. Each command is
 is committed only if every step succeeds.
 
 The key is a Google Cloud service account JSON key with access to the app in Play Console
-(Setup > API access). Google requires the very first bundle of a new app to be uploaded by hand
+(Users and permissions). The app itself has to be created by hand
 in Play Console; after that this script can publish. A draft app (never published) only accepts
 `--status draft`.
 
