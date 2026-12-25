@@ -20,6 +20,9 @@ Items marked **you** need the account owner.
 
 ## 1. Developer account (you)
 
+As of 25 December 2026 the personal account is verified and the console offers **Create app**.
+It reported `com.elgansayer.shimasanpo` as available.
+
 - [ ] Sign in at <https://play.google.com/console> with the Google account you want to publish
   under. If the console offers to create a developer account, none exists yet: register as a
   personal developer (US$25 once, identity and phone verification).
@@ -64,8 +67,10 @@ Items marked **you** need the account owner.
 - [ ] After the first upload, check 16 KB page-size support in the console's app bundle
   explorer. The bundle carries two AndroidX native libraries (`libandroidx.graphics.path.so`,
   `libdatastore_shared_counter.so`) for four ABIs.
-- [ ] Smoke-test the shrunk release build on a device (`tools/ui-walk.py`), because R8 can strip
-  code that only reflection uses.
+- [x] Smoke-test the shrunk release build, because R8 can strip code that only reflection uses.
+  On 25 December 2026 the signed 1.0.0 bundle (commit `bcc2f37`), installed with
+  `make install-bundle` on an API 37 emulator, opened all five tabs, played a lesson with the
+  screen locked and ran an offline download with no crash. A physical phone is still to do.
 
 ## 4. Policy work in the app
 
@@ -77,7 +82,9 @@ Items marked **you** need the account owner.
   Limitation: sending the report needs a GitHub account and the issue is public; the dialog says
   so. Once you have a public contact email, an email option could be added.
 - [x] **Foreground service declaration.** Description drafted in `PLAY-CONSOLE-ANSWERS.md`.
-  **You:** upload the demo video unlisted to YouTube and paste its link.
+  Demo videos recorded on 25 December 2026 from the release build, kept outside the repository:
+  `~/.config/shima-sanpo/fgs-mediaPlayback-demo.mp4` and `fgs-dataSync-demo.mp4` (no sound).
+  **You:** upload both unlisted to YouTube and paste the links.
 - [x] **Privacy policy** at <https://elgansayer.github.io/shima-sanpo/privacy/> (GitHub Pages
   from `docs/`), linked from Settings > Privacy policy in the app.
 - [x] **Data safety form.** Answers drafted from an audit of every network call, permission and
