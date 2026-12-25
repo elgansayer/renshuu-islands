@@ -21,9 +21,11 @@ Items marked **you** need the account owner.
 ## 1. Developer account (you)
 
 On 25 December 2026 the app was created in the console and 1.0.0 (10000) was released to the
-internal testing track. Nothing has been sent for review. Still open there: testers, the content
-rating (IARC terms), the foreground-service declaration (two YouTube links), the store listing's
-AI asset declaration (the listing is saved as a draft), then the closed test.
+internal testing track, with the owner's accounts as its only testers. The console's setup
+checklist is complete: every declaration, the content rating and the store listing are saved.
+Nothing has been sent for review. Next is the closed test: choose countries, create the release,
+add at least 12 testers ([`TESTER-INVITE.md`](TESTER-INVITE.md)) and send the app for review. The
+console keeps **Send app for review** locked; the closed test is the next step it lists.
 
 - [ ] Sign in at <https://play.google.com/console> with the Google account you want to publish
   under. If the console offers to create a developer account, none exists yet: register as a
@@ -86,12 +88,12 @@ AI asset declaration (the listing is saved as a draft), then the closed test.
 - [x] **Foreground service declaration.** Description drafted in `PLAY-CONSOLE-ANSWERS.md`.
   Demo videos recorded on 25 December 2026 from the release build, kept outside the repository:
   `~/.config/shima-sanpo/fgs-mediaPlayback-demo.mp4` and `fgs-dataSync-demo.mp4` (no sound).
-  **You:** upload both unlisted to YouTube and paste the links.
+  Both are on YouTube as unlisted videos and the declaration is saved in the console.
 - [x] **Privacy policy** at <https://elgansayer.github.io/shima-sanpo/privacy/> (GitHub Pages
   from `docs/`), linked from Settings > Privacy policy in the app.
 - [x] **Data safety form.** Answers drafted from an audit of every network call, permission and
   SDK. Deletion is complete in the app: Reset, then the new **Delete safety backups** button.
-- [x] **Content rating** and **target audience** (13 and over) answers drafted.
+- [x] **Content rating** (Everyone, PEGI 3) and **target audience** (13 and over) saved.
 - [x] **JLPT wording.** The title and icon avoid "JLPT"; the About text, website and store
   description say the app is not affiliated with the Japan Foundation or JEES.
 - [x] **Course data provenance.** No source dataset is named anywhere in the code or docs. The
