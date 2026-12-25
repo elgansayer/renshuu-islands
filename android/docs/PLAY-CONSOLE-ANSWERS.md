@@ -54,21 +54,35 @@ Evidence: `core/providers/Http.kt`, `core/providers/ProviderModels.kt`, `core/ai
 
 ## Content rating (IARC questionnaire)
 
-Category: Reference, news or educational.
+Submitted on 25 December 2026. Category: **All other app types**. Result: Everyone (ESRB),
+PEGI 3, all ages (ClassInd).
 
 | Question | Answer |
 |---|---|
-| Violence, fear, sexuality, crude humour, profanity | No |
-| Drugs, alcohol, tobacco, gambling | No |
+| Ratings-relevant content in the app package | No |
 | Users interact or exchange content with each other | No |
-| Shares the user's location | No |
+| Content that isn't part of the initial download | Yes: the question names AI-generated content, and the app has optional text generation with the learner's own Gemini key |
+| That content can include violence, sexual material, offensive language or drugs | No: the system instruction forbids the harmful categories, and every output has a report button |
+| Promotes or sells age-restricted products | No |
+| Shares precise location with other users | No |
 | Digital purchases | No |
-| Unrestricted web access | No (only the privacy policy and AI report pages open, in a browser tab) |
-| Generative AI features | Yes: optional text generation from the learner's prompts with their own Gemini key, with an in-app report button on every output |
+| Cash rewards, gift cards, crypto or NFTs | No |
+| Web browser or search engine | No (only the privacy policy and AI report pages open, in a browser tab) |
+| Primarily a news or educational product | Yes |
+
+Submit the questionnaire again if an update changes any of these answers.
 
 ## Foreground service declaration
 
-Declare both types below.
+Saved on 25 December 2026. The console asked only for a task and a video link per type:
+
+| Type | Task ticked | Video (unlisted) |
+|---|---|---|
+| Data sync | Network processing: Other ("uploading or downloading") | <https://www.youtube.com/watch?v=wTv2ZuVypR0> |
+| Media playback | Media playback | <https://www.youtube.com/watch?v=PNxzal3rTmg> |
+
+Keep both videos online: reviewers may open them on any update. The descriptions below are for
+forms or reviewer questions that ask for text.
 
 Type: `mediaPlayback` (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`).
 
@@ -100,6 +114,11 @@ Description to paste:
 Video: record about 30 seconds that show Settings > Offline downloads, ticking N5, pressing
 Download, the progress notification with its Cancel button, then locking the phone and unlocking
 it to show the count has moved on. Upload it unlisted to YouTube and paste the link.
+
+## Store listing AI labels
+
+The icon and feature graphic are labelled as made with AI. The phone screenshots are real app
+captures and are not labelled.
 
 ## AI-generated content
 
